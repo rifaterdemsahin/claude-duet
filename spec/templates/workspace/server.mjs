@@ -37,7 +37,7 @@ const MIME = {
   '.ico': 'image/x-icon',
 };
 
-const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes']);
+const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu']);
 
 // ---------- script store ----------
 async function loadSeed(key) {
@@ -55,12 +55,14 @@ async function readStore() {
     existing.activity = existing.activity || [];
     existing.currentPage = existing.currentPage || { path: '/review', label: '📝 Review', note: '', updatedAt: new Date().toISOString() };
     existing.workflow = existing.workflow || defaultWorkflow();
+    existing.menu = existing.menu || { order: {}, updatedAt: null };
     return existing;
   }
   const store = {
     activity: [],
     currentPage: { path: '/review', label: '📝 Review', note: '', updatedAt: new Date().toISOString() },
     workflow: defaultWorkflow(),
+    menu: { order: {}, updatedAt: null },
   };
   for (const key of DOCS_KEYS) {
     const seed = await loadSeed(key);
@@ -421,6 +423,36 @@ const server = createServer(async (req, res) => {
       store.activity = store.activity.slice(-300);
       await writeStore(store);
       return send(res, 200, store.currentPage);
+    }
+
+    // ---------- menu manager (/menu) ----------
+    if (path === '/api/menu' && req.method === 'GET') {
+      const store = await readStore();
+      return send(res, 200, store.menu || { order: {}, updatedAt: null });
+    }
+
+    if (path === '/api/menu' && req.method === 'POST') {
+      let body;
+      try {
+        body = JSON.parse(await readBody(req, 32 * 1024));
+      } catch (err) {
+        return send(res, 400, { error: err.message });
+      }
+      const raw = body && typeof body.order === 'object' && body.order ? body.order : {};
+      const order = {};
+      let count = 0;
+      for (const [group, keys] of Object.entries(raw)) {
+        const g = String(group).replace(/[^\w-]/g, '').slice(0, 24);
+        if (!g || !Array.isArray(keys)) continue;
+        order[g] = keys.map((k) => String(k).replace(/[^\w-]/g, '').slice(0, 40)).filter(Boolean).slice(0, 60);
+        count += order[g].length;
+      }
+      const store = await readStore();
+      store.menu = { order, updatedAt: new Date().toISOString() };
+      store.activity.push({ id: randomUUID(), at: store.menu.updatedAt, action: 'menu', detail: Object.keys(order).length ? `order saved (${count} items, ${Object.keys(order).length} groups)` : 'order reset to default' });
+      store.activity = store.activity.slice(-300);
+      await writeStore(store);
+      return send(res, 200, store.menu);
     }
 
     // ---------- frame-by-frame feedback (/frames) ----------

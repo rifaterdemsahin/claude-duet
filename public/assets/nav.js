@@ -14,6 +14,7 @@
         { href: '/shotlist', label: '🎥 Shotlist', key: 'shotlist' },
         { href: '/competitor', label: '🆚 Competitor', key: 'competitor' },
         { href: '/changes', label: '🔀 Changes', key: 'changes' },
+        { href: '/menu', label: '🧭 Menu manager', key: 'menu' },
       ],
     },
     {
@@ -56,6 +57,8 @@
       ],
     },
   ];
+
+  window.DUET_NAV = { groups };
 
   let page = document.body.dataset.page || 'index';
   if (page === 'script' && new URLSearchParams(location.search).get('view') === 'play') {
@@ -125,6 +128,26 @@
       if (res.ok) applyCurrentPageUI(await res.json());
     } catch {}
   });
+
+  // Apply a saved menu order (set on /menu). Unknown items keep their place at the end.
+  function applyMenuOrder(order) {
+    if (!order || typeof order !== 'object') return;
+    groups.forEach((g) => {
+      const container = nav.querySelector(`.nav-group[data-group="${g.id}"] .nav-menu`);
+      if (!container) return;
+      const hrefToKey = Object.fromEntries(g.items.map((i) => [i.href, i.key]));
+      const saved = Array.isArray(order[g.id]) ? order[g.id] : [];
+      [...container.querySelectorAll('a')]
+        .map((a, idx) => {
+          const i = saved.indexOf(hrefToKey[a.getAttribute('href')] || '');
+          return { a, r: i === -1 ? saved.length + idx : i };
+        })
+        .sort((x, y) => x.r - y.r)
+        .forEach(({ a }) => container.appendChild(a));
+    });
+  }
+  window.applyDuetMenuOrder = applyMenuOrder;
+  fetch('/api/menu').then((r) => r.json()).then((m) => applyMenuOrder(m && m.order)).catch(() => {});
 
   nav.querySelectorAll('.nav-drop-btn').forEach((btn) => {
     btn.addEventListener('click', (e) => {

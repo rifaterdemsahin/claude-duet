@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.6.0 · Menu manager under Plan & Script
+
+- **`/menu`:** lists every menu group and item with ⬆️ / ⬇️ and "Move to" controls, **💾 Save order**, **↺ Reset to default**, and a live status line. Its own feedback card is injected like every other page.
+- **`GET/POST /api/menu`:** stores `{ order: { group: [keys] } }` in the workspace data store (validated and clamped), logs a `menu` activity entry, and survives deploys via the Fly volume.
+- **`nav.js`:** exposes the default groups as `window.DUET_NAV`, applies the saved order on every page, and exposes `window.applyDuetMenuOrder` so the manager updates the nav without a reload.
+- **Registered** in `CLEAN_PAGES`, the ✍️ Plan & Script menu and `critic.js`.
+
 ## 0.5.1 · Emojis in the core text
 
 - **`/changes`:** each log item carries an emoji (🏠 📝 ⚙️ 🔗 🎯 🎬 ✍️ 📦 ☁️ …), the lead names the three sections, the how-to steps are emoji-numbered, script versions show 🚀 latest / ✍️ history, and activity rows get 💾 save, 🔄 workflow, 📝 feedback, ✏️ edit.

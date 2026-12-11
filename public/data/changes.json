@@ -2,6 +2,18 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.6.0",
+      "date": "2026-12-11",
+      "title": "Menu manager",
+      "items": [
+        "🧭 New /menu page under ✍️ Plan & Script.",
+        "⬆️⬇️ Reorder any item inside its group; \"Move to\" moves it to another group.",
+        "💾 Save order is stored server-side via /api/menu, so it applies on every device and survives deploys.",
+        "↺ Reset restores the default order from nav.js.",
+        "📝 The page carries the same feedback box as every other page."
+      ]
+    },
+    {
       "version": "0.5.1",
       "date": "2026-12-11",
       "title": "Emojis in the core text",
