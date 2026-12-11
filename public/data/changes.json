@@ -2,6 +2,25 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.20.1",
+      "date": "2026-12-11",
+      "title": "Research: waitlist status",
+      "items": [
+        "📍 /research now says you are on the Claude Duet waitlist and have no access yet.",
+        "🧭 Repeats it under Who can use it; the UK/CH/EEA sourcing warning stays."
+      ]
+    },
+    {
+      "version": "0.20.0",
+      "date": "2026-12-11",
+      "title": "Research page under Plan & Script",
+      "items": [
+        "🔎 /research holds the Claude Duet research note: eligibility, setup steps, approvals, limits.",
+        "⚠️ A sourcing callout flags the waitlist/UK-EEA conflict with script v6 before publishing.",
+        "🧭 Registered in the menu, critic and workflow; templates recaptured."
+      ]
+    },
+    {
       "version": "0.19.1",
       "date": "2026-12-11",
       "title": "Shot list no longer crashes on missing audioDur",

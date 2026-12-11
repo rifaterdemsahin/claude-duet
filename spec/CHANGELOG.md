@@ -2,6 +2,16 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.20.1 · Research: you are on the waitlist
+
+- **`/research`:** adds a personal status card — “on the Claude Duet waitlist, noted 2026-12-11, no access yet” — and repeats it under “Who can use it”. The sourcing callout stays: the waitlist/invitation wording and the UK/CH/EEA block still need reconciling with script v6 on publish day.
+
+## 0.20.0 · Research page under Plan & Script
+
+- **`/research`:** the Claude Duet research note — what the app is, eligibility (Pro/Max/Ultra/Team, Team owner toggle, free excluded), the UK/Switzerland/EEA billing block, the four setup steps, approval cards and Settings → Rules, and the shared 5-hour/weekly limits with background work counting.
+- **Sourcing guard:** a prominent callout flags that this note says *waitlist/invitation* and *UK/CH/EEA unavailable*, while script v6 and `/strategy` say *no waitlist, 150+ countries, some EU + CH/NO/IS waiting*. Reconcile on publish day; keep `[CONFIRM]`.
+- **Registered** in `CLEAN_PAGES`, the ✍️ Plan & Script menu and `critic.js` (In Review, with the conflict as a gap). The workflow's Script stage now includes “Reconcile /research claims with the verified script”.
+
 ## 0.19.1 · Shot list survives the current scenes.json
 
 - **Fix:** `/shotlist` crashed at `s.audioDur.toFixed` because `public/video/scenes.json` carries `duration` but no `audioDur`/`label`. The renderer now defaults missing timings to 0, shows “—” for a missing voice duration, falls back to `s.id` for the scene label, and guards the CSV export. Verified: 5 scene rows + 16 reference figures, zero exceptions.

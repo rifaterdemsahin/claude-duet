@@ -26,6 +26,11 @@
           "page": "/strategy"
         },
         {
+          "id": "research",
+          "t": "Reconcile /research claims with the verified script",
+          "page": "/research"
+        },
+        {
           "id": "consent",
           "t": "Get permission to show any personal email, sponsor or client screen"
         },
