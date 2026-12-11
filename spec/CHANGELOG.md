@@ -2,6 +2,12 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.4.0 · Changes page under Plan & Script
+
+- **`/changes`:** new page in the ✍️ Plan & Script menu. It renders the curated log (`public/data/changes.json`), the saved script versions (`/api/scripts?doc=ours`) and the activity feed (`/api/activity`), plus the steps for logging a change.
+- **Registered** in `CLEAN_PAGES`, `public/assets/nav.js` and `public/assets/critic.js`; the workflow's after-every-change list now says to add the change there.
+- **Starter:** `spec/templates/starter/public/data/changes.json` so new repos start with a valid (placeholder) log.
+
 ## 0.3.0 · Simple 3-minute script (v2) and the competitor reference
 
 - **Competitor:** `/competitor` now shows the reference video (`youtu.be/7chPHR49EA0?si=d5EiO-Jzcpx-PBWy`) with its 15 beats as notes, a "Simple 3-minute explainer" angle card, and the deltas against it. `example/script-competitor.json` gained `links` and `ourAngle`; `public/data/reference-script.json` holds the real title, URL and beats instead of placeholders.

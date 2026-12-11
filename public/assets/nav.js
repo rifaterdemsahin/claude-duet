@@ -13,6 +13,7 @@
         { href: '/design', label: '🎨 Design', key: 'design' },
         { href: '/shotlist', label: '🎥 Shotlist', key: 'shotlist' },
         { href: '/competitor', label: '🆚 Competitor', key: 'competitor' },
+        { href: '/changes', label: '🔀 Changes', key: 'changes' },
       ],
     },
     {

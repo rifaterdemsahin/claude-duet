@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="app-version" content="{{APP_VERSION}}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changes · Claude Duet</title>
+  <link rel="stylesheet" href="/assets/site.css?v={{APP_VERSION}}">
+</head>
+<body data-page="changes">
+  <div id="nav"></div>
+  <main>
+    <h1>🔀 Changes</h1>
+    <p class="lead">Every user-visible change to this video workspace, newest first: the curated log, the saved script versions, and the activity feed. If it changed how the video is made, it belongs here.</p>
+
+    <h2>📌 Notable changes</h2>
+    <div id="entries"><p class="stat">Loading…</p></div>
+
+    <h2>✍️ Script versions</h2>
+    <div class="card">
+      <div class="toolbar">
+        <span class="stat">Our script</span>
+        <button class="btn" id="refresh">🔄 Refresh</button>
+        <span class="status" id="status"></span>
+      </div>
+      <div id="versions"><p class="stat">Loading…</p></div>
+    </div>
+
+    <h2>🕒 Activity</h2>
+    <div class="card" id="activity"><p class="stat">Loading…</p></div>
+
+    <h2>➕ How to log a change</h2>
+    <div class="card">
+      <ol>
+        <li>Add an entry to <code>public/data/changes.json</code> (newest first): version, date, title, items.</li>
+        <li>Bump <code>version</code> in <code>package.json</code> and add the matching <code>spec/CHANGELOG.md</code> entry.</li>
+        <li>Run <code>npm run check</code>, commit, push, then <code>fly deploy -a claude-duet</code>.</li>
+      </ol>
+      <p class="stat">Script saves, restores and workflow notes appear below automatically from the API — no need to duplicate them here.</p>
+    </div>
+  </main>
+  <footer>Change log last edited <span id="updated">…</span>. Versions and activity are read live from this workspace.</footer>
+
+  <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
+  <script>
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const when = (iso) => {
+      const d = new Date(iso);
+      return Number.isNaN(d.getTime()) ? String(iso ?? '') : d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+    };
+
+    async function loadChanges() {
+      try {
+        const r = await fetch('/data/changes.json', { cache: 'no-store' });
+        if (!r.ok) throw new Error(`no curated log yet (${r.status})`);
+        const d = await r.json();
+        document.getElementById('updated').textContent = d.updatedAt || 'unknown';
+        document.getElementById('entries').innerHTML = (d.entries || []).map(e => `
+          <div class="card" style="margin-bottom:14px">
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <span class="pill green">v${esc(e.version)}</span>
+              <b>${esc(e.title)}</b>
+              <span class="stat">${esc(e.date)}</span>
+            </div>
+            <ul style="margin:10px 0 0">${(e.items || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+          </div>`).join('') || '<p class="stat">No curated entries yet.</p>';
+      } catch (err) {
+        document.getElementById('updated').textContent = 'never';
+        document.getElementById('entries').innerHTML = `<p class="flag">Curated log not found (${esc(err.message)}). Add entries to <code>public/data/changes.json</code>.</p>`;
+      }
+    }
+
+    async function loadVersions() {
+      const r = await fetch('/api/scripts?doc=ours', { cache: 'no-store' });
+      if (!r.ok) throw new Error(`scripts ${r.status}`);
+      const d = await r.json();
+      const versions = [...(d.versions || [])].reverse();
+      document.getElementById('versions').innerHTML = versions.map((v, i) => `
+        <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)">
+          <span class="pill ${i === 0 ? 'green' : ''}">${i === 0 ? 'latest' : 'v' + (versions.length - i)}</span>
+          <b>${esc(v.label)}</b>
+          <span class="stat">${esc(when(v.createdAt))}</span>
+          <span class="stat">${(v.scenes || []).length} scenes</span>
+        </div>
+        ${v.notes ? `<div class="stat" style="font-size:13px;padding:4px 0 10px">${esc(v.notes)}</div>` : ''}`).join('') || '<p class="stat">No versions yet.</p>';
+    }
+
+    async function loadActivity() {
+      const r = await fetch('/api/activity', { cache: 'no-store' });
+      if (!r.ok) throw new Error(`activity ${r.status}`);
+      const d = await r.json();
+      const rows = [...(d.activity || [])].reverse().slice(0, 25);
+      document.getElementById('activity').innerHTML = rows.map(a => `
+        <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:5px 0">
+          <span class="stat" style="min-width:150px">${esc(when(a.at))}</span>
+          <span class="pill">${esc(a.action)}</span>
+          <span style="font-size:14px">${esc(a.detail)}</span>
+        </div>`).join('') || '<p class="stat">Nothing logged yet.</p>';
+    }
+
+    async function refresh() {
+      const status = document.getElementById('status');
+      status.textContent = 'Loading…';
+      try {
+        await Promise.all([loadChanges(), loadVersions(), loadActivity()]);
+        status.textContent = '';
+      } catch (err) {
+        status.textContent = `Could not load: ${err.message}`;
+      }
+    }
+
+    document.getElementById('refresh').onclick = refresh;
+    refresh();
+  </script>
+</body>
+</html>
