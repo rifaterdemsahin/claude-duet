@@ -1,0 +1,1220 @@
+1
+00:00:00,080 --> 00:00:04,480
+Enthropic just released their version of
+
+2
+00:00:02,240 --> 00:00:06,640
+Grogbot to everybody. It's called Claw
+
+3
+00:00:04,480 --> 00:00:08,480
+Duet. Now, I just downloaded on my phone
+
+4
+00:00:06,640 --> 00:00:09,840
+and after setting it up, it went and it
+
+5
+00:00:08,480 --> 00:00:11,200
+already found a lead that I forgot to
+
+6
+00:00:09,840 --> 00:00:12,559
+follow up with. They found other
+
+7
+00:00:11,200 --> 00:00:14,080
+companies that want to sponsor some of
+
+8
+00:00:12,559 --> 00:00:15,519
+these videos and told me which ones I
+
+9
+00:00:14,080 --> 00:00:17,440
+should answer first. And the reason why
+
+10
+00:00:15,519 --> 00:00:19,119
+I bring this up now is before you had to
+
+11
+00:00:17,440 --> 00:00:20,720
+join a wait list. This is not the first
+
+12
+00:00:19,119 --> 00:00:22,560
+release of Claude Duet, but it is the
+
+13
+00:00:20,720 --> 00:00:24,640
+first time that everybody in the world
+
+14
+00:00:22,560 --> 00:00:26,400
+can basically access it. Now, there is
+
+15
+00:00:24,640 --> 00:00:28,400
+no more weight list anymore. It works in
+
+16
+00:00:26,400 --> 00:00:30,400
+more than 150 countries. So, if you pay
+
+17
+00:00:28,400 --> 00:00:31,599
+for Claude, you already have it. Now, if
+
+18
+00:00:30,400 --> 00:00:32,640
+you don't know what Claude Duet is, I'm
+
+19
+00:00:31,599 --> 00:00:34,000
+going to explain to you in this video.
+
+20
+00:00:32,640 --> 00:00:36,160
+I'm also going to show you why I think
+
+21
+00:00:34,000 --> 00:00:37,840
+it's such a big deal and three things I
+
+22
+00:00:36,160 --> 00:00:39,680
+assided that will actually save you time
+
+23
+00:00:37,840 --> 00:00:41,120
+or make you more money. Then, I'm also
+
+24
+00:00:39,680 --> 00:00:43,360
+going to compare it to Grock as well as
+
+25
+00:00:41,120 --> 00:00:44,559
+Chad GBT dots so you know which one is
+
+26
+00:00:43,360 --> 00:00:45,520
+better. And make sure you stick around
+
+27
+00:00:44,559 --> 00:00:47,600
+to the end because I'm going to
+
+28
+00:00:45,520 --> 00:00:49,440
+quickfire some tips to essentially help
+
+29
+00:00:47,600 --> 00:00:51,280
+you get more Claude usage out of Claude
+
+30
+00:00:49,440 --> 00:00:52,559
+Duet. So, what is Claude Duet? Normally,
+
+31
+00:00:51,280 --> 00:00:54,079
+when you go to Claude, you're going to
+
+32
+00:00:52,559 --> 00:00:55,440
+ask it a question and then it'll answer.
+
+33
+00:00:54,079 --> 00:00:57,600
+Well, with Duet, it's kind of the other
+
+34
+00:00:55,440 --> 00:00:59,760
+way around where Duet messages you
+
+35
+00:00:57,600 --> 00:01:01,680
+first. So, for example, every morning 8
+
+36
+00:00:59,760 --> 00:01:03,359
+a.m., it'll send you a sort message and
+
+37
+00:01:01,680 --> 00:01:05,840
+tell you when you need to do today and
+
+38
+00:01:03,359 --> 00:01:07,439
+what can wait. An example that I use is
+
+39
+00:01:05,840 --> 00:01:08,560
+it sends me every single morning what
+
+40
+00:01:07,439 --> 00:01:09,920
+I'm going to work out today. And then
+
+41
+00:01:08,560 --> 00:01:11,040
+during the day, it'll check your email,
+
+42
+00:01:09,920 --> 00:01:12,320
+it'll check your calendar and your
+
+43
+00:01:11,040 --> 00:01:14,000
+Slack, whatever you have it connected
+
+44
+00:01:12,320 --> 00:01:15,840
+to, so that when something needs you,
+
+45
+00:01:14,000 --> 00:01:17,360
+it'll tell you. You can also go ahead
+
+46
+00:01:15,840 --> 00:01:19,439
+just like a regular claw and actually
+
+47
+00:01:17,360 --> 00:01:21,360
+give it bigger jobs to do like writing a
+
+48
+00:01:19,439 --> 00:01:23,439
+document or making a spreadsheet or
+
+49
+00:01:21,360 --> 00:01:24,960
+building a deck maybe and it'll keep
+
+50
+00:01:23,439 --> 00:01:26,479
+working even if you're not there. Now,
+
+51
+00:01:24,960 --> 00:01:28,080
+the reason it can do all this stuff is
+
+52
+00:01:26,479 --> 00:01:30,000
+because very similar to Grockbot, it has
+
+53
+00:01:28,080 --> 00:01:31,600
+its own computer in the cloud. So, you
+
+54
+00:01:30,000 --> 00:01:32,799
+can close your laptop and do it will
+
+55
+00:01:31,600 --> 00:01:33,840
+still keep doing its thing. Now,
+
+56
+00:01:32,799 --> 00:01:35,439
+obviously before it does anything
+
+57
+00:01:33,840 --> 00:01:37,680
+important or anything quote unquote
+
+58
+00:01:35,439 --> 00:01:39,119
+sensitive like sending a message or
+
+59
+00:01:37,680 --> 00:01:41,040
+paying for something, it'll ask you
+
+60
+00:01:39,119 --> 00:01:42,880
+first. and you're not really losing out
+
+61
+00:01:41,040 --> 00:01:44,960
+on any intelligence either because the
+
+62
+00:01:42,880 --> 00:01:47,200
+model it uses in the background is Opus
+
+63
+00:01:44,960 --> 00:01:48,960
+5.5. So, I want to talk about what's new
+
+64
+00:01:47,200 --> 00:01:50,640
+today and why I'm making this video now.
+
+65
+00:01:48,960 --> 00:01:52,320
+Firstly, like I said, there is no weight
+
+66
+00:01:50,640 --> 00:01:54,159
+list anymore. If you have a paid Claude
+
+67
+00:01:52,320 --> 00:01:56,720
+plan, you can most probably use it.
+
+68
+00:01:54,159 --> 00:01:57,920
+Secondly, it works in more than 150
+
+69
+00:01:56,720 --> 00:01:59,439
+countries. Now, to use this, you're
+
+70
+00:01:57,920 --> 00:02:01,840
+going to need either the Pro, Max,
+
+71
+00:01:59,439 --> 00:02:03,840
+Ultra, or Team Plan. There is one caveat
+
+72
+00:02:01,840 --> 00:02:05,520
+though to who can use it, which is some
+
+73
+00:02:03,840 --> 00:02:07,439
+countries in the EU, Switzerland,
+
+74
+00:02:05,520 --> 00:02:08,959
+Norway, Iceland, and maybe a few others
+
+75
+00:02:07,439 --> 00:02:10,239
+still don't have access to duet. So
+
+76
+00:02:08,959 --> 00:02:12,239
+starting from now, you can use it on
+
+77
+00:02:10,239 --> 00:02:14,000
+your iPhone, Android, Mac, or in your
+
+78
+00:02:12,239 --> 00:02:15,599
+browser. They also made Duet better as
+
+79
+00:02:14,000 --> 00:02:17,280
+well alongside this release. And some of
+
+80
+00:02:15,599 --> 00:02:18,959
+the changes are the follow. Number one,
+
+81
+00:02:17,280 --> 00:02:20,720
+it'll now ask you for permission less
+
+82
+00:02:18,959 --> 00:02:22,239
+often. Number two is if you have a Mac,
+
+83
+00:02:20,720 --> 00:02:23,840
+you can just let it use your computer as
+
+84
+00:02:22,239 --> 00:02:25,680
+well, and it can read the files that you
+
+85
+00:02:23,840 --> 00:02:27,440
+give it access to. Now, this is off
+
+86
+00:02:25,680 --> 00:02:28,480
+until you turn it on yourself. Now, I
+
+87
+00:02:27,440 --> 00:02:29,840
+want to take a minute to actually show
+
+88
+00:02:28,480 --> 00:02:31,280
+you what this looks like on my phone.
+
+89
+00:02:29,840 --> 00:02:33,360
+The first thing that I noticed when I
+
+90
+00:02:31,280 --> 00:02:34,959
+connected it is it already knows all of
+
+91
+00:02:33,360 --> 00:02:37,280
+my clawed stuff. I can see all of my
+
+92
+00:02:34,959 --> 00:02:39,040
+claude conversations, even the ones that
+
+93
+00:02:37,280 --> 00:02:40,319
+I've had on my computer. There's also a
+
+94
+00:02:39,040 --> 00:02:42,560
+new thing I like, which is called
+
+95
+00:02:40,319 --> 00:02:44,560
+channels. And it reminds me of a Slack
+
+96
+00:02:42,560 --> 00:02:46,000
+channel, but in duet. I also noticed
+
+97
+00:02:44,560 --> 00:02:47,760
+that when it writes something for you,
+
+98
+00:02:46,000 --> 00:02:49,120
+like an email, it'll show you at the
+
+99
+00:02:47,760 --> 00:02:50,480
+bottom of the draft. And then you can
+
+100
+00:02:49,120 --> 00:02:51,599
+pick, do you want to send it or do you
+
+101
+00:02:50,480 --> 00:02:53,120
+want to edit it, which I thought was
+
+102
+00:02:51,599 --> 00:02:54,720
+super cool. You can talk to it as well.
+
+103
+00:02:53,120 --> 00:02:57,040
+There's a voice mode, very similar to
+
+104
+00:02:54,720 --> 00:02:58,560
+chat GBT. There's also a list of all the
+
+105
+00:02:57,040 --> 00:03:00,080
+tasks that it's currently working on.
+
+106
+00:02:58,560 --> 00:03:01,680
+Each one also has a status, so it'll
+
+107
+00:03:00,080 --> 00:03:03,280
+tell you, is this ready for review? Does
+
+108
+00:03:01,680 --> 00:03:04,640
+it need input? Is it working on
+
+109
+00:03:03,280 --> 00:03:06,959
+something? You'll be able to see that
+
+110
+00:03:04,640 --> 00:03:08,640
+live. There's also a button called make.
+
+111
+00:03:06,959 --> 00:03:10,080
+And what that does essentially is you
+
+112
+00:03:08,640 --> 00:03:12,319
+pick something you want to do every
+
+113
+00:03:10,080 --> 00:03:14,000
+single day, like checking your email or
+
+114
+00:03:12,319 --> 00:03:15,840
+managing your calendar, and it'll set it
+
+115
+00:03:14,000 --> 00:03:17,200
+up on a reoccurring basis. Think of it
+
+116
+00:03:15,840 --> 00:03:18,319
+like a schedule. Now, getting this set
+
+117
+00:03:17,200 --> 00:03:19,760
+up actually doesn't take very long. It
+
+118
+00:03:18,319 --> 00:03:20,959
+takes about a minute. Number one, you
+
+119
+00:03:19,760 --> 00:03:23,519
+just need to have a clock plan. It can
+
+120
+00:03:20,959 --> 00:03:25,200
+be pro, Mac, team, ultra, and the free
+
+121
+00:03:23,519 --> 00:03:26,800
+plan, unfortunately, doesn't have duet.
+
+122
+00:03:25,200 --> 00:03:28,000
+Number two is you want to go to the Duet
+
+123
+00:03:26,800 --> 00:03:28,959
+app. Now, this is something that I
+
+124
+00:03:28,000 --> 00:03:30,080
+didn't know, but it's actually a
+
+125
+00:03:28,959 --> 00:03:31,599
+different app. So, I thought I would
+
+126
+00:03:30,080 --> 00:03:33,519
+just have it on my cloud app. I had to
+
+127
+00:03:31,599 --> 00:03:35,440
+go to the app store and search up Claude
+
+128
+00:03:33,519 --> 00:03:36,799
+Duet for it to actually show up. And
+
+129
+00:03:35,440 --> 00:03:38,560
+then you can just log in with your
+
+130
+00:03:36,799 --> 00:03:40,080
+regular email and it'll already have all
+
+131
+00:03:38,560 --> 00:03:41,519
+of your connections that you had in that
+
+132
+00:03:40,080 --> 00:03:42,799
+Claude account. And then that's pretty
+
+133
+00:03:41,519 --> 00:03:44,000
+much it. So, let me actually show you
+
+134
+00:03:42,799 --> 00:03:45,360
+what it did for me. As soon as I
+
+135
+00:03:44,000 --> 00:03:46,720
+connected my accounts, it went through
+
+136
+00:03:45,360 --> 00:03:47,920
+my email and then it found a bunch of
+
+137
+00:03:46,720 --> 00:03:49,120
+companies that were reaching out to
+
+138
+00:03:47,920 --> 00:03:50,400
+sponsor some of these videos and it told
+
+139
+00:03:49,120 --> 00:03:52,000
+me which ones I should get back to
+
+140
+00:03:50,400 --> 00:03:53,200
+first. It also checked on a lot of my
+
+141
+00:03:52,000 --> 00:03:54,400
+coding work and it told me, "Hey,
+
+142
+00:03:53,200 --> 00:03:56,159
+there's something waiting for you to
+
+143
+00:03:54,400 --> 00:03:57,599
+approve." It found a lead that I had to
+
+144
+00:03:56,159 --> 00:03:58,879
+follow up with that I never did. I
+
+145
+00:03:57,599 --> 00:04:00,000
+forgot about it. And I checked it
+
+146
+00:03:58,879 --> 00:04:01,599
+myself. It was right. that could have
+
+147
+00:04:00,000 --> 00:04:03,200
+been a new client and I almost lost it.
+
+148
+00:04:01,599 --> 00:04:04,959
+I didn't tell to do any of this. I just
+
+149
+00:04:03,200 --> 00:04:06,319
+asked it, hey, what can you do? And then
+
+150
+00:04:04,959 --> 00:04:07,360
+I went and started thinking about, hey,
+
+151
+00:04:06,319 --> 00:04:09,120
+here's all the different things that I
+
+152
+00:04:07,360 --> 00:04:10,560
+can do based on your email and based on
+
+153
+00:04:09,120 --> 00:04:12,560
+what I know about you. Which that
+
+154
+00:04:10,560 --> 00:04:14,239
+proactiveness is what's valuable to me
+
+155
+00:04:12,560 --> 00:04:16,000
+because if I have to think to check this
+
+156
+00:04:14,239 --> 00:04:18,160
+stuff, then it doesn't take me very much
+
+157
+00:04:16,000 --> 00:04:19,359
+time to just go and do it myself. Then I
+
+158
+00:04:18,160 --> 00:04:21,120
+told it to do three different things.
+
+159
+00:04:19,359 --> 00:04:22,560
+All these are simple and you can copy a
+
+160
+00:04:21,120 --> 00:04:24,240
+version of these if you want. Number
+
+161
+00:04:22,560 --> 00:04:25,520
+one, draft replies to the sponsors,
+
+162
+00:04:24,240 --> 00:04:26,960
+which say tell me which ones I should
+
+163
+00:04:25,520 --> 00:04:28,160
+answer first. Are any of these companies
+
+164
+00:04:26,960 --> 00:04:29,600
+actually valuable and helpful to my
+
+165
+00:04:28,160 --> 00:04:31,120
+audience? Number two, find me a time
+
+166
+00:04:29,600 --> 00:04:32,720
+next week to call that lead and then
+
+167
+00:04:31,120 --> 00:04:34,080
+send the invite out. Once I did that, it
+
+168
+00:04:32,720 --> 00:04:35,600
+actually went and checked my calendar,
+
+169
+00:04:34,080 --> 00:04:36,960
+found a time, and then told me, look, do
+
+170
+00:04:35,600 --> 00:04:38,800
+you want me to send an invite out for
+
+171
+00:04:36,960 --> 00:04:40,720
+that? Number three is I used the make
+
+172
+00:04:38,800 --> 00:04:42,160
+button to actually set up email triage.
+
+173
+00:04:40,720 --> 00:04:44,560
+So now every morning, it'll turn my
+
+174
+00:04:42,160 --> 00:04:46,000
+inbox into a reply today. Can wait and
+
+175
+00:04:44,560 --> 00:04:47,919
+ignore. And what's cool about this is
+
+176
+00:04:46,000 --> 00:04:49,600
+like if you're a freelancer or like you
+
+177
+00:04:47,919 --> 00:04:51,360
+have a smaller agency, this is the type
+
+178
+00:04:49,600 --> 00:04:52,880
+of stuff that used to take me so much
+
+179
+00:04:51,360 --> 00:04:54,800
+time. answering clients, answering
+
+180
+00:04:52,880 --> 00:04:56,960
+emails, following up, remembering who to
+
+181
+00:04:54,800 --> 00:04:58,560
+call back, but it's super helpful having
+
+182
+00:04:56,960 --> 00:05:00,000
+Duet sort of take the first part for
+
+183
+00:04:58,560 --> 00:05:01,520
+you, and you can just say yes, no, or
+
+184
+00:05:00,000 --> 00:05:03,120
+edit. Now, I'm sure you know this by
+
+185
+00:05:01,520 --> 00:05:04,639
+now, but Anthropic isn't the first
+
+186
+00:05:03,120 --> 00:05:07,360
+company to do this, right? XAI has
+
+187
+00:05:04,639 --> 00:05:09,280
+Grockbot. OpenAI has JBT dots, and they
+
+188
+00:05:07,360 --> 00:05:10,800
+do similar things. So, which ones should
+
+189
+00:05:09,280 --> 00:05:12,160
+you use? So, I wanted to take the next
+
+190
+00:05:10,800 --> 00:05:13,759
+few minutes to essentially compare them
+
+191
+00:05:12,160 --> 00:05:15,680
+on three different things. Number one,
+
+192
+00:05:13,759 --> 00:05:17,759
+price. How easy they are to set up, as
+
+193
+00:05:15,680 --> 00:05:19,280
+well as which one is best at what. All
+
+194
+00:05:17,759 --> 00:05:20,720
+right, let's start with price. Duet
+
+195
+00:05:19,280 --> 00:05:23,120
+starts at 20 bucks a month and that's
+
+196
+00:05:20,720 --> 00:05:25,440
+the Claude Plow brand. Grockbot starts
+
+197
+00:05:23,120 --> 00:05:27,280
+at $30 a month, but I use it myself.
+
+198
+00:05:25,440 --> 00:05:29,039
+Most people do need the $200 a month
+
+199
+00:05:27,280 --> 00:05:31,520
+plan or usually you run out of usage.
+
+200
+00:05:29,039 --> 00:05:33,360
+Dots, which I also have, starts at $100
+
+201
+00:05:31,520 --> 00:05:35,919
+a month. So, if we look at price alone,
+
+202
+00:05:33,360 --> 00:05:37,680
+Duet is the cheapest. Next, the setup
+
+203
+00:05:35,919 --> 00:05:40,000
+portion. Duet already has all of your
+
+204
+00:05:37,680 --> 00:05:41,280
+Claude memory, skills, apps, and if you
+
+205
+00:05:40,000 --> 00:05:43,039
+use Claude, you literally just have to
+
+206
+00:05:41,280 --> 00:05:44,400
+sign in with the same email and it'll
+
+207
+00:05:43,039 --> 00:05:46,560
+know everything about you. Now with
+
+208
+00:05:44,400 --> 00:05:48,080
+Grobbot, every bot gets its own computer
+
+209
+00:05:46,560 --> 00:05:49,600
+and that computer remembers its files
+
+210
+00:05:48,080 --> 00:05:50,800
+and loginins. That's really useful, but
+
+211
+00:05:49,600 --> 00:05:52,880
+you have to set it all up from the
+
+212
+00:05:50,800 --> 00:05:54,880
+start. While Dots on the other hand is
+
+213
+00:05:52,880 --> 00:05:56,720
+already inside of the Chad GBT app. So
+
+214
+00:05:54,880 --> 00:05:58,639
+if you already use Chad GBT, it's super
+
+215
+00:05:56,720 --> 00:06:00,560
+easy to switch over to Dots. So I would
+
+216
+00:05:58,639 --> 00:06:02,320
+say if you already use Claude, Duet wins
+
+217
+00:06:00,560 --> 00:06:04,479
+on setup. My ranking would go like this.
+
+218
+00:06:02,320 --> 00:06:06,319
+If you already pay for Chad GBT at the
+
+219
+00:06:04,479 --> 00:06:08,720
+$100 a month plan, then you basically
+
+220
+00:06:06,319 --> 00:06:10,800
+already have the Dot built in. Second
+
+221
+00:06:08,720 --> 00:06:12,319
+would be Duet because of the fact that
+
+222
+00:06:10,800 --> 00:06:13,680
+if you already pay for Claude, then you
+
+223
+00:06:12,319 --> 00:06:15,520
+can just go ahead and just download this
+
+224
+00:06:13,680 --> 00:06:17,280
+application. Grogbot, at least to me, is
+
+225
+00:06:15,520 --> 00:06:19,520
+usually its own thing where I don't want
+
+226
+00:06:17,280 --> 00:06:21,360
+the LLM. I want the Claude intelligence,
+
+227
+00:06:19,520 --> 00:06:23,280
+but within the app that's super easy to
+
+228
+00:06:21,360 --> 00:06:24,720
+use, which is why I would put Grogbot
+
+229
+00:06:23,280 --> 00:06:26,479
+third. And that's one of the reasons why
+
+230
+00:06:24,720 --> 00:06:27,759
+I like Duet more than Grogbot. It just
+
+231
+00:06:26,479 --> 00:06:29,680
+lives inside of the stuff that I already
+
+232
+00:06:27,759 --> 00:06:31,520
+use. Not to say that Grogbot is not
+
+233
+00:06:29,680 --> 00:06:33,440
+useful because it has its own use cases
+
+234
+00:06:31,520 --> 00:06:35,680
+and I still use it every single day. And
+
+235
+00:06:33,440 --> 00:06:37,280
+last, which one is best at what? From
+
+236
+00:06:35,680 --> 00:06:38,639
+the test that I've seen, I think Dots is
+
+237
+00:06:37,280 --> 00:06:40,160
+the best at using your own computer
+
+238
+00:06:38,639 --> 00:06:41,840
+because it can click around your desktop
+
+239
+00:06:40,160 --> 00:06:43,600
+for you. I would think Grock would be
+
+240
+00:06:41,840 --> 00:06:45,520
+best at using its own computer in the
+
+241
+00:06:43,600 --> 00:06:46,720
+cloud. And Duet on the other side is
+
+242
+00:06:45,520 --> 00:06:48,639
+obviously the brand new one, but it's
+
+243
+00:06:46,720 --> 00:06:50,080
+also the one that asks you the most
+
+244
+00:06:48,639 --> 00:06:52,080
+before it does something. So, it's super
+
+245
+00:06:50,080 --> 00:06:53,520
+wary. But that can be super useful
+
+246
+00:06:52,080 --> 00:06:54,960
+because you really want to make mistakes
+
+247
+00:06:53,520 --> 00:06:56,240
+with these agents. So, where does that
+
+248
+00:06:54,960 --> 00:06:58,000
+leave us? Right, here's how I would
+
+249
+00:06:56,240 --> 00:06:59,840
+summarize it. If you already paid for
+
+250
+00:06:58,000 --> 00:07:01,360
+Claude, start with Duets. Doesn't cost
+
+251
+00:06:59,840 --> 00:07:03,840
+you anything extra, so just try it out.
+
+252
+00:07:01,360 --> 00:07:05,440
+If you already pay for TAJBT Pro at the
+
+253
+00:07:03,840 --> 00:07:07,280
+$100 a month plan, you already have
+
+254
+00:07:05,440 --> 00:07:09,759
+DOSs, just keep using that. And if you
+
+255
+00:07:07,280 --> 00:07:11,280
+have a business or you can spend $200 a
+
+256
+00:07:09,759 --> 00:07:13,199
+month and you want different bots for
+
+257
+00:07:11,280 --> 00:07:14,639
+different jobs, I would try Grobot. And
+
+258
+00:07:13,199 --> 00:07:16,400
+if you don't have a big budget, go with
+
+259
+00:07:14,639 --> 00:07:18,080
+Duet is the cheapest by far. All right.
+
+260
+00:07:16,400 --> 00:07:19,280
+Now, just some quick fire tips to make
+
+261
+00:07:18,080 --> 00:07:20,400
+sure that you're getting the most usage
+
+262
+00:07:19,280 --> 00:07:22,160
+out of this because they're going to
+
+263
+00:07:20,400 --> 00:07:23,840
+save you a lot. Number one, just know
+
+264
+00:07:22,160 --> 00:07:25,919
+first of all that Duet uses the same
+
+265
+00:07:23,840 --> 00:07:27,840
+usage as your normal claw and claw code.
+
+266
+00:07:25,919 --> 00:07:30,080
+Doesn't get its own. So, just be aware
+
+267
+00:07:27,840 --> 00:07:32,240
+of that. Number two is the things Duet
+
+268
+00:07:30,080 --> 00:07:33,919
+does on its own like morning messages,
+
+269
+00:07:32,240 --> 00:07:35,360
+check-ins, stuff like that, those count
+
+270
+00:07:33,919 --> 00:07:36,720
+towards your weekly limit. So if you
+
+271
+00:07:35,360 --> 00:07:37,680
+give it too many tasks, and I've been a
+
+272
+00:07:36,720 --> 00:07:39,120
+victim of this, especially with
+
+273
+00:07:37,680 --> 00:07:40,800
+Grockbot, where I had tasks that were
+
+274
+00:07:39,120 --> 00:07:42,240
+running basically every hour, and you
+
+275
+00:07:40,800 --> 00:07:43,919
+know, 2 days into my plan, I would
+
+276
+00:07:42,240 --> 00:07:45,520
+already be out of usage. Number three is
+
+277
+00:07:43,919 --> 00:07:46,800
+if you do hit your limit, do it will
+
+278
+00:07:45,520 --> 00:07:48,960
+stop the morning messages. They'll stop
+
+279
+00:07:46,800 --> 00:07:50,319
+the check-ins until your limit resets.
+
+280
+00:07:48,960 --> 00:07:52,880
+Number four, and this is an important
+
+281
+00:07:50,319 --> 00:07:54,319
+one, Enthropic added extra limit resets.
+
+282
+00:07:52,880 --> 00:07:56,240
+So if you got them, they're going to run
+
+283
+00:07:54,319 --> 00:07:58,160
+out on December 15th. So, this is a time
+
+284
+00:07:56,240 --> 00:08:00,080
+to use as many claw tokens as you can.
+
+285
+00:07:58,160 --> 00:08:02,000
+And number five, if you're on the $20 a
+
+286
+00:08:00,080 --> 00:08:03,840
+month plan, you can't choose the model
+
+287
+00:08:02,000 --> 00:08:06,160
+you pick. On max and higher, you can
+
+288
+00:08:03,840 --> 00:08:08,160
+actually switch from Opus 5.5 to Fable
+
+289
+00:08:06,160 --> 00:08:09,919
+5.2. By the way, that will use up your
+
+290
+00:08:08,160 --> 00:08:11,440
+usage faster, but it's important to at
+
+291
+00:08:09,919 --> 00:08:12,639
+least know the difference there. So,
+
+292
+00:08:11,440 --> 00:08:14,639
+that's Claude Duet. There's no weight
+
+293
+00:08:12,639 --> 00:08:16,160
+list anymore. Works in 150 countries and
+
+294
+00:08:14,639 --> 00:08:18,080
+it comes with a cloud plan you already
+
+295
+00:08:16,160 --> 00:08:19,840
+paid for. Like I said, you can go to the
+
+296
+00:08:18,080 --> 00:08:21,280
+app store and just download Claw Duets.
+
+297
+00:08:19,840 --> 00:08:22,960
+I actually have a starter pack for Claw
+
+298
+00:08:21,280 --> 00:08:24,080
+Duets in my school community. It'll be
+
+299
+00:08:22,960 --> 00:08:25,520
+the first link in the description.
+
+300
+00:08:24,080 --> 00:08:27,440
+Thanks so much for watching. If this
+
+301
+00:08:25,520 --> 00:08:28,800
+video helped you, subscribe. And
+
+302
+00:08:27,440 --> 00:08:31,440
+actually, the next video I'm releasing
+
+303
+00:08:28,800 --> 00:08:33,599
+is how to get Claw Duets or Grockbot or
+
+304
+00:08:31,440 --> 00:08:35,839
+dots for completely free. So stick
+
+305
+00:08:33,599 --> 00:08:35,839
+around.
+

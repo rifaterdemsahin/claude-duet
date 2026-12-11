@@ -1,0 +1,158 @@
+{
+  "doc": "competitor",
+  "title": "Reference beat sheet: 'Anthropic Just Dropped their AI Assistant (HUGE UPDATE)' (youtu.be/7chPHR49EA0)",
+  "format": "1920x1080 talking-head explainer, roughly 6–7 minutes. Face-cam A-roll, phone screen captures of the Claude Duet app, light motion graphics for prices and rankings.",
+  "source": "https://youtu.be/7chPHR49EA0, reverse engineered from the transcript in example/transcripts.md. Structure, pacing and visual grammar only: never copy wording, numbers or personal claims. Re-verify every fact before reusing it.",
+  "scenes": [
+    {
+      "id": "R1",
+      "time": "0:00-0:35",
+      "name": "Cold open: release + personal proof",
+      "path": "Hook",
+      "framing": "Face + phone",
+      "vo": "Names the release, claims it is Anthropic's answer to a rival agent, then proves it with one personal find before explaining anything.",
+      "onscreen": "(none in the reference besides the app UI)",
+      "visual": "Creator on camera, phone in hand, then the app showing the found item."
+    },
+    {
+      "id": "R2",
+      "time": "0:35-0:50",
+      "name": "Roadmap",
+      "path": "Hook",
+      "framing": "Face",
+      "vo": "Lists exactly what the video will cover and asks the viewer to stay for the tips at the end.",
+      "onscreen": "(none)",
+      "visual": "Single continuous face-cam shot, no graphics."
+    },
+    {
+      "id": "R3",
+      "time": "0:50-1:30",
+      "name": "Definition by inversion",
+      "path": "Core",
+      "framing": "Face + app",
+      "vo": "Defines the product by contrasting it with a normal chatbot: instead of you asking, it messages you first.",
+      "onscreen": "(none)",
+      "visual": "Face-cam intercut with the morning message card in the app."
+    },
+    {
+      "id": "R4",
+      "time": "1:30-1:55",
+      "name": "Mechanism",
+      "path": "Core",
+      "framing": "Face",
+      "vo": "Explains the cloud computer, the default model, and the permission gate before sensitive actions.",
+      "onscreen": "(none)",
+      "visual": "Face-cam only; the explanation carries the beat."
+    },
+    {
+      "id": "R5",
+      "time": "1:55-2:30",
+      "name": "What is new today",
+      "path": "Core",
+      "framing": "Face",
+      "vo": "Announces availability, countries, plan tiers, the geographic caveat, platforms, and the two quality-of-life changes.",
+      "onscreen": "(none)",
+      "visual": "Face-cam only, dense information delivered as a verbal list."
+    },
+    {
+      "id": "R6",
+      "time": "2:30-3:05",
+      "name": "Phone walkthrough",
+      "path": "Core",
+      "framing": "Screen capture",
+      "vo": "Walks through the surfaces one by one: inherited history, channels, draft send/edit, voice, task status, recurring Make.",
+      "onscreen": "(none)",
+      "visual": "Direct phone screen recording, creator narrating over it."
+    },
+    {
+      "id": "R7",
+      "time": "3:05-3:30",
+      "name": "Setup",
+      "path": "Core",
+      "framing": "Face + capture",
+      "vo": "Gives the prerequisites, reveals it is a separate app, and shows the App Store search and login.",
+      "onscreen": "(none)",
+      "visual": "App Store screen capture over narration."
+    },
+    {
+      "id": "R8",
+      "time": "3:30-4:05",
+      "name": "Personal proof",
+      "path": "Core",
+      "framing": "Face + screen",
+      "vo": "Describes what the agent found without being asked, checks it live, and admits the near-miss.",
+      "onscreen": "(none)",
+      "visual": "Email and task cards in the app, personal data visible in the reference."
+    },
+    {
+      "id": "R9",
+      "time": "4:05-4:40",
+      "name": "Three copyable prompts",
+      "path": "Core",
+      "framing": "Face + screen",
+      "vo": "Gives three numbered tasks in plain language that the viewer can copy, with the result of each.",
+      "onscreen": "(none)",
+      "visual": "Creator narrates; app shows the resulting invite and triage."
+    },
+    {
+      "id": "R10",
+      "time": "4:40-5:05",
+      "name": "Comparison: price",
+      "path": "Core",
+      "framing": "Face",
+      "vo": "Frames the comparison on three axes, then gives the entry price for each of the three products and names the cheapest.",
+      "onscreen": "Price numbers spoken, not shown as a chart",
+      "visual": "Face-cam only."
+    },
+    {
+      "id": "R11",
+      "time": "5:05-5:40",
+      "name": "Comparison: setup + ranking",
+      "path": "Core",
+      "framing": "Face",
+      "vo": "Compares how each product inherits or loses your context, then gives a personal 1-2-3 ranking with a reason per slot.",
+      "onscreen": "(none)",
+      "visual": "Face-cam only."
+    },
+    {
+      "id": "R12",
+      "time": "5:40-6:05",
+      "name": "Best at what + verdict",
+      "path": "Core",
+      "framing": "Face",
+      "vo": "Assigns one strength per product, then gives a decision by existing subscription and budget.",
+      "onscreen": "(none)",
+      "visual": "Face-cam only."
+    },
+    {
+      "id": "R13",
+      "time": "6:05-6:25",
+      "name": "Quickfire tips",
+      "path": "Core",
+      "framing": "Face",
+      "vo": "Delivers five operational warnings and facts in rapid succession, each with a consequence.",
+      "onscreen": "(none)",
+      "visual": "Face-cam only, faster cuts between tips."
+    },
+    {
+      "id": "R14",
+      "time": "6:25-6:35",
+      "name": "CTA",
+      "path": "Outro",
+      "framing": "Face",
+      "vo": "Restates the three-line summary, points to the download and the starter pack, then teases the next video.",
+      "onscreen": "(none)",
+      "visual": "Face-cam, end screen with links."
+    },
+    {
+      "id": "R15",
+      "time": "6:35-6:45",
+      "name": "End screen",
+      "path": "Outro",
+      "framing": "Card",
+      "vo": "(silence or music)",
+      "onscreen": "Reference end screen without numbered chapters",
+      "visual": "Standard YouTube end screen."
+    }
+  ]
+}
