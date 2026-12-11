@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.16.0 · Kokoro network debugger
+
+- **Bottom panel (`public/assets/kokoro.js`):** 🌐 Kokoro network opens on the first listen click and logs the whole path — `POST /api/kokoro/speak` (voice, speed, chars, truncated text), the workspace→`KOKORO_BASE` hop, `200 · 30 KB · 989 ms`, cache hits (no request), playing/finished, autoplay blocks and errors. Each row expands to JSON; **📋 Copy log** exports the trace. Header: requests · bytes · cache · errors · base.
+- **Readiness calls** (`GET /api/prereq-status`) are logged too, including the resolved base (local `:8880` or the tunnel URL).
+- **Autoplay** is reported as a playback note ("click 🔊 again"), not a network error.
+- **Spec:** §17 documents the panel as a reusable pattern.
+
 ## 0.15.0 · Spec reconciled with the 0.2.0–0.14.0 workspace
 
 - **`MASTER_SPEC.md`:** feature index, API table (`/api/menu`, `/api/strategy`, `/api/okr`, Kokoro start/restart/ext-test), env note for the tunnel, and the Plan & Script menu now list the new pages. New **§16 Planning, feedback and menu pages** (about alias, shared feedback box, changes log, menu order, strategy go-ahead, OKR deletes, completion percentages) and **§17 Kokoro listening, diagnostics and the Mac tunnel** (helper, buttons, scan/fix, tunnel, extension mechanics).
