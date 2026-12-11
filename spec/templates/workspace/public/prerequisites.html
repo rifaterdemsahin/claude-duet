@@ -126,7 +126,7 @@ req = urllib.request.Request(
 fly auth login
 fly auth whoami</code></pre>
       <h3>2. Create the data volume (once)</h3>
-      <pre><code>fly volumes create dp_data --size 1 --region {{REGION}} -a {{APP_NAME}}</code></pre>
+      <pre><code>fly volumes create dp_data --size 1 --region ams -a {{APP_NAME}}</code></pre>
       <h3>3. Deploy and check</h3>
       <pre><code>fly deploy -a {{APP_NAME}}
 curl -s https://{{APP_NAME}}.fly.dev/healthz</code></pre>

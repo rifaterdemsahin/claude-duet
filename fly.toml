@@ -1,7 +1,7 @@
 # Fly.io config for the Claude Duet video workspace.
 # Create the app and volume first: see skills/claude-duet-video/SETUP.md §5.
 app = "claude-duet"
-primary_region = "ams"
+primary_region = "fra"
 
 [build]
 

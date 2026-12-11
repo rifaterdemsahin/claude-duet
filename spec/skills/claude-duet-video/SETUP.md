@@ -47,7 +47,7 @@ The app needs a persistent volume so script versions survive redeploys.
 ```bash
 fly auth whoami
 fly apps create claude-duet                      # skip if it exists
-fly volumes create duet_data --size 1 --region ams -a claude-duet
+fly volumes create dp_data --size 1 --region fra -a claude-duet
 fly deploy -a claude-duet
 fly status -a claude-duet
 ```
