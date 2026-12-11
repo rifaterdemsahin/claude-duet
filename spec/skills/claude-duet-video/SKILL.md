@@ -15,17 +15,20 @@ Canonical spec: [`spec/MASTER_SPEC.md`](../../MASTER_SPEC.md). This file is the 
 2. **Product docs** (source of truth): Anthropic's Claude Duet documentation, plan names and prices, model names, country availability.
 3. **Your own account** (proof): the app connected to your email/calendar so the walkthrough is real, with personal data blurred.
 4. **Reference beat sheet** (structure only): `example/script-competitor.json`. Study beats; never copy wording, numbers, prices or personal results.
+5. **Strategy go-ahead:** `/strategy` lists the pre-production changes and stores per-item approval. Do not record until the script lock, captures and boards are ✅.
+6. **Prior feedback:** `/okr` and `/changes` hold the last decisions; screen notes and `/script?view=play` notes carry into the next version.
 
 ## Pipeline
 
 1. **Verify first.** Every price, plan, country count and date in the voiceover must trace to Anthropic's docs on the day of publishing. The transcript's numbers are the source creator's. Write the source next to the claim in the script notes.
-2. **Script.** 6–13 scenes, ~150–165 wpm. This workspace's v2 is 8 scenes and about 3 minutes. Each scene has: id, time, name, voiceover, on-screen text, visual. Iterate in `/inspiration` and save a named version per checkpoint.
+2. **Script.** 6–13 scenes, ~150–170 wpm; this workspace's v5 is 8 scenes, 531 words, ~3:15. Each scene has: id, time, name, voiceover, on-screen text, visual. Iterate in `/inspiration`, save a named version per checkpoint, and keep one thesis you can say in a sentence (here: AI raises expectations, so build with AI, fix it, adapt).
 3. **Visual motif.** Decide one motif per scene — inversion panels (it messages you first), capability cards, price bars, a podium for the ranking, a decision tree for the verdict. No scene without a visual idea unless it is a deliberate face-only beat.
 4. **Captures.** Record the phone walkthrough and the App Store setup on your own device. Blur emails, names and client data. If you cannot show a real result, mark it `[PROOF]` and cut the claim.
 5. **Plates and B-roll.** Use `prompts/shot-prompts.md`. Keep backgrounds free of readable text and logos; put all words in the layout layer so they can be corrected without regenerating art.
-6. **Face cam and voice.** Shoot each scene on your own camera and mic, using the framing in the script. Read from the teleprompter view on `/script`. No text-to-speech.
-7. **Comparison discipline.** Price, setup, best-at, ranking, verdict: one axis per beat, one sentence per product, and a "verify on publish day" marker on every number.
-8. **QA gate** (all must pass before publishing):
+6. **Listen before you shoot.** On `/script`, set a Kokoro voice and speed, then 🔊 each scene or Listen to all. On `/script?view=play` leave a note per scene (they share the editor's notes) and copy the whole set. Start Kokoro on `/kokoro` with 🔧 Fix if the pill is offline; on the hosted site use the extension or the tunnel (§17 in the spec).
+7. **Face cam and voice.** Shoot each scene on your own camera and mic, using the framing in the script. Read from the teleprompter view on `/script`. No text-to-speech.
+8. **Comparison discipline.** Price, setup, best-at, ranking, verdict: one axis per beat, one sentence per product, and a "verify on publish day" marker on every number.
+9. **QA gate** (all must pass before publishing):
    - Every `[CONFIRM]` / `[PROOF]` is resolved or the claim is cut.
    - Every price, plan name, country count and date matches Anthropic's docs today.
    - Personal screens are blurred; anyone quoted has consented.
@@ -41,6 +44,9 @@ Canonical spec: [`spec/MASTER_SPEC.md`](../../MASTER_SPEC.md). This file is the 
 | Storyboard from live script | Built (`/storyboard`) |
 | Reference beat sheet | Built (`example/script-competitor.json`) |
 | Teleprompter and face-cam framing | Built (`/script`, framing field) |
+| Scene notes + Kokoro listening | Built (`/script?view=play`, `kokoro.js`) |
+| Pre-production go-ahead | Built (`/strategy`) |
+| Change log and nav order | Built (`/changes`, `/menu`) |
 | Previs manifest + frames | Built (`src/previs.py`) |
 | Edit and render | HyperFrames draft, then manual edit for real captures |
 | Publish | Manual upload to YouTube |

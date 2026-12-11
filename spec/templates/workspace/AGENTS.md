@@ -4,9 +4,9 @@ Instructions for AI coding agents (Claude Code, Codex, Cursor and others) workin
 
 ## What this project is
 
-The production workspace for a **{{VIDEO_TITLE}}** release-breakdown video, built from the source transcript of <{{SOURCE_URL}}>. It's a static site plus a small JSON API, served by `server.mjs`, and deployed to Fly.io at <https://{{APP_NAME}}.fly.dev>. The pages cover script, storyboard, previs, render and review. The video itself is a HyperFrames composition in `public/video/`; the scripts live in `spec/skills/{{APP_NAME}}-video/example/`.
+The production workspace for a **{{VIDEO_TITLE}}** release-breakdown video, built from the source transcript of <{{SOURCE_URL}}>. It's a static site plus a small JSON API, served by `server.mjs`, and deployed to Fly.io at <https://{{APP_NAME}}.fly.dev>. The pages cover script, storyboard, previs, render and review. The video itself is a HyperFrames composition in `public/video/`; the scripts live in `spec/skills/{{SKILL_DIR}}/example/`.
 
-The source of truth for production rules is [`spec/MASTER_SPEC.md`](spec/MASTER_SPEC.md). The operating procedure is [`spec/skills/{{APP_NAME}}-video/SKILL.md`](spec/skills/{{APP_NAME}}-video/SKILL.md).
+The source of truth for production rules is [`spec/MASTER_SPEC.md`](spec/MASTER_SPEC.md). The operating procedure is [`spec/skills/{{SKILL_DIR}}/SKILL.md`](spec/skills/{{SKILL_DIR}}/SKILL.md).
 
 ## Commands
 
@@ -81,7 +81,7 @@ Before editing anything in `public/video/`, read [`public/video/AGENTS.md`](publ
 |---|---|
 | Routes, APIs, store | `server.mjs` |
 | Menu and page groups | `public/assets/nav.js` |
-| Seed scripts | `spec/skills/{{APP_NAME}}-video/example/script-*.json` |
-| Previs frames and prompts | `spec/skills/{{APP_NAME}}-video/src/previs.py`, `public/previs/` |
+| Seed scripts | `spec/skills/{{SKILL_DIR}}/example/script-*.json` |
+| Previs frames and prompts | `spec/skills/{{SKILL_DIR}}/src/previs.py`, `public/previs/` |
 | Voiceover | `tools/kokoro/`, `public/video/assets/audio/vo/` |
 | Deployment | `Dockerfile`, `fly.toml` |

@@ -140,13 +140,13 @@
     <textarea id="generalNote" rows="3" style="width:100%" placeholder="Overall feeling, pacing, music direction, anything else"></textarea>
 
     <h2>How to read a frame</h2>
-    <div class="card"><p class="stat">Each frame is a mood board, not a final shot. It shows the feeling the viewer should leave with, the audio and motion that carry it, and the script line. Change any of those in <code>spec/skills/{{APP_NAME}}-video/src/previs.py</code>, then regenerate.</p></div>
+    <div class="card"><p class="stat">Each frame is a mood board, not a final shot. It shows the feeling the viewer should leave with, the audio and motion that carry it, and the script line. Change any of those in <code>spec/skills/{{SKILL_DIR}}/src/previs.py</code>, then regenerate.</p></div>
 
     <h2>Keys</h2>
     <p class="stat">← Back · → Forward · Space Play or pause · Home First · End Last</p>
   </main>
   <div id="printView"></div>
-  <footer>Frames come from <code>public/previs/manifest.json</code>. Generate pending frames with <code>spec/skills/{{APP_NAME}}-video/src/previs.py</code>.</footer>
+  <footer>Frames come from <code>public/previs/manifest.json</code>. Generate pending frames with <code>spec/skills/{{SKILL_DIR}}/src/previs.py</code>.</footer>
 
   <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
   <script>

@@ -2,6 +2,19 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.15.0",
+      "date": "2026-12-11",
+      "title": "Spec reconciled for the next video",
+      "items": [
+        "📐 MASTER_SPEC: §16 planning/feedback/menu pages, §17 Kokoro listening + Mac tunnel, new APIs and menu entries in the index.",
+        "🧩 SKILL/SETUP/README: strategy go-ahead, screenplay notes, listen-before-shoot, tunnel commands, per-video replace list.",
+        "🔄 workflow.json: strategy task added; listen task points at the 🔊 buttons; afterEveryChange covers §16–§17.",
+        "🏷️ tokens.json review words now flag Duet, Grok bot, Dots, build → fix → adapt and 3-minute in new repos.",
+        "⚠️ Reminder: strategy/OKR seeds and changes.json are per-video data to replace, not reusable code.",
+        "🧪 templates.mjs: --source/{{SOURCE_URL}} and {{SKILL_DIR}} fix app-name mangling of the skill path; templates:test passes."
+      ]
+    },
+    {
       "version": "0.14.0",
       "date": "2026-12-11",
       "title": "Tunnel the Mac's Kokoro to the hosted app",

@@ -1,5 +1,5 @@
 # Fly.io config for the {{VIDEO_TITLE}} video workspace.
-# Create the app and volume first: see skills/{{APP_NAME}}-video/SETUP.md §5.
+# Create the app and volume first: see skills/{{SKILL_DIR}}/SETUP.md §5.
 app = "{{APP_NAME}}"
 primary_region = "{{REGION}}"
 

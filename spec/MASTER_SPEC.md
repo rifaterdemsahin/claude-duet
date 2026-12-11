@@ -3,7 +3,7 @@
 > **How to use this file:** This is the comprehensive, reusable master specification for producing **release-breakdown and explainer videos (this workspace: **Claude Duet**). Everything in `spec/` is designed to be copied into any new video repository.
 > **Living spec:** every new feature added to a workspace is written back here as a reusable pattern (see §11), so the next video starts with it.
 > Setup & prerequisites: [`/prerequisites`](/prerequisites) · Kokoro guide & alerts: [`/kokoro`](/kokoro) · Workflow tracker & UML: [`/workflow`](/workflow) · Skill kit: [`spec/README.md`](/spec/README.md) · Agent rules: `AGENTS.md`
-> **Spec version:** matches app `v1.5.0` (see the feature index in §0 and `spec/CHANGELOG.md`).
+> **Spec version:** matches app `v0.15.0` (see the feature index in §0 and `spec/CHANGELOG.md`).
 
 ---
 
@@ -19,6 +19,9 @@
 | Local ↔ Fly.io sync of script versions | §13 | `server.mjs` (`syncDoc`, `mergeVersions`, `/api/sync`) | v1.4 |
 | README, AGENTS.md, definition of done, spec protocol | §10, §11 | `README.md`, `AGENTS.md` | v1.1 |
 | Templates: capture the workspace, `new-video` with validation | §15 | `spec/templates/` (`templates.mjs`, `tokens.json`, `starter/`, `workspace/`) | v1.5 |
+| `/about` alias + a feedback box on every page | §16 | `server.mjs`, `public/assets/feedback.js`, `nav.js` | v0.5 |
+| `/changes` log, `/menu` manager, `/strategy` go-ahead, `/okr` line deletes → feedback | §16 | `public/changes.html`, `menu.html`, `strategy.html`, `okr.html`, `/api/menu`, `/api/strategy`, `/api/okr` | v0.8–v0.10 |
+| Screenplay scene notes + Kokoro listen buttons + Mac tunnel | §17 | `/script?view=play`, `public/assets/kokoro.js`, `tools/kokoro/tunnel.sh` | v0.12–v0.14 |
 
 ---
 
@@ -90,6 +93,11 @@ Every video workspace follows this layout so `spec/` and `tools/` are 100% porta
 | `/api/activity` | GET, POST | Activity feed (saves, syncs, workflow changes) | §12 |
 | `/api/current-page` | GET, POST | The 📌 marked page shown in the nav pill | §5 |
 | `/api/frame-feedback`, `/api/shotlist` | GET, POST | Per-frame notes, shot list | §6 |
+| `/api/menu` | GET, POST | `{ order: { group: [keys] } }` for the nav manager; auto-saved with a note | §16 |
+| `/api/strategy` | GET, POST | Pre-production items `{id,title,detail,note,status}` + `brief` | §16 |
+| `/api/okr` | GET, POST | `{ hidden: [lineIds] }` for deleted OKR lines (deletes also log feedback) | §16 |
+| `/api/kokoro/start`, `/api/kokoro/restart` | POST | Local-only: start/restart the container (501 on Fly) | §17 |
+| `/api/kokoro/ext-test` | POST | Sends the exact extension payload to `/v1/audio/speech`; returns status, bytes, ms | §17 |
 
 ### 3.2 Environment variables
 
@@ -98,7 +106,7 @@ Every video workspace follows this layout so `spec/` and `tools/` are 100% porta
 | `PORT` | `8080` | HTTP port (local runs often use `8091`) |
 | `DATA_DIR` | `./data` (`/data` on Fly) | Where `scripts.json` lives. Use a temp dir for tests |
 | `SYNC_URL` | `https://<app>.fly.dev` (off on Fly) | Shared copy for §13 sync. `off` disables it |
-| `KOKORO_BASE` | `http://localhost:8880` | Kokoro API for checks and speak proxy |
+| `KOKORO_BASE` | `http://localhost:8880` | Kokoro API for checks and speak proxy. On Fly, set it to the tunnel URL (secret) so the hosted app reaches the Mac |
 | `KOKORO_CONTAINER` | auto (name or image contains `kokoro`) | Force a container name for the check |
 | `DEEPINFRA_API_KEY` | – | Previs frames via `previs.py`. Environment only, never written to disk |
 | `FLY_APP_NAME`, `FLY_REGION` | set by Fly | Detect production: storage label, sync off |
@@ -124,12 +132,12 @@ Every video workspace follows this layout so `spec/` and `tools/` are 100% porta
 
 The top menu (`public/assets/nav.js`) is organized into **4 logical groups**:
 
-1. **✍️ Plan & Script**: `🏠 About` (`/`) · `🎯 OKRs` (`/okr`) · `💡 Script inspiration` (`/inspiration`, side-by-side editor with autosave + sync) · `✍️ Script` (`/script`) · `🎞️ Screenplay` (`/script?view=play`) · `🎨 Design` (`/design`) · `🎥 Shotlist` (`/shotlist`) · `🆚 Competitor` (`/competitor`)
+1. **✍️ Plan & Script**: `🏠 About` (`/about`, same page as `/`) · `🎯 OKRs` (`/okr`, delete any line to feedback) · `✳️ Strategy` (`/strategy`, pre-production go-ahead) · `💡 Script inspiration` (`/inspiration`, side-by-side editor with autosave + sync) · `✍️ Script` (`/script`) · `🎞️ Screenplay` (`/script?view=play`, scene notes + 🔊) · `🎨 Design` (`/design`) · `🎥 Shotlist` (`/shotlist`) · `🆚 Competitor` (`/competitor`) · `🔀 Changes` (`/changes`) · `🧭 Menu manager` (`/menu`)
 2. **🎬 Previs & B-roll**: `🎞️ Storyboard` (`/storyboard`) · `🖼️ Format` (`/format`) · `🎞️ B-roll` (`/broll`) · `🎬 Previs` (`/previs`) · `🧑‍🎤 Avatar` (`/avatar`)
 3. **▶️ Video & Review**: `▶️ Player` (`/player`) · `📝 Review` (`/review`) · `🎭 Critic & EDL` (`/critic`) · `🖼️ Frames` (`/frames`) · `💡 Recommendations` (`/recommendations`) · `🤖 AI Studio` (`/ai-studio-feedback`) · `🎬 Videos` (`/videos`)
 4. **📐 Spec & Ops**: `🩺 Sanity` (`/sanity`) · `💸 Cost` (`/cost`) · `🔄 Workflow` (`/workflow`) · `📐 Master spec` (`/spec`) · `✅ Prerequisites` (`/prerequisites`) · `🔊 Kokoro guide & alerts` (`/kokoro`, sub-page of Prerequisites) · `🧰 Tools` (`/tools`) · `🧩 Skills` (`/skills`) · `🐙 GitHub Repo ↗`
 
-The nav bar also carries, on every page: the **Script vN / App vX** pills, **📍 Here** (the marked page, `/api/current-page`), **📌 Mark current**, the **🔔 workflow bell** (§12) and the **Critic slide strip** (§6). To add a page: create `public/<name>.html`, then register it in `CLEAN_PAGES`, `nav.js` and `critic.js` (§10).
+The nav bar also carries, on every page: the **Script vN / App vX** pills, **📍 Here** (the marked page, `/api/current-page`), **📌 Mark current**, the **🔔 workflow bell** (§12), the **Critic slide strip** (§6), and percentage pills from the critic scores (§16). `nav.js` also injects `bell.js`, `critic.js`, `feedback.js` and `kokoro.js`, so every page gets reminders, scoring, a feedback box and TTS without per-page code. To add a page: create `public/<name>.html`, then register it in `CLEAN_PAGES`, `nav.js` and `critic.js` (§10).
 
 ---
 
@@ -289,7 +297,34 @@ Start every new video from **the latest iteration of this workflow**, in one com
 
 ---
 
-## 16. Links
+## 16. Planning, feedback and menu pages (reusable pattern)
+
+These pages make the workspace self-managing. They all follow the same shape: static HTML + a small JSON API, state on the Fly volume, and an activity entry so changes are visible on `/changes`.
+
+- **`/about`:** `server.mjs` serves `index.html` for `/about` as well as `/`; the menu's 🏠 item points at `/about`. No duplicate page.
+- **Feedback everywhere (`public/assets/feedback.js`):** loaded by `nav.js`, so all pages get a "📝 Feedback on this page" card with a textarea, **Copy feedback** (page URL + timestamp + text), **Save to activity** (`POST /api/activity`, action `feedback`) and **Clear**. Drafts persist per path in `localStorage` (`duet-page-feedback:<path>`). New pages inherit it automatically.
+- **`/changes`:** the curated log lives in `public/data/changes.json` (`entries: [{version,date,title,items}]`, newest first, emoji per item). The page also renders live script versions (`/api/scripts?doc=ours`) and activity (`/api/activity`), with an emoji per action (💾 save, 🔄 workflow, 📝 feedback, ✏️ edit, 🧭 menu, ✳️ strategy). The workflow's `afterEveryChange` requires an entry here.
+- **`/menu`:** reorders nav groups. State `{order:{groupId:[keys]}}` is stored via `/api/menu`; every up/down/move auto-saves after ~450 ms with a human note, and `/api/menu` logs it. **📋 Copy order** copies the JSON plus a readable list (saving first if a change is pending). `nav.js` exposes `window.DUET_NAV` (defaults) and applies the saved order.
+- **`/strategy`:** pre-production changes. The server seeds `defaultStrategy()` (10 items: script lock, number verification, `[PROOF]` captures, face takes, phone walkthrough, boards, VO, comparison graphics, end card, QA gate). Each item has editable title/detail/note and `status` `proposed|approved|hold`; **✅ Go ahead**, **⏸ Hold**, **✅ Approve all**. `POST /api/strategy` stores items + `brief` and logs ✳️. The brief textarea is editable, copyable, and regenerable.
+- **`/okr`:** one outcome + delivery objectives. Any understood line, open question or key result has 🗑; deleting hides it, stores `{hidden:[ids]}` in `/api/okr`, logs `/okr: deleted line — …` as `feedback`, and shows it in a "Deleted lines, sent to feedback" section. ↩ Undo (15 s) and ♻️ Restore all; *Collect feedback* includes deleted lines.
+- **Completion percentages:** `critic.js` exposes `window.DUET_CRITIC_PAGES` and fires `duet-critic-ready`; `nav.js` appends a % pill per item and the group average, and `/menu` shows per-item/group %.
+- **To reuse:** replace the strategy seed items and the OKR arrays for the new video; keep the APIs, the auto-save notes and the activity logging. Add the new story words to `tokens.json` `review`.
+
+---
+
+## 17. Kokoro listening, diagnostics and the Mac tunnel (reusable pattern)
+
+- **`public/assets/kokoro.js`** (loaded by `nav.js`): wraps `/api/kokoro/speak` with a blob cache (40 entries), stop, queueing by await and a `kokoro-state` event (`synth|playing|idle|error`). Exposes `KokoroCtl.speak(text,{voice,speed,label})`, `.stop()`, `.status()`, `.isSpeaking(label)`.
+- **Buttons:** `/script` has 🔊 per scene, voice (`bm_daniel`,`af_heart`,`am_michael`,`bf_emma`) and speed selectors, **Listen to all**, **Stop**, and a readiness pill. `/script?view=play` has 🔊 per scene plus scene feedback textareas keyed to the same `dp-script-notes-v2` store as the editor (✓ note, Copy feedback, Clear notes).
+- **Diagnostics (`/kokoro`):** **🩺 Scan** finds the first failing stage and its command; **🔧 Fix** posts `/api/kokoro/start` (runs `docker start` or `tools/kokoro/start.sh`); **♻️ Restart**; **🔊 Test voice**; **🧩 Test extension call** posts `/api/kokoro/ext-test` with the exact `{model,input,voice,response_format}` payload the Chrome extension sends.
+- **Local vs hosted:** Fly cannot reach `localhost:8880`. `kokoro.js` reports the hosted hint instead of "unreachable". Listening on the hosted site needs either the local workspace (`http://localhost:8080`) or a tunnel.
+- **Tunnel (`tools/kokoro/tunnel.sh`):** starts `cloudflared` to `127.0.0.1:8880`, extracts the `https://…trycloudflare.com` URL, and with `--fly` runs `fly secrets set KOKORO_BASE=<url> -a <app>` (app restarts). `--test` curls `/health` first. The URL is written to the git-ignored `.kokoro-tunnel`. Quick-tunnel URLs rotate every run, so re-run `--fly`; keep the terminal open; anyone with the URL can call Kokoro, so stop it when done. `npm run kokoro:tunnel|kokoro:start|kokoro:stop` wrap the scripts.
+- **Chrome extension (`Send to Kokoro TTS`):** a thin client that POSTs the selection to `http://localhost:8880/v1/audio/speech` and plays the MP3. Needs host access to `http://localhost:8880/*`, a reload after updates, and does not run on `chrome://` pages. The extension test on `/kokoro` proves the endpoint before blaming the extension.
+- **To reuse:** the helper and buttons are generic. Set `KOKORO_BASE` (env locally, secret on Fly) and, if you publish while recording, run the tunnel script; change the default voice in `kokoro.js` and the selectors if the presenter's voice differs.
+
+---
+
+## 18. Links
 
 - **This workspace (Claude Duet):** https://claude-duet.fly.dev · https://github.com/rifaterdemsahin/claude-duet
 - **Original kit workspace:** https://claude-duet-video.fly.dev

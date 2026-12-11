@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Build public/video/index.html: the "line-art" composition for Local AI versus API.
 //
-// Visual grammar reverse-engineered from the reference (see spec/skills/{{APP_NAME}}-video/example/
+// Visual grammar reverse-engineered from the reference (see spec/skills/{{SKILL_DIR}}/example/
 // script-competitor.json): charcoal stage, one amber monospace heading with an underline at the top,
 // thin off-white line-art icons that draw on when the matching word is spoken, red for costs and for
 // unresolved [CONFIRM]/[PROOF] gaps, cyan for the local side. Subtitles are word-timed (spec §2).

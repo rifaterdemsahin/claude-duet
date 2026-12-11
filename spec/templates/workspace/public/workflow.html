@@ -201,7 +201,7 @@ flowchart LR
 
     subgraph CloudAPIs["External Services"]
         DeepInfraCloud["DeepInfra Inference<br/>FLUX-1-schnell"]
-        GitHub["GitHub Repo<br/>{{APP_NAME}}-video"]
+        GitHub["GitHub Repo<br/>{{SKILL_DIR}}"]
     end
 
     subgraph Prod["Production (Fly.io &amp; Skool)"]
@@ -248,7 +248,7 @@ flowchart LR
         <h3><span class="step-num">3</span> Automated Previs Assets</h3>
         <p class="stat">Generate missing visuals and synthetic voiceover to test pacing before filming.</p>
         <ul>
-          <li><code>spec/skills/{{APP_NAME}}-video/src/previs.py</code> calls <b>DeepInfra FLUX-1-schnell</b> for scenes without footage or face-cam.</li>
+          <li><code>spec/skills/{{SKILL_DIR}}/src/previs.py</code> calls <b>DeepInfra FLUX-1-schnell</b> for scenes without footage or face-cam.</li>
           <li><code>tools/kokoro/generate-previs.mjs</code> calls local <b>Kokoro TTS</b> in Docker (<code>:8880</code>, voice <code>bm_daniel</code>) to build <code>public/previs/audio/S1..S11.mp3</code>.</li>
         </ul>
       </div>

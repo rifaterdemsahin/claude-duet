@@ -47,6 +47,15 @@ On the hosted site (`https://claude-duet.fly.dev`) the server cannot reach your 
 
 Diagnose from `/kokoro`: **🩺 Scan** finds the first failing stage, **🔧 Fix** starts the container (`docker start` or `tools/kokoro/start.sh`), **♻️ Restart** restarts it, **🔊 Test voice** speaks a line, and **🧩 Test extension call** sends the exact extension request. Start/restart answer 501 on Fly by design.
 
+### Tunnel the Mac to the hosted app
+
+```bash
+brew install cloudflared          # once
+bash tools/kokoro/tunnel.sh --fly --test   # or: npm run kokoro:tunnel
+```
+
+It starts a Cloudflare quick tunnel to `127.0.0.1:8880`, checks `/health`, then runs `fly secrets set KOKORO_BASE=<url> -a claude-duet` and the app restarts. Keep the terminal open: Ctrl-C stops the tunnel and the hosted app loses Kokoro. The URL changes every run, so re-run with `--fly`. Anyone with the URL can call Kokoro; stop it when done. The current URL is written to the git-ignored `.kokoro-tunnel`, and `/kokoro` shows the live base.
+
 ## 5. Face cam and own voice
 
 Record each scene yourself, 1920x1080 landscape, 30 fps. Use the same mic for every take, 20–30 cm from your mouth. Name files by scene id (`S1_take2.mov`). Read from `/script`, teleprompter view, one scene at a time. No text-to-speech.

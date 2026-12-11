@@ -212,7 +212,7 @@ async function validate(dir, { boot = true } = {}) {
 async function createNew(args) {
   const dir = resolve(args._[1] || '');
   if (!args._[1] || !args.title) {
-    console.error('usage: templates.mjs new <dir> --title "My video" [--app my-video] [--premise "…"] [--skool URL] [--owner github-user] [--author "Name"] [--region ams]');
+    console.error('usage: templates.mjs new <dir> --title "My video" [--app my-video] [--premise "…"] [--source URL] [--skool URL] [--owner github-user] [--author "Name"] [--region ams]');
     process.exit(2);
   }
   if (existsSync(dir) && (await readdir(dir)).length) { console.error(`refusing: ${dir} exists and is not empty`); process.exit(2); }
@@ -221,6 +221,8 @@ async function createNew(args) {
   const app = slug(args.app || args.title);
   const v = {
     VIDEO_TITLE: args.title, APP_NAME: app, BRAND: args.brand || `🎬 ${args.title} · video workspace`,
+    SOURCE_URL: args.source || TOKENS.defaults.SOURCE_URL || 'https://example.com',
+    SKILL_DIR: TOKENS.defaults.SKILL_DIR || 'claude-duet-video',
     SKOOL_URL: args.skool || TOKENS.defaults.SKOOL_URL, GITHUB_OWNER: args.owner || TOKENS.defaults.GITHUB_OWNER,
     AUTHOR: args.author || TOKENS.defaults.AUTHOR, REGION: args.region || TOKENS.defaults.REGION,
     PREMISE: args.premise || `[CONFIRM: one paragraph on what ${args.title} is about, who it is for, and why it is worth watching.]`,
@@ -269,10 +271,10 @@ async function createNew(args) {
   const own = JSON.parse(await readFile(join(dir, 'spec/templates/tokens.json'), 'utf8'));
   own.replace = [
     [v.BRAND, '{{BRAND}}'], [`${v.VIDEO_TITLE} video`, '{{VIDEO_TITLE}} video'], [v.VIDEO_TITLE, '{{VIDEO_TITLE}}'],
-    [v.SKOOL_URL, '{{SKOOL_URL}}'], [app, '{{APP_NAME}}'], [v.AUTHOR, '{{AUTHOR}}'], [v.GITHUB_OWNER, '{{GITHUB_OWNER}}'],
+    [v.SKILL_DIR, '{{SKILL_DIR}}'], [v.SOURCE_URL, '{{SOURCE_URL}}'], [v.SKOOL_URL, '{{SKOOL_URL}}'], [app, '{{APP_NAME}}'], [v.AUTHOR, '{{AUTHOR}}'], [v.GITHUB_OWNER, '{{GITHUB_OWNER}}'],
     [`primary_region = "${v.REGION}"`, 'primary_region = "{{REGION}}"'], [`--region ${v.REGION}`, '--region {{REGION}}'],
   ].filter(([lit]) => lit && lit.length > 2);
-  own.defaults = { SKOOL_URL: v.SKOOL_URL, GITHUB_OWNER: v.GITHUB_OWNER, AUTHOR: v.AUTHOR, REGION: v.REGION };
+  own.defaults = { SKILL_DIR: v.SKILL_DIR, SOURCE_URL: v.SOURCE_URL, SKOOL_URL: v.SKOOL_URL, GITHUB_OWNER: v.GITHUB_OWNER, AUTHOR: v.AUTHOR, REGION: v.REGION };
   await writeFile(join(dir, 'spec/templates/tokens.json'), JSON.stringify(own, null, 2) + '\n');
   try { execFileSync(process.execPath, ['spec/templates/templates.mjs', 'update'], { cwd: dir, stdio: 'pipe' }); }
   catch (e) { console.error(`⚠️  could not capture the new repo's own templates: ${String(e.stderr).split('\n')[0]}`); }

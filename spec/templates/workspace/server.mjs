@@ -12,7 +12,7 @@ const ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)));
 const PUBLIC = join(ROOT, 'public');
 const SPEC = join(ROOT, 'spec');
 const SKILLS = join(SPEC, 'skills');
-const SEED_DIR = join(SKILLS, '{{APP_NAME}}-video', 'example');
+const SEED_DIR = join(SKILLS, '{{SKILL_DIR}}', 'example');
 const DATA_DIR = process.env.DATA_DIR || join(ROOT, 'data');
 const DATA_FILE = join(DATA_DIR, 'scripts.json');
 const PORT = Number(process.env.PORT || 8080);
@@ -112,7 +112,7 @@ async function readStore() {
   for (const key of DOCS_KEYS) {
     const seed = await loadSeed(key);
     store[key] = {
-      versions: [{ id: randomUUID(), label: 'v1 (seed)', notes: 'Initial script from skills/{{APP_NAME}}-video/example', createdAt: new Date().toISOString(), scenes: seed.scenes }],
+      versions: [{ id: randomUUID(), label: 'v1 (seed)', notes: 'Initial script from skills/{{SKILL_DIR}}/example', createdAt: new Date().toISOString(), scenes: seed.scenes }],
     };
   }
   await writeStore(store);

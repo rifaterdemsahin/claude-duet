@@ -47,7 +47,7 @@
   <script>
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     let data = null;
-    fetch('/skills/{{APP_NAME}}-video/example/script-competitor.json')
+    fetch('/skills/{{SKILL_DIR}}/example/script-competitor.json')
       .then(r => r.json())
       .then(d => {
         data = d;

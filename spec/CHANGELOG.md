@@ -2,6 +2,15 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.15.0 · Spec reconciled with the 0.2.0–0.14.0 workspace
+
+- **`MASTER_SPEC.md`:** feature index, API table (`/api/menu`, `/api/strategy`, `/api/okr`, Kokoro start/restart/ext-test), env note for the tunnel, and the Plan & Script menu now list the new pages. New **§16 Planning, feedback and menu pages** (about alias, shared feedback box, changes log, menu order, strategy go-ahead, OKR deletes, completion percentages) and **§17 Kokoro listening, diagnostics and the Mac tunnel** (helper, buttons, scan/fix, tunnel, extension mechanics).
+- **Skill kit:** `SKILL.md` adds the strategy go-ahead input, the listen-before-shoot step, screenplay notes and the new status rows; `SETUP.md` §4 documents the tunnel; `spec/README.md` says which seeds are per-video (`defaultStrategy()`, OKR arrays, `changes.json`) and how to refresh `tokens.json` review words.
+- **Workflow:** the script stage now includes “Approve the pre-production go-ahead on /strategy”; the listen task points at the 🔊 buttons; `afterEveryChange` asks to reconcile §16–§17.
+- **Tokens:** review regexes add Duet, Grok bot, ChatGPT Dots, build → fix → adapt, pre-production and 3-minute, so the next `new-video` flags them.
+- **Templates fixed for reuse:** `templates.mjs` now fills `{{SOURCE_URL}}` (`--source`) and protects the skill path with `{{SKILL_DIR}}`, so the app-name token no longer turns `spec/skills/claude-duet-video` into `<new-app>-video`. `npm run templates:test` scaffolds, boots and validates a temp repo successfully (71 review lines listed in its TODO).
+- **Reuse caveat:** pages and APIs travel via `templates/workspace/`, but strategy/OKR seeds and the change log are data to replace per video.
+
 ## 0.14.0 · Kokoro tunnel to the Mac (hosted site works)
 
 - **`tools/kokoro/tunnel.sh`:** starts a Cloudflare quick tunnel to `127.0.0.1:8880`, extracts the `https://…trycloudflare.com` URL, and with `--fly` runs `fly secrets set KOKORO_BASE=<url> -a claude-duet` (the app restarts). `--test` curls `/health` through the tunnel first. The URL is written to the git-ignored `.kokoro-tunnel`.

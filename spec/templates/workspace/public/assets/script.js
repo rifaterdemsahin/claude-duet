@@ -60,7 +60,7 @@
     if (!keepSelection || !ours.versions.find(v => v.id === ours.selectedId)) {
       ours.selectedId = ours.versions[ours.versions.length - 1].id;
     }
-    meta = await fetch('/skills/{{APP_NAME}}-video/example/script-ours.json').then(r => r.json()).catch(() => ({}));
+    meta = await fetch('/skills/{{SKILL_DIR}}/example/script-ours.json').then(r => r.json()).catch(() => ({}));
     selectVersion(ours.selectedId, false);
     renderVersionSelect();
     loadActivity();
@@ -375,7 +375,7 @@
   async function loadComp() {
     const res = await fetch('/api/scripts?doc=competitor');
     comp.versions = (await res.json()).versions;
-    const cmeta = await fetch('/skills/{{APP_NAME}}-video/example/script-competitor.json').then(r => r.json()).catch(() => ({}));
+    const cmeta = await fetch('/skills/{{SKILL_DIR}}/example/script-competitor.json').then(r => r.json()).catch(() => ({}));
     $('compTitle').textContent = cmeta.title || 'Competitor reference';
     $('compFormat').textContent = cmeta.format || '';
     $('compVersion').innerHTML = [...comp.versions].reverse().map(v =>

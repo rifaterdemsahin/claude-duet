@@ -68,7 +68,7 @@
       <div class="toolbar"><button class="btn" id="copyBtn">📋 Copy as prompt</button></div>
     </div>
   </main>
-  <footer>Original: YouTube auto-captions of the reference, split by beat (<code>/data/reference-script.json</code>), for research only. Yours: the latest version from <code>/api/scripts?doc=ours</code>, seeded from <code>spec/skills/{{APP_NAME}}-video/example/script-ours.json</code>.</footer>
+  <footer>Original: YouTube auto-captions of the reference, split by beat (<code>/data/reference-script.json</code>), for research only. Yours: the latest version from <code>/api/scripts?doc=ours</code>, seeded from <code>spec/skills/{{SKILL_DIR}}/example/script-ours.json</code>.</footer>
   <script src="/assets/save-status.js?v={{APP_VERSION}}"></script>
   <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
   <script>
@@ -83,7 +83,7 @@
       const [r, o, d] = await Promise.all([
         fetch('/data/reference-script.json?v={{APP_VERSION}}').then((x) => x.json()),
         fetch('/api/scripts?doc=ours').then((x) => x.json()),
-        fetch('/skills/{{APP_NAME}}-video/example/draft-initial.md').then((x) => x.text()).catch(() => ''),
+        fetch('/skills/{{SKILL_DIR}}/example/draft-initial.md').then((x) => x.text()).catch(() => ''),
       ]);
       ref = r;
       latest = o.versions[o.versions.length - 1];
