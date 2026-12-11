@@ -1,8 +1,8 @@
 {
   "doc": "ours",
-  "title": "Claude Duet · simple 3-minute explainer · v3 (core message: build, fix, adapt)",
-  "format": "1920x1080, 30 fps. Face cam + phone screen captures, line-art overlays on navy. ~170 wpm, 8 scenes, about 3:07. Light self-deprecating comedy; the reference video is structure only.",
-  "source": "v3 applies the /inspiration feedback: the core message is that rapid AI raises skill expectations, so we self-learn — build with AI, fix it, adapt. The Claude Duet breakdown from v2 stays inside that frame, with comedy in the narrator's own habits, never in other people. Every price, plan, country count and date is [CONFIRM] against Anthropic's docs on publish day; screenshots are [PROOF] and blurred. Structure borrowed from the reference beat sheet only: no wording, numbers or personal results copied.",
+  "title": "Claude Duet · simple 3-minute explainer · v5 (verified prices: Dots $20, tie fixed)",
+  "format": "1920x1080, 30 fps. Face cam + phone screen captures, line-art overlays on navy. ~170 wpm, 8 scenes, about 3:15. Light self-deprecating comedy; the reference video is structure only.",
+  "source": "v5: verified numbers from /strategy — Duet $20/month, Grok bot $30 (≈$200 realistic), ChatGPT Dots $20, so Duet and Dots tie on price; 150+ countries, not worldwide yet but spreading fast. Thesis and comedy unchanged: AI raises expectations, so we build with AI, fix it and adapt. EU list stays [CONFIRM]; personal screens stay [PROOF]. Reference structure only.",
   "scenes": [
     {
       "id": "S1",
@@ -39,18 +39,18 @@
     },
     {
       "id": "S4",
-      "time": "1:14-1:36",
+      "time": "1:14-1:38",
       "name": "What changed this week",
       "path": "Core",
       "framing": "Line-art",
-      "vo": "What changed? No waitlist, 150-plus countries, Pro, Max, Ultra or Team — free does not include it. Some EU countries, Switzerland, Norway and Iceland are still waiting, the least funny part of this video. It runs on iPhone, Android, Mac and web, asks permission less often, and on a Mac it can use your computer and read files you allow. Opt-in only.",
+      "vo": "What changed? No waitlist, 150-plus countries — not worldwide yet, but spreading fast. Pro, Max, Ultra or Team — free does not include it. Some EU countries, Switzerland, Norway and Iceland are still waiting, the least funny part of this video. It runs on iPhone, Android, Mac and web, asks permission less often, and on a Mac it can use your computer and read files you allow. Opt-in only.",
       "onscreen": "150+ COUNTRIES · PRO/MAX/ULTRA/TEAM · IPHONE · ANDROID · MAC · WEB",
-      "visual": "World map with 150+ dots, four plan pills with FREE crossed out, platform icons. [CONFIRM: EU list on publish day]",
+      "visual": "World map with 150+ dots, four plan pills with FREE crossed out, platform icons. [CONFIRM: exact EU list on publish day]",
       "inspired": "R5"
     },
     {
       "id": "S5",
-      "time": "1:36-2:00",
+      "time": "1:38-2:02",
       "name": "One short demo",
       "path": "Core",
       "framing": "Screen capture",
@@ -61,7 +61,7 @@
     },
     {
       "id": "S6",
-      "time": "2:00-2:21",
+      "time": "2:02-2:23",
       "name": "Three jobs, one loop",
       "path": "Core",
       "framing": "Face + screen",
@@ -72,18 +72,18 @@
     },
     {
       "id": "S7",
-      "time": "2:21-2:41",
+      "time": "2:23-2:49",
       "name": "Fast comparison",
       "path": "Core",
       "framing": "Line-art",
-      "vo": "Compared with the other agents: Duet starts at 20 dollars a month, Grok bot at 30 but realistically 200, ChatGPT Dots at 100. On setup, Duet wins if you use Claude: same login, same memory. Dots wins if you live in ChatGPT. Grok bot gives each bot its own computer, powerful but empty. Cheapest by far: Duet.",
-      "onscreen": "$20 DUET · $30+ GROK BOT ($200 REAL USE) · $100 DOTS",
-      "visual": "Three price bars, then three setup cards. [CONFIRM: prices and plan names on publish day]",
+      "vo": "Compared with the other agents: Duet starts at 20 dollars a month, Grok bot at 30 but realistically 200, ChatGPT Dots at 20. On setup, Duet wins if you use Claude: same login, same memory. Dots wins if you live in ChatGPT. Grok bot gives each bot its own computer, powerful but empty. Dots and Duet cost the same at 20 — but Duet is the one inside Claude, which I already use.",
+      "onscreen": "$20 DUET · $30+ GROK BOT ($200 REAL USE) · $20 DOTS",
+      "visual": "Three price bars, then three setup cards. Prices verified 2026-12-11 from /strategy; re-check on publish day.",
       "inspired": "R10-R11"
     },
     {
       "id": "S8",
-      "time": "2:41-3:07",
+      "time": "2:49-3:15",
       "name": "The point, one warning, CTA",
       "path": "Core",
       "framing": "Face",

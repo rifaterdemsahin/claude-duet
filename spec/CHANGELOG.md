@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.11.0 · Verified prices applied; strategy go-ahead recorded
+
+- **Strategy:** the brief's go-ahead is stored (4/10 approved: script lock, verified numbers, scene boards, VO). Items 3–5 are on hold; 8–10 remain proposed. P2 now records the verified figures; P8 uses the corrected $20 Dots price; the brief was regenerated and saved on local and Fly.
+- **Script v5:** Duet $20, Grok bot $30 (≈$200 realistic), **ChatGPT Dots $20** — so Duet and Dots tie on price, and Duet wins by living inside Claude. Country line now says 150+ and "not worldwide yet, but spreading fast". v4 was the first price correction; v5 fixes the tie wording. Runtime ~3:15 at 170 wpm.
+- **Markers:** price `[CONFIRM]` resolved from /strategy; the EU list stays `[CONFIRM]`; `[PROOF]` screenshots stay. No invented numbers.
+- **Downstream:** previs manifest regenerated; `/okr` O1.KR1/KR2 point at v5 and the verified figures.
+
 ## 0.10.0 · Pre-production strategy page
 
 - **`/strategy`** under ✍️ Plan & Script: 10 strategic changes to settle before production (script lock, number verification, [PROOF] captures, face-cam takes, phone walkthrough, boards, VO, comparison graphics, end card, QA gate). Each item has an editable change/why/note, **✅ Go ahead**, **⏸ Hold**, delete and add.

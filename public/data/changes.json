@@ -2,6 +2,18 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.11.0",
+      "date": "2026-12-11",
+      "title": "Verified prices and the pre-production go-ahead",
+      "items": [
+        "✳️ Strategy now records 4/10 approved (script lock, numbers, boards, VO); 3–5 on hold, 8–10 proposed.",
+        "✅ Verified: Duet $20, Grok bot $30 (≈$200 realistic), ChatGPT Dots $20; 150+ countries, not worldwide yet.",
+        "✍️ Script v5 corrects Dots to $20 and the 'cheapest by far' claim → same price, but Duet lives inside Claude.",
+        "🔖 Price [CONFIRM] resolved; EU list and [PROOF] screenshots stay flagged.",
+        "📋 Strategy brief regenerated with the new details and saved on local and Fly."
+      ]
+    },
+    {
       "version": "0.10.0",
       "date": "2026-12-11",
       "title": "Pre-production strategy page",
