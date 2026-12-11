@@ -2,6 +2,12 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.17.0 · Script v6 from the screenplay notes
+
+- **v6 saved** (`v6 (screenplay feedback: proactive AI, Skool CTA)`), 8 scenes, 522 words, ~3:04 at 170 wpm. Applied all seven scene notes: install the bots + "welcome, Claude" (S1); reactive → proactive AI (S3); 150+ countries "spreading fast", details teased (S4); inbox "more active" and tools with AI brains (S5); volume, important threads, AI takes the admin (S6); cost rises with use cases, value is the question (S7); Skool membership + value-recognition mentor CTA and live/online courses (S8).
+- **CTA changed** from the free-tier comparison to the Skool community. `[CONFIRM]` kept on the Skool URL, membership and mentor details; `[PROOF]` screens unchanged.
+- **Downstream:** previs manifest regenerated, `/okr` O1.KR1 points at v6, `/strategy` P1 retitled "Lock the final script (v6)" with the brief regenerated on local and Fly.
+
 ## 0.16.0 · Kokoro network debugger
 
 - **Bottom panel (`public/assets/kokoro.js`):** 🌐 Kokoro network opens on the first listen click and logs the whole path — `POST /api/kokoro/speak` (voice, speed, chars, truncated text), the workspace→`KOKORO_BASE` hop, `200 · 30 KB · 989 ms`, cache hits (no request), playing/finished, autoplay blocks and errors. Each row expands to JSON; **📋 Copy log** exports the trace. Header: requests · bytes · cache · errors · base.
