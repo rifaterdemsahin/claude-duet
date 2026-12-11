@@ -7,6 +7,7 @@
       items: [
         { href: '/about', label: '🏠 About', key: 'index' },
         { href: '/okr', label: '🎯 OKRs', key: 'okr' },
+        { href: '/strategy', label: '✳️ Strategy', key: 'strategy' },
         { href: '/inspiration', label: '💡 Script inspiration', key: 'inspiration' },
         { href: '/script', label: '✍️ Script', key: 'script' },
         { href: '/script?view=play', label: '🎞️ Screenplay', key: 'screenplay' },

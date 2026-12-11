@@ -37,7 +37,7 @@ const MIME = {
   '.ico': 'image/x-icon',
 };
 
-const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu']);
+const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy']);
 
 // ---------- script store ----------
 async function loadSeed(key) {
@@ -49,6 +49,26 @@ function defaultWorkflow() {
   return { current: 'script', done: {}, note: '', updatedAt: new Date().toISOString() };
 }
 
+
+function defaultStrategy() {
+  return {
+    items: [
+      { id: 'P1', title: 'Lock script v3 (build → fix → adapt)', detail: 'Approve the thesis, the 8 scenes and the ~3:07 runtime before any recording. No scene changes after this without a new version.', note: '', status: 'proposed' },
+      { id: 'P2', title: 'Verify every number on publish day', detail: 'Duet $20, Grok bot $30 (real use $200), Dots $100; plan names; 150+ countries; EU/Switzerland/Norway/Iceland caveat; reset expiry. Replace each [CONFIRM] with a source line in the script notes.', note: '', status: 'proposed' },
+      { id: 'P3', title: 'Get [PROOF] screenshots with data blurred', detail: 'One found-lead card, one sponsor triage, one coding approval, one draft send/edit. Blur names, emails and client details before anything is filmed.', note: '', status: 'proposed' },
+      { id: 'P4', title: 'Record the five face-cam scenes', detail: 'S1 hook, S2 thesis, S5 demo intro, S7 verdict, S8 CTA. Same mic, same room, 1080p30, teleprompter at /script?view=play.', note: '', status: 'proposed' },
+      { id: 'P5', title: 'Capture the phone walkthrough', detail: 'History, Channels, draft send/edit, voice mode, task statuses, Make. One clean take per surface, no personal data.', note: '', status: 'proposed' },
+      { id: 'P6', title: 'Draw the eight scene boards', detail: 'S2 expectations chart + loop ring, S3 inversion panels, S4 plan pills, S6 three jobs, S7 price bars, S8 limit meter and end card. Text lives in the layout layer, not the art.', note: '', status: 'proposed' },
+      { id: 'P7', title: 'Voiceover pass and timing', detail: 'Kokoro draft for timing first (bm_daniel), then record your own voice. Target 170 wpm; cut words, not scenes, if a beat runs long.', note: '', status: 'proposed' },
+      { id: 'P8', title: 'Build the comparison and verdict graphics', detail: 'Three price bars with $20 / $30+ ($200 real use) / $100, then the setup cards and the subscription decision tree. Numbers on screen, sources in notes.', note: '', status: 'proposed' },
+      { id: 'P9', title: 'End card and CTA assets', detail: 'App Store link placeholder, next-video tease (free-tier comparison), subscribe line. No invented links or promises.', note: '', status: 'proposed' },
+      { id: 'P10', title: 'QA gate before the final cut', detail: 'Captions 8–12 words per beat, −14 LUFS, −1 dBTP peak, 1080p30, every [CONFIRM]/[PROOF] closed or cut, personal screens blurred, comedy lands on the narrator only.', note: '', status: 'proposed' },
+    ],
+    brief: '',
+    updatedAt: null,
+  };
+}
+
 async function readStore() {
   if (existsSync(DATA_FILE)) {
     const existing = JSON.parse(await readFile(DATA_FILE, 'utf8'));
@@ -57,6 +77,7 @@ async function readStore() {
     existing.workflow = existing.workflow || defaultWorkflow();
     existing.menu = existing.menu || { order: {}, updatedAt: null };
     existing.okrHidden = existing.okrHidden || [];
+    existing.strategy = existing.strategy || defaultStrategy();
     return existing;
   }
   const store = {
@@ -65,6 +86,7 @@ async function readStore() {
     workflow: defaultWorkflow(),
     menu: { order: {}, updatedAt: null },
     okrHidden: [],
+    strategy: defaultStrategy(),
   };
   for (const key of DOCS_KEYS) {
     const seed = await loadSeed(key);
@@ -425,6 +447,40 @@ const server = createServer(async (req, res) => {
       store.activity = store.activity.slice(-300);
       await writeStore(store);
       return send(res, 200, store.currentPage);
+    }
+
+    // ---------- pre-production strategy (/strategy) ----------
+    if (path === '/api/strategy' && req.method === 'GET') {
+      const store = await readStore();
+      return send(res, 200, store.strategy || defaultStrategy());
+    }
+
+    if (path === '/api/strategy' && req.method === 'POST') {
+      let body;
+      try {
+        body = JSON.parse(await readBody(req, 128 * 1024));
+      } catch (err) {
+        return send(res, 400, { error: err.message });
+      }
+      const items = (Array.isArray(body.items) ? body.items : []).slice(0, 40).map((x, i) => ({
+        id: String(x && x.id ? x.id : `P${i + 1}`).replace(/[^\w.-]/g, '').slice(0, 20) || `P${i + 1}`,
+        title: String((x && x.title) || '').slice(0, 160),
+        detail: String((x && x.detail) || '').slice(0, 800),
+        note: String((x && x.note) || '').slice(0, 400),
+        status: ['proposed', 'approved', 'hold'].includes(x && x.status) ? x.status : 'proposed',
+      })).filter((x) => x.title.trim());
+      const brief = String(body.brief || '').slice(0, 20000);
+      const note = String(body.note || '').slice(0, 200);
+      const store = await readStore();
+      const approved = items.filter((x) => x.status === 'approved').length;
+      store.strategy = { items, brief, updatedAt: new Date().toISOString() };
+      const detail = note
+        ? `${note} · ${approved}/${items.length} approved`
+        : `${approved}/${items.length} pre-production items approved`;
+      store.activity.push({ id: randomUUID(), at: store.strategy.updatedAt, action: 'strategy', detail });
+      store.activity = store.activity.slice(-300);
+      await writeStore(store);
+      return send(res, 200, store.strategy);
     }
 
     // ---------- OKR line deletions (/okr) ----------

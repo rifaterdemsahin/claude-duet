@@ -2,6 +2,17 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.10.0",
+      "date": "2026-12-11",
+      "title": "Pre-production strategy page",
+      "items": [
+        "✳️ /strategy lists 10 strategic changes to settle before production.",
+        "✅ Each item can be approved (go-ahead) or put on hold, with your own note; Approve all is one click.",
+        "📋 A copyable brief textarea can be edited, saved and regenerated from the list.",
+        "💾 Everything auto-saves via /api/strategy and logs a ✳️ strategy entry to the feedback feed."
+      ]
+    },
+    {
       "version": "0.9.0",
       "date": "2026-12-11",
       "title": "Script v3: build with AI, fix it, adapt",

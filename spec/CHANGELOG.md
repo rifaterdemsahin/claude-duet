@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.10.0 · Pre-production strategy page
+
+- **`/strategy`** under ✍️ Plan & Script: 10 strategic changes to settle before production (script lock, number verification, [PROOF] captures, face-cam takes, phone walkthrough, boards, VO, comparison graphics, end card, QA gate). Each item has an editable change/why/note, **✅ Go ahead**, **⏸ Hold**, delete and add.
+- **Go-ahead:** per-item approval, **✅ Approve all**, live `N / M approved` progress. Everything auto-saves to `GET/POST /api/strategy` (validated, stored on the Fly volume) and logs a ✳️ strategy activity entry with the note.
+- **Copyable, editable brief:** a 360 px textarea with **📋 Copy brief**, **💾 Save edited brief** and **↺ Regenerate from the list**; edits persist, and copying takes exactly what is in the box.
+- **Registered** in `CLEAN_PAGES`, the Plan & Script menu, `critic.js`, and the activity emoji map.
+
 ## 0.9.0 · Script v3: the core message (build, fix, adapt)
 
 - **Script v3 saved** as `v3 (core message: build, fix, adapt)` and synced to Fly. 8 scenes, 531 words, about 3:07 at 170 wpm. It answers the /inspiration feedback: rapid AI raises skill expectations, so the sustainable move is to self-learn — build with AI, break it, fix it, adapt.
