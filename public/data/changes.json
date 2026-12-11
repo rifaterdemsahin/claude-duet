@@ -2,6 +2,18 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.12.0",
+      "date": "2026-12-11",
+      "title": "Scene feedback in the screenplay + Kokoro buttons",
+      "items": [
+        "🎞️ /script?view=play has a feedback textarea per scene, shared with the editor and flagged with ✓ note.",
+        "📋 Copy feedback and 🗑 Clear notes collect the whole screenplay's notes in one block.",
+        "🔊 Listen buttons per scene (screenplay and editor), Listen all, Stop.",
+        "🎙️ Voice and speed selectors in the editor; a readiness pill shows whether local Kokoro is up.",
+        "⚡ Synthesis is cached per line, so replaying a scene is instant."
+      ]
+    },
+    {
       "version": "0.11.0",
       "date": "2026-12-11",
       "title": "Verified prices and the pre-production go-ahead",

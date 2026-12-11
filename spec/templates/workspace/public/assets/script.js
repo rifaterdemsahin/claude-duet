@@ -164,6 +164,7 @@
           <input type="text" data-f="id" value="${esc(s.id)}" style="max-width:70px">
           <input type="text" data-f="name" value="${esc(s.name)}">
           <input type="text" data-f="time" value="${esc(s.time)}" style="max-width:130px">
+          <button class="btn" data-act="listen" title="Listen to this scene with Kokoro">🔊</button>
           <button class="btn" data-act="up" title="Move up">↑</button>
           <button class="btn" data-act="down" title="Move down">↓</button>
           <button class="btn" data-act="dup" title="Duplicate">⧉</button>
@@ -208,6 +209,10 @@
     if (!btn) return;
     const i = Number(btn.closest('.scene').dataset.i);
     const act = btn.dataset.act;
+    if (act === 'listen') {
+      listenScene(i);
+      return;
+    }
     logActivity(`${act === 'del' ? 'deleted' : act === 'dup' ? 'duplicated' : 'moved'} scene ${scenes[i].id} (${act})`);
     if (act === 'del') scenes.splice(i, 1);
     if (act === 'dup') scenes.splice(i + 1, 0, JSON.parse(JSON.stringify(scenes[i])));
@@ -389,6 +394,55 @@
   }
   $('compVersion').addEventListener('change', (e) => showComp(comp.versions.find(v => v.id === e.target.value)));
 
+
+  // ---------- Kokoro listen buttons ----------
+  const TTS_PREF_KEY = 'dp-kokoro-prefs';
+  const ttsPrefs = (() => { try { return JSON.parse(localStorage.getItem(TTS_PREF_KEY) || '{}'); } catch (e) { return {}; } })();
+  let ttsStopAll = false;
+  function ttsVoice() { return ($('ttsVoice') && $('ttsVoice').value) || ttsPrefs.voice || 'bm_daniel'; }
+  function ttsSpeed() { return Number(($('ttsSpeed') && $('ttsSpeed').value) || ttsPrefs.speed || 1); }
+  function saveTtsPrefs() {
+    try { localStorage.setItem(TTS_PREF_KEY, JSON.stringify({ voice: ttsVoice(), speed: ttsSpeed() })); } catch (e) {}
+  }
+  window.addEventListener('kokoro-state', (e) => {
+    const d = e.detail || {};
+    if (d.state === 'synth' && d.label) setStatus(`⏳ synthesizing ${d.label}…`);
+    if (d.state === 'playing' && d.label) setStatus(`🔊 playing ${d.label}`);
+    if (d.state === 'idle') setStatus('');
+    if (d.state === 'error') setStatus(`Kokoro: ${d.error} — start it on /kokoro`, 'err');
+  });
+  async function kokoroReady() {
+    if (!window.KokoroCtl) { setStatus('Kokoro helper still loading, try again.', 'err'); return false; }
+    const s = await window.KokoroCtl.status();
+    const pill = $('kokoroPill');
+    if (pill) {
+      pill.textContent = s.ok ? '🔊 Kokoro ready' : '🔊 Kokoro offline';
+      pill.title = s.detail;
+      pill.style.borderColor = s.ok ? 'var(--ok)' : 'var(--brand)';
+    }
+    if (!s.ok) setStatus(`Kokoro offline (${s.detail}). Start it with tools/kokoro/start.sh or on /kokoro.`, 'err');
+    return s.ok;
+  }
+  async function listenScene(i) {
+    const s = scenes[i];
+    if (!s) return;
+    if (!window.KokoroCtl) { setStatus('Kokoro helper still loading, try again.', 'err'); return; }
+    if (window.KokoroCtl.isSpeaking(s.id)) { window.KokoroCtl.stop(); return; }
+    if (!(await kokoroReady())) return;
+    try { await window.KokoroCtl.speak(s.vo, { label: s.id, voice: ttsVoice(), speed: ttsSpeed() }); }
+    catch (err) { setStatus(`Kokoro: ${err.message}`, 'err'); }
+  }
+  async function listenAllScenes() {
+    if (!(await kokoroReady())) return;
+    ttsStopAll = false;
+    for (const s of scenes) {
+      if (ttsStopAll) break;
+      try { await window.KokoroCtl.speak(s.vo, { label: s.id, voice: ttsVoice(), speed: ttsSpeed() }); }
+      catch (err) { setStatus(`Kokoro: ${err.message}`, 'err'); break; }
+    }
+    if (!ttsStopAll) setStatus('Finished reading the script.', 'ok');
+  }
+
   // ---------- teleprompter (our script) ----------
   let tpIndex = 0;
   function showTeleprompter(i) {
@@ -416,6 +470,14 @@
     .then(r => r.ok ? r.text() : Promise.reject(r.status))
     .then(md => { $('review').innerHTML = window.marked ? marked.parse(md) : '<pre>' + esc(md) + '</pre>'; })
     .catch(() => { $('review').innerHTML = '<p class="stat flag">Could not load the review.</p>'; });
+
+  if ($('ttsVoice')) $('ttsVoice').value = ttsPrefs.voice || 'bm_daniel';
+  if ($('ttsSpeed')) $('ttsSpeed').value = String(ttsPrefs.speed || 1);
+  if ($('ttsVoice')) $('ttsVoice').addEventListener('change', saveTtsPrefs);
+  if ($('ttsSpeed')) $('ttsSpeed').addEventListener('change', saveTtsPrefs);
+  if ($('listenAll')) $('listenAll').addEventListener('click', listenAllScenes);
+  if ($('listenStop')) $('listenStop').addEventListener('click', () => { ttsStopAll = true; if (window.KokoroCtl) window.KokoroCtl.stop(); setStatus('Stopped.', ''); });
+  kokoroReady();
 
   Promise.all([loadOurs(false), loadComp()])
     .then(() => setStatus(`Loaded ${ours.versions.length} version(s) of ours and ${comp.versions.length} of the competitor reference.`, 'ok'))

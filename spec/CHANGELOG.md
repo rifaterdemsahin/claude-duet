@@ -2,6 +2,12 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.12.0 · Scene feedback in the screenplay view + Kokoro listen buttons
+
+- **`/script?view=play`:** every scene now has its own feedback textarea. Notes are keyed by scene id, saved in the same `dp-script-notes-v2` store as the editor, shared both ways, flagged with ✓ note, and logged to the activity feed. The view adds **📋 Copy feedback**, **🗑 Clear notes**, and counts scene notes.
+- **Kokoro:** new `public/assets/kokoro.js` (loaded by `nav.js`) wraps `/api/kokoro/speak` with a blob cache, stop, queueing and a `kokoro-state` event. The screenplay view gets **🔊 Listen** per scene plus Listen all / Stop; the editor gets 🔊 per scene, voice (bm_daniel, af_heart, am_michael, bf_emma) and speed (0.9/1/1.1) selectors, Listen all / Stop, and a live Kokoro readiness pill. Offline fails soft with the start hint.
+- **Fixed:** the current-page 📍 marker no longer washes out menu links (kept from 0.7.0).
+
 ## 0.11.0 · Verified prices applied; strategy go-ahead recorded
 
 - **Strategy:** the brief's go-ahead is stored (4/10 approved: script lock, verified numbers, scene boards, VO). Items 3–5 are on hold; 8–10 remain proposed. P2 now records the verified figures; P8 uses the corrected $20 Dots price; the brief was regenerated and saved on local and Fly.

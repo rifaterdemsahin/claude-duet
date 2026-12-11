@@ -22,6 +22,24 @@
       <button class="btn" id="downloadScreenplay" title="Plain-text screenplay for review: scene headings, dialogue, on-screen text and your notes">⬇ Download screenplay</button>
       <button class="btn primary" id="copyFeedback">📝 Copy feedback</button>
       <button class="btn" id="teleprompt">🎤 Teleprompter</button>
+      <label class="stat">Voice
+        <select id="ttsVoice" style="width:auto">
+          <option value="bm_daniel">bm_daniel (UK male)</option>
+          <option value="af_heart">af_heart (US female)</option>
+          <option value="am_michael">am_michael (US male)</option>
+          <option value="bf_emma">bf_emma (UK female)</option>
+        </select>
+      </label>
+      <label class="stat">Speed
+        <select id="ttsSpeed" style="width:auto">
+          <option value="0.9">0.9×</option>
+          <option value="1" selected>1×</option>
+          <option value="1.1">1.1×</option>
+        </select>
+      </label>
+      <button class="btn" id="listenAll" title="Read every scene with Kokoro">🔊 Listen to all</button>
+      <button class="btn" id="listenStop" title="Stop Kokoro playback">⏹ Stop</button>
+      <span class="pill" id="kokoroPill" title="Local Kokoro status">🔊 checking…</span>
       <a class="btn" id="screenplayToggle" href="/script?view=play" style="text-decoration:none">🎞️ Screenplay view</a>
       <span class="status" id="status"></span>
     </div>
@@ -112,15 +130,140 @@
       split.style.display = 'none';
       box.style.display = 'block';
       const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-      fetch('/previs/manifest.json').then(r => r.json()).then(m => {
-        box.innerHTML = `<h2 style="margin-top:0">🎞️ Screenplay View</h2>` + (m.frames || []).map(f => `
-          <div style="padding:14px 0;border-bottom:1px solid var(--line)">
-            <div style="font:700 14px ui-monospace,monospace;color:var(--brand)">${esc(f.id)} · ${esc(f.time)} · ${esc(f.name)} (${esc(f.framing || '')})</div>
+      const NOTE_KEY = 'dp-script-notes-v2';
+      const readNotes = () => {
+        try {
+          const n = JSON.parse(localStorage.getItem(NOTE_KEY) || '{"general":"","scenes":{}}');
+          n.scenes = n.scenes || {};
+          n.general = n.general || '';
+          return n;
+        } catch (e) { return { general: '', scenes: {} }; }
+      };
+      let notes = readNotes();
+      let actTimer = null;
+      let actBuf = [];
+
+      async function flushActivity() {
+        clearTimeout(actTimer);
+        actTimer = null;
+        if (!actBuf.length) return;
+        const detail = actBuf.join('; ');
+        actBuf = [];
+        try {
+          await fetch('/api/activity', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'edit', detail }), keepalive: true });
+        } catch (e) {}
+      }
+      function logNote(id, text) {
+        actBuf.push(`screenplay feedback on ${id}: "${String(text).slice(0, 120)}"`);
+        if (!actTimer) actTimer = setTimeout(flushActivity, 2500);
+      }
+      window.addEventListener('beforeunload', () => { if (actBuf.length) flushActivity(); });
+
+      const countNotes = () => Object.values(notes.scenes).filter((v) => v && v.trim()).length;
+      function updateMeta() {
+        const el = document.getElementById('playNoteCount');
+        if (el) el.textContent = `${countNotes()} scene note(s)`;
+      }
+
+      fetch('/previs/manifest.json').then((r) => r.json()).then((m) => {
+        const frames = m.frames || [];
+        box.innerHTML = `
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+            <h2 style="margin:0">🎞️ Screenplay view</h2>
+            <span class="stat" id="playNoteCount">${countNotes()} scene note(s)</span>
+            <span style="flex:1"></span>
+            <button class="btn primary" type="button" id="playCopyFeedback">📋 Copy feedback</button>
+            <button class="btn" type="button" id="playListenAll">🔊 Listen to all</button>
+            <button class="btn" type="button" id="playStop">⏹ Stop</button>
+            <button class="btn" type="button" id="playClearNotes">🗑 Clear notes</button>
+            <span class="status" id="playStatus"></span>
+          </div>
+          <p class="stat" style="margin-top:0">Notes save in this browser and are shared with the editor on <a href="/script">/script</a>. 🔊 uses local Kokoro (start it on <a href="/kokoro">/kokoro</a>).</p>
+        ` + frames.map((f, i) => `
+          <div class="play-scene" data-i="${i}" data-id="${esc(f.id)}" style="padding:14px 0;border-bottom:1px solid var(--line)">
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <span style="font:700 14px ui-monospace,monospace;color:var(--brand)">${esc(f.id)} · ${esc(f.time)} · ${esc(f.name)} (${esc(f.framing || '')})</span>
+              <span style="flex:1"></span>
+              <span class="pill green" data-note-flag="${esc(f.id)}" style="display:${(notes.scenes[f.id] || '').trim() ? 'inline-flex' : 'none'}">✓ note</span>
+              <button class="btn" type="button" data-play-listen="${i}" title="Listen to this scene with Kokoro">🔊 Listen</button>
+            </div>
             <p style="font-size:18px;line-height:1.55;margin:8px 0">${esc(f.vo)}</p>
             <div class="stat"><b>On screen:</b> ${esc(f.title || '')}</div>
             <div class="stat"><b>Visual:</b> ${esc(f.visual || '')}</div>
-          </div>`).join('');
-      });
+            <label class="stat" style="display:block;margin-top:10px"><b>Feedback on ${esc(f.id)}</b> <span class="stat">(${esc(f.name)})</span></label>
+            <textarea data-play-note="${esc(f.id)}" placeholder="What should change in ${esc(f.id)}? Wording, timing, visual, proof…" style="min-height:64px">${esc(notes.scenes[f.id] || '')}</textarea>
+          </div>`).join('') + '<div id="playFooter" class="stat" style="padding:12px 0"></div>';
+
+        const status = (msg, cls = '') => { const el = document.getElementById('playStatus'); el.textContent = msg; el.className = 'status ' + cls; };
+
+        box.addEventListener('input', (e) => {
+          const el = e.target.closest('[data-play-note]');
+          if (!el) return;
+          const id = el.dataset.playNote;
+          notes.scenes[id] = el.value;
+          localStorage.setItem(NOTE_KEY, JSON.stringify(notes));
+          const flag = box.querySelector(`[data-note-flag="${id}"]`);
+          if (flag) flag.style.display = el.value.trim() ? 'inline-flex' : 'none';
+          updateMeta();
+          logNote(id, el.value);
+        });
+
+        box.addEventListener('click', async (e) => {
+          const listen = e.target.closest('[data-play-listen]');
+          if (listen) {
+            const f = frames[Number(listen.dataset.playListen)];
+            if (!f || !window.KokoroCtl) { status('Kokoro helper not loaded yet.', 'err'); return; }
+            if (window.KokoroCtl.isSpeaking(f.id)) { window.KokoroCtl.stop(); status('Stopped.', ''); return; }
+            try { await window.KokoroCtl.speak(f.vo, { label: f.id }); }
+            catch (err) { status(`Kokoro: ${err.message} — start it on /kokoro`, 'err'); }
+            return;
+          }
+          if (e.target.id === 'playCopyFeedback') {
+            const lines = ['# Script feedback · screenplay view', `Scenes with notes: ${countNotes()} / ${frames.length}`, ''];
+            for (const f of frames) {
+              const note = (notes.scenes[f.id] || '').trim();
+              if (note) lines.push(`## ${f.id} · ${f.name} (${f.time})`, note, '');
+            }
+            if (lines.length <= 3) { status('No scene notes yet.', 'err'); return; }
+            try { await navigator.clipboard.writeText(lines.join('\n')); status('📋 Copied feedback.', 'ok'); }
+            catch { status('Clipboard blocked.', 'err'); }
+            return;
+          }
+          if (e.target.id === 'playListenAll') {
+            if (!window.KokoroCtl) { status('Kokoro helper not loaded yet.', 'err'); return; }
+            window.__playStop = false;
+            for (const f of frames) {
+              if (window.__playStop) break;
+              try { await window.KokoroCtl.speak(f.vo, { label: f.id }); status(`🔊 ${f.id}`, ''); }
+              catch (err) { status(`Kokoro: ${err.message} — start it on /kokoro`, 'err'); break; }
+            }
+            if (!window.__playStop) status('Finished.', 'ok');
+            return;
+          }
+          if (e.target.id === 'playStop') {
+            window.__playStop = true;
+            if (window.KokoroCtl) window.KokoroCtl.stop();
+            status('Stopped.', '');
+            return;
+          }
+          if (e.target.id === 'playClearNotes') {
+            if (!confirm('Clear every scene note in this browser?')) return;
+            notes.scenes = {};
+            localStorage.setItem(NOTE_KEY, JSON.stringify(notes));
+            box.querySelectorAll('[data-play-note]').forEach((t) => { t.value = ''; });
+            box.querySelectorAll('[data-note-flag]').forEach((f) => { f.style.display = 'none'; });
+            updateMeta();
+            status('Cleared.', 'ok');
+          }
+        });
+
+        window.addEventListener('kokoro-state', (e) => {
+          const d = e.detail || {};
+          if (d.state === 'synth' && d.label) status(`⏳ synthesizing ${d.label}…`);
+          if (d.state === 'playing' && d.label) status(`🔊 playing ${d.label}`);
+          if (d.state === 'error') status(`Kokoro: ${d.error}`, 'err');
+        });
+      }).catch((err) => { box.innerHTML = `<p class="flag">Could not load the screenplay: ${esc(err.message)}</p>`; });
     })();
   </script>
   <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>

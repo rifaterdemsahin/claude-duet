@@ -259,4 +259,10 @@
     fs.src = '/assets/feedback.js?v=' + (document.querySelector('meta[name="app-version"]')?.content || '');
     document.body.appendChild(fs);
   }
+
+  if (!document.querySelector('script[src*="/assets/kokoro.js"]')) {
+    const ks = document.createElement('script');
+    ks.src = '/assets/kokoro.js?v=' + (document.querySelector('meta[name="app-version"]')?.content || '');
+    document.body.appendChild(ks);
+  }
 })();
