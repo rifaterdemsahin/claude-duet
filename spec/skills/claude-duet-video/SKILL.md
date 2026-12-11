@@ -19,7 +19,7 @@ Canonical spec: [`spec/MASTER_SPEC.md`](../../MASTER_SPEC.md). This file is the 
 ## Pipeline
 
 1. **Verify first.** Every price, plan, country count and date in the voiceover must trace to Anthropic's docs on the day of publishing. The transcript's numbers are the source creator's. Write the source next to the claim in the script notes.
-2. **Script.** 11–14 scenes, ~150 wpm. Each scene has: id, time, name, voiceover, on-screen text, visual. Iterate in `/inspiration` and save a named version per checkpoint.
+2. **Script.** 6–13 scenes, ~150–165 wpm. This workspace's v2 is 8 scenes and about 3 minutes. Each scene has: id, time, name, voiceover, on-screen text, visual. Iterate in `/inspiration` and save a named version per checkpoint.
 3. **Visual motif.** Decide one motif per scene — inversion panels (it messages you first), capability cards, price bars, a podium for the ranking, a decision tree for the verdict. No scene without a visual idea unless it is a deliberate face-only beat.
 4. **Captures.** Record the phone walkthrough and the App Store setup on your own device. Blur emails, names and client data. If you cannot show a real result, mark it `[PROOF]` and cut the claim.
 5. **Plates and B-roll.** Use `prompts/shot-prompts.md`. Keep backgrounds free of readable text and logos; put all words in the layout layer so they can be corrected without regenerating art.

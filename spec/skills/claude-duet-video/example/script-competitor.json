@@ -1,8 +1,8 @@
 {
   "doc": "competitor",
-  "title": "Reference beat sheet: 'Anthropic Just Dropped their AI Assistant (HUGE UPDATE)' (youtu.be/7chPHR49EA0)",
-  "format": "1920x1080 talking-head explainer, roughly 6–7 minutes. Face-cam A-roll, phone screen captures of the Claude Duet app, light motion graphics for prices and rankings.",
-  "source": "https://youtu.be/7chPHR49EA0, reverse engineered from the transcript in example/transcripts.md. Structure, pacing and visual grammar only: never copy wording, numbers or personal claims. Re-verify every fact before reusing it.",
+  "title": "Reference beat sheet: 'Anthropic Just Dropped their AI Assistant (HUGE UPDATE)'",
+  "format": "1920x1080 talking-head explainer, roughly 6–7 minutes. Face-cam A-roll, phone screen captures of the Claude Duet app, prices and rankings spoken rather than charted.",
+  "source": "https://youtu.be/7chPHR49EA0?si=d5EiO-Jzcpx-PBWy, reverse engineered from the transcript in example/transcripts.md. Structure, pacing and visual grammar only: never copy wording, numbers or personal claims. Re-verify every fact before reusing it. Our angle: the same story in a simple 3-minute format.",
   "scenes": [
     {
       "id": "R1",
@@ -154,5 +154,26 @@
       "onscreen": "Reference end screen without numbered chapters",
       "visual": "Standard YouTube end screen."
     }
-  ]
+  ],
+  "links": [
+    {
+      "label": "The video",
+      "url": "https://youtu.be/7chPHR49EA0?si=d5EiO-Jzcpx-PBWy"
+    },
+    {
+      "label": "Source transcript",
+      "url": "https://youtu.be/7chPHR49EA0"
+    }
+  ],
+  "ourAngle": {
+    "title": "Simple 3-minute explainer",
+    "summary": "They run 6–7 minutes: long verbal lists, no on-screen numbers, personal sponsor screens. We keep the same story but cut it to 8 scenes and about 3 minutes, put every price and plan on screen, and use one short phone demo instead of a full walkthrough.",
+    "deltas": [
+      "8 scenes, about 3 minutes, ~150 wpm — not 15 beats over 6–7 minutes.",
+      "Numbers on screen: price bars, plan pills, a limit meter.",
+      "One short demo instead of a full phone walkthrough.",
+      "No personal sponsor, client or lead data; everything is [PROOF] or blurred.",
+      "One verdict table and one warning, not a 14-part ranking."
+    ]
+  }
 }

@@ -2,6 +2,12 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.3.0 · Simple 3-minute script (v2) and the competitor reference
+
+- **Competitor:** `/competitor` now shows the reference video (`youtu.be/7chPHR49EA0?si=d5EiO-Jzcpx-PBWy`) with its 15 beats as notes, a "Simple 3-minute explainer" angle card, and the deltas against it. `example/script-competitor.json` gained `links` and `ourAngle`; `public/data/reference-script.json` holds the real title, URL and beats instead of placeholders.
+- **Script v2:** 8 scenes, 485 words (~3:00 at 160 wpm): hook → what it is → what changed → one short demo → three jobs → fast comparison → verdict + usage warning → CTA. Saved through the API as `v2 (simple 3-minute explainer)`, so local and Fly.io share it. The seed `example/script-ours.json` is now v2; v1 stays in the store for history.
+- **Docs:** `SKILL.md` scene guidance now allows 6–13 scenes; region is `fra` everywhere.
+
 ## 0.2.0 · Workspace scaffolded from the kit; /script live
 
 - **Live workspace:** scaffolded `server.mjs`, `public/` (26 pages), `tools/`, `package.json`, `Dockerfile` and `fly.toml` from the adapted kit; `public/previs/manifest.json` keeps the 13-scene previs manifest.
