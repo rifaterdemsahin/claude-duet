@@ -2,6 +2,11 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.1 · Copy the saved menu order
+
+- **`/menu`:** new **📋 Copy order** button. It copies a paste-ready block: the saved `{ group: [keys] }` JSON plus a readable `Group: item → item` list and the save timestamp. The status line reports "Copied N items across M groups".
+- **Always current:** if a reorder is still in its debounce window, Copy order saves first; reset updates the cached order so the copy never goes stale.
+
 ## 0.7.0 · Menu percentages and automatic order logging
 
 - **Automatic saving:** on `/menu`, ⬆️ / ⬇️ / "Move to" now save after a ~450 ms debounce (💾 Save now still forces it). Each save posts a human note, e.g. "moved 🔀 Changes up in ✍️ Plan & Script".

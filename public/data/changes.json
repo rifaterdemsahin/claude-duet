@@ -2,6 +2,16 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.7.1",
+      "date": "2026-12-11",
+      "title": "Copy the saved menu order",
+      "items": [
+        "📋 New Copy order button on /menu: saved JSON + readable group → item list + timestamp.",
+        "⚡ If a reorder is still saving, Copy order saves first so it never copies a stale order.",
+        "🔢 Status reports how many items and groups were copied."
+      ]
+    },
+    {
       "version": "0.7.0",
       "date": "2026-12-11",
       "title": "Auto-saved order + completion percentages",

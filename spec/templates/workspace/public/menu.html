@@ -15,6 +15,7 @@
 
     <div class="toolbar">
       <button class="btn primary" type="button" id="saveOrder">💾 Save now</button>
+      <button class="btn" type="button" id="copyOrder" title="Copy the saved order (JSON + readable list)">📋 Copy order</button>
       <button class="btn" type="button" id="resetOrder">↺ Reset to default</button>
       <span class="status" id="menuStatus">Loading…</span>
     </div>
@@ -38,6 +39,7 @@
     let model = [];
     let pagesByKey = new Map();
     let timer = null;
+    let lastMenu = null;
 
     function readPages(pages) {
       if (!Array.isArray(pages)) return;
@@ -163,14 +165,17 @@
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const saved = await res.json();
+        lastMenu = saved;
         applySavedOrder(saved.order);
         if (window.applyDuetMenuOrder) window.applyDuetMenuOrder(saved.order);
         render();
         const at = new Date().toLocaleTimeString();
         statusEl.textContent = `✅ Saved automatically at ${at}`;
-        lastSavedEl.textContent = `Logged to feedback: 🧭 ${note}`;
+        lastSavedEl.textContent = `Logged to feedback: 🧭 ${note} · 📋 Copy order is up to date`;
+        return saved;
       } catch (err) {
         statusEl.textContent = `Could not save: ${err.message}`;
+        return null;
       }
     }
 
@@ -184,6 +189,7 @@
           body: JSON.stringify({ order: {}, note: 'reset the menu order' }),
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        lastMenu = await res.json();
         applySavedOrder({});
         if (window.applyDuetMenuOrder) window.applyDuetMenuOrder({});
         render();
@@ -193,7 +199,52 @@
       }
     }
 
+    function orderText(saved) {
+      const order = (saved && saved.order) || orderFromModel();
+      const modelNow = defaultModel().map((g) => {
+        const keys = Array.isArray(order[g.id]) ? order[g.id] : [];
+        const rank = new Map(keys.map((k, i) => [k, i]));
+        const items = g.items
+          .map((it, idx) => ({ it, r: rank.has(it.key) ? rank.get(it.key) : keys.length + idx }))
+          .sort((a, b) => a.r - b.r)
+          .map((x) => x.it.label);
+        return { label: g.label, items };
+      });
+      const savedAt = (saved && saved.updatedAt) || new Date().toISOString();
+      return [
+        '# {{VIDEO_TITLE}} · menu order',
+        `Saved: ${savedAt}`,
+        '',
+        '```json',
+        JSON.stringify(order, null, 2),
+        '```',
+        '',
+        'Readable:',
+        ...modelNow.map((g) => `- ${g.label}: ${g.items.join(' → ')}`),
+      ].join('\n');
+    }
+
+    async function copyOrder() {
+      clearTimeout(timer);
+      statusEl.textContent = 'Copying…';
+      let saved = lastMenu;
+      const current = JSON.stringify(orderFromModel());
+      const stored = JSON.stringify((lastMenu && lastMenu.order) || {});
+      if (!saved || current !== stored) saved = await save('copied the menu order');
+      const order = (saved && saved.order) || orderFromModel();
+      const text = orderText(saved || { order, updatedAt: new Date().toISOString() });
+      const count = Object.values(order).reduce((n, keys) => n + (Array.isArray(keys) ? keys.length : 0), 0);
+      try {
+        await navigator.clipboard.writeText(text);
+        statusEl.textContent = `📋 Copied ${count} items across ${Object.keys(order).length} groups.`;
+      } catch (e) {
+        statusEl.textContent = 'Clipboard blocked — order shown in the console.';
+        console.log(text);
+      }
+    }
+
     document.getElementById('saveOrder').addEventListener('click', () => { clearTimeout(timer); save('saved the menu order'); });
+    document.getElementById('copyOrder').addEventListener('click', copyOrder);
     document.getElementById('resetOrder').addEventListener('click', reset);
 
     readPages(window.DUET_CRITIC_PAGES);
@@ -203,6 +254,7 @@
       try {
         const res = await fetch('/api/menu', { cache: 'no-store' });
         const saved = res.ok ? await res.json() : {};
+        lastMenu = saved;
         applySavedOrder(saved.order || {});
         if (saved.updatedAt) lastSavedEl.textContent = `Last saved ${new Date(saved.updatedAt).toLocaleString()}`;
       } catch (e) {
