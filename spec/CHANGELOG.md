@@ -2,6 +2,12 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.21.0 · Storyboard scene modal
+
+- **Modal:** clicking a storyboard card opens a dialog with the AI reference at full size, id/time/path/framing, voiceover, on-screen text, shot, 🔒 Listen, “open image”, and a note box that stays in sync with the card’s note. Prev/next + ArrowLeft/Right, Esc/backdrop to close, body scroll locked.
+- **Prompts:** `public/storyboard/refs/prompts.json` now holds curated, text-free prompts per scene; `tools/fal/reference-images.mjs` reads them as overrides. The fal key currently answers 401, so the images were not regenerated; the pipeline is ready for a valid key or the local `mflux-generate-flux2 --lora-style storyboard` path.
+- **Ops:** the Cloudflare quick tunnel had dropped (503 from Fly). Restarted it, set the new `KOKORO_BASE` secret (`https://movers-dominant-freebsd-derek.trycloudflare.com`) and verified hosted speak: 200, 26 KB.
+
 ## 0.20.2 · Research after Changes in the Plan menu
 
 - **Menu order:** 🔎 Research now sits immediately after 🔀 Changes in ✍️ Plan & Script (default in `nav.js` and in the saved order on local and Fly). Verified live: About → OKRs → Strategy → Inspiration → Script → Screenplay → Design → Shotlist → Competitor → Changes → Research → Menu manager.

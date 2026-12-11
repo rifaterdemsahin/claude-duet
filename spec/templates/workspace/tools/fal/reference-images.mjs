@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const MANIFEST = join(ROOT, 'public', 'previs', 'manifest.json');
 const OUT_DIR = join(ROOT, 'public', 'storyboard', 'refs');
+const PROMPTS = join(OUT_DIR, 'prompts.json');
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => {
@@ -37,6 +38,8 @@ if (!key) {
 const STYLE = 'clean editorial 2D illustration for a video storyboard, dark navy #0b1020 background, amber #f59e0b and cyan #38bdf8 accents, thick clean outlines, soft gradients, generous negative space. STRICT: no typography, no readable words, no letters, no numbers, no captions, no labels, no logos, no watermarks. Screens and cards use blank bars, dots and placeholder blocks only. 16:9';
 
 const { frames = [] } = JSON.parse(await readFile(MANIFEST, 'utf8'));
+let overrides = {};
+try { overrides = JSON.parse(await readFile(PROMPTS, 'utf8')); } catch (e) {}
 await mkdir(OUT_DIR, { recursive: true });
 
 const rows = [];
@@ -46,7 +49,7 @@ for (const f of frames) {
   if (!force) {
     try { await access(file); rows.push({ id: f.id, file: `/storyboard/refs/${f.id}.jpg`, skipped: true }); continue; } catch (e) {}
   }
-  const prompt = `${f.visual || f.name}. Scene ${f.id}: ${f.name}. ${STYLE}`;
+  const prompt = overrides[f.id] ? `${overrides[f.id]} ${STYLE}` : `${f.visual || f.name}. Scene ${f.id}: ${f.name}. ${STYLE}`;
   const t0 = Date.now();
   const res = await fetch(`https://fal.run/${model}`, {
     method: 'POST',

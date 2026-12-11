@@ -2,6 +2,17 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.21.0",
+      "date": "2026-12-11",
+      "title": "Storyboard modal + tunnel restored",
+      "items": [
+        "🪟 Clicking a storyboard card opens a modal: full reference, scene meta, VO, on-screen, shot, Listen, note.",
+        "⌨️ Prev/next and arrow keys; Esc or backdrop closes; notes stay in sync with the card.",
+        "🧠 Curated text-free prompts added for all 8 scenes (fal key currently 401; ready for a valid key or local mflux).",
+        "🌍 Kokoro tunnel had dropped: restarted, new KOKORO_BASE set, hosted speak verified (200, 26 KB)."
+      ]
+    },
+    {
       "version": "0.20.2",
       "date": "2026-12-11",
       "title": "Research after Changes",
