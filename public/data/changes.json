@@ -2,14 +2,25 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.5.1",
+      "date": "2026-12-11",
+      "title": "Emojis in the core text",
+      "items": [
+        "📝 Every entry in this log now carries an emoji per item, not just the headings.",
+        "🕒 Activity rows get an emoji per action: 💾 saved, 🔄 workflow, 📝 feedback, ✏️ edit.",
+        "✍️ Script versions are labelled 🚀 latest and ✍️ for history.",
+        "➕ The how-to steps are numbered with emojis so scanning is faster."
+      ]
+    },
+    {
       "version": "0.5.0",
       "date": "2026-12-11",
       "title": "About at /about; feedback on every page",
       "items": [
-        "About is now reachable at /about (route alias to the home page) and the menu links there.",
-        "Every page gets a '📝 Feedback on this page' card: text box, Copy feedback, Save to activity, Clear. Drafts persist in the browser.",
-        "The card is injected by public/assets/feedback.js via nav.js, so new pages inherit it automatically.",
-        "External header link renamed from 'Skool ↗' to 'Source video ↗'."
+        "🏠 About is now reachable at /about (route alias to the home page) and the menu links there.",
+        "📝 Every page gets a '📝 Feedback on this page' card: text box, Copy feedback, Save to activity, Clear. Drafts persist in the browser.",
+        "⚙️ The card is injected by public/assets/feedback.js via nav.js, so new pages inherit it automatically.",
+        "🔗 External header link renamed from 'Skool ↗' to 'Source video ↗'."
       ]
     },
     {
@@ -17,9 +28,9 @@
       "date": "2026-12-11",
       "title": "Changes page",
       "items": [
-        "Added /changes under ✍️ Plan & Script, registered in server.mjs, nav.js and critic.js.",
-        "Curated log lives in public/data/changes.json; script versions and activity render live from /api/scripts and /api/activity.",
-        "Documented 0.2.0–0.4.0 below so the history is visible without reading git."
+        "✨ Added /changes under ✍️ Plan & Script, registered in server.mjs, nav.js and critic.js.",
+        "🧭 Curated log lives in public/data/changes.json; script versions and activity render live from /api/scripts and /api/activity.",
+        "🌱 Documented 0.2.0–0.4.0 below so the history is visible without reading git."
       ]
     },
     {
@@ -27,10 +38,10 @@
       "date": "2026-12-11",
       "title": "Competitor set; script cut to 3 minutes",
       "items": [
-        "/competitor now names the reference video (youtu.be/7chPHR49EA0) and shows its 15 beats as notes.",
-        "New 'Our angle' card: the same story as a simple 3-minute explainer — 8 scenes, numbers on screen, one short demo.",
-        "Script v2: 8 scenes, 485 words (~3:00 at 160 wpm), saved through the API. v1 (13 scenes) stays in history.",
-        "public/data/reference-script.json replaced placeholders with the real title, URL and beats."
+        "🎯 /competitor now names the reference video (youtu.be/7chPHR49EA0) and shows its 15 beats as notes.",
+        "🎬 New 'Our angle' card: the same story as a simple 3-minute explainer — 8 scenes, numbers on screen, one short demo.",
+        "✍️ Script v2: 8 scenes, 485 words (~3:00 at 160 wpm), saved through the API. v1 (13 scenes) stays in history.",
+        "🗂️ public/data/reference-script.json replaced placeholders with the real title, URL and beats."
       ]
     },
     {
@@ -38,10 +49,10 @@
       "date": "2026-12-11",
       "title": "Workspace scaffolded and deployed",
       "items": [
-        "Spec kit cloned from local-ai-versus-apo and adapted: skill renamed to claude-duet-video, seed rebuilt from the transcript.",
-        "server.mjs plus 26 pages and tools scaffolded; /script served the 13-scene seed.",
-        "Fly app claude-duet deployed with the dp_data volume in fra; /healthz reported 0.2.0.",
-        "AGENTS.md and SETUP.md rewritten for this video; templates recaptured."
+        "📦 Spec kit cloned from local-ai-versus-apo and adapted: skill renamed to claude-duet-video, seed rebuilt from the transcript.",
+        "🧱 server.mjs plus 26 pages and tools scaffolded; /script served the 13-scene seed.",
+        "☁️ Fly app claude-duet deployed with the dp_data volume in fra; /healthz reported 0.2.0.",
+        "📝 AGENTS.md and SETUP.md rewritten for this video; templates recaptured."
       ]
     }
   ]

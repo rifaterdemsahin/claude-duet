@@ -2,6 +2,11 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.5.1 · Emojis in the core text
+
+- **`/changes`:** each log item carries an emoji (🏠 📝 ⚙️ 🔗 🎯 🎬 ✍️ 📦 ☁️ …), the lead names the three sections, the how-to steps are emoji-numbered, script versions show 🚀 latest / ✍️ history, and activity rows get 💾 save, 🔄 workflow, 📝 feedback, ✏️ edit.
+- **`public/data/changes.json`:** the curated entries were rewritten with per-item emojis, including this release.
+
 ## 0.5.0 · /about link and a feedback box on every page
 
 - **`/about`:** the About page is served at `/about` (same content as `/`), and the ✍️ Plan & Script menu's 🏠 About item points there.

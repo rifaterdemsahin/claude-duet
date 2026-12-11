@@ -11,7 +11,7 @@
   <div id="nav"></div>
   <main>
     <h1>🔀 Changes</h1>
-    <p class="lead">Every user-visible change to this video workspace, newest first: the curated log, the saved script versions, and the activity feed. If it changed how the video is made, it belongs here.</p>
+    <p class="lead">Every user-visible change to this video workspace, newest first: 📌 the curated log, ✍️ the saved script versions and 🕒 the activity feed. If it changed how the video is made, it belongs here.</p>
 
     <h2>📌 Notable changes</h2>
     <div id="entries"><p class="stat">Loading…</p></div>
@@ -32,9 +32,9 @@
     <h2>➕ How to log a change</h2>
     <div class="card">
       <ol>
-        <li>Add an entry to <code>public/data/changes.json</code> (newest first): version, date, title, items.</li>
-        <li>Bump <code>version</code> in <code>package.json</code> and add the matching <code>spec/CHANGELOG.md</code> entry.</li>
-        <li>Run <code>npm run check</code>, commit, push, then <code>fly deploy -a claude-duet</code>.</li>
+        <li>📝 Add an entry to <code>public/data/changes.json</code> (newest first): version, date, title, items.</li>
+        <li>🔖 Bump <code>version</code> in <code>package.json</code> and add the matching <code>spec/CHANGELOG.md</code> entry.</li>
+        <li>✅ Run <code>npm run check</code>, commit, push, then 🌍 <code>fly deploy -a claude-duet</code>.</li>
       </ol>
       <p class="stat">Script saves, restores and workflow notes appear below automatically from the API — no need to duplicate them here.</p>
     </div>
@@ -75,9 +75,10 @@
       if (!r.ok) throw new Error(`scripts ${r.status}`);
       const d = await r.json();
       const versions = [...(d.versions || [])].reverse();
+      const versionEmoji = (i) => (i === 0 ? '🚀' : '✍️');
       document.getElementById('versions').innerHTML = versions.map((v, i) => `
         <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)">
-          <span class="pill ${i === 0 ? 'green' : ''}">${i === 0 ? 'latest' : 'v' + (versions.length - i)}</span>
+          <span class="pill ${i === 0 ? 'green' : ''}">${versionEmoji(i)} ${i === 0 ? 'latest' : 'v' + (versions.length - i)}</span>
           <b>${esc(v.label)}</b>
           <span class="stat">${esc(when(v.createdAt))}</span>
           <span class="stat">${(v.scenes || []).length} scenes</span>
@@ -90,10 +91,11 @@
       if (!r.ok) throw new Error(`activity ${r.status}`);
       const d = await r.json();
       const rows = [...(d.activity || [])].reverse().slice(0, 25);
+      const actionEmoji = { 'version saved': '💾', autosaved: '💾', 'autosave promoted': '💾', workflow: '🔄', feedback: '📝', edit: '✏️', sync: '☁️' };
       document.getElementById('activity').innerHTML = rows.map(a => `
         <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:5px 0">
           <span class="stat" style="min-width:150px">${esc(when(a.at))}</span>
-          <span class="pill">${esc(a.action)}</span>
+          <span class="pill">${actionEmoji[a.action] || '•'} ${esc(a.action)}</span>
           <span style="font-size:14px">${esc(a.detail)}</span>
         </div>`).join('') || '<p class="stat">Nothing logged yet.</p>';
     }
