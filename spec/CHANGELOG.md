@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.0 · Menu percentages and automatic order logging
+
+- **Automatic saving:** on `/menu`, ⬆️ / ⬇️ / "Move to" now save after a ~450 ms debounce (💾 Save now still forces it). Each save posts a human note, e.g. "moved 🔀 Changes up in ✍️ Plan & Script".
+- **Feedback trail:** `/api/menu` accepts `note` and writes an activity entry (`action: menu`, 🧭) with the moved item and group counts, so every order change shows up in the feedback/activity feed on `/changes` without extra steps.
+- **Completion percentages:** `critic.js` exposes `window.DUET_CRITIC_PAGES` and fires `duet-critic-ready`; `nav.js` puts each page's score (and each group's average) as a % pill on the menu, and `/menu` shows per-item and per-group percentages.
+- **Nav marker fix:** the 📍 current-page marker no longer rewrites link text, so the % pills survive.
+
 ## 0.6.0 · Menu manager under Plan & Script
 
 - **`/menu`:** lists every menu group and item with ⬆️ / ⬇️ and "Move to" controls, **💾 Save order**, **↺ Reset to default**, and a live status line. Its own feedback card is injected like every other page.

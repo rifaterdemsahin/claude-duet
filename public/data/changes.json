@@ -2,6 +2,18 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.7.0",
+      "date": "2026-12-11",
+      "title": "Auto-saved order + completion percentages",
+      "items": [
+        "⚡ Reordering now saves automatically after ~450 ms; no Save click required.",
+        "🧭 Every order change writes a feedback/activity entry with the item and group moved.",
+        "📊 Menu items and group buttons show completion percentages (critic readiness score).",
+        "📄 /menu shows per-item and per-group percentages next to each row.",
+        "📍 The current-page marker no longer wipes the percentage pills."
+      ]
+    },
+    {
       "version": "0.6.0",
       "date": "2026-12-11",
       "title": "Menu manager",

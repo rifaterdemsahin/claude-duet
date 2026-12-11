@@ -439,6 +439,7 @@ const server = createServer(async (req, res) => {
         return send(res, 400, { error: err.message });
       }
       const raw = body && typeof body.order === 'object' && body.order ? body.order : {};
+      const note = String((body && body.note) || '').slice(0, 200);
       const order = {};
       let count = 0;
       for (const [group, keys] of Object.entries(raw)) {
@@ -449,7 +450,12 @@ const server = createServer(async (req, res) => {
       }
       const store = await readStore();
       store.menu = { order, updatedAt: new Date().toISOString() };
-      store.activity.push({ id: randomUUID(), at: store.menu.updatedAt, action: 'menu', detail: Object.keys(order).length ? `order saved (${count} items, ${Object.keys(order).length} groups)` : 'order reset to default' });
+      const groupsN = Object.keys(order).length;
+      const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+      const detail = note
+        ? `${note} · ${plural(count, 'item')} across ${plural(groupsN, 'group')}`
+        : groupsN ? `order saved (${plural(count, 'item')}, ${plural(groupsN, 'group')})` : 'order reset to default';
+      store.activity.push({ id: randomUUID(), at: store.menu.updatedAt, action: 'menu', detail });
       store.activity = store.activity.slice(-300);
       await writeStore(store);
       return send(res, 200, store.menu);

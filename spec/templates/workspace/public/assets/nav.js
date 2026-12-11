@@ -70,7 +70,7 @@
   const groupHtml = groups.map((g) => {
     const isActiveGroup = g.items.some((i) => i.key === page);
     const itemsHtml = g.items
-      .map((l) => `<a href="${l.href}" class="${l.key === page ? 'active' : ''}"${l.external ? ' target="_blank" rel="noopener"' : ''}>${l.label}</a>`)
+      .map((l) => `<a href="${l.href}" data-key="${l.key}" class="${l.key === page ? 'active' : ''}"${l.external ? ' target="_blank" rel="noopener"' : ''}><span class="nav-label">${l.label}</span></a>`)
       .join('');
     return `
       <div class="nav-group" data-group="${g.id}">
@@ -109,8 +109,17 @@
     }
     nav.querySelectorAll('.nav-menu a').forEach((a) => {
       const href = a.getAttribute('href');
-      a.dataset.orig = a.dataset.orig || a.textContent;
-      a.textContent = href === cp.path ? `${a.dataset.orig} 📍` : a.dataset.orig;
+      const mark = a.querySelector('.nav-here');
+      if (href === cp.path) {
+        if (!mark) {
+          const m = document.createElement('span');
+          m.className = 'nav-here';
+          m.textContent = '📍';
+          a.appendChild(m);
+        }
+      } else if (mark) {
+        mark.remove();
+      }
     });
   }
 
@@ -148,6 +157,47 @@
   }
   window.applyDuetMenuOrder = applyMenuOrder;
   fetch('/api/menu').then((r) => r.json()).then((m) => applyMenuOrder(m && m.order)).catch(() => {});
+
+  // Completion percentages (page readiness) from critic.js on the group buttons and items.
+  function applyMenuScores(pages) {
+    if (!Array.isArray(pages) || !pages.length) return;
+    const byKey = new Map(pages.map((p) => [p.key, p]));
+    const pct = (n) => `${Math.round(n)}%`;
+    groups.forEach((g) => {
+      let sum = 0;
+      let count = 0;
+      g.items.forEach((it) => {
+        const p = byKey.get(it.key);
+        const a = nav.querySelector(`.nav-group[data-group="${g.id}"] .nav-menu a[data-key="${it.key}"]`);
+        if (!p || !a) return;
+        sum += Number(p.score) || 0;
+        count += 1;
+        let s = a.querySelector('.nav-score');
+        if (!s) {
+          s = document.createElement('span');
+          s.className = 'nav-score';
+          a.appendChild(s);
+        }
+        s.textContent = pct(p.score);
+        s.title = `${p.readiness || ''} · ${p.score}/100 — ${p.next || ''}`.trim();
+      });
+      const btn = nav.querySelector(`.nav-group[data-group="${g.id}"] .nav-drop-btn`);
+      if (btn && count) {
+        let s = btn.querySelector('.nav-score');
+        if (!s) {
+          s = document.createElement('span');
+          s.className = 'nav-score';
+          btn.appendChild(s);
+        }
+        s.textContent = pct(sum / count);
+        s.title = `Average completion of ${count} pages in this group`;
+      }
+    });
+  }
+  window.applyDuetMenuScores = applyMenuScores;
+  if (window.DUET_CRITIC_PAGES) applyMenuScores(window.DUET_CRITIC_PAGES);
+  window.addEventListener('duet-critic-ready', (e) => applyMenuScores(e.detail && e.detail.pages));
+
 
   nav.querySelectorAll('.nav-drop-btn').forEach((btn) => {
     btn.addEventListener('click', (e) => {

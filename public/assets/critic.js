@@ -80,6 +80,10 @@
     render();
   }
 
+  window.DUET_CRITIC_PAGES = PAGES;
+  if (window.applyDuetMenuScores) window.applyDuetMenuScores(PAGES);
+  window.dispatchEvent(new CustomEvent('duet-critic-ready', { detail: { pages: PAGES } }));
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountStrip);
   else mountStrip();
 })();
