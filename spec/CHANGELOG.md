@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.14.0 · Kokoro tunnel to the Mac (hosted site works)
+
+- **`tools/kokoro/tunnel.sh`:** starts a Cloudflare quick tunnel to `127.0.0.1:8880`, extracts the `https://…trycloudflare.com` URL, and with `--fly` runs `fly secrets set KOKORO_BASE=<url> -a claude-duet` (the app restarts). `--test` curls `/health` through the tunnel first. The URL is written to the git-ignored `.kokoro-tunnel`.
+- **Hosted app reached Kokoro:** confirmed `kokoro healthy on https://…trycloudflare.com`, 67 voices, `/api/kokoro/speak` → 36 KB MP3, extension test → 88 KB in ~2.1 s.
+- **Page/docs:** `/kokoro` gains a "🌍 Tunnel to this Mac" card with the command, the live `KOKORO_BASE`, URL rotation, keep-it-open and exposure notes; `npm run kokoro:tunnel` (plus `kokoro:start` / `kokoro:stop`) added. `cloudflared` install hint included.
+- **Caveat:** the quick-tunnel URL changes every run; re-run `--fly` after restarting it. Docker/container checks on Fly stay ❌ by design; the tunnel only exposes the API.
+
 ## 0.13.0 · Kokoro scan → find → test → fix, and the extension explained
 
 - **`/kokoro` diagnostic panel:** 🩺 Scan (names the first failing stage and its exact command), 🔧 Fix (starts the container with `docker start`, or `tools/kokoro/start.sh` when Docker is off), ♻️ Restart, 🔊 Test voice, 🧩 Test extension call, with a timestamped log.

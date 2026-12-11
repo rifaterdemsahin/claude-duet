@@ -11,3 +11,5 @@ venv/
 research/
 public/video/.hyperframes/
 public/video/assets/audio/.tmp/
+
+.kokoro-tunnel

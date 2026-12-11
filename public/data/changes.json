@@ -2,6 +2,18 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.14.0",
+      "date": "2026-12-11",
+      "title": "Tunnel the Mac's Kokoro to the hosted app",
+      "items": [
+        "🌍 tools/kokoro/tunnel.sh starts a Cloudflare quick tunnel to 127.0.0.1:8880.",
+        "🔑 --fly sets KOKORO_BASE as a Fly secret and restarts the app; --test checks /health first.",
+        "✅ Verified hosted speak through the tunnel: 67 voices, 36 KB MP3, extension call 88 KB.",
+        "📖 /kokoro documents the command, URL rotation, keep-it-open and exposure caveats.",
+        "🛠️ npm run kokoro:tunnel / kokoro:start / kokoro:stop shortcuts added."
+      ]
+    },
+    {
       "version": "0.13.0",
       "date": "2026-12-11",
       "title": "Kokoro scan → find → test → fix",

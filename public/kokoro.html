@@ -26,12 +26,26 @@
     <p class="stat"><a href="/prerequisites">✅ Prerequisites</a> › 🔊 Kokoro guide &amp; alerts</p>
     <h1>🔊 Kokoro guide &amp; alerts</h1>
     <p class="lead">How to use local Kokoro TTS for this video: the right-click <b>“Send to Kokoro TTS”</b> Chrome extension, the previs voiceovers and the API. The page checks each stage live, tells you what to do next, and can send a browser notification when something goes down or comes back.</p>
-    <div id="remoteNote" class="card" style="display:none;border-color:var(--bad)">⚠️ You're on the hosted site. Docker and Kokoro only run on your Mac, and this server cannot reach your <code>localhost:8880</code>. To listen: open <a href="http://localhost:8080/kokoro">localhost:8080/kokoro</a>, or use the right-click <b>Send to Kokoro TTS</b> Chrome extension, which calls your Mac directly.</div>
+    <div id="remoteNote" class="card" style="display:none;border-color:var(--bad)">⚠️ You're on the hosted site. Docker and Kokoro only run on your Mac, and this server cannot reach your <code>localhost:8880</code>. To listen: open <a href="http://localhost:8080/kokoro">localhost:8080/kokoro</a>, use the right-click <b>Send to Kokoro TTS</b> extension, or start the <b>🌍 tunnel</b> below so the hosted app reaches your Mac.</div>
 
     <div id="nextCard" class="card next">
       <b>👉 What to do next</b>
       <div id="nextText" style="font-size:18px;margin:6px 0">checking…</div>
       <div class="row"><code id="nextCmd"></code><button class="btn" id="copyNext" style="display:none">📋 Copy</button></div>
+    </div>
+
+    <h2>🌍 Tunnel to this Mac (hosted site)</h2>
+    <div class="card">
+      <p>The hosted app cannot see <code>localhost:8880</code>. A Cloudflare quick tunnel gives it a public URL, and one command points the Fly app at it:</p>
+      <pre><code>bash tools/kokoro/tunnel.sh --fly</code></pre>
+      <p class="stat">It starts <code>cloudflared</code> at <code>127.0.0.1:8880</code>, then runs <code>fly secrets set KOKORO_BASE=&lt;url&gt; -a claude-duet</code>. The app restarts (~30–60 s) and every 🔊 on the hosted site flows through the tunnel. Current base: <code id="remoteBase">checking…</code></p>
+      <ul class="stat" style="line-height:1.7">
+        <li><b>Keep the terminal open.</b> Ctrl-C stops the tunnel; the hosted app then shows Kokoro offline.</li>
+        <li><b>The URL changes every run</b> (quick tunnels are anonymous). Re-run with <code>--fly</code> to update the secret.</li>
+        <li><b>Add <code>--test</code></b> to curl <code>/health</code> through the tunnel before setting the secret.</li>
+        <li><b>Security:</b> anyone with the tunnel URL can call your Kokoro; stop the tunnel when you are done. Restarting it rotates the URL.</li>
+        <li>Install once: <code>brew install cloudflared</code> (the script tells you if it is missing).</li>
+      </ul>
     </div>
 
     <h2>🧪 Scan → find → test → fix</h2>
@@ -260,6 +274,7 @@ node tools/kokoro/generate-captioned.mjs  # word-timed VO for HyperFrames captio
         d = { server: { ok: false, detail: 'unreachable' }, docker: off, container: off, kokoro: off, voices: off };
       }
       results = d;
+      if ($('remoteBase')) $('remoteBase').textContent = (d.kokoro && d.kokoro.detail) || 'unknown';
       $('checkedAt').textContent = '· checked ' + new Date().toLocaleTimeString();
       if (d.voices && d.voices.list && d.voices.list.length) fillVoices(d.voices.list);
       renderStages(); renderNext();
