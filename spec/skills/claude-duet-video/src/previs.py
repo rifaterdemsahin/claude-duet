@@ -35,7 +35,7 @@ STYLE = ('minimal technical line-art illustration, thin white outline icons, cha
          'amber #f5b301 and cyan #38bdf8 accents, wide 16:9 composition, lots of empty space, no text, no logos, no real people, no faces')
 PROMPTS = {
     'S1': 'a smartphone in a hand with a glowing notification card sliding in over a simple app grid, a faint world map behind it',
-    'S2': 'five empty checklist cards in a row, the first one already ticked, a thin connecting line',
+    'S2': 'a rising step chart next to a three-step looping ring with arrows, a small glowing orb in the middle',
     'S3': 'two panels side by side: on the left a person typing into a chat bubble, on the right a chat bubble arriving on its own with a sun and clock icon',
     'S4': 'a closed laptop on a desk connected by a dotted line to a cloud server with a spinning progress ring, a small permission dialog floating beside it',
     'S5': 'three change cards floating above an outline world map with scattered glowing dots, a crossed-out hourglass',
@@ -52,7 +52,7 @@ PROMPTS = {
 # The feeling each scene should leave with the viewer, plus the audio and motion that carry it.
 FEELING = {
     'S1': {'feel': 'curiosity + proof: "it already found something"', 'audio': 'soft notification ping, low pulse', 'motion': 'notification slides in, then cut to the lead card'},
-    'S2': {'feel': 'clear roadmap, worth staying', 'audio': 'tick per checklist card', 'motion': 'five cards snap in left to right'},
+    'S2': {'feel': 'the thesis lands: expectations rise, so learn the loop', 'audio': 'rising ticks, then a warm loop chord', 'motion': 'steps climb, then the ring draws and spins'},
     'S3': {'feel': 'inversion: it comes to you', 'audio': 'two-note motif, message pop', 'motion': 'split panels draw, bubble arrives on its own'},
     'S4': {'feel': 'trust through control', 'audio': 'steady pad, single click on allow', 'motion': 'laptop closes, cloud ring spins, dialog appears'},
     'S5': {'feel': 'this is genuinely available now', 'audio': 'map dots tick, light whoosh', 'motion': 'cards drop, map dots light up'},

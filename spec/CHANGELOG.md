@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.9.0 · Script v3: the core message (build, fix, adapt)
+
+- **Script v3 saved** as `v3 (core message: build, fix, adapt)` and synced to Fly. 8 scenes, 531 words, about 3:07 at 170 wpm. It answers the /inspiration feedback: rapid AI raises skill expectations, so the sustainable move is to self-learn — build with AI, break it, fix it, adapt.
+- **Tone:** light, self-deprecating comedy in the narrator's own habits ("my inbox has never been more afraid"), never aimed at other people. The reference video stays structure-only.
+- **Markers:** `[CONFIRM]` kept on prices, plan names, country counts and dates; `[PROOF]` kept on app screenshots, all blurred. Nothing invented.
+- **Downstream:** previs prompts/feelings for S2 and S8 now describe the expectations chart and the build → fix → adapt loop; `/okr` O1.KR1 points at v3; critic registry updated.
+
 ## 0.8.0 · OKRs simplified for the 3-minute delivery; delete any line to feedback
 
 - **`/okr` rewritten:** one outcome (a simple 3-minute Claude Duet explainer) and three delivery objectives (script locked, record/cut, publish + loop) with measurable targets. The old Delivery Pilot content is gone.
