@@ -1,0 +1,121 @@
+{
+  "model": "fal-ai/flux/dev",
+  "steps": 28,
+  "generatedAt": "2026-12-11T21:23:57.911Z",
+  "images": {
+    "model": "fal-ai/flux/dev",
+    "steps": 28,
+    "generatedAt": "2026-12-11T21:23:53.141Z",
+    "images": {
+      "model": "fal-ai/flux/dev",
+      "steps": 28,
+      "generatedAt": "2026-12-11T21:23:48.759Z",
+      "images": {
+        "model": "fal-ai/flux/schnell",
+        "steps": 4,
+        "generatedAt": "2026-12-11T21:23:21.520Z",
+        "images": {
+          "S1": {
+            "id": "S1",
+            "file": "/storyboard/refs/S1.jpg",
+            "model": "fal-ai/flux/schnell",
+            "steps": 4,
+            "seed": 7898028,
+            "ms": 2805,
+            "prompt": "Phone in hand, app opening, then the found-lead card. [PROOF: your own screenshot, personal data blurred]. Scene S1: Hook: the bar went up again. clean editorial 2D illustration for a video storyboard, dark navy #0b1020 background, amber #f59e0b and cyan #38bdf8 accents, thick clean outlines, soft gradients, generous negative space, no text, no letters, no numbers, no logos, no watermarks, 16:9"
+          },
+          "S2": {
+            "id": "S2",
+            "file": "/storyboard/refs/S2.jpg",
+            "model": "fal-ai/flux/schnell",
+            "steps": 4,
+            "seed": 1271796278,
+            "ms": 2244,
+            "prompt": "A rising step chart labelled 'expectations', then a looping build → fix → adapt ring with a small Duet icon in the middle.. Scene S2: The core message: build, fix, adapt. clean editorial 2D illustration for a video storyboard, dark navy #0b1020 background, amber #f59e0b and cyan #38bdf8 accents, thick clean outlines, soft gradients, generous negative space, no text, no letters, no numbers, no logos, no watermarks, 16:9"
+          },
+          "S3": {
+            "id": "S3",
+            "file": "/storyboard/refs/S3.jpg",
+            "model": "fal-ai/flux/schnell",
+            "steps": 4,
+            "seed": 1274795443,
+            "ms": 2435,
+            "prompt": "Inversion panels: 'you ask' vs 'Duet asks you'. Morning card, cloud computer, permission dialog, model badge OPUS 5.5.. Scene S3: What it is. clean editorial 2D illustration for a video storyboard, dark navy #0b1020 background, amber #f59e0b and cyan #38bdf8 accents, thick clean outlines, soft gradients, generous negative space, no text, no letters, no numbers, no logos, no watermarks, 16:9"
+          },
+          "S4": {
+            "id": "S4",
+            "file": "/storyboard/refs/S4.jpg",
+            "model": "fal-ai/flux/schnell",
+            "steps": 4,
+            "seed": 1711462021,
+            "ms": 2345,
+            "prompt": "World map with 150+ dots. Keep it brief; the details are teased for later. [CONFIRM: EU list on publish day]. Scene S4: What changed this week. clean editorial 2D illustration for a video storyboard, dark navy #0b1020 background, amber #f59e0b and cyan #38bdf8 accents, thick clean outlines, soft gradients, generous negative space, no text, no letters, no numbers, no logos, no watermarks, 16:9"
+          },
+          "S5": {
+            "id": "S5",
+            "file": "/storyboard/refs/S5.jpg",
+            "model": "fal-ai/flux/schnell",
+            "steps": 4,
+            "seed": 1398213502,
+            "ms": 2928,
+            "prompt": "Phone capture with callouts popping on each surface. Blur personal data. [PROOF: your own recording]. Scene S5: One short demo. clean editorial 2D illustration for a video storyboard, dark navy #0b1020 background, amber #f59e0b and cyan #38bdf8 accents, thick clean outlines, soft gradients, generous negative space, no text, no letters, no numbers, no logos, no watermarks, 16:9"
+          },
+          "S6": {
+            "id": "S6",
+            "file": "/storyboard/refs/S6.jpg",
+            "model": "fal-ai/flux/schnell",
+            "steps": 4,
+            "seed": 680122545,
+            "ms": 2115,
+            "prompt": "Prompt cards type on, then the invite and the three inbox columns. [CONFIRM: names and emails blurred]. Scene S6: Three jobs, one loop. clean editorial 2D illustration for a video storyboard, dark navy #0b1020 background, amber #f59e0b and cyan #38bdf8 accents, thick clean outlines, soft gradients, generous negative space, no text, no letters, no numbers, no logos, no watermarks, 16:9"
+          },
+          "S7": {
+            "id": "S7",
+            "file": "/storyboard/refs/S7.jpg",
+            "model": "fal-ai/flux/schnell",
+            "steps": 4,
+            "seed": 288265859,
+            "ms": 2052,
+            "prompt": "Three price bars, then three setup cards. Prices verified 2026-12-11 from /strategy; re-check on publish day.. Scene S7: Fast comparison. clean editorial 2D illustration for a video storyboard, dark navy #0b1020 background, amber #f59e0b and cyan #38bdf8 accents, thick clean outlines, soft gradients, generous negative space, no text, no letters, no numbers, no logos, no watermarks, 16:9"
+          },
+          "S8": {
+            "id": "S8",
+            "file": "/storyboard/refs/S8.jpg",
+            "model": "fal-ai/flux/schnell",
+            "steps": 4,
+            "seed": 1828831317,
+            "ms": 2426,
+            "prompt": "Loop ring closes, limit meter fills, then the Skool end card with room for the community link. [CONFIRM: Skool URL, membership + mentor details]. Scene S8: The point, one warning, CTA. clean editorial 2D illustration for a video storyboard, dark navy #0b1020 background, amber #f59e0b and cyan #38bdf8 accents, thick clean outlines, soft gradients, generous negative space, no text, no letters, no numbers, no logos, no watermarks, 16:9"
+          }
+        },
+        "S1": {
+          "id": "S1",
+          "file": "/storyboard/refs/S1.jpg",
+          "model": "fal-ai/flux/dev",
+          "steps": 28,
+          "seed": 917453143,
+          "ms": 3856,
+          "prompt": "Phone in hand, app opening, then the found-lead card. [PROOF: your own screenshot, personal data blurred]. Scene S1: Hook: the bar went up again. clean editorial 2D illustration for a video storyboard, dark navy #0b1020 background, amber #f59e0b and cyan #38bdf8 accents, thick clean outlines, soft gradients, generous negative space. STRICT: no typography, no readable words, no letters, no numbers, no captions, no labels, no logos, no watermarks. Screens and cards use blank bars, dots and placeholder blocks only. 16:9"
+        }
+      },
+      "S2": {
+        "id": "S2",
+        "file": "/storyboard/refs/S2.jpg",
+        "model": "fal-ai/flux/dev",
+        "steps": 28,
+        "seed": 2029316837,
+        "ms": 4339,
+        "prompt": "A rising step chart labelled 'expectations', then a looping build → fix → adapt ring with a small Duet icon in the middle.. Scene S2: The core message: build, fix, adapt. clean editorial 2D illustration for a video storyboard, dark navy #0b1020 background, amber #f59e0b and cyan #38bdf8 accents, thick clean outlines, soft gradients, generous negative space. STRICT: no typography, no readable words, no letters, no numbers, no captions, no labels, no logos, no watermarks. Screens and cards use blank bars, dots and placeholder blocks only. 16:9"
+      }
+    },
+    "S8": {
+      "id": "S8",
+      "file": "/storyboard/refs/S8.jpg",
+      "model": "fal-ai/flux/dev",
+      "steps": 28,
+      "seed": 2041603302,
+      "ms": 4723,
+      "prompt": "Loop ring closes, limit meter fills, then the Skool end card with room for the community link. [CONFIRM: Skool URL, membership + mentor details]. Scene S8: The point, one warning, CTA. clean editorial 2D illustration for a video storyboard, dark navy #0b1020 background, amber #f59e0b and cyan #38bdf8 accents, thick clean outlines, soft gradients, generous negative space. STRICT: no typography, no readable words, no letters, no numbers, no captions, no labels, no logos, no watermarks. Screens and cards use blank bars, dots and placeholder blocks only. 16:9"
+    }
+  }
+}

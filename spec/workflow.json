@@ -65,6 +65,12 @@
           "page": "/storyboard"
         },
         {
+          "id": "refs",
+          "t": "Generate reference drafts with fal (cheap model first)",
+          "cmd": "FAL_KEY=... node tools/fal/reference-images.mjs",
+          "page": "/storyboard"
+        },
+        {
           "id": "shotlist",
           "t": "Fill the shot list for every scene",
           "page": "/shotlist"

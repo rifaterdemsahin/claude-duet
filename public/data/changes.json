@@ -2,6 +2,18 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.18.0",
+      "date": "2026-12-11",
+      "title": "Storyboard reference drafts + Kokoro buttons",
+      "items": [
+        "🖼️ 8 AI reference drafts generated with fal: flux/schnell for the draft, flux/dev for S1/S2/S8 selects.",
+        "🔊 Every storyboard card has Listen; Listen to all / Stop sit above the board.",
+        "🧰 tools/fal/reference-images.mjs reads FAL_KEY from the environment and writes a model/seed/prompt manifest.",
+        "🧠 Spec: cheap model first, step up only when the scene stops changing — better inputs make better references.",
+        "🧹 Removed the missing source-video frame sections; fixed the scene-note key so notes display again."
+      ]
+    },
+    {
       "version": "0.17.0",
       "date": "2026-12-11",
       "title": "Script v6 · proactive AI and the Skool CTA",

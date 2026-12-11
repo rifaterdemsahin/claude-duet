@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.18.0 · Storyboard reference drafts + Kokoro on every card
+
+- **Reference images:** new `tools/fal/reference-images.mjs` generates one draft per scene from the previs manifest into `public/storyboard/refs/` (plus a manifest of model, steps, seed, prompt). All 8 generated on **fal-ai/flux/schnell** as the cheap draft; S1, S2 and S8 were re-run on **flux/dev** as selects. `FAL_KEY` comes from the environment only.
+- **Storyboard:** cards now show the AI reference instead of the missing source-video frames; each card has 🔊 Listen, plus Listen to all / Stop; the scene-note textarea now reads the right key (`notes.scenes`); the three stale "reference frames" sections and their 404s are gone.
+- **Model escalation (documented):** start on the cheapest model that expresses the idea; step up only when the scene, wording and composition stop changing. Iteration is the cost, not the final image; better inputs produce better references. Text artifacts in drafts are expected because words belong in the layout layer.
+- **Spec:** MASTER_SPEC §6 adds the reference/model-escalation pattern and §17 adds storyboard listening; SETUP §5 documents the fal commands; SKILL step 5 and the workflow's storyboard stage now include reference drafts.
+
 ## 0.17.0 · Script v6 from the screenplay notes
 
 - **v6 saved** (`v6 (screenplay feedback: proactive AI, Skool CTA)`), 8 scenes, 522 words, ~3:04 at 170 wpm. Applied all seven scene notes: install the bots + "welcome, Claude" (S1); reactive → proactive AI (S3); 150+ countries "spreading fast", details teased (S4); inbox "more active" and tools with AI brains (S5); volume, important threads, AI takes the admin (S6); cost rises with use cases, value is the question (S7); Skool membership + value-recognition mentor CTA and live/online courses (S8).

@@ -12,6 +12,7 @@ This `spec/` folder is the reusable release-breakdown video kit. It was cloned f
 - [`skills/claude-duet-video/src/previs.py`](skills/claude-duet-video/src/previs.py) — Generates `public/previs/manifest.json` and mood boards.
 - [`skills/claude-duet-video/example/`](skills/claude-duet-video/example/) — `script-ours.json` (v5: 8 scenes, ~3:15), `script-competitor.json` (structure-only beat sheet + our angle), `draft-initial.md`, `transcripts.md`.
 - **Workspace pages that carry over:** `/changes` (curated log + live versions/activity), `/strategy` (pre-production go-ahead + copyable brief), `/okr` (delete a line → feedback), `/menu` (nav order), `/about` alias, and a shared feedback box injected on every page by `public/assets/feedback.js` (MASTER_SPEC §16).
+- **Storyboard references:** `tools/fal/reference-images.mjs` + `public/storyboard/refs/` (cheap model first, better model for selects; MASTER_SPEC §6).
 - **Kokoro:** `public/assets/kokoro.js`, per-scene listen buttons on `/script` and `/script?view=play`, diagnostics on `/kokoro`, and `tools/kokoro/tunnel.sh` for the hosted site (MASTER_SPEC §17).
 - [`skills/claude-duet-video/prompts/shot-prompts.md`](skills/claude-duet-video/prompts/shot-prompts.md) — Prompt templates for background plates and B-roll.
 - [`reference/MASTER_SPEC_v2.md`](reference/MASTER_SPEC_v2.md) — Earlier chart-paper explainer spec reference.

@@ -56,11 +56,21 @@ bash tools/kokoro/tunnel.sh --fly --test   # or: npm run kokoro:tunnel
 
 It starts a Cloudflare quick tunnel to `127.0.0.1:8880`, checks `/health`, then runs `fly secrets set KOKORO_BASE=<url> -a claude-duet` and the app restarts. Keep the terminal open: Ctrl-C stops the tunnel and the hosted app loses Kokoro. The URL changes every run, so re-run with `--fly`. Anyone with the URL can call Kokoro; stop it when done. The current URL is written to the git-ignored `.kokoro-tunnel`, and `/kokoro` shows the live base.
 
-## 5. Face cam and own voice
+## 5. Storyboard reference images (fal.ai)
+
+```bash
+export FAL_KEY="id:secret"                # this shell only; never write it to a file
+node tools/fal/reference-images.mjs      # cheapest draft: fal-ai/flux/schnell, 4 steps
+node tools/fal/reference-images.mjs --model fal-ai/flux/dev --force --only S2
+```
+
+Images go to `public/storyboard/refs/` with a manifest of model, steps, seed and prompt; `/storyboard` shows them per card. Draft on the cheap model and only step up when the scene, wording and composition stop changing — iteration is the cost, not the final image. Text-looking artifacts are expected; all words belong in the layout layer.
+
+## 6. Face cam and own voice
 
 Record each scene yourself, 1920x1080 landscape, 30 fps. Use the same mic for every take, 20–30 cm from your mouth. Name files by scene id (`S1_take2.mov`). Read from `/script`, teleprompter view, one scene at a time. No text-to-speech.
 
-## 6. Deploy to Fly.io
+## 7. Deploy to Fly.io
 
 The app needs a persistent volume so script versions survive redeploys.
 
@@ -76,6 +86,6 @@ Check: `https://claude-duet.fly.dev/healthz` returns `{"ok":true}`.
 
 If the app name is taken, pick another and update `app` in `fly.toml` and the links in `README.md`.
 
-## 7. Verify before publishing
+## 8. Verify before publishing
 
 Every number in the script has a `[CONFIRM]` marker until it is checked against Anthropic's docs on publish day: prices, plan names, country count, the EU/Switzerland/Norway/Iceland caveat, the model names, and the extra-reset expiry date. Update `example/script-ours.json` and the final cut together.

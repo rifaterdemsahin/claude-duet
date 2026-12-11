@@ -37,8 +37,20 @@
     </div>
 
     <h2>Start board</h2>
-    <p class="stat">One card per scene. The picture is a reference frame from the walkthrough at the nearest moment, not a final shot. Amber cards still have placeholders.</p>
+    <p class="stat">One card per scene with an AI reference draft. Drafts start on the cheapest model (<code>fal-ai/flux/schnell</code>) and only get a better model when the scene stops changing — text-looking artifacts in the art are expected; all words live in the layout layer. Amber cards still have placeholders.</p>
+    <div class="toolbar">
+      <button class="btn primary" id="boardListenAll">🔊 Listen to all</button>
+      <button class="btn" id="boardStop">⏹ Stop</button>
+      <span class="status" id="listenStatus"></span>
+    </div>
     <div class="grid cols-3" id="board"></div>
+    <div class="card" style="margin-top:12px">
+      <b>Regenerate the references</b>
+      <p class="stat" style="margin:6px 0">Cheapest draft first, then a better model for the frames you will actually shoot:</p>
+      <pre><code>FAL_KEY="id:secret" node tools/fal/reference-images.mjs           # flux/schnell draft
+FAL_KEY="id:secret" node tools/fal/reference-images.mjs --model fal-ai/flux/dev --force --only S2</code></pre>
+      <p class="stat" style="margin:6px 0 0">Key comes from the environment only. Images land in <code>public/storyboard/refs/</code> with a manifest of model, seed and prompt.</p>
+    </div>
 
     <h2>Shot list</h2>
     <div class="toolbar">
@@ -57,17 +69,6 @@
       </table>
     </div>
 
-    <h2>Reference frames · Delivery Pilot v7 sample (47s)</h2>
-    <p class="stat">One frame every 4.5 seconds from <code>delivery-pilot-v7-sample.mp4</code>.</p>
-    <div class="thumbs" id="thumbsV7"></div>
-
-    <h2>Reference frames · onboarding walkthrough video.mp4 (105s)</h2>
-    <p class="stat">One frame every 8 seconds from the walkthrough. Its face-and-voice framing is the reference for the new shoot.</p>
-    <div class="thumbs" id="thumbsWalk"></div>
-
-    <h2>Reference frames · CTA short sample (32s)</h2>
-    <p class="stat">One frame every 4 seconds from the CTA short.</p>
-    <div class="thumbs" id="thumbsCta"></div>
   </main>
   <footer>Storyboard reflects the newest saved version. Timecodes are estimates from words at 150 wpm until you record.</footer>
 
@@ -76,18 +77,6 @@
     const COLORS = ['#f59e0b', '#38bdf8', '#34d399', '#a78bfa', '#f472b6', '#fb923c', '#22d3ee', '#84cc16'];
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const toSec = (t) => { const [a, b] = String(t).split('-'); const p = (x) => { const [m, s] = x.split(':').map(Number); return m * 60 + s; }; return b ? p(b) - p(a) : 0; };
-
-    function frames(prefix, count, every, id) {
-      const el = document.getElementById(id);
-      el.innerHTML = Array.from({ length: count }, (_, i) => {
-        const n = String(i + 1).padStart(2, '0');
-        const t = (i * every).toFixed(1);
-        return `<figure><img src="/storyboard/${prefix}_${n}.jpg" alt="${prefix} frame ${n}" loading="lazy"><figcaption>${t}s</figcaption></figure>`;
-      }).join('');
-    }
-    frames('v7', 11, 4.5, 'thumbsV7');
-    frames('cta', 8, 4, 'thumbsCta');
-    frames('walk', 13, 8, 'thumbsWalk');
 
     let allScenes = [];
     const scenes_words = (list) => list.reduce((n, s) => n + (String(s.vo || '').match(/\b[\w'’-]+\b/g) || []).length, 0);
@@ -156,16 +145,20 @@
       }).join('');
       document.getElementById('timeNote').textContent = `${scenes.length} of ${allScenes.length} scenes · ~${total}s`;
       document.getElementById('board').innerHTML = scenes.map((s, i) => {
-        const frameN = Math.min(13, Math.floor((i * 13) / scenes.length) + 1);
         const hasPlaceholder = /\[[^\]]*\]/.test(s.vo + ' ' + s.onscreen);
         const color = COLORS[i % COLORS.length];
         return `
         <div class="card" style="border-top:4px solid ${color}${hasPlaceholder ? ';box-shadow:0 0 0 1px #f59e0b inset' : ''}">
-          <img src="/storyboard/walk_${String(frameN).padStart(2, '0')}.jpg" alt="reference frame" style="width:100%;border-radius:10px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover">
+          <div style="aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line);overflow:hidden;background:linear-gradient(135deg,#101a33,#0b1020)">
+            <img src="/storyboard/refs/${esc(s.id)}.jpg" alt="AI reference for ${esc(s.id)}" loading="lazy" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()">
+          </div>
+          <div class="stat" style="font-size:11px;margin-top:4px">AI draft reference · words belong in the layout layer</div>
           <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
             <span class="pill" style="background:${color};color:#111">${esc(s.id)}</span>
             <b>${esc(s.name)}</b>
             <span class="stat">${esc(s.time)}</span>
+            <span style="flex:1"></span>
+            <button class="btn" type="button" data-listen="${esc(s.id)}" title="Listen to this scene with Kokoro">🔊 Listen</button>
           </div>
           <div style="margin-top:6px"><span class="pill ${/Path A/.test(s.path) ? 'gold' : /Path B/.test(s.path) ? 'blue' : ''}">${esc(s.path)}</span> <span class="stat">${esc(s.framing)}</span></div>
           <p style="margin:10px 0 6px;font-size:14px">${esc(s.vo)}</p>
@@ -173,7 +166,7 @@
           <div class="stat" style="font-size:13px;margin-top:4px">SHOT: ${esc(s.visual)}</div>
           ${hasPlaceholder ? '<div class="flag" style="margin-top:6px;font-size:13px">⚠ has placeholder to resolve</div>' : ''}
           <label class="stat" style="display:block;margin-top:10px"><b>Note</b></label>
-          <textarea data-note="${esc(s.id)}" placeholder="Feedback on ${esc(s.id)}…" style="min-height:56px">${esc(notes[s.id] || '')}</textarea>
+          <textarea data-note="${esc(s.id)}" placeholder="Feedback on ${esc(s.id)}…" style="min-height:56px">${esc(notes.scenes[s.id] || '')}</textarea>
         </div>`;
       }).join('');
       document.getElementById('rows').innerHTML = scenes.map((s, i) => `
@@ -189,6 +182,41 @@
     }
 
     document.getElementById('cut').addEventListener('change', drawCut);
+
+    const listenStatus = (msg, cls = '') => { const el = document.getElementById('listenStatus'); el.textContent = msg; el.className = 'status ' + cls; };
+    let stopAll = false;
+    document.getElementById('board').addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-listen]');
+      if (!btn) return;
+      const s = allScenes.find((x) => x.id === btn.dataset.listen);
+      if (!s) return;
+      if (!window.KokoroCtl) { listenStatus('Kokoro helper still loading — try again.', 'err'); return; }
+      if (window.KokoroCtl.isSpeaking(s.id)) { window.KokoroCtl.stop(); return; }
+      try { await window.KokoroCtl.speak(s.vo, { label: s.id }); }
+      catch (err) { listenStatus(`Kokoro: ${err.message}`, 'err'); }
+    });
+    document.getElementById('boardListenAll').addEventListener('click', async () => {
+      if (!window.KokoroCtl) { listenStatus('Kokoro helper still loading — try again.', 'err'); return; }
+      stopAll = false;
+      for (const s of allScenes.filter(cutOf)) {
+        if (stopAll) break;
+        try { await window.KokoroCtl.speak(s.vo, { label: s.id }); }
+        catch (err) { listenStatus(`Kokoro: ${err.message}`, 'err'); break; }
+      }
+      if (!stopAll) listenStatus('Finished.', 'ok');
+    });
+    document.getElementById('boardStop').addEventListener('click', () => {
+      stopAll = true;
+      if (window.KokoroCtl) window.KokoroCtl.stop();
+      listenStatus('Stopped.', '');
+    });
+    window.addEventListener('kokoro-state', (e) => {
+      const d = e.detail || {};
+      if (d.state === 'synth' && d.label) listenStatus(`⏳ ${d.label}…`);
+      else if (d.state === 'playing' && d.label) listenStatus(`🔊 ${d.label}`);
+      else if (d.state === 'idle') listenStatus('');
+      else if (d.state === 'error') listenStatus(`Kokoro: ${d.error}`, 'err');
+    });
 
     fetch('/api/scripts?doc=ours').then(r => r.json()).then(({ versions }) => {
       const latest = versions[versions.length - 1];
