@@ -2,6 +2,12 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.22.0 · Script v7 from the storyboard notes
+
+- **v7 saved** (`v7 (storyboard feedback: waitlist, Delivery Pilot, repo data)`): 8 scenes, 574 words, ~3:23 at 170 wpm. Available bots (S1); Claude Duet named in the thesis (S2); second-brain/GitHub data sources (S3); **waitlist possible + billing country** replaces “no waitlist” (S4); three jobs now use the Delivery Pilot Skool repo, proactive invitations/fast replies and inbox triage (S6); value caveat for people who build their own harness (S7); CTA names **Delivery Pilot** (S8).
+- **Research reconciled:** the sourcing callout no longer reports a conflict — it now matches v7 (waitlist possible, billing country, UK/CH/EEA caveat still to verify). Critic gap changed to “verify countries, billing regions and Team toggle”.
+- **Downstream:** previs manifest regenerated; `/okr` O1.KR1 points at v7; `/strategy` P1 retitled “Lock the final script (v7)” with the brief regenerated on local and Fly.
+
 ## 0.21.0 · Storyboard scene modal
 
 - **Modal:** clicking a storyboard card opens a dialog with the AI reference at full size, id/time/path/framing, voiceover, on-screen text, shot, 🔒 Listen, “open image”, and a note box that stays in sync with the card’s note. Prev/next + ArrowLeft/Right, Esc/backdrop to close, body scroll locked.

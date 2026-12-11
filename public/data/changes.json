@@ -2,6 +2,18 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.22.0",
+      "date": "2026-12-11",
+      "title": "Script v7 · waitlist, repo data, Delivery Pilot",
+      "items": [
+        "✍️ v7 applies all seven storyboard notes; 8 scenes, 574 words, ~3:23.",
+        "⏳ S4 now says there can still be a waitlist and billing country can decide access.",
+        "🗂️ S6 jobs use the Delivery Pilot Skool repo as data and send invites/fast replies.",
+        "🏷️ S8 names Delivery Pilot for the membership/mentor CTA.",
+        "🧠 Research sourcing note now matches v7; critic, OKR and strategy point at v7."
+      ]
+    },
+    {
       "version": "0.21.0",
       "date": "2026-12-11",
       "title": "Storyboard modal + tunnel restored",
