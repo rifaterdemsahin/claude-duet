@@ -359,7 +359,11 @@ node tools/kokoro/generate-captioned.mjs  # word-timed VO for HyperFrames captio
         diag('✅ Test line played.');
         $('diagStatus').textContent = '✅ played';
         const s = wf(); if (!s[2]) { s[2] = true; localStorage.setItem(WF_KEY, JSON.stringify(s)); renderWorkflow(); renderNext(); }
-      } catch (e) { diag(`❌ ${e.message}`); $('diagStatus').textContent = '❌ failed'; }
+      } catch (e) {
+        const blocked = /interact|autoplay|NotAllowed/i.test(e.message || '');
+        diag(blocked ? '⚠️ Synthesized, but Chrome blocked autoplay. Click 🔊 again (a real click unlocks audio).' : `❌ ${e.message}`);
+        $('diagStatus').textContent = blocked ? '⚠️ click again' : '❌ failed';
+      }
     };
     $('diagExt').onclick = async () => {
       $('diagStatus').textContent = 'Testing the extension call…';
