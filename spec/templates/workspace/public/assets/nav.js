@@ -5,7 +5,7 @@
       id: 'plan',
       label: '✍️ Plan & Script',
       items: [
-        { href: '/', label: '🏠 About', key: 'index' },
+        { href: '/about', label: '🏠 About', key: 'index' },
         { href: '/okr', label: '🎯 OKRs', key: 'okr' },
         { href: '/inspiration', label: '💡 Script inspiration', key: 'inspiration' },
         { href: '/script', label: '✍️ Script', key: 'script' },
@@ -82,7 +82,7 @@
       ${groupHtml}
       <a class="link" id="whereNowPill" href="/review" title="Jump to the marked current workflow page" style="border-color:var(--ok);color:var(--ok);font-size:12px">📍 Here: …</a>
       <button type="button" class="nav-drop-btn" id="markHereBtn" title="Mark this page as your current workflow step" style="border-color:var(--line);font-size:12px">📌 Mark current</button>
-      <a class="link" href="{{SOURCE_URL}}" target="_blank" rel="noopener">Skool ↗</a>
+      <a class="link" href="{{SOURCE_URL}}" target="_blank" rel="noopener">Source video ↗</a>
     </div></header>`;
 
   const allItems = groups.flatMap((g) => g.items);
@@ -178,5 +178,11 @@
     const cs = document.createElement('script');
     cs.src = '/assets/critic.js';
     document.body.appendChild(cs);
+  }
+
+  if (!document.querySelector('script[src*="/assets/feedback.js"]')) {
+    const fs = document.createElement('script');
+    fs.src = '/assets/feedback.js?v=' + (document.querySelector('meta[name="app-version"]')?.content || '');
+    document.body.appendChild(fs);
   }
 })();

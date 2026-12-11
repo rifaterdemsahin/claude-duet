@@ -2,6 +2,17 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.5.0",
+      "date": "2026-12-11",
+      "title": "About at /about; feedback on every page",
+      "items": [
+        "About is now reachable at /about (route alias to the home page) and the menu links there.",
+        "Every page gets a '📝 Feedback on this page' card: text box, Copy feedback, Save to activity, Clear. Drafts persist in the browser.",
+        "The card is injected by public/assets/feedback.js via nav.js, so new pages inherit it automatically.",
+        "External header link renamed from 'Skool ↗' to 'Source video ↗'."
+      ]
+    },
+    {
       "version": "0.4.0",
       "date": "2026-12-11",
       "title": "Changes page",

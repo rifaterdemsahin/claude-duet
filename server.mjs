@@ -553,6 +553,7 @@ const server = createServer(async (req, res) => {
     }
 
     if (path === '/' || path === '') return serveFile(res, PUBLIC, 'index.html') || send(res, 404, 'not found', 'text/plain');
+    if (path === '/about') return (await serveFile(res, PUBLIC, 'index.html')) || send(res, 404, 'not found', 'text/plain');
     if (path.startsWith('/spec/')) {
       if (await serveFile(res, SPEC, path.slice('/spec/'.length))) return;
       return send(res, 404, 'not found', 'text/plain');

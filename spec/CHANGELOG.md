@@ -2,6 +2,12 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.5.0 · /about link and a feedback box on every page
+
+- **`/about`:** the About page is served at `/about` (same content as `/`), and the ✍️ Plan & Script menu's 🏠 About item points there.
+- **Feedback everywhere:** new `public/assets/feedback.js`, loaded by `nav.js`, adds a "📝 Feedback on this page" card with a text box, **📋 Copy feedback**, **💾 Save to activity** and **🗑 Clear** to every page, including `/changes`. Drafts persist per path in localStorage; saving writes to `/api/activity`.
+- **Nav:** the external link now says "Source video ↗" instead of "Skool ↗".
+
 ## 0.4.0 · Changes page under Plan & Script
 
 - **`/changes`:** new page in the ✍️ Plan & Script menu. It renders the curated log (`public/data/changes.json`), the saved script versions (`/api/scripts?doc=ours`) and the activity feed (`/api/activity`), plus the steps for logging a change.
