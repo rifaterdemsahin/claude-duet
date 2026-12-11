@@ -14,7 +14,7 @@ Canonical spec: [`spec/MASTER_SPEC.md`](../../MASTER_SPEC.md). This file is the 
 1. **Source transcript** (structure + claims to verify): `example/transcripts.md`. The raw captions are in the repo's `transcripts/`.
 2. **Product docs** (source of truth): Anthropic's Claude Duet documentation, plan names and prices, model names, country availability.
 3. **Your own account** (proof): the app connected to your email/calendar so the walkthrough is real, with personal data blurred.
-4. **Reference beat sheet** (structure only): `example/script-competitor.json`. Study beats; never copy wording, numbers, prices or personal results.
+4. **Reference beat sheets** (structure only): `example/script-competitor.json` (the 3-minute source) and `example/script-competitor2.json` (a 23-minute walkthrough reverse-engineered into chapters and screenshots). Study coverage and pacing; never copy wording, numbers, prices or personal results.
 5. **Strategy go-ahead:** `/strategy` lists the pre-production changes and stores per-item approval. Do not record until the script lock, captures and boards are ✅.
 6. **Prior feedback:** `/okr` and `/changes` hold the last decisions; screen notes and `/script?view=play` notes carry into the next version.
 

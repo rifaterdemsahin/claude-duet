@@ -16,7 +16,7 @@ const SEED_DIR = join(SKILLS, '{{SKILL_DIR}}', 'example');
 const DATA_DIR = process.env.DATA_DIR || join(ROOT, 'data');
 const DATA_FILE = join(DATA_DIR, 'scripts.json');
 const PORT = Number(process.env.PORT || 8080);
-const DOCS_KEYS = ['ours', 'competitor'];
+const DOCS_KEYS = ['ours', 'competitor', 'competitor2'];
 const KOKORO_BASE = (process.env.KOKORO_BASE || 'http://localhost:8880').replace(/\/$/, '');
 const APP_VERSION = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version;
 
@@ -99,6 +99,12 @@ async function readStore() {
     existing.menu = existing.menu || { order: {}, updatedAt: null };
     existing.okrHidden = existing.okrHidden || [];
     existing.strategy = existing.strategy || defaultStrategy();
+    // Migrate: add newly introduced docs (e.g. competitor2) without wiping the store.
+    for (const key of DOCS_KEYS) {
+      if (existing[key] && Array.isArray(existing[key].versions)) continue;
+      const seed = await loadSeed(key);
+      existing[key] = { versions: [{ id: randomUUID(), label: 'v1 (seed)', notes: `Initial ${key} from spec/skills/{{SKILL_DIR}}/example`, createdAt: new Date().toISOString(), scenes: seed.scenes }] };
+    }
     return existing;
   }
   const store = {

@@ -2,6 +2,14 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.19.0 · Competitor 2: the 23-minute walkthrough, reverse-engineered
+
+- **Reference added:** “Master 97% of Claude Duet in Under 23 Minutes” (Nate Herk, 22:49, 8 chapters) as `competitor2`. `/competitor` now has a second section with its chapter beats, “our angle” (coverage checklist → our 3 minutes) and the screenshot set. Its claims stay `[CONFIRM]`.
+- **Video scan:** downloaded, sampled every 5 s (274 frames), OCR-scanned to find screens, selected 16 diverse frames across chapters, cropped to the 1044×592 content pane, saved to `public/shotlist/competitor2/` with a manifest (`public/data/competitor2-shots.json`: time, chapter, caption, Azure URL).
+- **Shot list:** `/shotlist#competitor2` renders the gallery with time/chapter captions and local/Azure status.
+- **Azure:** `tools/azure/upload-competitor-shots.mjs` uploads the set from `AZURE_SAS_URL` and fills the manifest URLs. The current CLI default subscription is disabled (read-only) and the enabled ones are in another tenant, so the upload waits for a SAS token; local images are served meanwhile.
+- **Docs:** MASTER_SPEC §6 adds the reverse-engineering pattern; SKILL lists both references.
+
 ## 0.18.0 · Storyboard reference drafts + Kokoro on every card
 
 - **Reference images:** new `tools/fal/reference-images.mjs` generates one draft per scene from the previs manifest into `public/storyboard/refs/` (plus a manifest of model, steps, seed, prompt). All 8 generated on **fal-ai/flux/schnell** as the cheap draft; S1, S2 and S8 were re-run on **flux/dev** as selects. `FAL_KEY` comes from the environment only.

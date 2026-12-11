@@ -97,6 +97,10 @@
       <span class="stat" id="src"></span>
     </div>
     <div id="list"><p class="stat">Loading…</p></div>
+    <h2 id="competitor2">🖼️ Competitor reference shots</h2>
+    <p class="stat">Reverse-engineered from <a href="https://youtu.be/tDE2FVehUw4" target="_blank" rel="noopener">Master 97% of {{VIDEO_TITLE}} in Under 23 Minutes</a> — one frame per surface, cropped to the content pane. Captions are our notes; their claims still need verification.</p>
+    <div id="comp2Shots" class="grid cols-3"><p class="stat">Loading…</p></div>
+
   </main>
   <footer>Shotlist for the {{VIDEO_TITLE}} video · built from <code>/video/scenes.json</code> and the previs manifest.</footer>
   <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
@@ -226,6 +230,25 @@
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'shotlist.csv'; a.click();
     };
     load();
+
+    // Competitor 2 screenshots (reverse-engineered, with Azure status)
+    (async () => {
+      const box = document.getElementById('comp2Shots');
+      if (!box) return;
+      try {
+        const d = await fetch('/data/competitor2-shots.json').then(r => r.json());
+        box.innerHTML = (d.shots || []).map(s => `
+          <figure class="card" style="margin:0">
+            <a href="${s.azureUrl || s.file}" target="_blank" rel="noopener">
+              <img src="${s.file}" alt="${s.caption}" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--line)">
+            </a>
+            <figcaption style="margin-top:8px">
+              <span class="pill">${s.time}</span> <b>${s.caption}</b>
+              <div class="stat" style="font-size:12px">${s.chapter}${s.azureUrl ? ' · ☁️ Azure' : ' · local'}</div>
+            </figcaption>
+          </figure>`).join('');
+      } catch (e) { box.innerHTML = `<p class="flag">Could not load the reference shots: ${e.message}</p>`; }
+    })();
   </script>
 </body>
 </html>

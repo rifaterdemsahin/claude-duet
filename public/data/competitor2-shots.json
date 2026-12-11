@@ -1,0 +1,205 @@
+{
+  "source": {
+    "id": "tDE2FVehUw4",
+    "title": "Master 97% of Claude Duet in Under 23 Minutes",
+    "channel": "Nate Herk | AI Automation",
+    "url": "https://youtu.be/tDE2FVehUw4",
+    "duration": "22:49",
+    "resolution": "1280×720 source, cropped 1044×592 to the content pane",
+    "note": "Reverse-engineered reference only. Captions are our notes, not their wording. Claims, prices and limits must be verified independently."
+  },
+  "chapters": [
+    {
+      "start": "0:00",
+      "end": "2:09",
+      "title": "Intro"
+    },
+    {
+      "start": "2:09",
+      "end": "7:13",
+      "title": "Tour"
+    },
+    {
+      "start": "7:13",
+      "end": "13:48",
+      "title": "What I Tested"
+    },
+    {
+      "start": "13:48",
+      "end": "16:20",
+      "title": "How to Set It Up"
+    },
+    {
+      "start": "16:20",
+      "end": "17:37",
+      "title": "Skills"
+    },
+    {
+      "start": "17:37",
+      "end": "19:20",
+      "title": "Routines"
+    },
+    {
+      "start": "19:20",
+      "end": "20:58",
+      "title": "Settings"
+    },
+    {
+      "start": "20:58",
+      "end": "22:49",
+      "title": "My Take"
+    }
+  ],
+  "azure": {
+    "status": "pending",
+    "account": "dpsbimages",
+    "container": "images",
+    "prefix": "claude-duet/competitor2/"
+  },
+  "shots": [
+    {
+      "id": "C2-01",
+      "time": "0:15",
+      "seconds": 15,
+      "chapter": "Intro",
+      "caption": "Tour overview: Tasks, Make, Channels, Sessions",
+      "file": "/shotlist/competitor2/c2_00-15.jpg",
+      "azureUrl": null
+    },
+    {
+      "id": "C2-02",
+      "time": "1:35",
+      "seconds": 95,
+      "chapter": "Intro",
+      "caption": "Settings → Usage: plan and credit",
+      "file": "/shotlist/competitor2/c2_01-35.jpg",
+      "azureUrl": null
+    },
+    {
+      "id": "C2-03",
+      "time": "2:50",
+      "seconds": 170,
+      "chapter": "Tour",
+      "caption": "Tasks: suggested and scheduled work",
+      "file": "/shotlist/competitor2/c2_02-50.jpg",
+      "azureUrl": null
+    },
+    {
+      "id": "C2-04",
+      "time": "3:15",
+      "seconds": 195,
+      "chapter": "Tour",
+      "caption": "Channels live in the sidebar",
+      "file": "/shotlist/competitor2/c2_03-15.jpg",
+      "azureUrl": null
+    },
+    {
+      "id": "C2-05",
+      "time": "5:20",
+      "seconds": 320,
+      "chapter": "Tour",
+      "caption": "Channels share one brain with the main chat",
+      "file": "/shotlist/competitor2/c2_05-20.jpg",
+      "azureUrl": null
+    },
+    {
+      "id": "C2-06",
+      "time": "8:05",
+      "seconds": 485,
+      "chapter": "What I Tested",
+      "caption": "Tasks: send the current conversation to a task",
+      "file": "/shotlist/competitor2/c2_08-05.jpg",
+      "azureUrl": null
+    },
+    {
+      "id": "C2-07",
+      "time": "9:05",
+      "seconds": 545,
+      "chapter": "What I Tested",
+      "caption": "Planning test: delegation across sessions",
+      "file": "/shotlist/competitor2/c2_09-05.jpg",
+      "azureUrl": null
+    },
+    {
+      "id": "C2-08",
+      "time": "15:25",
+      "seconds": 925,
+      "chapter": "How to Set It Up",
+      "caption": "Connected plugins and calendars",
+      "file": "/shotlist/competitor2/c2_15-25.jpg",
+      "azureUrl": null
+    },
+    {
+      "id": "C2-09",
+      "time": "15:45",
+      "seconds": 945,
+      "chapter": "How to Set It Up",
+      "caption": "Make: calendar scheduler with free slots",
+      "file": "/shotlist/competitor2/c2_15-45.jpg",
+      "azureUrl": null
+    },
+    {
+      "id": "C2-10",
+      "time": "16:20",
+      "seconds": 980,
+      "chapter": "Skills",
+      "caption": "Slide: a skill is a recipe (input → skill → deliverable)",
+      "file": "/shotlist/competitor2/c2_16-20.jpg",
+      "azureUrl": null
+    },
+    {
+      "id": "C2-11",
+      "time": "17:05",
+      "seconds": 1025,
+      "chapter": "Skills",
+      "caption": "Skills screen",
+      "file": "/shotlist/competitor2/c2_17-05.jpg",
+      "azureUrl": null
+    },
+    {
+      "id": "C2-12",
+      "time": "17:55",
+      "seconds": 1075,
+      "chapter": "Routines",
+      "caption": "Routine: check a discount code while buying",
+      "file": "/shotlist/competitor2/c2_17-55.jpg",
+      "azureUrl": null
+    },
+    {
+      "id": "C2-13",
+      "time": "18:25",
+      "seconds": 1105,
+      "chapter": "Routines",
+      "caption": "Slide: rules tell it what not to do",
+      "file": "/shotlist/competitor2/c2_18-25.jpg",
+      "azureUrl": null
+    },
+    {
+      "id": "C2-14",
+      "time": "20:00",
+      "seconds": 1200,
+      "chapter": "Settings",
+      "caption": "Settings: general, plugins, rules, notifications",
+      "file": "/shotlist/competitor2/c2_20-00.jpg",
+      "azureUrl": null
+    },
+    {
+      "id": "C2-15",
+      "time": "21:30",
+      "seconds": 1290,
+      "chapter": "My Take",
+      "caption": "Slide: what it can’t do yet (their claims — verify)",
+      "file": "/shotlist/competitor2/c2_21-30.jpg",
+      "azureUrl": null
+    },
+    {
+      "id": "C2-16",
+      "time": "21:50",
+      "seconds": 1310,
+      "chapter": "My Take",
+      "caption": "How he splits Claude chat vs Claude Code",
+      "file": "/shotlist/competitor2/c2_21-50.jpg",
+      "azureUrl": null
+    }
+  ]
+}
