@@ -109,6 +109,10 @@
     </div>
     <div id="list"><p class="stat">Loading…</p></div>
     <h2 id="competitor2">🖼️ Competitor reference shots</h2>
+    <div class="bar">
+      <button class="btn" type="button" id="copyRefNotes">📋 Copy reference notes</button>
+      <span class="status" id="refCopyStatus"></span>
+    </div>
     <p class="stat">Reverse-engineered from <a href="https://youtu.be/tDE2FVehUw4" target="_blank" rel="noopener">Master 97% of {{VIDEO_TITLE}} in Under 23 Minutes</a> — one frame per surface, cropped to the content pane. Captions are our notes; their claims still need verification.</p>
     <div id="comp2Shots" class="grid cols-3"><p class="stat">Loading…</p></div>
 
@@ -281,7 +285,11 @@
         </div>
         <label class="stat" style="display:block;margin-top:12px"><b>Note on this shot</b></label>
         <textarea id="slNote" style="width:100%;min-height:90px" placeholder="Best take, issues, file name…">${esc(st.note || '')}</textarea>
-        <div class="toolbar" style="margin-top:8px"><span class="stat">Saves to /api/shotlist automatically.</span></div>`);
+        <div class="toolbar" style="margin-top:8px">
+          <button class="btn" type="button" id="slCopyShot">📋 Copy shot</button>
+          <span class="stat">Saves to /api/shotlist automatically.</span>
+          <span class="status" id="slCopyStatus"></span>
+        </div>`);
       const note = document.getElementById('slNote');
       note.addEventListener('input', () => {
         const mirror = row.querySelector('[data-f="note"]');
@@ -295,6 +303,22 @@
           const saved = row.querySelector('.saved');
           if (saved) st2.title = saved.textContent;
         }, 600);
+      });
+      document.getElementById('slCopyShot').addEventListener('click', async () => {
+        const cur = state[key] || { status: 'todo', takes: 0, note: '' };
+        const lineText = x.lines ? x.lines.map((l) => `  ${tc(l.start)} ${l.text}`).join('\n') : '  (no lines)';
+        const text = [
+          `# ${s.label || s.id} · ${x.label}`,
+          `Shot key: ${x.key}`,
+          `Framing: ${x.sub || '—'}`,
+          x.desc ? `Direction: ${x.desc}` : '',
+          `Status: ${cur.status} · takes: ${cur.takes || 0}`,
+          '', '## Lines', lineText,
+          '', '## Note', (document.getElementById('slNote').value || cur.note || '(none)'),
+        ].filter(Boolean).join('\n');
+        const st = document.getElementById('slCopyStatus');
+        try { await navigator.clipboard.writeText(text); st.textContent = '📋 Copied shot'; }
+        catch { st.textContent = 'Clipboard blocked'; }
       });
       note.focus();
     }
@@ -313,6 +337,7 @@
             <label class="stat" style="display:block;margin-top:14px"><b>Your note on this reference</b></label>
             <textarea id="slRefNote" style="width:100%;min-height:110px" placeholder="What to copy, what to avoid, which scene it informs…">${esc(refNotes[s.id] || '')}</textarea>
             <div class="toolbar" style="margin-top:8px">
+              <button class="btn" type="button" id="slCopyRef">📋 Copy reference</button>
               <a class="btn" href="${s.azureUrl || s.file}" target="_blank" rel="noopener">↗ Open image</a>
               <span class="status" id="slRefStatus">Saved in this browser</span>
             </div>
@@ -323,6 +348,17 @@
         refNotes[s.id] = n.value;
         localStorage.setItem(REF_NOTE_KEY, JSON.stringify(refNotes));
         document.getElementById('slRefStatus').textContent = '✅ Saved locally ' + new Date().toLocaleTimeString();
+      });
+      document.getElementById('slCopyRef').addEventListener('click', async () => {
+        const st = document.getElementById('slRefStatus');
+        const text = [
+          `# Reference: ${s.caption}`,
+          `Time: ${s.time} · Chapter: ${s.chapter}`,
+          `Image: ${s.azureUrl || s.file}`,
+          '', '## Note', (document.getElementById('slRefNote').value || '(none)'),
+        ].join('\n');
+        try { await navigator.clipboard.writeText(text); st.textContent = '📋 Copied reference'; }
+        catch { st.textContent = 'Clipboard blocked'; }
       });
       n.focus();
     }
@@ -365,6 +401,15 @@
           const fig = e.target.closest('[data-ref]');
           if (fig) openRefModal(fig.dataset.ref);
         });
+        const copyBtn = document.getElementById('copyRefNotes');
+        if (copyBtn) copyBtn.onclick = async () => {
+          const st = document.getElementById('refCopyStatus');
+          const withNotes = refShots.filter((s) => (refNotes[s.id] || '').trim());
+          if (!withNotes.length) { st.textContent = 'No reference notes yet.'; return; }
+          const text = ['# Competitor reference notes', ...withNotes.map((s) => `- ${s.time} · ${s.caption} (${s.chapter}): ${refNotes[s.id].trim()}`)].join('\n');
+          try { await navigator.clipboard.writeText(text); st.textContent = `📋 Copied ${withNotes.length} note(s)`; }
+          catch { st.textContent = 'Clipboard blocked'; }
+        };
       } catch (e) { box.innerHTML = `<p class="flag">Could not load the reference shots: ${e.message}</p>`; }
     })();
   </script>

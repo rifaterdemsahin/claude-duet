@@ -2,6 +2,16 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.23.1",
+      "date": "2026-12-11",
+      "title": "Copy buttons on the shot list",
+      "items": [
+        "📋 Copy shot: scene, key, framing, direction, status, lines, note.",
+        "📋 Copy reference: time, chapter, image URL, note.",
+        "📋 Copy reference notes: all notes from the competitor gallery in one block."
+      ]
+    },
+    {
       "version": "0.23.0",
       "date": "2026-12-11",
       "title": "Shot list modals and notes",

@@ -2,6 +2,12 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.23.1 · Copy buttons in the shot list
+
+- **Shot modal:** **📋 Copy shot** copies scene, shot key, framing, direction, status/takes, timecoded lines and the note.
+- **Reference modal:** **📋 Copy reference** copies time, chapter, image path/URL and the note.
+- **Gallery:** **📋 Copy reference notes** copies every reference note that exists (and says when there are none). All three report the copied state inline.
+
 ## 0.23.0 · Shot list modals with notes
 
 - **Shot rows:** clicking a shot (not its controls) opens a modal with the scene, shot kind, framing, description, timecoded lines, status/takes, and a note box. The note mirrors the row's textarea and saves through `/api/shotlist` (same shared state).
