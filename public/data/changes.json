@@ -2,6 +2,18 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.8.0",
+      "date": "2026-12-11",
+      "title": "OKRs focused on the 3-minute delivery",
+      "items": [
+        "🎯 /okr now lists one outcome and three delivery objectives with measurable targets.",
+        "🗑 Any understood line, open question or key result can be deleted in one click.",
+        "📝 Deletes are saved server-side via /api/okr and logged as feedback, visible on the page and /changes.",
+        "↩ Undo (15 s) and ♻️ Restore all are one click away.",
+        "📋 Collect feedback now includes the deleted lines."
+      ]
+    },
+    {
       "version": "0.7.1",
       "date": "2026-12-11",
       "title": "Copy the saved menu order",

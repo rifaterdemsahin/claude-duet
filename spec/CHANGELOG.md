@@ -2,6 +2,12 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.8.0 · OKRs simplified for the 3-minute delivery; delete any line to feedback
+
+- **`/okr` rewritten:** one outcome (a simple 3-minute Claude Duet explainer) and three delivery objectives (script locked, record/cut, publish + loop) with measurable targets. The old Delivery Pilot content is gone.
+- **Delete any line:** every understood line, open question and key result has a 🗑 button. Deletion hides the line, saves it server-side (`GET/POST /api/okr`), logs `/okr: deleted line — …` to `/api/activity`, shows it in the page's "Deleted lines, sent to feedback" section, and offers ↩ Undo (15 s) plus ♻️ Restore all.
+- **Feedback export** now includes the deleted lines; notes on deleted key results are excluded.
+
 ## 0.7.1 · Copy the saved menu order
 
 - **`/menu`:** new **📋 Copy order** button. It copies a paste-ready block: the saved `{ group: [keys] }` JSON plus a readable `Group: item → item` list and the save timestamp. The status line reports "Copied N items across M groups".

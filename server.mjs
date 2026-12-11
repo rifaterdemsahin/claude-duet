@@ -56,6 +56,7 @@ async function readStore() {
     existing.currentPage = existing.currentPage || { path: '/review', label: '📝 Review', note: '', updatedAt: new Date().toISOString() };
     existing.workflow = existing.workflow || defaultWorkflow();
     existing.menu = existing.menu || { order: {}, updatedAt: null };
+    existing.okrHidden = existing.okrHidden || [];
     return existing;
   }
   const store = {
@@ -63,6 +64,7 @@ async function readStore() {
     currentPage: { path: '/review', label: '📝 Review', note: '', updatedAt: new Date().toISOString() },
     workflow: defaultWorkflow(),
     menu: { order: {}, updatedAt: null },
+    okrHidden: [],
   };
   for (const key of DOCS_KEYS) {
     const seed = await loadSeed(key);
@@ -423,6 +425,29 @@ const server = createServer(async (req, res) => {
       store.activity = store.activity.slice(-300);
       await writeStore(store);
       return send(res, 200, store.currentPage);
+    }
+
+    // ---------- OKR line deletions (/okr) ----------
+    if (path === '/api/okr' && req.method === 'GET') {
+      const store = await readStore();
+      return send(res, 200, { hidden: store.okrHidden || [] });
+    }
+
+    if (path === '/api/okr' && req.method === 'POST') {
+      let body;
+      try {
+        body = JSON.parse(await readBody(req, 16 * 1024));
+      } catch (err) {
+        return send(res, 400, { error: err.message });
+      }
+      const hidden = (Array.isArray(body.hidden) ? body.hidden : [])
+        .map((id) => String(id).replace(/[^\w.-]/g, '').slice(0, 40))
+        .filter(Boolean)
+        .slice(0, 200);
+      const store = await readStore();
+      store.okrHidden = hidden;
+      await writeStore(store);
+      return send(res, 200, { hidden });
     }
 
     // ---------- menu manager (/menu) ----------

@@ -4,7 +4,7 @@
   const PAGES = [
     { key: 'index', href: '/', title: '🏠 About', score: 95, readiness: 'Ready', strengths: 'Premise (me vs Apo), stages and honesty rules.', gaps: [], next: 'Keep synced with the script.' },
     { key: 'inspiration', href: '/inspiration', title: '💡 Script inspiration', score: 80, readiness: 'In Review', strengths: 'Original vs mine, side by side, editable, versioned.', gaps: ['Script feedback round 1'], next: 'Give feedback, save v2.' },
-    { key: 'okr', href: '/okr', title: '🎯 OKRs', score: 90, readiness: 'Ready', strengths: 'Measurable objectives with local feedback badge.', gaps: [], next: 'Confirm final launch targets.' },
+    { key: 'okr', href: '/okr', title: '🎯 OKRs', score: 92, readiness: 'Ready', strengths: '3-minute delivery OKRs; one-click delete logs the line to feedback.', gaps: [], next: 'Tick O1.KR2 as prices are verified.' },
     { key: 'script', href: '/script', title: '✍️ Script', score: 92, readiness: 'Ready', strengths: 'Comedy script v1 from your draft, 11 scenes.', gaps: ['7 [CONFIRM]/[PROOF] gaps', 'Apo consent'], next: 'Iterate on /inspiration.' },
     { key: 'design', href: '/design', title: '🎨 Design', score: 95, readiness: 'Ready', strengths: 'Dark-cockpit palette, 1920x1080 zones, GSAP motion & subtitle rules documented.', gaps: [], next: 'Keep aligned with final edit.' },
     { key: 'competitor', href: '/competitor', title: '🆚 Competitor', score: 94, readiness: 'Ready', strengths: 'Reference video, 15 beats and our 3-minute angle in one place.', gaps: [], next: 'Reference only.' },

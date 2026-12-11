@@ -10,43 +10,36 @@
 <body data-page="okr">
   <div id="nav"></div>
   <main>
-    <h1>🎯 Objectives and key results</h1>
-    <p class="stat" style="margin-top:-8px">OKR page <b>v1.3</b> · app <b data-app-version>…</b> · <a href="/docs/CHANGELOG.md" target="_blank" rel="noopener">changelog</a></p>
-    <p class="lead">What this project is for, what I understood from your messages, and the measurable results behind it. Give feedback on any item. <b>Collect feedback</b> copies everything into one block for me, then clears the notes once the copy succeeds.</p>
+    <h1>🎯 OKRs · ship the 3-minute explainer</h1>
+    <p class="stat" style="margin-top:-8px">OKR page <b>v2.0</b> · app <b data-app-version>…</b> · <a href="/changes">changes</a></p>
+    <p class="lead">One outcome: a <b>simple 3-minute explainer</b> of {{VIDEO_TITLE}}, live on YouTube. Delete any line you do not want with 🗑 — it is hidden here, saved on the server and logged in the feedback section below.</p>
+
+    <div class="toolbar">
+      <span class="status" id="delStatus"></span>
+      <button class="btn" id="undoBtn" type="button" hidden>↩ Undo delete</button>
+      <button class="btn" id="restoreAll" type="button" hidden>♻️ Restore all deleted lines</button>
+    </div>
 
     <h2>🧭 What I understood</h2>
     <div class="card">
-      <ul>
-        <li><b>Project:</b> the intro video for the Delivery Pilot Skool community (<a href="{{SOURCE_URL}}" target="_blank" rel="noopener">skool.com/delivery-pilot-8938</a>), shot with <b>your own face and voice</b>. No text-to-speech.</li>
-        <li><b>Format:</b> landscape 1920×1080, about 100 seconds, with two cuts: Path A and Path B.</li>
-        <li><b>Path A, Delivery Pilots:</b> business owners who want to scope, ship and run AI systems for their own business. Roadmap for Delivery Pilots.</li>
-        <li><b>Path B, Forward Deployed Engineers:</b> one of several new AI-era roles, with more expected. Day rates vary by location (UK rates change by locale). Goals: contract rate, business, or employee role.</li>
-        <li><b>Classroom:</b> build AI agents to frontier-lab standards; Claude Certified Associate, Developer and Architect courses with assignments; business and enterprise challenges. Free courses for all students, to help close the gap for juniors not getting hired.</li>
-        <li><b>Community and onsite:</b> weekly onsite training on Eventbrite, mostly Wednesdays, dates can change. Meetings in Cambridge (first), London, Reading and Oxford, with plans to grow beyond with community members as partners.</li>
-        <li><b>Difference:</b> we collect real-life feedback and mix it with the online audience. Sunday live stays.</li>
-        <li><b>Pricing:</b> free content for students and professionals; onsite $25 to support the event and partners; online $1 entry for accountability and platform costs.</li>
-        <li><b>Mission:</b> build AI systems and fix them, so communities can adapt in a simplified way. <b>Vision:</b> be part of the future and be ready for the change.</li>
-        <li><b>Rules I follow:</b> no invented member results, reviews, guarantees or scarcity; every rate and outcome claim needs a source or a confirm flag.</li>
-      </ul>
+      <ul id="understood"></ul>
     </div>
 
     <h2>❓ Still open</h2>
     <div class="card">
-      <ul>
-        <li>Permission: may Sude and Marianna be named in the video (scene S7)?</li>
-        <li>Rates by locale: which UK figures go on screen, or do we say “varies by location”?</li>
-        <li>Publish channels: Skool, X, and cambridgeaiacademy.co.uk, confirmed.</li>
-        <li>Notifications for O3.KR3: do you want a reminder email, or is “Blocked” status enough for now?</li>
-      </ul>
+      <ul id="openItems"></ul>
     </div>
 
     <h2>📊 Objectives</h2>
     <div id="okrs"></div>
 
+    <h2>🗑 Deleted lines, sent to feedback</h2>
+    <div class="card" id="recent"><p class="stat">Loading…</p></div>
+
     <h2>📝 Feedback notes</h2>
     <div class="card">
       <label class="stat" style="display:block"><b>General feedback</b> (direction, priorities, anything missing)</label>
-      <textarea id="generalNote" placeholder="e.g. Objective 2 should come first. Add a KR for the Eventbrite signup count."></textarea>
+      <textarea id="generalNote" placeholder="e.g. Drop O3.KR2. Make S2 the hook. Add a KR for the end-card link."></textarea>
       <div class="toolbar">
         <button class="btn primary" id="copyFeedback">📋 Collect feedback (copy, then clear)</button>
         <button class="btn" id="clearNotes">Clear all notes</button>
@@ -55,98 +48,216 @@
       </div>
     </div>
   </main>
-  <footer>Saved in this browser. Progress values are yours to update.</footer>
+  <footer>Deleted lines are saved in the workspace store; feedback drafts stay in this browser. Every delete is logged on <a href="/changes">/changes</a>.</footer>
 
   <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
   <script>
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    const UNDERSTOOD = [
+      { id: 'U1', text: '<b>Project:</b> a simple 3-minute explainer of {{VIDEO_TITLE}}, built from the source transcript (<a href="{{SOURCE_URL}}" target="_blank" rel="noopener">youtu.be/7chPHR49EA0</a>), shot with <b>your own face and voice</b>.' },
+      { id: 'U2', text: '<b>Format:</b> 1920×1080, 30 fps, 8 scenes, ~485 words at 160 wpm; one short phone demo instead of a full walkthrough.' },
+      { id: 'U3', text: '<b>Claims:</b> every price, plan, country count and date is verified against Anthropic\'s docs on publish day; personal results are <code>[PROOF]</code> or blurred.' },
+      { id: 'U4', text: '<b>Publishing:</b> YouTube plus this workspace; <a href="/competitor">/competitor</a> keeps the reference at arm\'s length.' },
+    ];
+
+    const OPEN = [
+      { id: 'Q1', text: 'Confirm Duet, Grok bot and ChatGPT Dots prices and plan names on publish day.' },
+      { id: 'Q2', text: '<code>[PROOF]</code> the app screenshots: blur emails, sponsor names and leads.' },
+      { id: 'Q3', text: 'End-card App Store link and the free-tier comparison promise.' },
+    ];
+
     const OBJECTIVES = [
       {
-        id: 'O1', title: 'Ship the two-path intro video',
+        id: 'O1', title: 'Lock the 3-minute script',
         krs: [
-          { id: 'O1.KR1', text: 'Script v3 locked: 0 bracketed placeholders, every rate and outcome claim sourced or flagged. Delivery Pilot covers business owners and new AI roles (FDE and more); build, fix and manage bots', target: '0 placeholders' },
-          { id: 'O1.KR2', text: 'All 11 scenes recorded: your face on some scenes, your recorded voiceover over B-roll on the others', target: '11 / 11 scenes' },
-          { id: 'O1.KR3', text: 'Path A and Path B cuts exported at 1920×1080, 30 fps, about -14 LUFS', target: '2 cuts' },
-          { id: 'O1.KR4', text: 'Video posted to Skool, X, and cambridgeaiacademy.co.uk, and linked from the About page', target: '3 channels' },
+          { id: 'O1.KR1', text: 'Script v2 is live on /script: 8 scenes, 485 words, about 3:00 at 160 wpm', target: '8 scenes, ≤3:10' },
+          { id: 'O1.KR2', text: 'Every price, plan, country count and date verified on publish day', target: '0 [CONFIRM]' },
+          { id: 'O1.KR3', text: 'Read-through at 160 wpm stays under 3:10 and every scene has one on-screen line', target: '≤3:10' },
         ],
       },
       {
-        id: 'O2', title: 'Explain the mission, the paths and the community clearly',
+        id: 'O2', title: 'Record and cut it simply',
         krs: [
-          { id: 'O2.KR1', text: 'Mission and vision stated in the video and on About', target: '2 places' },
-          { id: 'O2.KR2', text: 'Onsite cities shown with Cambridge first (Cambridge, London, Reading, Oxford), weekly Eventbrite training, mostly Wednesdays', target: '4 cities + link' },
-          { id: 'O2.KR3', text: 'Community partner interest collected from members', target: '3+ names' },
+          { id: 'O2.KR1', text: 'Face-cam takes recorded for the five face scenes (S1, S2, S5, S7, S8)', target: '5 / 5 takes' },
+          { id: 'O2.KR2', text: 'Phone walkthrough captured once, with personal data blurred', target: '1 clean capture' },
+          { id: 'O2.KR3', text: 'Export 1920×1080, 30 fps, about −14 LUFS, captions of 8–12 words per beat', target: '1 cut' },
         ],
       },
       {
-        id: 'O3', title: 'Keep the workspace reliable and fast to iterate',
+        id: 'O3', title: 'Publish and keep the loop',
         krs: [
-          { id: 'O3.KR1', text: 'Workspace used to build the video in HyperFrames, and every page returns 200 on {{APP_NAME}}.fly.dev', target: '11 / 11 pages' },
-          { id: 'O3.KR2', text: 'Each script change saved as a version, with feedback collected and iterated with Rifat', target: 'one version per review' },
-          { id: 'O3.KR3', text: 'Feedback loop: each review is saved with status, and blocked items raise a follow-up', target: '0 unanswered items' },
-        ],
-      },
-      {
-        id: 'O4', title: 'Prepare for the AI-era future we believe in',
-        krs: [
-          { id: 'O4.KR1', text: 'Roadmap for Delivery Pilots published and linked from the video', target: '1 roadmap link' },
-          { id: 'O4.KR2', text: 'Free content for students; onsite $25, online $1 entry, shown on About and the video', target: '1 page' },
+          { id: 'O3.KR1', text: 'Upload to YouTube with the App Store link and the next-video tease', target: '1 upload' },
+          { id: 'O3.KR2', text: 'Every change logged on /changes with a script or app version', target: '0 unlogged' },
+          { id: 'O3.KR3', text: 'No open feedback on /okr when the video ships', target: '0 open' },
         ],
       },
     ];
 
-    // v1.2: round 1 notes were applied to the script (v3), so the old v1 notes are removed.
-    localStorage.removeItem('dp-okr-notes-v1');
-    localStorage.removeItem('dp-okr-status-v2');
     const STATUS_KEY = 'dp-okr-status-v3';
     const NOTE_KEY = 'dp-okr-notes-v2';
     const ROUNDS_KEY = 'dp-okr-rounds-v2';
-    // Seeded statuses from the script v3 content: it covers building and fixing AI systems (mission),
-    // Cambridge and the onsite cities, the roadmap and free courses, and versioned script work.
     const DEFAULT_STATUS = {
-      'O1.KR1': 'In progress', // script v3 locked draft, placeholders remain
-      'O2.KR1': 'In progress', // mission and vision are in the script (S3)
-      'O2.KR2': 'In progress', // onsite cities in the script (S9)
-      'O3.KR2': 'In progress', // script versions saved
-      'O4.KR1': 'In progress', // roadmap in the script (S10)
-      'O4.KR2': 'In progress', // free courses in the script (S8, S10)
+      'O1.KR1': 'Done',
+      'O1.KR2': 'In progress',
+      'O1.KR3': 'In progress',
+      'O2.KR1': 'Not started',
+      'O2.KR2': 'Not started',
+      'O2.KR3': 'Not started',
+      'O3.KR1': 'Not started',
+      'O3.KR2': 'In progress',
+      'O3.KR3': 'In progress',
     };
     let status = JSON.parse(localStorage.getItem(STATUS_KEY) || JSON.stringify(DEFAULT_STATUS));
     let rounds = Number(localStorage.getItem(ROUNDS_KEY) || 0);
     let notes = JSON.parse(localStorage.getItem(NOTE_KEY) || '{"general":"","items":{}}');
     notes.items = notes.items || {};
     notes.general = notes.general || '';
-    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-    function render() {
-      document.getElementById('okrs').innerHTML = OBJECTIVES.map(o => `
+    let hidden = new Set();
+    let pendingUndo = null;
+    let undoStamp = null;
+
+    const allLines = () => [
+      ...UNDERSTOOD.map((x) => ({ ...x, kind: 'understood' })),
+      ...OPEN.map((x) => ({ ...x, kind: 'open' })),
+      ...OBJECTIVES.flatMap((o) => o.krs.map((k) => ({ ...k, kind: 'kr', objective: o.title }))),
+    ];
+    const lineById = (id) => allLines().find((x) => x.id === id) || null;
+    const delStatus = (msg, cls = '') => { const el = document.getElementById('delStatus'); el.textContent = msg; el.className = 'status ' + cls; };
+
+    function visibleLines(list) { return list.filter((x) => !hidden.has(x.id)); }
+
+    function renderLists() {
+      const li = (x) => `
+        <li data-line="${esc(x.id)}" style="display:flex;gap:8px;align-items:flex-start;justify-content:space-between;padding:5px 0">
+          <span style="flex:1">${x.text}</span>
+          <button class="btn" type="button" data-del="${esc(x.id)}" title="Delete this line (logs it to feedback)">🗑</button>
+        </li>`;
+      document.getElementById('understood').innerHTML = visibleLines(UNDERSTOOD).map(li).join('') || '<li class="stat">All lines deleted.</li>';
+      document.getElementById('openItems').innerHTML = visibleLines(OPEN).map(li).join('') || '<li class="stat">All lines deleted.</li>';
+    }
+
+    function renderOkrs() {
+      document.getElementById('okrs').innerHTML = OBJECTIVES.map((o) => `
         <div class="card" style="margin-bottom:14px">
           <h3>${esc(o.id)} · ${esc(o.title)}</h3>
-          ${o.krs.map(k => `
-            <div style="border-top:1px solid var(--line);padding:12px 0">
+          ${visibleLines(o.krs).map((k) => `
+            <div data-line="${esc(k.id)}" style="border-top:1px solid var(--line);padding:12px 0">
               <div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap">
                 <span class="pill gold">${esc(k.id)}</span>
                 <span style="flex:1;min-width:240px">${esc(k.text)} <span data-check="${esc(k.id)}" class="ok" style="font-weight:800"></span></span>
                 <span class="stat">target: <b>${esc(k.target)}</b></span>
                 <select data-status="${esc(k.id)}" style="width:auto">
-                  ${['Not started', 'In progress', 'Done', 'Blocked'].map(v => `<option ${(status[k.id] || 'Not started') === v ? 'selected' : ''}>${v}</option>`).join('')}
+                  ${['Not started', 'In progress', 'Done', 'Blocked'].map((v) => `<option ${(status[k.id] || 'Not started') === v ? 'selected' : ''}>${v}</option>`).join('')}
                 </select>
+                <button class="btn" type="button" data-del="${esc(k.id)}" title="Delete this key result (logs it to feedback)">🗑</button>
               </div>
               <textarea data-note="${esc(k.id)}" placeholder="Feedback on ${esc(k.id)}…" style="margin-top:8px;min-height:48px">${esc(notes.items[k.id] || '')}</textarea>
-            </div>`).join('')}
+            </div>`).join('') || '<p class="stat" style="margin:8px 0 0">All key results deleted.</p>'}
         </div>`).join('');
       updateCount();
     }
 
+    function render() {
+      renderLists();
+      renderOkrs();
+      document.getElementById('restoreAll').hidden = hidden.size === 0;
+    }
+
     function updateCount() {
-      const n = Object.values(notes.items).filter(v => v && v.trim()).length + (notes.general.trim() ? 1 : 0);
-      document.getElementById('noteCount').textContent = n + ' note(s) waiting · ' + rounds + ' round(s) collected';
-      document.querySelectorAll('[data-check]').forEach(el => {
+      const n = Object.values(notes.items).filter((v) => v && v.trim()).length + (notes.general.trim() ? 1 : 0);
+      document.getElementById('noteCount').textContent = n + ' note(s) waiting · ' + rounds + ' round(s) collected · ' + hidden.size + ' line(s) deleted';
+      document.querySelectorAll('[data-check]').forEach((el) => {
         const has = (notes.items[el.dataset.check] || '').trim().length > 0;
         el.textContent = has ? '✓ feedback collected' : '';
         el.className = has ? 'ok' : '';
       });
       if (window.refreshNavBadge) window.refreshNavBadge();
     }
+
+    async function saveHidden() {
+      try {
+        await fetch('/api/okr', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ hidden: [...hidden] }),
+        });
+      } catch (e) {
+        delStatus('Could not save the deletion: ' + e.message, 'err');
+      }
+    }
+
+    async function logFeedback(text) {
+      try {
+        await fetch('/api/activity', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ action: 'feedback', detail: `/okr: deleted line — ${String(text).replace(/<[^>]+>/g, '').slice(0, 300)}` }),
+        });
+      } catch (e) {}
+      loadRecent();
+    }
+
+    async function loadRecent() {
+      try {
+        const res = await fetch('/api/activity', { cache: 'no-store' });
+        const d = await res.json();
+        const rows = (d.activity || []).filter((a) => String(a.detail || '').startsWith('/okr: deleted')).slice(0, 10);
+        document.getElementById('recent').innerHTML = rows.length
+          ? rows.map((a) => `
+            <div style="display:flex;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line)">
+              <span class="stat" style="min-width:150px">${esc(new Date(a.at).toLocaleString())}</span>
+              <span class="pill">🗑 deleted</span>
+              <span style="font-size:14px">${esc(String(a.detail).replace('/okr: deleted line — ', ''))}</span>
+            </div>`).join('')
+          : '<p class="stat" style="margin:0">Nothing deleted yet. Use 🗑 on any line and it will appear here.</p>';
+      } catch (e) {
+        document.getElementById('recent').innerHTML = '<p class="flag">Could not load the feedback log.</p>';
+      }
+    }
+
+    function showUndo(id, label) {
+      pendingUndo = { id, label };
+      const btn = document.getElementById('undoBtn');
+      btn.hidden = false;
+      btn.textContent = `↩ Undo delete of ${label}`;
+      clearTimeout(undoStamp);
+      undoStamp = setTimeout(() => { btn.hidden = true; pendingUndo = null; }, 15000);
+    }
+
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-del]');
+      if (!btn) return;
+      const id = btn.dataset.del;
+      const line = lineById(id);
+      if (!line) return;
+      const label = line.id;
+      hidden.add(id);
+      await saveHidden();
+      delStatus(`🗑 Deleted ${label} — logged to feedback below.`, 'ok');
+      logFeedback(line.text);
+      render();
+      showUndo(id, label);
+    });
+
+    document.getElementById('undoBtn').addEventListener('click', async () => {
+      if (!pendingUndo) return;
+      hidden.delete(pendingUndo.id);
+      await saveHidden();
+      delStatus(`↩ Restored ${pendingUndo.label}.`, 'ok');
+      pendingUndo = null;
+      document.getElementById('undoBtn').hidden = true;
+      render();
+    });
+
+    document.getElementById('restoreAll').addEventListener('click', async () => {
+      hidden.clear();
+      await saveHidden();
+      delStatus('♻️ All deleted lines restored.', 'ok');
+      render();
+    });
+
     const saveNotes = () => { localStorage.setItem(NOTE_KEY, JSON.stringify(notes)); updateCount(); };
     const noteStatus = (msg, cls = '') => { const el = document.getElementById('noteStatus'); el.textContent = msg; el.className = 'status ' + cls; };
 
@@ -159,6 +270,7 @@
         localStorage.setItem(STATUS_KEY, JSON.stringify(status));
       }
     });
+
     const general = document.getElementById('generalNote');
     general.value = notes.general;
     general.addEventListener('input', (e) => { notes.general = e.target.value; saveNotes(); });
@@ -166,19 +278,20 @@
     document.getElementById('copyFeedback').onclick = async () => {
       const lines = ['# OKR feedback', ''];
       if (notes.general.trim()) lines.push('## General', notes.general.trim(), '');
-      const items = OBJECTIVES.flatMap(o => o.krs.map(k => ({ o, k })));
-      const withNotes = items.filter(({ k }) => (notes.items[k.id] || '').trim());
+      const withNotes = OBJECTIVES.flatMap((o) => o.krs.map((k) => ({ o, k }))).filter(({ k }) => !hidden.has(k.id) && (notes.items[k.id] || '').trim());
       if (withNotes.length) {
         lines.push('## Key results');
-        for (const { o, k } of withNotes) {
-          lines.push(`- **${k.id}** (${o.title}) [${status[k.id] || 'Not started'}]: ${notes.items[k.id].trim()}`);
-        }
+        for (const { o, k } of withNotes) lines.push(`- **${k.id}** (${o.title}) [${status[k.id] || 'Not started'}]: ${notes.items[k.id].trim()}`);
       }
-      if (!notes.general.trim() && !withNotes.length) { noteStatus('No notes to collect yet.', 'err'); return; }
+      const deleted = [...hidden].map((id) => lineById(id)).filter(Boolean);
+      if (deleted.length) {
+        lines.push('', '## Deleted lines');
+        for (const d of deleted) lines.push(`- ${d.id}: ${String(d.text).replace(/<[^>]+>/g, '')}`);
+      }
+      if (lines.length <= 2) { noteStatus('No notes to collect yet.', 'err'); return; }
       try {
         await navigator.clipboard.writeText(lines.join('\n'));
       } catch {
-        // Copy failed: keep the notes so nothing is lost.
         noteStatus('Clipboard blocked. Notes kept, nothing cleared.', 'err');
         return;
       }
@@ -187,7 +300,7 @@
       notes = { general: '', items: {} };
       general.value = '';
       saveNotes();
-      document.querySelectorAll('textarea[data-note]').forEach(t => t.value = '');
+      document.querySelectorAll('textarea[data-note]').forEach((t) => { t.value = ''; });
       render();
       noteStatus(`Round ${rounds} collected and copied. Notes cleared. Paste it to Claude.`, 'ok');
     };
@@ -196,11 +309,19 @@
       notes = { general: '', items: {} };
       general.value = '';
       saveNotes();
-      document.querySelectorAll('textarea[data-note]').forEach(t => t.value = '');
+      document.querySelectorAll('textarea[data-note]').forEach((t) => { t.value = ''; });
       noteStatus('Cleared.', 'ok');
     };
 
-    render();
+    (async () => {
+      try {
+        const res = await fetch('/api/okr', { cache: 'no-store' });
+        const d = await res.json();
+        hidden = new Set(Array.isArray(d.hidden) ? d.hidden : []);
+      } catch (e) {}
+      render();
+      loadRecent();
+    })();
   </script>
 </body>
 </html>
