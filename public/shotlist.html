@@ -106,7 +106,7 @@
   <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
   <script>
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const tc = (t) => { const m = Math.floor(t / 60), s = t - m * 60; return `${m}:${s.toFixed(1).padStart(4, '0')}`; };
+    const tc = (v) => { const t = Number.isFinite(Number(v)) ? Number(v) : 0; const m = Math.floor(t / 60), s = t - m * 60; return `${m}:${s.toFixed(1).padStart(4, '0')}`; };
 
     // Per-scene A-roll direction (framing alternates so the cut has variety).
     const DIRECTION = {
@@ -151,11 +151,12 @@
       const id = s.id;
       const mf = (manifest.frames || []).find((f) => f.id.toLowerCase() === id) || {};
       const [framing, direction] = DIRECTION[id] || ['Medium shot', ''];
+      const audioDur = Number(s.audioDur) || 0;
       const words = (s.vo || '').split(/\s+/).filter(Boolean).length;
-      const wpm = s.audioDur ? Math.round(words / (s.audioDur / 60)) : 0;
+      const wpm = audioDur ? Math.round(words / (audioDur / 60)) : 0;
       const out = [
-        { key: `${id}-aroll`, kind: 'aroll', label: 'A-roll', sub: `${framing} · left third`, desc: direction, feel: mf.feel, lines: s.subs, words, wpm, dur: s.audioDur },
-        { key: `${id}-vo`, kind: 'vo', label: 'Voice-over', sub: 'Clean read, same mic · fallback if the A-roll audio is unusable', desc: 'Read the same lines off camera, steady distance from the mic. Leave 1 s of silence before and after.', lines: s.subs, words, wpm, dur: s.audioDur },
+        { key: `${id}-aroll`, kind: 'aroll', label: 'A-roll', sub: `${framing} · left third`, desc: direction, feel: mf.feel, lines: s.subs, words, wpm, dur: audioDur },
+        { key: `${id}-vo`, kind: 'vo', label: 'Voice-over', sub: 'Clean read, same mic · fallback if the A-roll audio is unusable', desc: 'Read the same lines off camera, steady distance from the mic. Leave 1 s of silence before and after.', lines: s.subs, words, wpm, dur: audioDur },
       ];
       BROLL.filter((b) => b.scene === id).forEach((b) => out.push({ key: `${id}-${b.id}`, kind: 'broll', label: 'B-roll', sub: b.title, desc: b.desc }));
       return out;
@@ -168,7 +169,7 @@
         const vis = shots.filter((x) => (!fKind || x.kind === fKind) && (!fStatus || (state[x.key]?.status || 'todo') === fStatus) && (!prompter || x.kind === 'aroll'));
         if (!vis.length) return '';
         return `<section class="scene">
-          <div class="scene-h"><h2>${esc(s.label)}</h2><span class="meta">${esc(s.title || '')}</span><span class="meta" style="margin-left:auto">in video ${tc(s.start)} → ${tc(s.start + s.duration)} · voice ${s.audioDur.toFixed(1)} s</span></div>
+          <div class="scene-h"><h2>${esc(s.label || s.id)}</h2><span class="meta">${esc(s.title || '')}</span><span class="meta" style="margin-left:auto">in video ${tc(s.start)} → ${tc(s.start + s.duration)} · voice ${Number.isFinite(Number(s.audioDur)) ? Number(s.audioDur).toFixed(1) + ' s' : '—'}</span></div>
           ${vis.map((x) => shotRow(x)).join('')}
         </section>`;
       }).join('');
@@ -225,7 +226,7 @@
     document.getElementById('print').onclick = () => window.print();
     document.getElementById('csv').onclick = () => {
       const rows = [['shot', 'scene', 'kind', 'framing', 'in video', 'voice seconds', 'status', 'takes', 'note', 'lines']];
-      data.scenes.forEach((s) => shotsFor(s).forEach((x) => { const st = state[x.key] || {}; rows.push([x.key, s.label, x.label, x.sub, tc(s.start), x.dur ? x.dur.toFixed(1) : '', st.status || 'todo', st.takes || 0, st.note || '', x.lines ? x.lines.map((l) => l.text).join(' ') : x.desc]); }));
+      data.scenes.forEach((s) => shotsFor(s).forEach((x) => { const st = state[x.key] || {}; rows.push([x.key, s.label || s.id, x.label, x.sub, tc(s.start), x.dur ? x.dur.toFixed(1) : '', st.status || 'todo', st.takes || 0, st.note || '', x.lines ? x.lines.map((l) => l.text).join(' ') : x.desc]); }));
       const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'shotlist.csv'; a.click();
     };

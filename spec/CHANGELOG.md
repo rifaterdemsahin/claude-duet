@@ -2,6 +2,10 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.19.1 · Shot list survives the current scenes.json
+
+- **Fix:** `/shotlist` crashed at `s.audioDur.toFixed` because `public/video/scenes.json` carries `duration` but no `audioDur`/`label`. The renderer now defaults missing timings to 0, shows “—” for a missing voice duration, falls back to `s.id` for the scene label, and guards the CSV export. Verified: 5 scene rows + 16 reference figures, zero exceptions.
+
 ## 0.19.0 · Competitor 2: the 23-minute walkthrough, reverse-engineered
 
 - **Reference added:** “Master 97% of Claude Duet in Under 23 Minutes” (Nate Herk, 22:49, 8 chapters) as `competitor2`. `/competitor` now has a second section with its chapter beats, “our angle” (coverage checklist → our 3 minutes) and the screenshot set. Its claims stay `[CONFIRM]`.

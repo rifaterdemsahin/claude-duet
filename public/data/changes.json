@@ -2,6 +2,15 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.19.1",
+      "date": "2026-12-11",
+      "title": "Shot list no longer crashes on missing audioDur",
+      "items": [
+        "🛠️ /shotlist defaults missing timings and labels instead of throwing.",
+        "✅ 5 scene rows and the 16 competitor frames render with zero console errors."
+      ]
+    },
+    {
       "version": "0.19.0",
       "date": "2026-12-11",
       "title": "Competitor 2 reverse-engineered into shots",
