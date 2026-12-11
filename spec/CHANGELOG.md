@@ -2,6 +2,11 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.20.2 · Research after Changes in the Plan menu
+
+- **Menu order:** 🔎 Research now sits immediately after 🔀 Changes in ✍️ Plan & Script (default in `nav.js` and in the saved order on local and Fly). Verified live: About → OKRs → Strategy → Inspiration → Script → Screenplay → Design → Shotlist → Competitor → Changes → Research → Menu manager.
+- **Spec:** §5 menu list updated to match.
+
 ## 0.20.1 · Research: you are on the waitlist
 
 - **`/research`:** adds a personal status card — “on the Claude Duet waitlist, noted 2026-12-11, no access yet” — and repeats it under “Who can use it”. The sourcing callout stays: the waitlist/invitation wording and the UK/CH/EEA block still need reconciling with script v6 on publish day.

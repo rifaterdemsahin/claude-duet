@@ -2,6 +2,16 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.20.2",
+      "date": "2026-12-11",
+      "title": "Research after Changes",
+      "items": [
+        "🧭 🔎 Research moved directly after 🔀 Changes in the Plan & Script menu.",
+        "💾 Default order and the saved order on local + Fly updated.",
+        "📐 MASTER_SPEC §5 matches the live menu."
+      ]
+    },
+    {
       "version": "0.20.1",
       "date": "2026-12-11",
       "title": "Research: waitlist status",
