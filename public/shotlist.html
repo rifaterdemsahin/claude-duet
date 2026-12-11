@@ -50,6 +50,17 @@
     body.prompter .lines li { font-size: 30px; line-height: 1.5; padding-left: 0; }
     body.prompter .lines li::before { display: none; }
     @media print { #nav, .bar, .ctl, footer { display: none !important; } .scene { break-inside: avoid; } .shot { grid-template-columns: 130px 1fr; } }
+    body.sl-lock { overflow: hidden; }
+    .sl-modal { position: fixed; inset: 0; z-index: 100; background: rgba(3,6,14,.86); display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .sl-modal[hidden] { display: none; }
+    .sl-card { width: min(980px, 100%); max-height: 92vh; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.6); position: relative; padding: 20px; }
+    .sl-close { position: absolute; top: 10px; right: 10px; background: #0b1020; color: var(--text); border: 1px solid var(--line); border-radius: 10px; width: 34px; height: 34px; font-size: 16px; cursor: pointer; }
+    .sl-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; }
+    @media (max-width: 820px) { .sl-grid { grid-template-columns: 1fr; } }
+    .sl-img { width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #070b16; }
+    .sl-lines { margin: 6px 0 0; padding-left: 0; list-style: none; counter-reset: ln; }
+    .sl-lines li { counter-increment: ln; padding: 3px 0 3px 58px; position: relative; font-size: 14px; line-height: 1.45; }
+    .sl-lines li::before { content: attr(data-tc); position: absolute; left: 0; top: 5px; font: 11px ui-monospace, monospace; color: var(--muted); }
   </style>
 </head>
 <body data-page="shotlist">
@@ -101,6 +112,12 @@
     <p class="stat">Reverse-engineered from <a href="https://youtu.be/tDE2FVehUw4" target="_blank" rel="noopener">Master 97% of Claude Duet in Under 23 Minutes</a> — one frame per surface, cropped to the content pane. Captions are our notes; their claims still need verification.</p>
     <div id="comp2Shots" class="grid cols-3"><p class="stat">Loading…</p></div>
 
+    <div id="slModal" class="sl-modal" hidden>
+      <div class="sl-card" role="dialog" aria-modal="true" aria-label="Shot details">
+        <button class="sl-close" type="button" id="slClose" aria-label="Close">✕</button>
+        <div id="slContent"></div>
+      </div>
+    </div>
   </main>
   <footer>Shotlist for the Claude Duet video · built from <code>/video/scenes.json</code> and the previs manifest.</footer>
   <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
@@ -135,6 +152,12 @@
     ];
 
     let data = null, manifest = null, state = {}, prompter = false;
+    const shotIndex = {};
+    const REF_NOTE_KEY = 'dp-shotlist-ref-notes';
+    let refNotes = {};
+    try { refNotes = JSON.parse(localStorage.getItem(REF_NOTE_KEY) || '{}'); } catch (e) {}
+    let refShots = [];
+    let modalNoteTimer = null;
 
     async function load() {
       const [sc, mf, st] = await Promise.all([
@@ -165,7 +188,7 @@
     function render() {
       const fKind = document.getElementById('fKind').value, fStatus = document.getElementById('fStatus').value;
       const html = data.scenes.map((s) => {
-        const shots = shotsFor(s);
+        const shots = shotsFor(s).map((x) => { x.sceneLabel = s.label || s.id; shotIndex[x.key] = { s, x }; return x; });
         const vis = shots.filter((x) => (!fKind || x.kind === fKind) && (!fStatus || (state[x.key]?.status || 'todo') === fStatus) && (!prompter || x.kind === 'aroll'));
         if (!vis.length) return '';
         return `<section class="scene">
@@ -187,7 +210,7 @@
       const st = state[x.key] || { status: 'todo', takes: 0, note: '' };
       const lines = x.lines ? `<ol class="lines">${x.lines.map((l) => `<li data-tc="${tc(l.start)}">${esc(l.text)}</li>`).join('')}</ol>` : '';
       const pace = x.wpm ? `<div class="hint">${x.words} words · target ≈ ${x.dur.toFixed(0)} s (${x.wpm} wpm)${x.feel ? ` · feel: ${esc(x.feel)}` : ''}</div>` : '';
-      return `<div class="shot st-${st.status} ${x.kind === 'aroll' ? 'is-aroll' : ''}" data-key="${x.key}">
+      return `<div class="shot st-${st.status} ${x.kind === 'aroll' ? 'is-aroll' : ''}" data-key="${x.key}" data-scene="${esc(x.sceneLabel || '')}" style="cursor:zoom-in">
         <div class="kind k-${x.kind}">${x.label}<small>${esc(x.sub)}</small><small style="font-family:ui-monospace,monospace">${x.key}</small></div>
         <div class="desc">${x.desc ? `<div>${esc(x.desc)}</div>` : ''}${lines}${pace}</div>
         <div class="ctl">
@@ -220,6 +243,97 @@
       } catch (err) { out.textContent = 'Not saved: ' + err.message; }
     }
 
+    // ---- modal: shot rows and reference images ----
+    const slModal = document.getElementById('slModal');
+    const slContent = document.getElementById('slContent');
+    const slClose = () => {
+      slModal.hidden = true;
+      document.body.classList.remove('sl-lock');
+      clearTimeout(modalNoteTimer);
+    };
+    const slOpen = (html) => {
+      slContent.innerHTML = html;
+      slModal.hidden = false;
+      document.body.classList.add('sl-lock');
+      document.getElementById('slClose').focus();
+    };
+    document.getElementById('slClose').addEventListener('click', slClose);
+    slModal.addEventListener('click', (e) => { if (e.target === slModal) slClose(); });
+    document.addEventListener('keydown', (e) => { if (!slModal.hidden && e.key === 'Escape') slClose(); });
+
+    function openShotModal(key) {
+      const row = document.querySelector(`.shot[data-key="${key}"]`);
+      const hit = shotIndex[key];
+      if (!row || !hit) return;
+      const { s, x } = hit;
+      const st = state[key] || { status: 'todo', takes: 0, note: '' };
+      const lines = x.lines ? `<ol class="sl-lines">${x.lines.map((l) => `<li data-tc="${tc(l.start)}">${esc(l.text)}</li>`).join('')}</ol>` : '';
+      slOpen(`
+        <div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding-right:30px">
+          <span class="pill">${esc(s.label || s.id)}</span><b style="font-size:19px">${esc(x.label)}</b>
+          <span class="stat">${esc(x.sub || '')}</span>
+        </div>
+        <p class="stat" style="margin:6px 0">${esc(x.desc || '')}</p>
+        ${lines}
+        <div class="toolbar" style="margin-top:10px">
+          <span class="stat">Status: <b>${esc(st.status || 'todo')}</b> · takes: <b>${st.takes || 0}</b></span>
+          <span class="status" id="slStatus"></span>
+        </div>
+        <label class="stat" style="display:block;margin-top:12px"><b>Note on this shot</b></label>
+        <textarea id="slNote" style="width:100%;min-height:90px" placeholder="Best take, issues, file name…">${esc(st.note || '')}</textarea>
+        <div class="toolbar" style="margin-top:8px"><span class="stat">Saves to /api/shotlist automatically.</span></div>`);
+      const note = document.getElementById('slNote');
+      note.addEventListener('input', () => {
+        const mirror = row.querySelector('[data-f="note"]');
+        if (mirror) mirror.value = note.value;
+        const st2 = document.getElementById('slStatus');
+        st2.textContent = 'Saving…';
+        clearTimeout(modalNoteTimer);
+        modalNoteTimer = setTimeout(async () => {
+          await save(row);
+          st2.textContent = '✅ Saved';
+          const saved = row.querySelector('.saved');
+          if (saved) st2.title = saved.textContent;
+        }, 600);
+      });
+      note.focus();
+    }
+
+    function openRefModal(id) {
+      const s = refShots.find((r) => r.id === id);
+      if (!s) return;
+      slOpen(`
+        <div class="sl-grid">
+          <a href="${s.azureUrl || s.file}" target="_blank" rel="noopener"><img class="sl-img" src="${s.file}" alt="${esc(s.caption)}"></a>
+          <div>
+            <div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding-right:30px">
+              <span class="pill">${esc(s.time)}</span><b style="font-size:18px">${esc(s.caption)}</b>
+            </div>
+            <div class="stat" style="margin-top:6px">${esc(s.chapter)}${s.azureUrl ? ' · ☁️ Azure' : ' · local file'}</div>
+            <label class="stat" style="display:block;margin-top:14px"><b>Your note on this reference</b></label>
+            <textarea id="slRefNote" style="width:100%;min-height:110px" placeholder="What to copy, what to avoid, which scene it informs…">${esc(refNotes[s.id] || '')}</textarea>
+            <div class="toolbar" style="margin-top:8px">
+              <a class="btn" href="${s.azureUrl || s.file}" target="_blank" rel="noopener">↗ Open image</a>
+              <span class="status" id="slRefStatus">Saved in this browser</span>
+            </div>
+          </div>
+        </div>`);
+      const n = document.getElementById('slRefNote');
+      n.addEventListener('input', () => {
+        refNotes[s.id] = n.value;
+        localStorage.setItem(REF_NOTE_KEY, JSON.stringify(refNotes));
+        document.getElementById('slRefStatus').textContent = '✅ Saved locally ' + new Date().toLocaleTimeString();
+      });
+      n.focus();
+    }
+
+    document.getElementById('list').addEventListener('click', (e) => {
+      if (e.target.closest('select,input,textarea,button,a,label')) return;
+      const row = e.target.closest('.shot');
+      if (!row) return;
+      openShotModal(row.dataset.key);
+    });
+
     document.getElementById('fKind').onchange = render;
     document.getElementById('fStatus').onchange = render;
     document.getElementById('prompter').onclick = (e) => { prompter = !prompter; document.body.classList.toggle('prompter', prompter); e.target.classList.toggle('on', prompter); render(); };
@@ -238,16 +352,19 @@
       if (!box) return;
       try {
         const d = await fetch('/data/competitor2-shots.json').then(r => r.json());
-        box.innerHTML = (d.shots || []).map(s => `
-          <figure class="card" style="margin:0">
-            <a href="${s.azureUrl || s.file}" target="_blank" rel="noopener">
-              <img src="${s.file}" alt="${s.caption}" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--line)">
-            </a>
+        refShots = d.shots || [];
+        box.innerHTML = refShots.map(s => `
+          <figure class="card" style="margin:0;cursor:zoom-in" data-ref="${s.id}" title="Open and take a note">
+            <img src="${s.file}" alt="${s.caption}" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--line)">
             <figcaption style="margin-top:8px">
               <span class="pill">${s.time}</span> <b>${s.caption}</b>
-              <div class="stat" style="font-size:12px">${s.chapter}${s.azureUrl ? ' · ☁️ Azure' : ' · local'}</div>
+              <div class="stat" style="font-size:12px">${s.chapter}${s.azureUrl ? ' · ☁️ Azure' : ' · local'}${refNotes[s.id] ? ' · 📝 note' : ''}</div>
             </figcaption>
           </figure>`).join('');
+        box.addEventListener('click', (e) => {
+          const fig = e.target.closest('[data-ref]');
+          if (fig) openRefModal(fig.dataset.ref);
+        });
       } catch (e) { box.innerHTML = `<p class="flag">Could not load the reference shots: ${e.message}</p>`; }
     })();
   </script>

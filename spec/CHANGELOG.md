@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.23.0 · Shot list modals with notes
+
+- **Shot rows:** clicking a shot (not its controls) opens a modal with the scene, shot kind, framing, description, timecoded lines, status/takes, and a note box. The note mirrors the row's textarea and saves through `/api/shotlist` (same shared state).
+- **Reference frames:** clicking a competitor screenshot opens a modal with the image, time, chapter and a note box; notes persist per shot in `localStorage` (`dp-shotlist-ref-notes`) and the card shows a 📝 marker afterward.
+- Esc or the backdrop closes; body scroll locks.
+- Honest UI: “Saved locally” for reference notes (browser-only), “✅ Saved” for shoot notes (server).
+
 ## 0.22.0 · Script v7 from the storyboard notes
 
 - **v7 saved** (`v7 (storyboard feedback: waitlist, Delivery Pilot, repo data)`): 8 scenes, 574 words, ~3:23 at 170 wpm. Available bots (S1); Claude Duet named in the thesis (S2); second-brain/GitHub data sources (S3); **waitlist possible + billing country** replaces “no waitlist” (S4); three jobs now use the Delivery Pilot Skool repo, proactive invitations/fast replies and inbox triage (S6); value caveat for people who build their own harness (S7); CTA names **Delivery Pilot** (S8).

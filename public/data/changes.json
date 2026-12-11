@@ -2,6 +2,17 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.23.0",
+      "date": "2026-12-11",
+      "title": "Shot list modals and notes",
+      "items": [
+        "🪟 Clicking a shot opens a modal with framing, lines, status and a note.",
+        "💾 Shot notes mirror the row and save to /api/shotlist.",
+        "🖼️ Clicking a competitor frame opens it large with a per-shot note saved in the browser.",
+        "⌨️ Esc/backdrop closes; body scroll locks."
+      ]
+    },
+    {
       "version": "0.22.0",
       "date": "2026-12-11",
       "title": "Script v7 · waitlist, repo data, Delivery Pilot",
