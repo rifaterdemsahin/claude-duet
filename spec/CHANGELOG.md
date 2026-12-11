@@ -2,6 +2,14 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.13.0 · Kokoro scan → find → test → fix, and the extension explained
+
+- **`/kokoro` diagnostic panel:** 🩺 Scan (names the first failing stage and its exact command), 🔧 Fix (starts the container with `docker start`, or `tools/kokoro/start.sh` when Docker is off), ♻️ Restart, 🔊 Test voice, 🧩 Test extension call, with a timestamped log.
+- **New local-only APIs:** `POST /api/kokoro/start`, `POST /api/kokoro/restart` (both 501 on Fly) and `POST /api/kokoro/ext-test`, which sends the exact `{model, input, voice, response_format}` request the Chrome extension sends and returns status, bytes and ms.
+- **Hosted vs local:** the page and `kokoro.js` now say plainly that Fly cannot reach `localhost:8880`; use `http://localhost:8080` or the right-click extension. Errors include that hint instead of a bare "unreachable".
+- **Extension documented:** what it does (thin client POSTing to `/v1/audio/speech`), host permission for `http://localhost:8880/*`, reload steps, page restrictions, first-run model load, port changes, and why it still works on the hosted site.
+- **Docs:** `SETUP.md` §4 adds the two listening paths and the diagnostic buttons; stale sample copy replaced.
+
 ## 0.12.0 · Scene feedback in the screenplay view + Kokoro listen buttons
 
 - **`/script?view=play`:** every scene now has its own feedback textarea. Notes are keyed by scene id, saved in the same `dp-script-notes-v2` store as the editor, shared both ways, flagged with ✓ note, and logged to the activity feed. The view adds **📋 Copy feedback**, **🗑 Clear notes**, and counts scene notes.

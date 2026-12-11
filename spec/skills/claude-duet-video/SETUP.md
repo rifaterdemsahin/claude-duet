@@ -36,11 +36,22 @@ To re-transcribe a new video:
 python3 ~/.claude/skills/video-transcribe/transcribe_video.py "<URL>" --language en
 ```
 
-## 4. Face cam and own voice
+## 4. Listening with Kokoro
+
+Kokoro runs on your Mac (`:8880`). The workspace server proxies it at `/api/kokoro/speak` when you open `http://localhost:8080`, which is the reliable path for the 🔊 buttons.
+
+On the hosted site (`https://claude-duet.fly.dev`) the server cannot reach your Mac, so the buttons show *Kokoro unreachable*. Two ways to listen there:
+
+1. Open `http://localhost:8080/script?view=play` (local server, local Kokoro).
+2. Use the right-click **Send to Kokoro TTS** Chrome extension, which POSTs the selection straight to `http://localhost:8880/v1/audio/speech` and plays the MP3. It needs host access to `http://localhost:8880/*` and the extension enabled at `chrome://extensions`.
+
+Diagnose from `/kokoro`: **🩺 Scan** finds the first failing stage, **🔧 Fix** starts the container (`docker start` or `tools/kokoro/start.sh`), **♻️ Restart** restarts it, **🔊 Test voice** speaks a line, and **🧩 Test extension call** sends the exact extension request. Start/restart answer 501 on Fly by design.
+
+## 5. Face cam and own voice
 
 Record each scene yourself, 1920x1080 landscape, 30 fps. Use the same mic for every take, 20–30 cm from your mouth. Name files by scene id (`S1_take2.mov`). Read from `/script`, teleprompter view, one scene at a time. No text-to-speech.
 
-## 5. Deploy to Fly.io
+## 6. Deploy to Fly.io
 
 The app needs a persistent volume so script versions survive redeploys.
 
@@ -56,6 +67,6 @@ Check: `https://claude-duet.fly.dev/healthz` returns `{"ok":true}`.
 
 If the app name is taken, pick another and update `app` in `fly.toml` and the links in `README.md`.
 
-## 6. Verify before publishing
+## 7. Verify before publishing
 
 Every number in the script has a `[CONFIRM]` marker until it is checked against Anthropic's docs on publish day: prices, plan names, country count, the EU/Switzerland/Norway/Iceland caveat, the model names, and the extra-reset expiry date. Update `example/script-ours.json` and the final cut together.

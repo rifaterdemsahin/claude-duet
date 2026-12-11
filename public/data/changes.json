@@ -2,6 +2,19 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.13.0",
+      "date": "2026-12-11",
+      "title": "Kokoro scan → find → test → fix",
+      "items": [
+        "🩺 /kokoro names the first failing stage and the exact command to fix it.",
+        "🔧 Fix starts the container; ♻️ Restart restarts it; both are local-only and 501 on Fly.",
+        "🧩 Test extension call sends the exact /v1/audio/speech payload and reports bytes + ms.",
+        "🔊 Test voice speaks the sample line; the log records each step with a timestamp.",
+        "📖 The Chrome extension is documented: what it calls, permissions, reload, first-run load and port changes.",
+        "🌐 Hosted pages now explain that Fly cannot reach localhost:8880 and point to localhost:8080 or the extension."
+      ]
+    },
+    {
       "version": "0.12.0",
       "date": "2026-12-11",
       "title": "Scene feedback in the screenplay + Kokoro buttons",

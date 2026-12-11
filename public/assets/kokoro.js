@@ -2,6 +2,7 @@
 // Works with the local Kokoro API through /api/kokoro/speak; fails soft on Fly.io.
 (function () {
   const DEFAULT_VOICE = 'bm_daniel';
+  const IS_LOCAL = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   const cache = new Map();
   const state = { audio: null, key: null, token: 0, playing: false, label: '' };
 
@@ -69,13 +70,17 @@
       if (token === state.token) emit('idle');
       return true;
     } catch (err) {
-      if (token === state.token) emit('error', { label: state.label, error: err.message });
-      throw err;
+      const message = IS_LOCAL ? err.message : `${err.message} — Kokoro runs on your Mac: open localhost:8080 or use the Send to Kokoro TTS extension`;
+      if (token === state.token) emit('error', { label: state.label, error: message });
+      throw new Error(message);
     }
   }
 
   let statusCache = { at: 0, value: null };
   async function status(force = false) {
+    if (!IS_LOCAL) {
+      return { ok: false, hosted: true, docker: false, container: false, detail: 'hosted page: open localhost:8080, or use the Send to Kokoro TTS extension which calls your Mac directly' };
+    }
     if (!force && statusCache.value && Date.now() - statusCache.at < 20000) return statusCache.value;
     try {
       const res = await fetch('/api/prereq-status', { cache: 'no-store' });

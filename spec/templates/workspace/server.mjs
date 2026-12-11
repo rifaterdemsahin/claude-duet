@@ -39,6 +39,27 @@ const MIME = {
 
 const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy']);
 
+
+// ---------- Kokoro local controls ----------
+function runCmd(cmd, args, timeout = 120000) {
+  return new Promise((resolve) => {
+    execFile(cmd, args, { timeout, maxBuffer: 2 * 1024 * 1024 }, (err, stdout, stderr) => {
+      resolve({ ok: !err, stdout: String(stdout || '').trim().slice(0, 4000), stderr: String(stderr || '').trim().slice(0, 4000), error: err ? (err.message || 'failed') : null });
+    });
+  });
+}
+async function waitForKokoro(limitMs = 60000) {
+  const started = Date.now();
+  while (Date.now() - started < limitMs) {
+    try {
+      const r = await fetch(`${KOKORO_BASE}/health`, { signal: AbortSignal.timeout(1500) });
+      if (r.ok) return true;
+    } catch (e) {}
+    await new Promise((r) => setTimeout(r, 1500));
+  }
+  return false;
+}
+
 // ---------- script store ----------
 async function loadSeed(key) {
   const raw = await readFile(join(SEED_DIR, `script-${key}.json`), 'utf8');
@@ -376,6 +397,64 @@ const server = createServer(async (req, res) => {
     }
 
     // Test-speak proxy so the browser can try Kokoro without CORS. Local use only; text is capped.
+
+    // Local-only: start or restart the Kokoro container, and test the exact call the Chrome extension makes.
+    if (path === '/api/kokoro/start' && req.method === 'POST') {
+      if (process.env.FLY_APP_NAME) {
+        return send(res, 501, { error: 'Kokoro runs on your Mac only. Open the local workspace (http://localhost:8080/kokoro) to start it, or use the Chrome extension.' });
+      }
+      const steps = [];
+      const before = await prereqStatus();
+      if (before.kokoro.ok) {
+        steps.push({ step: 'already healthy', detail: before.kokoro.detail });
+        return send(res, 200, { ok: true, already: true, steps, detail: 'Kokoro is already healthy.' });
+      }
+      if (!before.docker.ok) {
+        steps.push({ step: 'docker', detail: 'not running — running tools/kokoro/start.sh' });
+        steps.push({ step: 'start.sh', ...(await runCmd('bash', [join(ROOT, 'tools/kokoro/start.sh')], 180000)) });
+      } else if (before.container.name) {
+        steps.push({ step: 'docker start', detail: before.container.name, ...(await runCmd('docker', ['start', before.container.name], 60000)) });
+      } else {
+        steps.push({ step: 'start.sh', ...(await runCmd('bash', [join(ROOT, 'tools/kokoro/start.sh')], 180000)) });
+      }
+      const healthy = await waitForKokoro(60000);
+      const after = await prereqStatus();
+      const store = await readStore();
+      store.activity.push({ id: randomUUID(), at: new Date().toISOString(), action: 'kokoro', detail: healthy ? `started ${after.container.name || 'Kokoro'}` : 'start failed' });
+      store.activity = store.activity.slice(-300);
+      await writeStore(store);
+      return send(res, healthy ? 200 : 503, { ok: healthy, steps, detail: after.kokoro.detail, container: after.container, voices: after.voices.ok });
+    }
+
+    if (path === '/api/kokoro/restart' && req.method === 'POST') {
+      if (process.env.FLY_APP_NAME) return send(res, 501, { error: 'Local only.' });
+      const p = await prereqStatus();
+      const name = (p.container && p.container.name) || 'kokoro-tts';
+      const r = await runCmd('docker', ['restart', name], 90000);
+      const healthy = await waitForKokoro(60000);
+      const after = await prereqStatus();
+      return send(res, healthy ? 200 : 503, { ok: healthy, steps: [{ step: 'docker restart', name, ...r }], detail: after.kokoro.detail });
+    }
+
+    if (path === '/api/kokoro/ext-test' && req.method === 'POST') {
+      let body = {};
+      try { body = JSON.parse(await readBody(req, 8 * 1024)); } catch (e) {}
+      const voice = String(body.voice || 'af_heart').slice(0, 40);
+      const input = String(body.text || 'Extension test: this is the exact call the Send to Kokoro TTS extension makes.').slice(0, 500);
+      const t0 = Date.now();
+      try {
+        const r = await fetch(`${KOKORO_BASE}/v1/audio/speech`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ model: 'kokoro', input, voice, response_format: 'mp3' }),
+          signal: AbortSignal.timeout(60000),
+        });
+        const buf = Buffer.from(await r.arrayBuffer());
+        return send(res, 200, { ok: r.ok, status: r.status, bytes: buf.length, ms: Date.now() - t0, voice, url: `${KOKORO_BASE}/v1/audio/speech` });
+      } catch (e) {
+        return send(res, 502, { ok: false, error: `Kokoro unreachable on ${KOKORO_BASE} — start it on /kokoro`, detail: e.message, ms: Date.now() - t0, url: `${KOKORO_BASE}/v1/audio/speech` });
+      }
+    }
     if (path === '/api/kokoro/speak' && req.method === 'POST') {
       let body;
       try { body = JSON.parse(await readBody(req, 8 * 1024)); } catch { return send(res, 400, { error: 'bad json' }); }
