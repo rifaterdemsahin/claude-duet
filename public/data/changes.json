@@ -2,6 +2,17 @@
   "updatedAt": "2026-12-12",
   "entries": [
     {
+      "version": "0.42.0",
+      "date": "2026-12-12",
+      "title": "Pick shot-list images for added frames",
+      "items": [
+        "\ud83d\uddbc\ufe0f \u201cAdd frame here\u201d now shows the S1\u2013S8 shot-list references (plus previs images when present) as thumbnails.",
+        "\ud83d\uddb1\ufe0f One click converts the reference to a 960\u00d7540 JPEG, previews it, and inserts it like a captured frame.",
+        "\ud83c\udf9e\ufe0f Capture-at-time and upload remain available; the selected reference is highlighted.",
+        "\ud83d\udcda Uses /storyboard/refs/manifest.json so new reference stills appear automatically."
+      ]
+    },
+    {
       "version": "0.41.0",
       "date": "2026-12-12",
       "title": "Add frames between frames",

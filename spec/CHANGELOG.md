@@ -2,6 +2,12 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.42.0 · Pick shot-list images for added frames
+
+- **Add frame → shot list:** the dialog now lists the S1–S8 reference stills (`/storyboard/refs/manifest.json`) plus any `image` in the previs manifest. Clicking one converts it to a 960×540 JPEG, previews it, and highlights the selection; insert behaves like a captured frame.
+- **Unchanged fallbacks:** capture-at-time and upload remain; manual frames still merge into time order with edit/delete and feedback.
+- **Spec:** §6 manual-frame pattern and the reusable index updated.
+
 ## 0.41.0 · Add frames between frames
 
 - **`/frames` insert:** every card is followed by **＋ Add frame here** (including after the last). The dialog prefills the midpoint time, captures the render at that time via canvas (or accepts an uploaded still), and takes an optional beat note.

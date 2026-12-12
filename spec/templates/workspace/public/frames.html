@@ -70,6 +70,10 @@
     .modal h3 { margin: 0 0 8px; }
     .fa-preview { aspect-ratio: 16 / 9; background: #070b16; border: 1px solid var(--line); border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin: 8px 0; color: var(--muted); font-size: 13px; }
     .fa-preview img { width: 100%; height: 100%; object-fit: contain; }
+    .fa-shots { display: flex; gap: 7px; overflow-x: auto; padding: 4px 0 8px; }
+    .fa-shot { flex: 0 0 104px; background: #0b1020; border: 1px solid var(--line); border-radius: 9px; padding: 3px; color: var(--muted); font: 10px/1.3 inherit; cursor: pointer; }
+    .fa-shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; display: block; margin-bottom: 2px; }
+    .fa-shot:hover, .fa-shot.on { border-color: var(--brand); color: var(--text); }
     @media (max-width: 820px) { .frame { grid-template-columns: 1fr; } .player video { width: 100%; max-width: none; } .player.show { flex-direction: column; } }
   </style>
 </head>
@@ -125,7 +129,9 @@
         <input id="faFile" type="file" accept="image/*" hidden>
         <span class="status" id="faMsg"></span>
       </div>
-      <div class="fa-preview"><img id="faImg" alt="Frame preview" hidden><span id="faEmpty">No image yet — capture from the video or upload a still.</span></div>
+      <div class="fa-preview"><img id="faImg" alt="Frame preview" hidden><span id="faEmpty">No image yet — capture from the video, upload a still, or pick a shot-list image.</span></div>
+      <label class="stat" style="display:block;margin-top:8px"><b>Shot list images</b> · references from <a href="/shotlist">/shotlist</a></label>
+      <div class="fa-shots" id="faShots"><span class="stat">Loading shot-list images…</span></div>
       <label class="stat" for="faLine"><b>Beat / line</b> (optional)</label>
       <textarea id="faLine" rows="2" style="width:100%" placeholder="What happens at this frame?"></textarea>
       <div class="toolbar" style="margin-bottom:0">
@@ -327,6 +333,7 @@
       $('faScene').textContent = s ? `${s.label}` : '';
     }
     function setFaPreview(url, dataUrl = '') {
+      document.querySelectorAll('#faShots .fa-shot.on').forEach((b) => b.classList.remove('on'));
       addState.image = dataUrl;
       $('faImg').src = url || '';
       $('faImg').hidden = !url;
@@ -344,6 +351,7 @@
       $('faMsg').textContent = '';
       setFaPreview(img, '');
       updateFaScene();
+      renderShotPicker();
       $('addModal').hidden = false;
       setTimeout(() => $('faT').focus(), 50);
     }
@@ -381,24 +389,61 @@
       }
     }
 
+    function drawCover(img) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 960; canvas.height = 540;
+      const g = canvas.getContext('2d');
+      g.fillStyle = '#0b1020'; g.fillRect(0, 0, 960, 540);
+      const scale = Math.max(960 / img.width, 540 / img.height);
+      const w = img.width * scale, h = img.height * scale;
+      g.drawImage(img, (960 - w) / 2, (540 - h) / 2, w, h);
+      return canvas.toDataURL('image/jpeg', 0.82);
+    }
     function fileToJpeg(file) {
       return new Promise((res, rej) => {
         const url = URL.createObjectURL(file);
         const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          canvas.width = 960; canvas.height = 540;
-          const g = canvas.getContext('2d');
-          g.fillStyle = '#0b1020'; g.fillRect(0, 0, 960, 540);
-          const scale = Math.max(960 / img.width, 540 / img.height);
-          const w = img.width * scale, h = img.height * scale;
-          g.drawImage(img, (960 - w) / 2, (540 - h) / 2, w, h);
-          URL.revokeObjectURL(url);
-          res(canvas.toDataURL('image/jpeg', 0.82));
-        };
+        img.onload = () => { try { res(drawCover(img)); } catch (e) { rej(e); } finally { URL.revokeObjectURL(url); } };
         img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('could not read the image')); };
         img.src = url;
       });
+    }
+    function imageUrlToJpeg(src) {
+      return new Promise((res, rej) => {
+        const img = new Image();
+        img.onload = () => { try { res(drawCover(img)); } catch (e) { rej(e); } };
+        img.onerror = () => rej(new Error('could not load the image'));
+        img.src = src;
+      });
+    }
+    let shotImages = null;
+    async function loadShotImages() {
+      if (shotImages) return shotImages;
+      const out = [];
+      try {
+        const manifest = await fetch('/storyboard/refs/manifest.json', { cache: 'no-store' }).then((r) => r.json());
+        const seen = new Set();
+        const walk = (o) => {
+          if (!o || typeof o !== 'object') return;
+          if (o.id && o.file && !seen.has(o.id)) { seen.add(o.id); out.push({ id: String(o.id), src: o.file }); }
+          Object.values(o).forEach(walk);
+        };
+        walk(manifest);
+      } catch (e) {}
+      try {
+        const previs = await fetch('/previs/manifest.json', { cache: 'no-store' }).then((r) => r.json());
+        (previs.frames || []).forEach((f) => { if (f.image && !out.some((x) => x.id === f.id)) out.push({ id: String(f.id), src: f.image }); });
+      } catch (e) {}
+      out.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
+      shotImages = out;
+      return out;
+    }
+    async function renderShotPicker() {
+      const box = $('faShots');
+      if (!box) return;
+      const list = await loadShotImages();
+      if (!list.length) { box.innerHTML = '<span class="stat">No shot-list images found.</span>'; return; }
+      box.innerHTML = list.map((x) => `<button type="button" class="fa-shot" data-shot="${esc(x.id)}" title="Use ${esc(x.id)} from the shot list"><img loading="lazy" src="${esc(x.src)}" alt="${esc(x.id)}"><span>${esc(x.id)}</span></button>`).join('');
     }
 
     $('board').addEventListener('click', async (e) => {
@@ -439,6 +484,21 @@
         $('faMsg').textContent = `Capture failed: ${err.message} — upload an image instead.`;
       } finally { btn.disabled = false; }
     };
+    $('faShots').addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-shot]');
+      if (!btn) return;
+      const src = btn.querySelector('img') && btn.querySelector('img').getAttribute('src');
+      if (!src) return;
+      $('faMsg').textContent = `Loading ${btn.dataset.shot}…`;
+      try {
+        const url = await imageUrlToJpeg(src);
+        setFaPreview(url, url);
+        btn.classList.add('on');
+        $('faMsg').textContent = `Using ${btn.dataset.shot} from the shot list.`;
+      } catch (err) {
+        $('faMsg').textContent = `Could not use ${btn.dataset.shot}: ${err.message}`;
+      }
+    });
     $('faPick').onclick = () => $('faFile').click();
     $('faFile').addEventListener('change', async (e) => {
       const file = e.target.files && e.target.files[0];
