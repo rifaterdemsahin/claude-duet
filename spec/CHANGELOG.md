@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.29.0 · Format executed + initial draft render
+
+- **Format locked:** A is marked Recommended and is the default preview; the per-scene map is A for S1/S3/S6, B for S5, C for S2/S4/S7/S8. `/format` embeds the render and links the MP4.
+- **Initial render:** `public/video/renders/initial-format-v1.mp4` — 1920×1080, 30 fps, 183 s, Kokoro `bm_daniel` VO from script v8, A/B/C layouts, clean CSS/Pillow graphics for S2/S5/S7/S8, captions in the lower third. Built by `tools/render/initial-format-render.py` (audio in `public/video/assets/audio/S1..S8.mp3`, frames ignored).
+- **Script v8:** render-support pass; S1 on-screen drops the outdated “NO WAITLIST” (waitlist is possible). Copy otherwise unchanged from v7.
+- **Videos page:** shows the reference (Nate Herk, 22:49) and this initial render instead of the stale starter clips.
+
 ## 0.28.0 · /format suggests a format for this project
 
 - **Suggested format:** three layouts — **A** face left + proof right (S1, S3, S6), **B** full screen + face circle (S5 and dense UI), **C** slide/card only (S2, S4, S7, S8). A per-scene table maps all 8 scenes to layout, visual motif and on-screen text.

@@ -36,10 +36,16 @@
     <h1>🖼️ Format</h1>
     <p class="lead">Suggested format for <b>this</b> project: a <b>3:23, 8-scene</b> explainer at 1920×1080 / 30 fps. One idea per scene, face-cam on the left, proof on the right, captions in the lower third. Prices, countries and repo/invite cards are on screen as cards — never read out as a list.</p>
 
+    <h2>▶️ Initial render · 3:03</h2>
+    <div class="card" style="margin-bottom:16px">
+      <video controls preload="metadata" playsinline src="/video/renders/initial-format-v1.mp4" style="width:100%;border-radius:12px;border:1px solid var(--line)"></video>
+      <p class="stat" style="margin:8px 0 0">Draft built from <b>v8</b> in the advised format: A for S1/S3/S6, B for S5, C for S2/S4/S7/S8. Kokoro <code>bm_daniel</code>, 1920×1080, 30 fps, 183 s. Clean graphics stand in for face-cam and final UI captures. <a href="/video/renders/initial-format-v1.mp4" download>Download MP4</a> · built by <code>tools/render/initial-format-render.py</code>.</p>
+    </div>
+
     <h2>🎬 Suggested format</h2>
     <div class="grid cols-3">
       <div class="card">
-        <span class="pill green">A</span> <b>Face left, proof right</b>
+        <span class="pill green">A</span> <span class="pill gold">Recommended</span> <b>Face left, proof right</b>
         <p class="stat" style="margin:6px 0 0">Face-cam column 23% on the left; UI capture, diagram or cards fill 67% on the right. Default for S1, S3, S6.</p>
       </div>
       <div class="card">
@@ -95,7 +101,7 @@
     </div>
     <div class="stat" id="drawHint" style="margin-bottom:8px">Drawing is off. Pick Pen, Box or Note to mark the frame.</div>
 
-    <div class="frame" id="frame">
+    <div class="frame layout-a" id="frame">
       <div class="stage zone">
         <span class="tag" id="stageTag">STAGE</span>
         <span class="name" id="stageName">Stage</span>

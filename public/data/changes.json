@@ -2,6 +2,18 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.29.0",
+      "date": "2026-12-12",
+      "title": "Format executed + initial render",
+      "items": [
+        "🎬 A is recommended/default; B for S5, C for the big-idea beats.",
+        "▶️ initial-format-v1.mp4: 1920×1080, 30 fps, 3:03, Kokoro VO, A/B/C layouts.",
+        "🖼️ Clean graphics for S2/S5/S7/S8; refs only where they read well.",
+        "📃 Script v8 fixes the S1 'NO WAITLIST' on-screen line.",
+        "🧰 tools/render/initial-format-render.py reproduces the draft."
+      ]
+    },
+    {
       "version": "0.28.0",
       "date": "2026-12-12",
       "title": "Format page suggests the project format",

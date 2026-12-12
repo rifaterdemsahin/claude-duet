@@ -13,3 +13,5 @@ public/video/.hyperframes/
 public/video/assets/audio/.tmp/
 
 .kokoro-tunnel
+
+public/video/renders/initial/

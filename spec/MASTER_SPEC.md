@@ -124,7 +124,8 @@ Every video workspace follows this layout so `spec/` and `tools/` are 100% porta
 | 5 | **Compose & Check** | `node tools/hyperframes/build-composition.mjs` + `hyperframes check --json` | `public/video/index.html` + `scenes.json` (0 errors) | `$0` |
 | 6 | **Render** | `hyperframes render --quality draft -o renders/skool-intro-v2.mp4` | `public/video/renders/skool-intro-v2.mp4` (`1920×1080`, 30fps) | `$0` |
 | 7 | **Review, Critic & Sanity** | `/previs` (Kokoro autoplay), `/player`, `/review` (timecoded + red gap flags), `/critic` (EDL + page readiness slideshow), `/sanity`, `/cost` | Actionable EDL, gap tracking & QA pass | `$0` |
-| 8 | **Phase 2 Polish & Ship** | Own face-cam A-roll + screen captures (`S5`, `S6`, `S9`) → delivery render → `fly deploy` + YouTube upload | Final MP4 + live site | Fly ~$0/mo |
+| 8 | **Draft render (format check)** | `python3 tools/render/initial-format-render.py` | `public/video/renders/initial-format-v1.mp4` + `initial-format-v1.json` | `$0` |
+| 9 | **Phase 2 Polish & Ship** | Own face-cam A-roll + screen captures (`S5`, `S6`, `S9`) → delivery render → `fly deploy` + YouTube upload | Final MP4 + live site | Fly ~$0/mo |
 
 ---
 

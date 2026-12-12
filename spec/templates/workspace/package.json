@@ -1,6 +1,6 @@
 {
   "name": "{{APP_NAME}}",
-  "version": "0.28.0",
+  "version": "0.29.0",
   "description": "Workspace for the \"{{VIDEO_TITLE}}\" video. Created from the reusable video kit (kit v1.5.0).",
   "type": "module",
   "main": "server.mjs",

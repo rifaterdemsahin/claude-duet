@@ -1,8 +1,8 @@
 {
   "doc": "ours",
-  "title": "Claude Duet · simple 3-minute explainer · v7 (storyboard feedback: waitlist, Delivery Pilot, repo data)",
+  "title": "Claude Duet · simple 3-minute explainer · v8 (onscreen fixes for the draft render)",
   "format": "1920x1080, 30 fps. Face cam + phone screen captures, line-art overlays on navy. ~170 wpm, 8 scenes, about 3:23. Light self-deprecating comedy; the reference video is structure only.",
-  "source": "v7 applies the storyboard notes: install the available bots (S1); name Claude Duet in the thesis (S2); use second brains and GitHub repos as data sources (S3); there can still be a waitlist and billing country can decide access (S4); jobs now use the Delivery Pilot Skool repo as a data source, send invitations/fast replies, and triage inbox (S6); value caveat for people who build their own harness (S7); CTA names Delivery Pilot (S8). Prices verified 2026-12-11 (Duet $20, Grok bot $30, Dots $20); membership/mentor details [CONFIRM]; screens [PROOF].",
+  "source": "v8 is a render-support pass on v7: S1 on-screen drops the outdated \"NO WAITLIST\" (waitlist is possible), copy unchanged elsewhere. Prices verified 2026-12-11; membership/mentor and countries stay [CONFIRM]; screens [PROOF].",
   "scenes": [
     {
       "id": "S1",
@@ -11,7 +11,7 @@
       "path": "Core",
       "framing": "Face + phone",
       "vo": "AI just raised the bar again. Anthropic released Claude Duet to everyone, and I am installing every bot that is available — the ones that actually make my life easier. Welcome, Claude. It found a lead I had forgotten, so either I am getting sharper, or my memory has been outsourced. Here is the simple version, and the one idea to keep.",
-      "onscreen": "CLAUDE DUET · NO WAITLIST · 3-MINUTE EXPLAINER",
+      "onscreen": "CLAUDE DUET · 3-MINUTE EXPLAINER",
       "visual": "Phone in hand, app opening, then the found-lead card. [PROOF: your own screenshot, personal data blurred]",
       "inspired": "R1"
     },
