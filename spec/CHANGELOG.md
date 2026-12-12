@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.38.0 · Frames and animated subtitles in the stage deck
+
+- **Frames:** every scene slide now embeds the real 960×540 frame from `public/video/frames/` (JPEG `DCTDecode` XObject), and the review slide shows the end card — 9 images per deck, placed with `serializePdfPages(pages,W,H,images)`.
+- **Animated subtitles:** new treatment slide (5-word cues, amber word-by-word fill, fade/pop, lower third, 90 px side margins, 74 px bottom, title-safe) plus a full subtitle-script appendix: 5-word cues timed from each scene's VO span (`makeCues`). `tools/render/add-animated-subs.py` still produces frame-exact karaoke ASS.
+- **Deck:** 24 pages, ~320 KB, dependency-free; still placed as `DATA_DIR/canva/source.pdf` for the Canva round-trip.
+- **Spec:** §16 Canva pattern, §0 index and the reusable index updated.
+
 ## 0.37.1 · Short machine label
 
 - **Footer + deck:** the Fly machine label is shortened to its last 6 characters (`machine 3KJH9Z`) so it fits the footer; the full value remains in the footer tooltip. The stage deck cover uses the same label.

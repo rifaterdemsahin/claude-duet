@@ -1,7 +1,7 @@
 # Reusable Patterns — scanned from `/changes`
 
 This is the consolidated, portable index of the parts built in this workspace. It was scanned on
-**2026-12-12 at v0.37.1** from the 43 entries in [`public/data/changes.json`](../public/data/changes.json)
+**2026-12-12 at v0.38.0** from the 44 entries in [`public/data/changes.json`](../public/data/changes.json)
 (the live page is `/changes`), the corresponding `spec/CHANGELOG.md` releases, and the code they point at.
 
 **Where the code lives.** The executable copies of every workspace file are captured by
@@ -47,7 +47,7 @@ next video. Section references are to [`MASTER_SPEC.md`](MASTER_SPEC.md).
 | `GET /api/version` | `{version, deployedAt, machine, host, startedAt, fly}` for the footer | §16 |
 | `GET /api/prereq-status`, `POST /api/kokoro/speak` | Local service readiness and TTS proxy | §8 |
 
-- **Dependency-free PDF writer:** `serializePdfPages()` (pages → PDF objects/xref) plus `buildDirectionPdf()` (letter brief) and `buildStageDeckPdf()` (16:9 stage deck); reuse for any text/shape-only export.
+- **Dependency-free PDF writer:** `serializePdfPages()` (pages → PDF objects/xref, optional JPEG `DCTDecode` XObjects for embedded frames) plus `buildDirectionPdf()` (letter brief) and `buildStageDeckPdf()` (16:9 stage deck with frames + subtitle cues); reuse for any text/shape/image-only export.
 - **Local ↔ Fly sync:** `syncDoc()` / `mergeVersions()` / `/api/sync`; never write versions straight into `data/scripts.json` when testing — use `SYNC_URL=off` + a temp `DATA_DIR` (§13).
 
 ---
@@ -58,7 +58,7 @@ next video. Section references are to [`MASTER_SPEC.md`](MASTER_SPEC.md).
 |---|---|---|
 | `/review` | `public/review.html` | Timecoded notes per render version in `localStorage`, gap flags, guide images (pick/drop/paste, client-side compression via `compressImage`, lightbox), archive to history; markdown export lists image names (§6). |
 | `/frames` | `public/frames.html`, `tools/hyperframes/extract-frames.mjs`, `public/video/frames/` | Run the extractor after every render and commit the frames. Draft ids use `renders/<id>.json` + latest script; legacy `vN` uses `scenes.json` `subs`. The page reads `frames/index.json` for versions, scene heads, spoken-line player, feedback and prompt export (§6). |
-| `/canva` | `public/canva.html`, three `/api/canva` routes, `DATA_DIR/canva/source.pdf` | Import a Canva PDF, preview inline, global + per-scene direction, source download unchanged, generated direction PDF. **Stage deck:** `GET/POST /api/canva/stage-deck` builds a 16-page 16:9 deck from the live workflow/script/frames/kanban and can place it as the source; download → Canva → re-import closes the loop. Use for any external-deck handoff (§16). |
+| `/canva` | `public/canva.html`, three `/api/canva` routes, `DATA_DIR/canva/source.pdf` | Import a Canva PDF, preview inline, global + per-scene direction, source download unchanged, generated direction PDF. **Stage deck:** `GET/POST /api/canva/stage-deck` builds a 24-page 16:9 deck from the live workflow/script/frames/kanban, embeds the scene frames, adds the animated-subtitle treatment + full 5-word cue script, and can place it as the source; download → Canva → re-import closes the loop. Use for any external-deck handoff (§16). |
 
 ---
 

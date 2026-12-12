@@ -2,6 +2,17 @@
   "updatedAt": "2026-12-12",
   "entries": [
     {
+      "version": "0.38.0",
+      "date": "2026-12-12",
+      "title": "Frames and subtitles in the stage deck",
+      "items": [
+        "\ud83d\uddbc\ufe0f Each scene slide now embeds the real 960\u00d7540 frame (JPEG DCTDecode); the review slide shows the end card \u2014 9 images per deck.",
+        "\ud83d\udcac New ANIMATED SUBTITLES treatment slide: 5-word cues, amber word-fill, pop/fade, lower third and safe-zone rules.",
+        "\ud83d\udcdc Full subtitle script appendix with estimated cue times from each scene VO span; ASS exporter gives frame-exact timing.",
+        "\ud83d\udcd6 Deck is now 24 pages / ~320 KB, still generated dependency-free and placed as the source PDF."
+      ]
+    },
+    {
       "version": "0.37.1",
       "date": "2026-12-12",
       "title": "Short machine label",

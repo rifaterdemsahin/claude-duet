@@ -143,22 +143,27 @@ function pdfWrap(text, size, maxWidth, bold = false) {
   if (line) lines.push(line);
   return lines.length ? lines : [''];
 }
-function serializePdfPages(pages, W, H) {
+function serializePdfPages(pages, W, H, images = []) {
   const objs = [];
   const setObj = (id, body) => { objs[id - 1] = body; };
   setObj(1, '<< /Type /Catalog /Pages 2 0 R >>');
   setObj(3, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
   setObj(4, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
-  let next = 5;
+  const imgBase = 5;
+  let next = 5 + images.length;
   const kids = [];
+  const xobj = images.length ? ` /XObject << ${images.map((_, i) => `/Im${i} ${imgBase + i} 0 R`).join(' ')} >>` : '';
   for (const page of pages) {
     const pageId = next++, contentId = next++;
     kids.push(`${pageId} 0 R`);
     const stream = page.join('\n');
-    setObj(pageId, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contentId} 0 R >>`);
+    setObj(pageId, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>${xobj} >> /Contents ${contentId} 0 R >>`);
     setObj(contentId, `<< /Length ${Buffer.byteLength(stream, 'latin1')} >>\nstream\n${stream}\nendstream`);
   }
   setObj(2, `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`);
+  images.forEach((im, i) => {
+    setObj(imgBase + i, `<< /Type /XObject /Subtype /Image /Width ${im.width} /Height ${im.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.data.length} >>\nstream\n${im.data.toString('latin1')}\nendstream`);
+  });
 
   let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';
   const offsets = [];
@@ -207,8 +212,47 @@ const DECK_ASCII = { '·': ' - ', '—': ' - ', '–': '-', '→': '->', '←': 
 const deckAscii = (s) => String(s ?? '').replace(/[·—–→←↑↓✓•’‘“”…≈×]/g, (c) => DECK_ASCII[c]).replace(/[^\x20-\x7E]/g, '?');
 const wordCut = (s, max) => { const w = String(s ?? '').split(/\s+/).filter(Boolean); return w.slice(0, max).join(' ') + (w.length > max ? ' ...' : ''); };
 
+function jpegSize(buf) {
+  let i = 2;
+  while (i + 9 < buf.length) {
+    if (buf[i] !== 0xFF) { i++; continue; }
+    const marker = buf[i + 1];
+    i += 2;
+    if (marker === 0xD8 || marker === 0xD9 || (marker >= 0xD0 && marker <= 0xD7)) continue;
+    const len = buf.readUInt16BE(i);
+    if (marker >= 0xC0 && marker <= 0xCF && marker !== 0xC4 && marker !== 0xC8 && marker !== 0xCC) {
+      return { height: buf.readUInt16BE(i + 3), width: buf.readUInt16BE(i + 5) };
+    }
+    i += len;
+  }
+  return { width: 960, height: 540 };
+}
+
+const deckClock = (t) => { const m = Math.floor(t / 60), s = t % 60; return `${String(m).padStart(2, '0')}:${s.toFixed(1).padStart(4, '0')}`; };
+
+// 5-word karaoke cues distributed across the scene's VO span (estimated; the ASS exporter makes
+// frame-exact timings). Shared by the scene slides and the subtitle appendix.
+function makeCues(text, start, end, size = 5) {
+  const words = String(text || '').replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  if (!words.length) return [];
+  const span = Math.max(0.5, end - start);
+  const weights = words.map((w) => w.length + 2);
+  const total = weights.reduce((a, b) => a + b, 0) || 1;
+  const cues = [];
+  let t = start;
+  for (let i = 0; i < words.length; i += size) {
+    const group = words.slice(i, i + size);
+    const share = weights.slice(i, i + size).reduce((a, b) => a + b, 0);
+    const d = span * (share / total);
+    cues.push({ text: group.join(' '), start: t, end: t + d });
+    t += d;
+  }
+  if (cues.length) cues[cues.length - 1].end = end;
+  return cues;
+}
+
 function buildStageDeckPdf(ctx) {
-  const { wf, latest, render, frames, kanban, direction } = ctx;
+  const { wf, latest, render, frames, kanban, direction, images = [] } = ctx;
   const W = 720, H = 405, M = 48;
   const COL = {
     bg: '0.043 0.063 0.125', ink: '0.91 0.93 0.97', dim: '0.56 0.64 0.77',
@@ -243,6 +287,8 @@ function buildStageDeckPdf(ctx) {
     y = H - 112;
   };
   const cur = wf.stages.find((s) => s.id === wf.current) || wf.stages[0];
+  const imageIndex = new Map(images.map((im, i) => [im.sceneId, i]));
+  const drawImage = (idx, x, yy, w, h) => { ops.push(`q ${w.toFixed(1)} 0 0 ${h.toFixed(1)} ${x.toFixed(1)} ${yy.toFixed(1)} cm /Im${idx} Do Q`); };
   const deployed = DEPLOY && DEPLOY.at ? new Date(DEPLOY.at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : 'not recorded';
   const machine = DEPLOY && DEPLOY.machine && DEPLOY.machine !== 'local' ? ` · machine ${String(DEPLOY.machine).slice(-6)}` : '';
 
@@ -280,28 +326,54 @@ function buildStageDeckPdf(ctx) {
     });
   }
 
-  // One slide per rendered scene
+  // One slide per rendered scene, with its frame and the animated-subtitle cues
   const renderScenes = (render && render.scenes) || [];
   const byId = Object.fromEntries(scenes.map((s) => [String(s.id).toUpperCase(), s]));
-  for (const rs of renderScenes) {
+  let rt = 0;
+  const rendered = renderScenes.map((rs) => {
+    const start = rt; rt += Number(rs.video_s) || 0;
+    const lineStart = start + 0.3;
+    const audio = Number(rs.audio_s) || Math.max(1, (Number(rs.video_s) || 1) - 1);
+    const lineEnd = Math.min(start + (Number(rs.video_s) || 0) - 0.1, lineStart + audio);
     const src = byId[rs.scene] || {};
+    const cues = makeCues(src.vo, lineStart, lineEnd);
+    const frame = ((frames && frames.frames) || []).find((f) => String(f.sceneId).toLowerCase() === String(rs.scene).toLowerCase() && f.kind === 'scene-start');
+    return { ...rs, start, src, cues, frame };
+  });
+  const cueGroups = rendered.map((rs) => ({ id: rs.scene, start: rs.start + 0.3, end: rs.start + (Number(rs.video_s) || 0), cues: rs.cues })).filter((g) => g.cues.length);
+  for (const rs of rendered) {
     const dir = (direction.directions || {})[String(rs.scene).toLowerCase()];
-    slide(`SCENE ${rs.scene} · ${Math.round(Number(rs.video_s) || 0)} s · layout ${rs.layout || '-'}`, src.name || rs.scene, COL.cyan);
-    txt('ON SCREEN', { size: 7.5, bold: true, color: COL.dim, gap: 1 });
-    txt(src.onscreen || '-', { size: 11, bold: true, gap: 7 });
-    txt('VOICEOVER', { size: 7.5, bold: true, color: COL.dim, gap: 1 });
-    txt(wordCut(src.vo, 38) || '-', { size: 9.2, gap: 7 });
-    txt('DIRECTION', { size: 7.5, bold: true, color: COL.dim, gap: 1 });
-    txt(dir ? wordCut(dir, 26) : 'Add the direction on /canva before sending this deck to Canva.', { size: 9.5, color: dir ? COL.ink : COL.dim });
+    slide(`SCENE ${rs.scene} · ${Math.round(Number(rs.video_s) || 0)} s · layout ${rs.layout || '-'}`, rs.src.name || rs.scene, COL.cyan);
+    const fi = imageIndex.get(String(rs.scene).toLowerCase());
+    const iw = 300, ih = 169, ix = 372, iy = 126;
+    if (fi !== undefined) {
+      rect(ix - 5, iy - 5, iw + 10, ih + 10, '0.086 0.11 0.18');
+      drawImage(fi, ix, iy, iw, ih);
+      txt(`FRAME ${deckClock(rs.frame ? rs.frame.t : rs.start)}`, { x: ix, y: iy - 17, size: 7.5, color: COL.dim, gap: 0 });
+    }
+    const left = 300;
+    txt('ON SCREEN', { size: 7.5, bold: true, color: COL.dim, gap: 1, maxW: left });
+    txt(rs.src.onscreen || '-', { size: 10.5, bold: true, gap: 6, maxW: left });
+    txt('ANIMATED SUBTITLES · 5-word cues', { size: 7.5, bold: true, color: COL.dim, gap: 1, maxW: left });
+    rs.cues.slice(0, 2).forEach((c) => txt(`${deckClock(c.start)}  ${c.text}`, { size: 8.5, gap: 1, maxW: left }));
+    if (rs.cues.length > 2) txt(`+${rs.cues.length - 2} more cues`, { size: 7.5, color: COL.dim, gap: 5, maxW: left });
+    txt('DIRECTION', { size: 7.5, bold: true, color: COL.dim, gap: 1, maxW: left });
+    txt(dir ? wordCut(dir, 22) : 'Add the direction on /canva before sending this deck to Canva.', { size: 9, color: dir ? COL.ink : COL.dim, maxW: left });
   }
 
-  // Review state
+  // Review state, with the end-card frame
   slide('REVIEW', 'What is on screen now', COL.green);
-  txt(`Render: ${(frames && frames.version) || 'none'} · ${((render && render.total) || 0).toFixed(1)} s · ${renderScenes.length} scenes`, { size: 10.5, gap: 4 });
-  txt(`Frames: ${(frames && frames.frames && frames.frames.length) || 0} images extracted for /frames`, { size: 10.5, gap: 4 });
-  txt(`Latest script: ${latest.label}`, { size: 10.5, gap: 4 });
+  txt(`Render: ${(frames && frames.version) || 'none'} · ${((render && render.total) || 0).toFixed(1)} s · ${renderScenes.length} scenes`, { size: 10.5, gap: 4, maxW: 330 });
+  txt(`Frames: ${(frames && frames.frames && frames.frames.length) || 0} images extracted for /frames`, { size: 10.5, gap: 4, maxW: 330 });
+  txt(`Latest script: ${latest.label}`, { size: 10.5, gap: 4, maxW: 330 });
   y -= 4;
-  txt('Watch the cut on /review for timecoded notes and guide images. Use /frames to comment on an exact moment.', { size: 9.5, color: COL.dim });
+  txt('Watch the cut on /review for timecoded notes and guide images. Use /frames to comment on an exact moment.', { size: 9.5, color: COL.dim, maxW: 330 });
+  const endIdx = imageIndex.get('end');
+  if (endIdx !== undefined) {
+    rect(412 - 5, 150 - 5, 260 + 10, 146 + 10, '0.086 0.11 0.18');
+    drawImage(endIdx, 412, 150, 260, 146);
+    txt('END FRAME', { x: 412, y: 137, size: 7.5, color: COL.dim, gap: 0 });
+  }
 
   // Fixes
   slide('WHAT TO FIX NEXT', 'Open cards and next task', COL.amber);
@@ -317,6 +389,28 @@ function buildStageDeckPdf(ctx) {
   const filled = Object.values(direction.directions || {}).filter((v) => String(v || '').trim()).length;
   txt(`Per-scene direction filled: ${filled}/${scenes.length}`, { size: 9, color: COL.dim });
 
+  // Animated subtitles treatment + full cue script
+  slide('ANIMATED SUBTITLES', 'Treatment for Canva', COL.cyan);
+  txt('5-word cues, 8–12 words per beat. Amber #F59E0B fills word by word over white; lower third.', { size: 10.5, gap: 4 });
+  txt('Arial Bold 66 px at 1920×1080 · 90 px side margins · 74 px from the bottom · all inside title-safe.', { size: 10, gap: 4 });
+  txt('Fade 70 ms in / 40 ms out, 110 ms pop to 107% and back, 10% dark plate behind the line.', { size: 10, gap: 4 });
+  txt('Cue times below are estimated from each scene VO span. Run tools/render/add-animated-subs.py for frame-exact karaoke timing.', { size: 9, color: COL.dim, gap: 4 });
+  y -= 6;
+  txt('Example cue', { size: 7.5, bold: true, color: COL.dim, gap: 1 });
+  txt('00:12.4  It found a lead I had forgotten', { size: 12, bold: true, color: COL.amber, gap: 2 });
+
+  const totalCues = cueGroups.reduce((n, g) => n + g.cues.length, 0);
+  slide('SUBTITLE SCRIPT', `${totalCues} cues · 5 words each · estimated timing`, COL.amber);
+  for (const g of cueGroups) {
+    if (y < 62) slide('SUBTITLE SCRIPT (continued)', `${totalCues} cues · 5 words each`, COL.amber);
+    txt(`${String(g.id).toUpperCase()} · ${deckClock(g.start)} - ${deckClock(g.end)}`, { size: 9, bold: true, color: COL.cyan, gap: 2 });
+    for (const c of g.cues) {
+      if (y < 38) slide('SUBTITLE SCRIPT (continued)', `${totalCues} cues · 5 words each`, COL.amber);
+      txt(`${deckClock(c.start)}  ${c.text}`, { size: 8, gap: 0.5 });
+    }
+    y -= 4;
+  }
+
   // Loop
   slide('THE LOOP', 'Canva and back', COL.amber);
   txt('1. Download this deck (or the source PDF) from /canva.', { size: 11, gap: 5 });
@@ -325,7 +419,7 @@ function buildStageDeckPdf(ctx) {
   txt('The new PDF becomes the source of truth for this stage, and the fixes feed the next render.', { size: 9, color: COL.dim });
 
   flush();
-  return { pdf: serializePdfPages(pages, W, H), pages: pages.length };
+  return { pdf: serializePdfPages(pages, W, H, images.map((im) => ({ data: im.data, width: im.width, height: im.height }))), pages: pages.length };
 }
 
 async function stageDeckData(store) {
@@ -341,7 +435,16 @@ async function stageDeckData(store) {
       if (existsSync(rp)) render = JSON.parse(await readFile(rp, 'utf8'));
     }
   } catch {}
-  return { wf, latest, frames, render, kanban: store.kanban || defaultKanban(), direction: store.canva || defaultCanva() };
+  const images = [];
+  for (const f of (frames && frames.frames) || []) {
+    if (f.kind !== 'scene-start' && f.kind !== 'end') continue;
+    const p = join(PUBLIC, String(f.img || '').replace(/^\//, ''));
+    if (!existsSync(p)) continue;
+    const data = await readFile(p);
+    const { width, height } = jpegSize(data);
+    images.push({ sceneId: f.kind === 'end' ? 'end' : String(f.sceneId).toLowerCase(), data, width, height });
+  }
+  return { wf, latest, frames, render, kanban: store.kanban || defaultKanban(), direction: store.canva || defaultCanva(), images };
 }
 
 async function readStore() {
