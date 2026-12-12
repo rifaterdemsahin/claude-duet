@@ -6,7 +6,7 @@
     "url": "https://youtu.be/tDE2FVehUw4",
     "duration": "22:49",
     "resolution": "1280×720 source, cropped 1044×592 to the content pane",
-    "note": "Reverse-engineered reference only. Captions are our notes, not their wording. Claims, prices and limits must be verified independently."
+    "note": "Reverse-engineered v2: video frames are reference-only; derived graphics are original. Captions and use cases are ours; their claims must be verified."
   },
   "chapters": [
     {
@@ -62,36 +62,52 @@
       "time": "0:15",
       "seconds": 15,
       "chapter": "Intro",
-      "caption": "Tour overview: Tasks, Make, Channels, Sessions",
-      "file": "/shotlist/competitor2/c2_00-15.jpg",
-      "azureUrl": null
+      "caption": "Tour overview — Rifat, Tasks, Make, Channels, Sessions",
+      "file": "/shotlist/competitor2/v2/c2_00-15.jpg",
+      "azureUrl": null,
+      "useCase": "Opener for the tour: our workspace and our name. \"Nate\" is replaced with \"Rifat\" in the profile corner.",
+      "sourceType": "video-frame-edited",
+      "use": true,
+      "original": "/shotlist/competitor2/c2_00-15.jpg"
     },
     {
       "id": "C2-02",
       "time": "1:35",
       "seconds": 95,
       "chapter": "Intro",
-      "caption": "Settings → Usage: plan and credit",
-      "file": "/shotlist/competitor2/c2_01-35.jpg",
-      "azureUrl": null
+      "caption": "Usage — critical: shared weekly credit ($250)",
+      "file": "/shotlist/competitor2/v2/c2_01-35.jpg",
+      "azureUrl": null,
+      "useCase": "Mention it is critical: usage is shared with Claude and Claude Code; $250 weekly credit, 21% used. Zoomed recreation for the script.",
+      "sourceType": "generated-graphic",
+      "use": true,
+      "original": "/shotlist/competitor2/c2_01-35.jpg"
     },
     {
       "id": "C2-03",
       "time": "2:50",
       "seconds": 170,
       "chapter": "Tour",
-      "caption": "Tasks: suggested and scheduled work",
-      "file": "/shotlist/competitor2/c2_02-50.jpg",
-      "azureUrl": null
+      "caption": "Tasks: what Duet queues for you",
+      "file": "/shotlist/competitor2/v2/c2_02-50.jpg",
+      "azureUrl": null,
+      "useCase": "Show queued vs scheduled work in S2/S3; it is not a to-do list you maintain.",
+      "sourceType": "video-frame",
+      "use": true,
+      "original": "/shotlist/competitor2/c2_02-50.jpg"
     },
     {
       "id": "C2-04",
       "time": "3:15",
       "seconds": 195,
       "chapter": "Tour",
-      "caption": "Channels live in the sidebar",
-      "file": "/shotlist/competitor2/c2_03-15.jpg",
-      "azureUrl": null
+      "caption": "Channels: separate spaces, one brain",
+      "file": "/shotlist/competitor2/v2/c2_03-15.jpg",
+      "azureUrl": null,
+      "useCase": "Use in S3 to show a project’s chat and tasks living apart but sharing context.",
+      "sourceType": "video-frame",
+      "use": true,
+      "original": "/shotlist/competitor2/c2_03-15.jpg"
     },
     {
       "id": "C2-05",
@@ -99,35 +115,51 @@
       "seconds": 320,
       "chapter": "Tour",
       "caption": "Channels share one brain with the main chat",
-      "file": "/shotlist/competitor2/c2_05-20.jpg",
-      "azureUrl": null
+      "file": "/shotlist/competitor2/v2/c2_05-20.jpg",
+      "azureUrl": null,
+      "useCase": "Use in S3: explain the shared-brain behaviour; line it up with script v7 S3 (data sources + context).",
+      "sourceType": "video-frame",
+      "use": true,
+      "original": "/shotlist/competitor2/c2_05-20.jpg"
     },
     {
       "id": "C2-06",
       "time": "8:05",
       "seconds": 485,
       "chapter": "What I Tested",
-      "caption": "Tasks: send the current conversation to a task",
-      "file": "/shotlist/competitor2/c2_08-05.jpg",
-      "azureUrl": null
+      "caption": "Tasks: hand the current thread to a task",
+      "file": "/shotlist/competitor2/v2/c2_08-05.jpg",
+      "azureUrl": null,
+      "useCase": "Use in S6 to show context handoff; our version uses the Delivery Pilot repo and invites.",
+      "sourceType": "video-frame",
+      "use": true,
+      "original": "/shotlist/competitor2/c2_08-05.jpg"
     },
     {
       "id": "C2-07",
       "time": "9:05",
       "seconds": 545,
       "chapter": "What I Tested",
-      "caption": "Planning test: delegation across sessions",
-      "file": "/shotlist/competitor2/c2_09-05.jpg",
-      "azureUrl": null
+      "caption": "Planning: delegation across sessions",
+      "file": "/shotlist/competitor2/v2/c2_09-05.jpg",
+      "azureUrl": null,
+      "useCase": "Use in S6 as the real proactive loop; our jobs use repo data, invites and triage.",
+      "sourceType": "video-frame",
+      "use": true,
+      "original": "/shotlist/competitor2/c2_09-05.jpg"
     },
     {
       "id": "C2-08",
       "time": "15:25",
       "seconds": 925,
       "chapter": "How to Set It Up",
-      "caption": "Connected plugins and calendars",
-      "file": "/shotlist/competitor2/c2_15-25.jpg",
-      "azureUrl": null
+      "caption": "Data sources: email, calendar, Drive, GitHub, Skool, second brain",
+      "file": "/shotlist/competitor2/v2/c2_15-25.jpg",
+      "azureUrl": null,
+      "useCase": "Mention data sources as second brains or repos; use the new data-source graphic.",
+      "sourceType": "generated-graphic",
+      "use": null,
+      "original": "/shotlist/competitor2/c2_15-25.jpg"
     },
     {
       "id": "C2-09",
@@ -135,17 +167,24 @@
       "seconds": 945,
       "chapter": "How to Set It Up",
       "caption": "Make: calendar scheduler with free slots",
-      "file": "/shotlist/competitor2/c2_15-45.jpg",
-      "azureUrl": null
+      "file": "/shotlist/competitor2/v2/c2_15-45.jpg",
+      "azureUrl": null,
+      "sourceType": "video-frame",
+      "original": "/shotlist/competitor2/c2_15-45.jpg",
+      "use": true
     },
     {
       "id": "C2-10",
       "time": "16:20",
       "seconds": 980,
       "chapter": "Skills",
-      "caption": "Slide: a skill is a recipe (input → skill → deliverable)",
-      "file": "/shotlist/competitor2/c2_16-20.jpg",
-      "azureUrl": null
+      "caption": "Slide: a skill is a playbook (source → playbook → asset)",
+      "file": "/shotlist/competitor2/v2/c2_16-20.jpg",
+      "azureUrl": null,
+      "useCase": "Colourful replacement; use these words, not the original recipe slide.",
+      "sourceType": "generated-graphic",
+      "use": true,
+      "original": "/shotlist/competitor2/c2_16-20.jpg"
     },
     {
       "id": "C2-11",
@@ -153,8 +192,11 @@
       "seconds": 1025,
       "chapter": "Skills",
       "caption": "Skills screen",
-      "file": "/shotlist/competitor2/c2_17-05.jpg",
-      "azureUrl": null
+      "file": "/shotlist/competitor2/v2/c2_17-05.jpg",
+      "azureUrl": null,
+      "sourceType": "video-frame",
+      "original": "/shotlist/competitor2/c2_17-05.jpg",
+      "use": true
     },
     {
       "id": "C2-12",
@@ -162,17 +204,24 @@
       "seconds": 1075,
       "chapter": "Routines",
       "caption": "Routine: check a discount code while buying",
-      "file": "/shotlist/competitor2/c2_17-55.jpg",
-      "azureUrl": null
+      "file": "/shotlist/competitor2/v2/c2_17-55.jpg",
+      "azureUrl": null,
+      "sourceType": "video-frame",
+      "original": "/shotlist/competitor2/c2_17-55.jpg",
+      "use": true
     },
     {
       "id": "C2-13",
       "time": "18:25",
       "seconds": 1105,
       "chapter": "Routines",
-      "caption": "Slide: rules tell it what not to do",
-      "file": "/shotlist/competitor2/c2_18-25.jpg",
-      "azureUrl": null
+      "caption": "Rules: examples (ask before paying, no auto-send)",
+      "file": "/shotlist/competitor2/v2/c2_18-25.jpg",
+      "azureUrl": null,
+      "useCase": "Use in S8 warning; \"ask before paying\" matches the script.",
+      "sourceType": "generated-graphic",
+      "use": true,
+      "original": "/shotlist/competitor2/c2_18-25.jpg"
     },
     {
       "id": "C2-14",
@@ -180,8 +229,11 @@
       "seconds": 1200,
       "chapter": "Settings",
       "caption": "Settings: general, plugins, rules, notifications",
-      "file": "/shotlist/competitor2/c2_20-00.jpg",
-      "azureUrl": null
+      "file": "/shotlist/competitor2/v2/c2_20-00.jpg",
+      "azureUrl": null,
+      "sourceType": "video-frame",
+      "original": "/shotlist/competitor2/c2_20-00.jpg",
+      "use": true
     },
     {
       "id": "C2-15",
@@ -189,8 +241,11 @@
       "seconds": 1290,
       "chapter": "My Take",
       "caption": "Slide: what it can’t do yet (their claims — verify)",
-      "file": "/shotlist/competitor2/c2_21-30.jpg",
-      "azureUrl": null
+      "file": "/shotlist/competitor2/v2/c2_21-30.jpg",
+      "azureUrl": null,
+      "sourceType": "video-frame",
+      "original": "/shotlist/competitor2/c2_21-30.jpg",
+      "use": true
     },
     {
       "id": "C2-16",
@@ -198,8 +253,22 @@
       "seconds": 1310,
       "chapter": "My Take",
       "caption": "How he splits Claude chat vs Claude Code",
-      "file": "/shotlist/competitor2/c2_21-50.jpg",
-      "azureUrl": null
+      "file": "/shotlist/competitor2/v2/c2_21-50.jpg",
+      "azureUrl": null,
+      "sourceType": "video-frame",
+      "original": "/shotlist/competitor2/c2_21-50.jpg",
+      "use": true
     }
-  ]
+  ],
+  "version": 2,
+  "updatedAt": "2026-12-12T00:12:00Z",
+  "rights": {
+    "videoFrames": "Video-derived frames are generation references only — never use them in the final video.",
+    "generatedGraphics": "Original graphics made for v2 — cleared for use in the final video."
+  },
+  "cost": {
+    "falDraft": "fal-ai/flux/schnell ≈ $0.003 per megapixel",
+    "falSelect": "fal-ai/flux/dev ≈ $0.025 per megapixel",
+    "note": "The fal key returned 401 during v2, so the graphics here were built deterministically with Pillow at $0. Spend only on final selects."
+  }
 }

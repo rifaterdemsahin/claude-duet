@@ -122,7 +122,8 @@
       <span class="stat" id="refUseSummary"></span>
       <span class="status" id="refCopyStatus"></span>
     </div>
-    <p class="stat">Reverse-engineered from <a href="https://youtu.be/tDE2FVehUw4" target="_blank" rel="noopener">Master 97% of Claude Duet in Under 23 Minutes</a> — one frame per surface, cropped to the content pane. Captions are our notes; their claims still need verification.</p>
+    <p class="stat">Reverse-engineered from <a href="https://youtu.be/tDE2FVehUw4" target="_blank" rel="noopener">Master 97% of Claude Duet in Under 23 Minutes</a> — v2 crops, edits and original graphics. Captions are our notes; their claims still need verification.</p>
+    <p class="stat" id="refRights" style="max-width:900px"></p>
     <div id="comp2Shots" class="grid cols-3"><p class="stat">Loading…</p></div>
 
     <div id="slModal" class="sl-modal" hidden>
@@ -182,9 +183,15 @@
       localStorage.setItem(REF_EDIT_KEY, JSON.stringify(refEdits));
     };
     let refShots = [];
-    const useText = (id) => refUse[id] === true ? '✅ Use' : refUse[id] === false ? '🚫 Don’t use' : '• Undecided';
-    const useStyle = (id) => refUse[id] === true ? 'background:#064e3b;color:#d1fae5;border-color:#065f46'
-      : refUse[id] === false ? 'background:#7f1d1d;color:#fee2e2;border-color:#991b1b'
+    const stateFor = (s) => refUse[s.id] !== undefined ? (refUse[s.id] ? 'use' : 'dont')
+      : s.use === true ? 'use' : s.use === false ? 'dont' : 'undecided';
+    const effUse = (s) => stateFor(s) === 'use';
+    const useText = (s) => stateFor(s) === 'use' ? '✅ Use' : stateFor(s) === 'dont' ? '🚫 Don’t use' : '• Undecided';
+    const sourceBadge = (s) => (s.sourceType || 'video-frame').startsWith('video')
+      ? '<span class="pill" style="background:#3b2f12;color:#fbbf24;border:1px solid #7c5a10">🎞️ ref only</span>'
+      : '<span class="pill green">✨ original</span>';
+    const useStyle = (s) => effUse(s) ? 'background:#064e3b;color:#d1fae5;border-color:#065f46'
+      : stateFor(s) === 'dont' ? 'background:#7f1d1d;color:#fee2e2;border-color:#991b1b'
       : 'background:#1f2937;color:#e5e7eb;border-color:#374151';
     const toggleUse = (id) => {
       refUse[id] = refUse[id] === true ? false : true;
@@ -360,14 +367,15 @@
           <a href="${s.azureUrl || s.file}" target="_blank" rel="noopener"><img class="sl-img" src="${s.file}" alt="${esc(s.caption)}"></a>
           <div>
             <div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding-right:30px">
-              <span class="pill">${esc(s.time)}</span><b style="font-size:18px" id="slRefTitle">${esc(refCaption(s))}</b>
+              <span class="pill">${esc(s.time)}</span>${sourceBadge(s)}<b style="font-size:18px" id="slRefTitle">${esc(refCaption(s))}</b>
             </div>
             <div class="stat" style="margin-top:6px">${esc(s.chapter)}${s.azureUrl ? ' · ☁️ Azure' : ' · local file'}</div>
             <label class="stat" style="display:block;margin-top:12px"><b>Text on this reference</b></label>
             <input id="slRefCaption" type="text" value="${esc(refCaption(s))}" style="width:100%" placeholder="Short caption">
             <label class="stat" style="display:block;margin-top:10px"><b>Use case</b></label>
             <textarea id="slRefUseCase" style="width:100%;min-height:64px" placeholder="How should this reference be used? e.g. S3 data sources — copy the split panel">${esc(refUseCase(s))}</textarea>
-            <label class="stat" style="display:flex;gap:6px;align-items:center;margin-top:10px"><input type="checkbox" id="slUseCheck" ${refUse[s.id] === true ? 'checked' : ''}> <b>Use this reference</b></label>
+            <label class="stat" style="display:flex;gap:6px;align-items:center;margin-top:10px"><input type="checkbox" id="slUseCheck" ${effUse(s) ? 'checked' : ''}> <b>Use this reference</b></label>
+            <p class="stat" style="margin:6px 0 0">${(s.sourceType || 'video-frame').startsWith('video') ? '🎞️ Reference/generation only — never in the final video.' : '✨ Original graphic — cleared for the final video.'}</p>
             <label class="stat" style="display:block;margin-top:12px"><b>Your note on this reference</b></label>
             <textarea id="slRefNote" style="width:100%;min-height:110px" placeholder="What to copy, what to avoid, which scene it informs…">${esc(refNotes[s.id] || '')}</textarea>
             <div class="toolbar" style="margin-top:8px">
@@ -406,7 +414,7 @@
         const text = [
           `# Reference: ${document.getElementById('slRefCaption').value || refCaption(s)}`,
           `Time: ${s.time} · Chapter: ${s.chapter}`,
-          `Use: ${useText(s.id)}`,
+          `Use: ${useText(s)}`,
           `Image: ${s.azureUrl || s.file}`,
           `Use case: ${document.getElementById('slRefUseCase').value.trim() || '(none)'}`,
           '', '## Note', (document.getElementById('slRefNote').value || '(none)'),
@@ -446,17 +454,17 @@
         window.renderRefGallery = () => {
           const filter = (document.getElementById('refUseFilter') || {}).value || 'all';
           const shown = refShots.filter((s) => filter === 'all' ? true
-            : filter === 'use' ? refUse[s.id] === true
-            : filter === 'dont' ? refUse[s.id] === false
-            : refUse[s.id] === undefined);
+            : filter === 'use' ? stateFor(s) === 'use'
+            : filter === 'dont' ? stateFor(s) === 'dont'
+            : stateFor(s) === 'undecided');
           box.innerHTML = shown.map(s => `
             <figure class="card" style="margin:0;cursor:zoom-in" data-ref="${s.id}" title="Open and take a note">
               <img src="${s.file}" alt="${s.caption}" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--line)">
               <figcaption style="margin-top:8px">
                 <div style="display:flex;gap:6px;align-items:flex-start">
-                  <div style="flex:1"><span class="pill">${s.time}</span> <b>${esc(refCaption(s))}</b></div>
+                  <div style="flex:1"><span class="pill">${s.time}</span> ${sourceBadge(s)} <b>${esc(refCaption(s))}</b></div>
                   <label class="stat" style="display:flex;gap:4px;align-items:center;white-space:nowrap" title="Use this reference">
-                    <input type="checkbox" data-use-check="${s.id}" ${refUse[s.id] === true ? 'checked' : ''}> Use
+                    <input type="checkbox" data-use-check="${s.id}" ${effUse(s) ? 'checked' : ''}> Use
                   </label>
                   <button class="btn" type="button" data-edit="${s.id}" style="font-size:11px;padding:3px 8px" title="Change text and use case">✏️ Edit</button>
                 </div>
@@ -464,9 +472,11 @@
                 <div class="stat" style="font-size:12px;margin-top:4px">${s.chapter}${s.azureUrl ? ' · ☁️ Azure' : ' · local'}${refNotes[s.id] ? ' · 📝 note' : ''}</div>
               </figcaption>
             </figure>`).join('') || '<p class="stat">No references match this filter.</p>';
-          const use = refShots.filter((s) => refUse[s.id] === true).length;
-          const dont = refShots.filter((s) => refUse[s.id] === false).length;
+          const use = refShots.filter((s) => stateFor(s) === 'use').length;
+          const dont = refShots.filter((s) => stateFor(s) === 'dont').length;
           document.getElementById('refUseSummary').textContent = `${use} use · ${dont} don’t use · ${refShots.length - use - dont} undecided`;
+          const rights = document.getElementById('refRights');
+          if (d.rights) rights.textContent = `🎞️ ${d.rights.videoFrames} ✨ ${d.rights.generatedGraphics}${d.cost ? ` · Cost: ${d.cost.falDraft}; ${d.cost.falSelect}. ${d.cost.note}` : ''}`;
         };
         renderRefGallery();
         window.renderRefGallery = renderRefGallery;
@@ -492,7 +502,7 @@
           const st = document.getElementById('refCopyStatus');
           const withNotes = refShots.filter((s) => (refNotes[s.id] || '').trim());
           if (!withNotes.length) { st.textContent = 'No reference notes yet.'; return; }
-          const text = ['# Competitor reference notes', ...withNotes.map((s) => `- [${useText(s.id)}] ${s.time} · ${refCaption(s)} (${s.chapter})${refUseCase(s) ? ` · use case: ${refUseCase(s)}` : ''}: ${refNotes[s.id].trim()}`)].join('\n');
+          const text = ['# Competitor reference notes (v2)', ...withNotes.map((s) => `- [${useText(s)}] [${(s.sourceType || 'video-frame').startsWith('video') ? 'ref only' : 'original'}] ${s.time} · ${refCaption(s)} (${s.chapter})${refUseCase(s) ? ` · use case: ${refUseCase(s)}` : ''}: ${refNotes[s.id].trim()}`)].join('\n');
           try { await navigator.clipboard.writeText(text); st.textContent = `📋 Copied ${withNotes.length} note(s)`; }
           catch { st.textContent = 'Clipboard blocked'; }
         };

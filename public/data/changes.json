@@ -2,6 +2,17 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.26.0",
+      "date": "2026-12-12",
+      "title": "Competitor references v2",
+      "items": [
+        "🖼️ v2 set: Rifat profile edit, $250 usage zoom, data-source graph, colourful playbook slide, example rules.",
+        "✍️ 12 captions/use cases rewritten; 15 use, data sources undecided.",
+        "🎞️ Video-derived frames marked ref-only; original v2 graphics cleared for the final video.",
+        "💸 Cost noted (fal schnell ~$0.003/MP, dev ~$0.025/MP); v2 graphics cost $0, built deterministically."
+      ]
+    },
+    {
       "version": "0.25.0",
       "date": "2026-12-12",
       "title": "Checkbox + editable text and use case",

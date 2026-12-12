@@ -2,6 +2,14 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.26.0 · Competitor-2 reference set v2
+
+- **12 captions/use cases rewritten** from the feedback; 15 of 16 references default to ✅ Use, 15:25 (data sources) stays undecided until reviewed.
+- **Derived images:** `public/shotlist/competitor2/v2/` — C2-01 swaps the UI profile “Nate” → “Rifat”; C2-02 is a zoomed usage card with **$250** weekly credit; C2-08 is a new data-source graph; C2-10 is a colourful “skill is a playbook” slide with new words; C2-13 adds example rules. All generated deterministically with Pillow (`tools/reference/make-competitor2-v2.py`), so text is exact.
+- **Rights:** every video-derived frame is marked `sourceType: video-frame*` and “ref only — never in the final video”; v2 graphics are `generated-graphic` and cleared. Shown as badges and in Copy notes.
+- **Cost:** the manifest and page record fal draft/select pricing and note that v2 spent $0 (fal key 401; deterministic graphics). Manifest fields: `version`, `rights`, `cost`, `useCase`, `sourceType`, `original`.
+- **Spec:** §6 rights rule + cost note; SKILL adds a references/rights step.
+
 ## 0.25.0 · Reference checkbox + editable text and use case
 
 - **Checkbox:** the Use / Don’t-use button is now a native **☑ Use** checkbox on every reference card and in the modal; the summary (`N use · N don’t use · N undecided`) and filter follow it.
