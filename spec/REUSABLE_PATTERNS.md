@@ -1,7 +1,7 @@
 # Reusable Patterns — scanned from `/changes`
 
 This is the consolidated, portable index of the parts built in this workspace. It was scanned on
-**2026-12-12 at v0.42.0** from the 49 entries in [`public/data/changes.json`](../public/data/changes.json)
+**2026-12-12 at v0.43.0** from the 50 entries in [`public/data/changes.json`](../public/data/changes.json)
 (the live page is `/changes`), the corresponding `spec/CHANGELOG.md` releases, and the code they point at.
 
 **Where the code lives.** The executable copies of every workspace file are captured by
@@ -57,7 +57,7 @@ next video. Section references are to [`MASTER_SPEC.md`](MASTER_SPEC.md).
 | Page | Files | Reuse notes |
 |---|---|---|
 | `/review` | `public/review.html` | Timecoded notes per render version in `localStorage`, gap flags, guide images (pick/drop/paste, client-side compression via `compressImage`, lightbox), archive to history; markdown export lists image names (§6). |
-| `/frames` | `public/frames.html`, `tools/hyperframes/extract-frames.mjs`, `public/video/frames/`, `public/data/shotlist.json`, `/api/frames` | Run the extractor after every render and commit the frames. Draft ids use `renders/<id>.json` + latest script; **sentence-level cards** reuse the scene image and carry shot metadata (framing/direction/visual/feel/B-roll) from `shotlist.json` + the previs manifest; legacy `vN` uses `scenes.json` `subs`. **Add frame here** captures/uploads a still or picks an S1–S8 reference from `/storyboard/refs/manifest.json` (`/api/frames`, binary in `DATA_DIR/frames/`) and merges into time order with edit/delete. The page reads `frames/index.json` for versions, scene shot blocks, spoken-line player, feedback and prompt export (§6). |
+| `/frames` | `public/frames.html`, `tools/hyperframes/extract-frames.mjs`, `public/video/frames/`, `public/data/shotlist.json`, `/api/frames` | Run the extractor after every render and commit the frames. Draft ids use `renders/<id>.json` + latest script; **sentence-level cards** reuse the scene image and carry shot metadata (framing/direction/visual/feel/B-roll) from `shotlist.json` + the previs manifest; legacy `vN` uses `scenes.json` `subs`. **Add frame here** captures/uploads a still or picks an S1–S8 reference from `/storyboard/refs/manifest.json` (`/api/frames`, binary in `DATA_DIR/frames/`) and merges into time order with edit/delete. **Animation keyframes:** each row has a DeepSeek X-sheet section (frame, exposure, layer, keyframe, action, tween, note) autosaved via `/api/animation`; CSV/JSON exports and `GET /api/animation/xsheet` feed OpenToonz (`spec/OPENTOONZ_MCP.md`). The page reads `frames/index.json` for versions, scene shot blocks, spoken-line player, feedback and prompt export (§6). |
 | `/canva` | `public/canva.html`, three `/api/canva` routes, `DATA_DIR/canva/source.pdf` | Import a Canva PDF, preview inline, global + per-scene direction, source download unchanged, generated direction PDF. **Stage deck:** `GET/POST /api/canva/stage-deck` builds a 24-page 16:9 deck from the live workflow/script/frames/kanban, embeds the scene frames, adds the animated-subtitle treatment + full 5-word cue script, and can place it as the source; download → Canva → re-import closes the loop. Use for any external-deck handoff (§16). |
 
 ---

@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.43.0 · Animation keyframes and OpenToonz X-sheet
+
+- **Per-frame X-sheet:** every `/frames` row gets a collapsible **🎬 Animation keyframe · X-sheet** with DeepSeek-style columns: X-sheet frame, exposure, layer, keyframe, action/dialogue, tween and note. Defaults derive from the frame/scene; edits autosave through `GET/POST /api/animation`.
+- **Exports:** **X-sheet CSV**, **OpenToonz handoff JSON** (rows + `vectorTween`), and a copyable OT brief. `GET /api/animation/xsheet?render=` returns merged generated + manual rows for an MCP/script.
+- **OpenToonz mapping:** new [`OPENTOONZ_MCP.md`](OPENTOONZ_MCP.md) maps columns to OT columns/cells and vector tween types. **No OpenToonz app or MCP exists on this server**, so no `.tnz` is generated; the X-sheet is the handoff for the OT machine.
+- **Spec:** §3.1 endpoints, §6 frames pattern, §0 index and reusable index updated.
+
 ## 0.42.0 · Pick shot-list images for added frames
 
 - **Add frame → shot list:** the dialog now lists the S1–S8 reference stills (`/storyboard/refs/manifest.json`) plus any `image` in the previs manifest. Clicking one converts it to a 960×540 JPEG, previews it, and highlights the selection; insert behaves like a captured frame.

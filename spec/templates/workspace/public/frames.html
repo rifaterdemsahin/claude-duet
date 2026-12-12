@@ -61,6 +61,15 @@
     .lightbox .lcap { color: var(--text); font-size: 15px; text-align: center; max-width: 1000px; }
     .lightbox .lnav { display: flex; gap: 8px; }
     textarea.prompt { width: 100%; min-height: 180px; background: #0d1426; color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font: 12.5px ui-monospace, monospace; }
+    .xsheet { margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; background: #0b1427; padding: 7px 10px; }
+    .xsheet summary { cursor: pointer; font-weight: 700; font-size: 12.5px; color: var(--muted); }
+    .xsheet[open] summary { color: var(--text); }
+    .xsum { margin-left: 8px; font-weight: 600; color: var(--accent); font-size: 11px; }
+    .xgrid { display: grid; grid-template-columns: repeat(4, minmax(90px, 1fr)); gap: 8px; margin: 10px 0 6px; }
+    .xgrid label { font-size: 11px; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
+    .xgrid input, .xgrid select, .xgrid textarea { background: #070b16; color: var(--text); border: 1px solid var(--line); border-radius: 7px; padding: 5px 7px; font: inherit; font-size: 12px; }
+    .xgrid .wide { grid-column: span 2; }
+    .xstat { font-size: 11px; color: var(--muted); }
     .insert-row { text-align: center; margin: -3px 0 9px; }
     .insert-row button { opacity: .38; font-size: 11px; }
     .insert-row:hover button { opacity: 1; }
@@ -74,7 +83,7 @@
     .fa-shot { flex: 0 0 104px; background: #0b1020; border: 1px solid var(--line); border-radius: 9px; padding: 3px; color: var(--muted); font: 10px/1.3 inherit; cursor: pointer; }
     .fa-shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; display: block; margin-bottom: 2px; }
     .fa-shot:hover, .fa-shot.on { border-color: var(--brand); color: var(--text); }
-    @media (max-width: 820px) { .frame { grid-template-columns: 1fr; } .player video { width: 100%; max-width: none; } .player.show { flex-direction: column; } }
+    @media (max-width: 820px) { .xgrid { grid-template-columns: repeat(2, 1fr); } .frame { grid-template-columns: 1fr; } .player video { width: 100%; max-width: none; } .player.show { flex-direction: column; } }
   </style>
 </head>
 <body data-page="frames">
@@ -97,6 +106,13 @@
       <label><input type="checkbox" id="fScenesOnly"> Scene starts only</label>
       <span style="flex:1"></span>
       <a class="btn-sm" id="watchLink" href="/player" style="text-decoration:none">▶ Full render</a>
+    </div>
+    <div class="bar" style="margin-top:0">
+      <span class="stat">🎬 X-sheet / OpenToonz handoff</span>
+      <button class="btn-sm" type="button" id="xsheetCsv">⬇ X-sheet CSV</button>
+      <button class="btn-sm" type="button" id="xsheetJson">⬇ OT handoff JSON</button>
+      <button class="btn-sm" type="button" id="xsheetCopy">📋 Copy OT brief</button>
+      <span class="status" id="xsheetMsg"></span>
     </div>
 
     <div class="player" id="player">
@@ -157,17 +173,20 @@
     const tc = (t) => { const m = Math.floor(t / 60), s = Math.floor(t % 60), f = Math.round((t % 1) * FPS) % FPS; return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}:${String(f).padStart(2, '0')}`; };
     let versions = [], data = null, fb = {}, visible = [], lbIdx = -1, stopAt = null;
     let manualItems = [];
+    let anim = {};
     let addState = { id: null, image: '', t: 0 };
 
     async function loadVersion(v) {
-      const [framesRes, fbRes, manualRes] = await Promise.all([
+      const [framesRes, fbRes, manualRes, animRes] = await Promise.all([
         fetch(`/video/frames/${v}/frames.json?ts=${Date.now()}`).then((r) => r.json()),
         fetch(`/api/frame-feedback?render=${v}`).then((x) => x.json()).catch(() => ({ items: {} })),
         fetch(`/api/frames?render=${v}`).then((x) => x.json()).catch(() => ({ items: [] })),
+        fetch(`/api/animation?render=${v}`).then((x) => x.json()).catch(() => ({ items: {} })),
       ]);
       data = framesRes;
       fb = fbRes.items || {};
       manualItems = manualRes.items || [];
+      anim = animRes.items || {};
       data.generatedFrames = data.frames.slice();
       mergeFrames();
       history.replaceState(null, '', '?v=' + v);
@@ -198,6 +217,40 @@
       manualItems = r.items || [];
       mergeFrames();
       render();
+    }
+
+    function animFor(f) {
+      const saved = anim[f.key] || {};
+      const idx = data.frames.indexOf(f);
+      const next = data.frames[idx + 1];
+      const gap = ((next ? next.t : data.totalDuration + 0.1) - f.t) * FPS;
+      const exposure = saved.exposure || Math.max(1, Math.round(gap)) || 1;
+      return {
+        frame: Math.round(f.t * FPS) + 1,
+        exposure,
+        layer: saved.layer || (f.manual ? 'B-roll' : f.kind === 'end' ? 'FX' : 'Graphics'),
+        keyframe: saved.keyframe || (f.manual ? 'Added beat' : f.key),
+        action: saved.action ?? (f.line || f.sceneTitle || ''),
+        tween: saved.tween || (f.kind === 'sentence' && f.first ? 'Push in' : 'Hold'),
+        note: saved.note || '',
+      };
+    }
+    function xsheetBlock(f, a) {
+      const LAYERS = ['Graphics', 'Captions', 'A-roll', 'B-roll', 'FX'];
+      const TWEENS = ['Hold', 'Push in', 'Pull out', 'Pan left', 'Pan right', 'Pop', 'Fade'];
+      return `<details class="xsheet" data-key="${esc(f.key)}" data-frame="${a.frame}">
+        <summary>🎬 Animation keyframe · X-sheet <span class="xsum">${esc(a.layer)} · ${esc(a.tween)} · ${a.exposure}f</span></summary>
+        <div class="xgrid">
+          <label>X-sheet frame<input value="${a.frame}" readonly></label>
+          <label>Exposure (frames)<input type="number" min="1" max="240" data-af="exposure" value="${a.exposure}"></label>
+          <label>Layer<select data-af="layer">${LAYERS.map((l) => `<option ${a.layer === l ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+          <label>Keyframe<input data-af="keyframe" value="${esc(a.keyframe)}"></label>
+          <label class="wide">Action / dialogue<textarea data-af="action" rows="2">${esc(a.action)}</textarea></label>
+          <label>Tween<select data-af="tween">${TWEENS.map((t) => `<option ${a.tween === t ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+          <label class="wide">X-sheet note<input data-af="note" value="${esc(a.note)}"></label>
+        </div>
+        <div class="status xstat">Saved with the workspace · OpenToonz reads this via the X-sheet export.</div>
+      </details>`;
     }
 
     function entryFor(key) { return fb[key] || { text: '', tags: [], severity: '', status: 'open' }; }
@@ -277,6 +330,7 @@
             ${f.line ? `<div class="spoken"><div class="lbl">${f.manual ? '🎬 Beat' : `🎙️ Spoken now · ${tc(f.lineStart)} → ${tc(f.lineEnd)} (${(f.lineEnd - f.lineStart).toFixed(1)} s)`}</div>
               <div class="now">“${esc(f.line)}”</div>
               ${prev || next ? `<div class="ctx">${prev ? '… ' + esc(prev) : ''}${prev && next ? '<br>' : ''}${next ? '→ ' + esc(next) : ''}</div>` : ''}</div>` : `<div class="spoken"><div class="lbl">${f.manual ? '🖼️ Added frame — no beat note yet' : '🎙️ No voice-over here'}</div></div>`}
+            ${xsheetBlock(f, animFor(f))}
             ${fbBlock(f.key, { t: f.t, scene: f.sceneLabel, placeholder: 'What do you see at this exact moment? Visual, text, timing, voice-over…' })}
           </div>
         </div>`;
@@ -320,6 +374,36 @@
         box.querySelectorAll('.tag').forEach((tg) => tg.onclick = () => { tg.classList.toggle('on'); save(); });
         box.querySelectorAll('select').forEach((s) => s.onchange = save);
         box.querySelector('textarea').oninput = save;
+      });
+      document.querySelectorAll('.xsheet').forEach((box) => {
+        const key = box.dataset.key;
+        const save = () => {
+          clearTimeout(timers['a' + key]);
+          timers['a' + key] = setTimeout(async () => {
+            const field = (n) => box.querySelector(`[data-af="${n}"]`);
+            const body = {
+              render: data.version, key,
+              exposure: Number(field('exposure').value),
+              layer: field('layer').value,
+              keyframe: field('keyframe').value,
+              action: field('action').value,
+              tween: field('tween').value,
+              note: field('note').value,
+            };
+            const st = box.querySelector('.xstat');
+            st.textContent = 'Saving…';
+            try {
+              const r = await fetch('/api/animation', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then((x) => x.json());
+              if (r.item) {
+                anim[key] = r.item;
+                st.textContent = 'Saved ✓';
+                const sum = box.querySelector('.xsum');
+                if (sum) sum.textContent = `${r.item.layer} · ${r.item.tween} · ${r.item.exposure}f`;
+              } else st.textContent = '⚠ Not saved';
+            } catch { st.textContent = '⚠ Not saved'; }
+          }, 600);
+        };
+        box.querySelectorAll('[data-af]').forEach((el) => { el.addEventListener('input', save); el.addEventListener('change', save); });
       });
       document.querySelectorAll('.frame img').forEach((img) => img.onclick = () => openLb(Number(img.dataset.i)));
       document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => playFrame(visible[Number(b.dataset.play)]));
@@ -579,6 +663,73 @@
       document.querySelectorAll('.frame.focus').forEach((f) => f.classList.remove('focus'));
       if (e.target.classList?.contains('fb')) e.target.closest('.frame')?.classList.add('focus');
     });
+
+    // ---- X-sheet / OpenToonz handoff ----
+    function domAnim(f, a) {
+      const box = document.querySelector(`.xsheet[data-key="${f.key}"]`);
+      if (!box) return a;
+      const val = (n) => box.querySelector(`[data-af="${n}"]`)?.value;
+      const out = { ...a };
+      if (val('exposure')) out.exposure = Math.max(1, Math.min(240, Math.round(Number(val('exposure'))) || a.exposure));
+      if (val('layer')) out.layer = val('layer');
+      if (val('keyframe') !== undefined) out.keyframe = val('keyframe');
+      if (val('action') !== undefined) out.action = val('action');
+      if (val('tween')) out.tween = val('tween');
+      if (val('note') !== undefined) out.note = val('note');
+      return out;
+    }
+    function animationRows() {
+      return data.frames.map((f) => {
+        const a = domAnim(f, animFor(f));
+        return {
+          frame: a.frame, time: Number(f.t.toFixed(2)), timecode: tc(f.t), exposure: a.exposure,
+          layer: a.layer, keyframe: a.keyframe, action: a.action, tween: a.tween,
+          vectorTween: { type: a.tween, easing: 'easeInOut', durationFrames: a.exposure },
+          note: a.note, scene: f.sceneLabel, key: f.key, render: data.version,
+        };
+      });
+    }
+    const csvCell = (s) => `"${String(s ?? '').replace(/"/g, '""')}"`;
+    function download(name, text, type = 'text/plain;charset=utf-8') {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([text], { type }));
+      a.download = name;
+      a.click();
+    }
+    $('xsheetCsv').onclick = () => {
+      const rows = animationRows();
+      const head = ['X-sheet frame', 'Timecode', 'Exposure (frames)', 'Layer', 'Keyframe', 'Action / dialogue', 'Tween', 'Vector tween', 'Note', 'Scene', 'Render'];
+      const body = rows.map((r) => [r.frame, r.timecode, r.exposure, r.layer, r.keyframe, r.action, r.tween, r.vectorTween.type, r.note, r.scene, r.render].map(csvCell).join(','));
+      download(`{{APP_NAME}}-xsheet-${data.version}.csv`, [head.map(csvCell).join(','), ...body].join('\n'), 'text/csv;charset=utf-8');
+      $('xsheetMsg').textContent = `${rows.length} X-sheet rows exported.`;
+    };
+    $('xsheetJson').onclick = () => {
+      const rows = animationRows();
+      const payload = {
+        render: data.version, fps: FPS, generatedAt: new Date().toISOString(),
+        columns: ['frame', 'timecode', 'exposure', 'layer', 'keyframe', 'action', 'tween', 'note', 'scene'],
+        opentoonz: {
+          target: 'OpenToonz', vectorTween: true,
+          handoff: 'Create one cell per row at its X-sheet frame with the exposure, put it on the named layer, and apply the vector tween for the exposure length.',
+          mcp: 'No OpenToonz MCP is configured on this server; run the OT script/MCP bridge on the machine with OpenToonz.',
+        },
+        rows,
+      };
+      download(`{{APP_NAME}}-opentoonz-${data.version}.json`, JSON.stringify(payload, null, 2), 'application/json');
+      $('xsheetMsg').textContent = `${rows.length} rows exported for OpenToonz.`;
+    };
+    $('xsheetCopy').onclick = async () => {
+      const rows = animationRows();
+      const lines = [
+        `# OpenToonz handoff — ${data.version} · 30 fps`,
+        'One X-sheet row per cell; vector tween runs for the exposure length.',
+        '',
+        'Frame | Exp | Layer | Keyframe | Action | Tween | Note',
+        ...rows.map((r) => `${r.frame} | ${r.exposure} | ${r.layer} | ${r.keyframe} | ${r.action} | ${r.tween} | ${r.note}`),
+      ];
+      try { await navigator.clipboard.writeText(lines.join('\n')); $('xsheetMsg').textContent = 'OT brief copied.'; }
+      catch { $('xsheetMsg').textContent = 'Clipboard blocked.'; }
+    };
 
     // ---- lightbox ----
     function openLb(i) {

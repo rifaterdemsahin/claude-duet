@@ -6,6 +6,7 @@ This `spec/` folder is the reusable release-breakdown video kit. It was cloned f
 
 - [`MASTER_SPEC.md`](MASTER_SPEC.md) — Architecture, pipeline, script rules, visual rules, QA gate, and HyperFrames player spec.
 - [`REUSABLE_PATTERNS.md`](REUSABLE_PATTERNS.md) — Scanned index of every reusable part (menu/favorites/footer, APIs, review/frames/Canva, render tools, templates) with files, contracts and carry-over steps.
+- [`OPENTOONZ_MCP.md`](OPENTOONZ_MCP.md) — Animation X-sheet mapping from `/frames` to OpenToonz columns/cells/vector tweens, with CSV/JSON/API handoff and the MCP contract.
 - [`CHANGELOG.md`](CHANGELOG.md) — Version history for the workspace.
 - [`workflow.json`](workflow.json) — Production stages, tasks, live checks, and the after-every-change list.
 - [`skills/claude-duet-video/SKILL.md`](skills/claude-duet-video/SKILL.md) — Step-by-step operating procedure for producing the video.

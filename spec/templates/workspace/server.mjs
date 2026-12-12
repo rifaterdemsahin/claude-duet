@@ -459,6 +459,7 @@ async function readStore() {
     existing.okrHidden = existing.okrHidden || [];
     existing.pageFeedback = existing.pageFeedback || [];
     existing.manualFrames = existing.manualFrames || {};
+    existing.animations = existing.animations || {};
     existing.strategy = existing.strategy || defaultStrategy();
     existing.kanban = existing.kanban || defaultKanban();
     existing.canva = existing.canva || defaultCanva();
@@ -478,6 +479,7 @@ async function readStore() {
     okrHidden: [],
     pageFeedback: [],
     manualFrames: {},
+    animations: {},
     strategy: defaultStrategy(),
     kanban: defaultKanban(),
     canva: defaultCanva(),
@@ -1337,6 +1339,79 @@ const server = createServer(async (req, res) => {
       const buf = await readFile(file);
       res.writeHead(200, { 'content-type': 'image/jpeg', 'content-length': buf.length, 'cache-control': 'no-store' });
       return res.end(buf);
+    }
+
+
+    // ---------- animation X-sheet keyframes (/frames) ----------
+    if (path === '/api/animation' && req.method === 'GET') {
+      const render = String(url.searchParams.get('render') || '').replace(/[^\w.-]/g, '').slice(0, 40);
+      const store = await readStore();
+      const items = ((store.animations || {})[render]) || {};
+      return send(res, 200, { render, items });
+    }
+    if (path === '/api/animation' && req.method === 'POST') {
+      let body;
+      try { body = JSON.parse(await readBody(req, 64 * 1024)); } catch (err) { return send(res, 400, { error: err.message }); }
+      const render = String(body.render || '').replace(/[^\w.-]/g, '').slice(0, 40);
+      const key = String(body.key || '').replace(/[^\w.-]/g, '').slice(0, 40);
+      if (!render || !key) return send(res, 400, { error: 'render and key required' });
+      const LAYERS = ['Graphics', 'Captions', 'A-roll', 'B-roll', 'FX'];
+      const TWEENS = ['Hold', 'Push in', 'Pull out', 'Pan left', 'Pan right', 'Pop', 'Fade'];
+      const store = await readStore();
+      store.animations = store.animations || {};
+      const items = store.animations[render] = store.animations[render] || {};
+      const prev = items[key] || {};
+      const item = {
+        key,
+        exposure: Math.max(1, Math.min(240, Math.round(Number(body.exposure ?? prev.exposure ?? 1)) || 1)),
+        layer: LAYERS.includes(body.layer) ? body.layer : (prev.layer || 'Graphics'),
+        keyframe: String(body.keyframe ?? prev.keyframe ?? '').slice(0, 80),
+        action: String(body.action ?? prev.action ?? '').slice(0, 300),
+        tween: TWEENS.includes(body.tween) ? body.tween : (prev.tween || 'Hold'),
+        note: String(body.note ?? prev.note ?? '').slice(0, 300),
+        updatedAt: new Date().toISOString(),
+      };
+      items[key] = item;
+      await writeStore(store);
+      return send(res, 200, { ok: true, item });
+    }
+
+
+    if (path === '/api/animation/xsheet' && req.method === 'GET') {
+      const render = String(url.searchParams.get('render') || '').replace(/[^\w.-]/g, '').slice(0, 40);
+      const fp = join(PUBLIC, 'video', 'frames', render, 'frames.json');
+      if (!render || !existsSync(fp)) return send(res, 404, { error: 'no frames for render' });
+      const frameData = JSON.parse(await readFile(fp, 'utf8'));
+      const store = await readStore();
+      const saved = ((store.animations || {})[render]) || {};
+      const scenes = frameData.scenes || [];
+      const manual = ((store.manualFrames || {})[render] || []).map((m) => {
+        const sc = scenes.find((x) => m.t >= x.start && m.t < x.end) || scenes[scenes.length - 1] || { id: 'all', label: 'All', title: '' };
+        return { key: `m-${m.id}`, t: m.t, line: m.line || '', manual: true, kind: 'manual', sceneId: sc.id, sceneLabel: sc.label, sceneTitle: sc.title || sc.label };
+      });
+      const all = [...(frameData.frames || []), ...manual].sort((a, b) => a.t - b.t || (a.manual ? 1 : 0) - (b.manual ? 1 : 0));
+      const rows = all.map((f, i) => {
+        const next = all[i + 1];
+        const gap = ((next ? next.t : (Number(frameData.totalDuration) || f.t) + 0.1) - f.t) * 30;
+        const a = saved[f.key] || {};
+        return {
+          frame: Math.round(f.t * 30) + 1,
+          time: Number(f.t.toFixed(2)),
+          exposure: a.exposure || Math.max(1, Math.round(gap)) || 1,
+          layer: a.layer || (f.manual ? 'B-roll' : f.kind === 'end' ? 'FX' : 'Graphics'),
+          keyframe: a.keyframe || (f.manual ? 'Added beat' : f.key),
+          action: a.action ?? (f.line || f.sceneTitle || ''),
+          tween: a.tween || (f.kind === 'sentence' && f.first ? 'Push in' : 'Hold'),
+          note: a.note || '',
+          scene: f.sceneLabel, key: f.key,
+        };
+      });
+      return send(res, 200, {
+        render, fps: 30, generatedAt: new Date().toISOString(),
+        columns: ['frame', 'time', 'exposure', 'layer', 'keyframe', 'action', 'tween', 'note', 'scene'],
+        opentoonz: { target: 'OpenToonz', vectorTween: true, handoff: 'Create one cell per row at its X-sheet frame with the exposure, on the named layer, and apply the vector tween for the exposure length.', mcp: 'No OpenToonz MCP is configured on this server.' },
+        rows,
+      });
     }
 
     // ---------- shoot tracking (/shotlist) ----------

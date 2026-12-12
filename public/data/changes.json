@@ -2,6 +2,17 @@
   "updatedAt": "2026-12-12",
   "entries": [
     {
+      "version": "0.43.0",
+      "date": "2026-12-12",
+      "title": "Animation keyframes and OpenToonz X-sheet",
+      "items": [
+        "\ud83c\udfac Every /frames row now has a collapsible Animation keyframe \u00b7 X-sheet section.",
+        "\ud83d\udccb DeepSeek X-sheet columns: frame, exposure, layer, keyframe, action/dialogue, tween, note; auto-derived and autosaved per frame via /api/animation.",
+        "\u2b07 X-sheet CSV, OpenToonz handoff JSON and a copyable OT brief; GET /api/animation/xsheet returns the merged generated + manual rows.",
+        "\ud83d\udcda spec/OPENTOONZ_MCP.md maps the columns to OpenToonz cells/vector tweens. No OpenToonz app or MCP is installed here, so no .tnz is generated."
+      ]
+    },
+    {
       "version": "0.42.0",
       "date": "2026-12-12",
       "title": "Pick shot-list images for added frames",
