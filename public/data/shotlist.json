@@ -1,0 +1,25 @@
+{
+  "direction": {
+    "s1": ["Medium close-up", "Curious, a little provocative. First line straight to lens; half-smile on \"expensive mistake\"."],
+    "s2": ["Medium shot", "Matter-of-fact about the FDE work; slow down and pause on \"I paused before pressing send\"."],
+    "s3": ["Medium close-up", "Plain and simple. Count the three plan items on fingers."],
+    "s4": ["Medium shot", "Calm, protective. Tap the desk on \"my own desk\"."],
+    "s5": ["Medium close-up", "Wry on \"a line on the bill\"; relaxed on \"loop as much as I want\"."],
+    "s6": ["Medium shot", "Honest admission. Mime the light switch on \"I press it, it works\"."],
+    "s7": ["Insert + medium", "Hands on the machine, then face. Read the real specs and price from your notes."],
+    "s8": ["Screen + medium", "Teacher energy. Point left then right for the two paths."],
+    "s9": ["Medium close-up", "Lean in on \"here is the catch\". Beat of silence before \"Local does not mean offline\"."],
+    "s10": ["Screen + medium", "Confident. Let the real run play; one line to camera at the end."],
+    "s11": ["Medium close-up", "Balanced, no spin. Say the real scores."],
+    "s12": ["Medium close-up", "Humble ask. Smile on \"what I got wrong\"; gesture down to the link."]
+  },
+  "broll": [
+    { "scene": "s1", "id": "b-desk", "title": "Machine on the desk", "desc": "5–8 s slow push-in on your local-AI machine on the desk, warm light; optional unboxing hands." },
+    { "scene": "s2", "id": "b-send", "title": "Cursor over send (screen recording)", "desc": "A real API chat or code call about to send a (redacted) client document; cursor hovers, stops." },
+    { "scene": "s7", "id": "b-specs", "title": "About-this-machine screen + ports close-up", "desc": "System info showing memory, then a macro shot of the machine. Values must match the [CONFIRM] card." },
+    { "scene": "s8", "id": "b-paths", "title": "LM Studio model browser and Ollama terminal", "desc": "Browse and download a model in LM Studio; run `ollama run <model>`; show the base_url swap in your code." },
+    { "scene": "s9", "id": "b-research", "title": "Research run + traffic monitor", "desc": "The research prompt running with web access, plus a network monitor showing outbound requests." },
+    { "scene": "s10", "id": "b-docs", "title": "Private-document run (redacted)", "desc": "Your private-document job running locally. Blur or use dummy documents; no client data on screen." },
+    { "scene": "s11", "id": "b-score", "title": "Side-by-side timing", "desc": "Same prompt to the API and to the local model, timers visible, for the speed row of the scorecard." }
+  ]
+}

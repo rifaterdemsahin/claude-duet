@@ -337,7 +337,7 @@ function buildStageDeckPdf(ctx) {
     const lineEnd = Math.min(start + (Number(rs.video_s) || 0) - 0.1, lineStart + audio);
     const src = byId[rs.scene] || {};
     const cues = makeCues(src.vo, lineStart, lineEnd);
-    const frame = ((frames && frames.frames) || []).find((f) => String(f.sceneId).toLowerCase() === String(rs.scene).toLowerCase() && f.kind === 'scene-start');
+    const frame = ((frames && frames.frames) || []).find((f) => String(f.sceneId).toLowerCase() === String(rs.scene).toLowerCase() && (f.first || f.kind === 'scene-start'));
     return { ...rs, start, src, cues, frame };
   });
   const cueGroups = rendered.map((rs) => ({ id: rs.scene, start: rs.start + 0.3, end: rs.start + (Number(rs.video_s) || 0), cues: rs.cues })).filter((g) => g.cues.length);
@@ -437,7 +437,7 @@ async function stageDeckData(store) {
   } catch {}
   const images = [];
   for (const f of (frames && frames.frames) || []) {
-    if (f.kind !== 'scene-start' && f.kind !== 'end') continue;
+    if (f.kind !== 'end' && !f.first && f.kind !== 'scene-start') continue;
     const p = join(PUBLIC, String(f.img || '').replace(/^\//, ''));
     if (!existsSync(p)) continue;
     const data = await readFile(p);

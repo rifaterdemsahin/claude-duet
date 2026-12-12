@@ -1,7 +1,7 @@
 {
   "version": "initial-format-v1",
   "render": "/video/renders/initial-format-v1.mp4",
-  "createdAt": "2026-12-12T02:00:39.943Z",
+  "createdAt": "2026-12-12T17:46:41.692Z",
   "totalDuration": 184.058659,
   "scenes": [
     {
@@ -10,7 +10,21 @@
       "title": "CLAUDE DUET · 3-MINUTE EXPLAINER",
       "start": 0,
       "end": 19.79,
-      "vo": "AI just raised the bar again. Anthropic released Claude Duet to everyone, and I am installing every bot that is available — the ones that actually make my life easier. Welcome, Claude. It found a lead I had forgotten, so either I am getting sharper, or my memory has been outsourced. Here is the simple version, and the one idea to keep."
+      "vo": "AI just raised the bar again. Anthropic released Claude Duet to everyone, and I am installing every bot that is available — the ones that actually make my life easier. Welcome, Claude. It found a lead I had forgotten, so either I am getting sharper, or my memory has been outsourced. Here is the simple version, and the one idea to keep.",
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Curious, a little provocative. First line straight to lens; half-smile on \"expensive mistake\".",
+        "visual": "Phone in hand, app opening, then the found-lead card.",
+        "feel": "curiosity + proof: \"it already found something\"",
+        "motion": "notification slides in, then cut to the lead card",
+        "broll": [
+          {
+            "id": "b-desk",
+            "title": "Machine on the desk",
+            "desc": "5–8 s slow push-in on your local-AI machine on the desk, warm light; optional unboxing hands."
+          }
+        ]
+      }
     },
     {
       "id": "s2",
@@ -18,7 +32,21 @@
       "title": "EXPECTATIONS ↑ · BUILD → FIX → ADAPT",
       "start": 19.79,
       "end": 42.49,
-      "vo": "The core message: every few months AI gets better, and the expectations on us go up. Claude Duet is Anthropic's bet that you would rather have an agent that comes to you. You cannot out-memorise the change. The sustainable move is to self-learn: build with AI, break it, fix it, and repeat until you can adapt on purpose. Duet shortens that loop: it does the first pass, I do the judgement."
+      "vo": "The core message: every few months AI gets better, and the expectations on us go up. Claude Duet is Anthropic's bet that you would rather have an agent that comes to you. You cannot out-memorise the change. The sustainable move is to self-learn: build with AI, break it, fix it, and repeat until you can adapt on purpose. Duet shortens that loop: it does the first pass, I do the judgement.",
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Matter-of-fact about the FDE work; slow down and pause on \"I paused before pressing send\".",
+        "visual": "A rising step chart labelled 'expectations', then a looping build → fix → adapt ring with a small Duet icon in the middle.",
+        "feel": "the thesis lands: expectations rise, so learn the loop",
+        "motion": "steps climb, then the ring draws and spins",
+        "broll": [
+          {
+            "id": "b-send",
+            "title": "Cursor over send (screen recording)",
+            "desc": "A real API chat or code call about to send a (redacted) client document; cursor hovers, stops."
+          }
+        ]
+      }
     },
     {
       "id": "s3",
@@ -26,7 +54,15 @@
       "title": "IT MESSAGES YOU FIRST · OWN CLOUD COMPUTER · ASKS FIRST",
       "start": 42.49,
       "end": 65.55,
-      "vo": "So what is it? Normal Claude waits for a question. Duet messages you first: every morning, a short brief of what needs you and what can wait. It watches email, calendar and Slack, and uses your own data sources — a second brain, a GitHub repo — as context. It has its own computer in the cloud, so bigger jobs keep running, and it asks before anything sensitive. A junior colleague with better manners."
+      "vo": "So what is it? Normal Claude waits for a question. Duet messages you first: every morning, a short brief of what needs you and what can wait. It watches email, calendar and Slack, and uses your own data sources — a second brain, a GitHub repo — as context. It has its own computer in the cloud, so bigger jobs keep running, and it asks before anything sensitive. A junior colleague with better manners.",
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Plain and simple. Count the three plan items on fingers.",
+        "visual": "Inversion panels: 'you ask' vs 'Duet asks you'. Morning card, cloud computer, permission dialog, model badge OPUS 5.5.",
+        "feel": "inversion: it comes to you",
+        "motion": "split panels draw, bubble arrives on its own",
+        "broll": []
+      }
     },
     {
       "id": "s4",
@@ -34,7 +70,15 @@
       "title": "150+ COUNTRIES · WAITLIST POSSIBLE · BILLING COUNTRY",
       "start": 65.55,
       "end": 78.67,
-      "vo": "What changed? It is live in 150-plus countries, but there can still be a waitlist, and your billing country can decide access. That is the headline; the details can wait — the useful part is what it does next."
+      "vo": "What changed? It is live in 150-plus countries, but there can still be a waitlist, and your billing country can decide access. That is the headline; the details can wait — the useful part is what it does next.",
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Calm, protective. Tap the desk on \"my own desk\".",
+        "visual": "World map, then a waitlist card and a billing-country check.",
+        "feel": "trust through control",
+        "motion": "laptop closes, cloud ring spins, dialog appears",
+        "broll": []
+      }
     },
     {
       "id": "s5",
@@ -42,7 +86,15 @@
       "title": "HISTORY · CHANNELS · SEND/EDIT · VOICE · TASKS · MAKE",
       "start": 78.67,
       "end": 103.55,
-      "vo": "On my phone it already knew my Claude history, even chats from my laptop — slightly terrifying, very useful. Channels feel like Slack inside Duet. It drafts an email and lets you send or edit, which is my whole editing career in one button. Voice mode, live task statuses, and Make, which repeats a job daily. I set it to triage my inbox. My inbox is more active now, because the tools are getting their AI brains."
+      "vo": "On my phone it already knew my Claude history, even chats from my laptop — slightly terrifying, very useful. Channels feel like Slack inside Duet. It drafts an email and lets you send or edit, which is my whole editing career in one button. Voice mode, live task statuses, and Make, which repeats a job daily. I set it to triage my inbox. My inbox is more active now, because the tools are getting their AI brains.",
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Wry on \"a line on the bill\"; relaxed on \"loop as much as I want\".",
+        "visual": "Phone capture with callouts popping on each surface. Blur personal data.",
+        "feel": "this is genuinely available now",
+        "motion": "cards drop, map dots light up",
+        "broll": []
+      }
     },
     {
       "id": "s6",
@@ -50,7 +102,15 @@
       "title": "REPO AS DATA · INVITES + FAST REPLIES · INBOX TRIAGE",
       "start": 103.55,
       "end": 131.12,
-      "vo": "I gave it three jobs: use my Skool community, which is cloned to a repo, as a data source; draft and send member invitations or fast replies proactively; and sort my inbox every morning into reply today, can wait, ignore. It read the repo, drafted the replies, checked who needed an invite, and asked before sending. At my volume I do not read everything, so it takes the admin and I keep the judgement. Useful if you already have Claude and proactive work to hand it."
+      "vo": "I gave it three jobs: use my Skool community, which is cloned to a repo, as a data source; draft and send member invitations or fast replies proactively; and sort my inbox every morning into reply today, can wait, ignore. It read the repo, drafted the replies, checked who needed an invite, and asked before sending. At my volume I do not read everything, so it takes the admin and I keep the judgement. Useful if you already have Claude and proactive work to hand it.",
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Honest admission. Mime the light switch on \"I press it, it works\".",
+        "visual": "Three prompt cards (repo, invites/replies, triage), then the drafted reply and invite.",
+        "feel": "hands-on, \"I can see it\"",
+        "motion": "callout circles pop one by one over the capture",
+        "broll": []
+      }
     },
     {
       "id": "s7",
@@ -58,7 +118,21 @@
       "title": "VALUE, NOT JUST COST",
       "start": 131.12,
       "end": 158.14,
-      "vo": "Compared with the other agents: Duet starts at 20 dollars a month, Grok bot at 30, ChatGPT Dots at 20. The cost rises with your use cases, and the real question is the value. If you build your own harness like me, Duet might not add much. For most people it is a great start — if you already have the account. On setup, Duet wins on the same login and memory; Dots wins if you live in ChatGPT; Grok bot gives each bot its own empty computer."
+      "vo": "Compared with the other agents: Duet starts at 20 dollars a month, Grok bot at 30, ChatGPT Dots at 20. The cost rises with your use cases, and the real question is the value. If you build your own harness like me, Duet might not add much. For most people it is a great start — if you already have the account. On setup, Duet wins on the same login and memory; Dots wins if you live in ChatGPT; Grok bot gives each bot its own empty computer.",
+      "shot": {
+        "framing": "Insert + medium",
+        "direction": "Hands on the machine, then face. Read the real specs and price from your notes.",
+        "visual": "Three price bars, then three setup cards. Prices verified 2026-12-11 from /strategy; re-check on publish day.",
+        "feel": "effortless, one minute",
+        "motion": "timer counts 0:00 to 1:00",
+        "broll": [
+          {
+            "id": "b-specs",
+            "title": "About-this-machine screen + ports close-up",
+            "desc": "System info showing memory, then a macro shot of the machine. Values must match the [CONFIRM] card."
+          }
+        ]
+      }
     },
     {
       "id": "s8",
@@ -66,127 +140,1015 @@
       "title": "DELIVERY PILOT · FREE FOR STUDENTS",
       "start": 158.14,
       "end": 184,
-      "vo": "The point is not another app. Expectations keep rising, and the people who adapt keep building, fixing and learning with the tools. One warning: Duet shares usage with Claude and Claude Code, and its check-ins count toward your weekly limit. So I am creating the AI courses inside Delivery Pilot, my Skool community. Join the membership — free for students — get a mentor to help you get your value recognised, and attend the live sessions or watch them online."
+      "vo": "The point is not another app. Expectations keep rising, and the people who adapt keep building, fixing and learning with the tools. One warning: Duet shares usage with Claude and Claude Code, and its check-ins count toward your weekly limit. So I am creating the AI courses inside Delivery Pilot, my Skool community. Join the membership — free for students — get a mentor to help you get your value recognised, and attend the live sessions or watch them online.",
+      "shot": {
+        "framing": "Screen + medium",
+        "direction": "Teacher energy. Point left then right for the two paths.",
+        "visual": "Loop ring closes, limit meter fills, then the Delivery Pilot end card with “Free for students” and room for the community link.",
+        "feel": "honest surprise: it saved me",
+        "motion": "cards flip, the lead card scales up",
+        "broll": [
+          {
+            "id": "b-paths",
+            "title": "LM Studio model browser and Ollama terminal",
+            "desc": "Browse and download a model in LM Studio; run `ollama run <model>`; show the base_url swap in your code."
+          }
+        ]
+      }
     }
   ],
   "frames": [
     {
-      "key": "t600",
-      "t": 0.6,
-      "kind": "scene-start",
-      "img": "/video/frames/initial-format-v1/t600.jpg",
+      "key": "s1-1",
+      "t": 1.15,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s1.jpg",
+      "first": true,
       "sceneId": "s1",
       "sceneLabel": "S1 · Hook: the bar went up again",
       "sceneTitle": "CLAUDE DUET · 3-MINUTE EXPLAINER",
       "sceneStart": 0,
       "sceneEnd": 19.79,
-      "line": "AI just raised the bar again. Anthropic released Claude Duet to everyone, and I am installing every bot that is available — the ones that actually make my life easier. Welcome, Claude. It found a lead I had forgotten, so either I am getting sharper, or my memory has been outsourced. Here is the simple version, and the one idea to keep.",
+      "line": "AI just raised the bar again.",
       "lineStart": 0.3,
-      "lineEnd": 19.09
+      "lineEnd": 1.99,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Curious, a little provocative. First line straight to lens; half-smile on \"expensive mistake\".",
+        "visual": "Phone in hand, app opening, then the found-lead card.",
+        "feel": "curiosity + proof: \"it already found something\"",
+        "motion": "notification slides in, then cut to the lead card",
+        "broll": [
+          {
+            "id": "b-desk",
+            "title": "Machine on the desk",
+            "desc": "5–8 s slow push-in on your local-AI machine on the desk, warm light; optional unboxing hands."
+          }
+        ]
+      }
     },
     {
-      "key": "t20390",
-      "t": 20.39,
-      "kind": "scene-start",
-      "img": "/video/frames/initial-format-v1/t20390.jpg",
+      "key": "s1-2",
+      "t": 5.8,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s1.jpg",
+      "sceneId": "s1",
+      "sceneLabel": "S1 · Hook: the bar went up again",
+      "sceneTitle": "CLAUDE DUET · 3-MINUTE EXPLAINER",
+      "sceneStart": 0,
+      "sceneEnd": 19.79,
+      "line": "Anthropic released Claude Duet to everyone, and I am installing every bot that is available — the ones that actually make my life easier.",
+      "lineStart": 1.99,
+      "lineEnd": 9.6,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Curious, a little provocative. First line straight to lens; half-smile on \"expensive mistake\".",
+        "visual": "Phone in hand, app opening, then the found-lead card.",
+        "feel": "curiosity + proof: \"it already found something\"",
+        "motion": "notification slides in, then cut to the lead card",
+        "broll": [
+          {
+            "id": "b-desk",
+            "title": "Machine on the desk",
+            "desc": "5–8 s slow push-in on your local-AI machine on the desk, warm light; optional unboxing hands."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s1-3",
+      "t": 10.05,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s1.jpg",
+      "sceneId": "s1",
+      "sceneLabel": "S1 · Hook: the bar went up again",
+      "sceneTitle": "CLAUDE DUET · 3-MINUTE EXPLAINER",
+      "sceneStart": 0,
+      "sceneEnd": 19.79,
+      "line": "Welcome, Claude.",
+      "lineStart": 9.6,
+      "lineEnd": 10.49,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Curious, a little provocative. First line straight to lens; half-smile on \"expensive mistake\".",
+        "visual": "Phone in hand, app opening, then the found-lead card.",
+        "feel": "curiosity + proof: \"it already found something\"",
+        "motion": "notification slides in, then cut to the lead card",
+        "broll": [
+          {
+            "id": "b-desk",
+            "title": "Machine on the desk",
+            "desc": "5–8 s slow push-in on your local-AI machine on the desk, warm light; optional unboxing hands."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s1-4",
+      "t": 13.27,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s1.jpg",
+      "sceneId": "s1",
+      "sceneLabel": "S1 · Hook: the bar went up again",
+      "sceneTitle": "CLAUDE DUET · 3-MINUTE EXPLAINER",
+      "sceneStart": 0,
+      "sceneEnd": 19.79,
+      "line": "It found a lead I had forgotten, so either I am getting sharper, or my memory has been outsourced.",
+      "lineStart": 10.49,
+      "lineEnd": 16.04,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Curious, a little provocative. First line straight to lens; half-smile on \"expensive mistake\".",
+        "visual": "Phone in hand, app opening, then the found-lead card.",
+        "feel": "curiosity + proof: \"it already found something\"",
+        "motion": "notification slides in, then cut to the lead card",
+        "broll": [
+          {
+            "id": "b-desk",
+            "title": "Machine on the desk",
+            "desc": "5–8 s slow push-in on your local-AI machine on the desk, warm light; optional unboxing hands."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s1-5",
+      "t": 17.56,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s1.jpg",
+      "sceneId": "s1",
+      "sceneLabel": "S1 · Hook: the bar went up again",
+      "sceneTitle": "CLAUDE DUET · 3-MINUTE EXPLAINER",
+      "sceneStart": 0,
+      "sceneEnd": 19.79,
+      "line": "Here is the simple version, and the one idea to keep.",
+      "lineStart": 16.04,
+      "lineEnd": 19.09,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Curious, a little provocative. First line straight to lens; half-smile on \"expensive mistake\".",
+        "visual": "Phone in hand, app opening, then the found-lead card.",
+        "feel": "curiosity + proof: \"it already found something\"",
+        "motion": "notification slides in, then cut to the lead card",
+        "broll": [
+          {
+            "id": "b-desk",
+            "title": "Machine on the desk",
+            "desc": "5–8 s slow push-in on your local-AI machine on the desk, warm light; optional unboxing hands."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s2-1",
+      "t": 22.46,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s2.jpg",
+      "first": true,
       "sceneId": "s2",
       "sceneLabel": "S2 · The core message: build, fix, adapt",
       "sceneTitle": "EXPECTATIONS ↑ · BUILD → FIX → ADAPT",
       "sceneStart": 19.79,
       "sceneEnd": 42.49,
-      "line": "The core message: every few months AI gets better, and the expectations on us go up. Claude Duet is Anthropic's bet that you would rather have an agent that comes to you. You cannot out-memorise the change. The sustainable move is to self-learn: build with AI, break it, fix it, and repeat until you can adapt on purpose. Duet shortens that loop: it does the first pass, I do the judgement.",
+      "line": "The core message: every few months AI gets better, and the expectations on us go up.",
       "lineStart": 20.09,
-      "lineEnd": 41.79
+      "lineEnd": 24.83,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Matter-of-fact about the FDE work; slow down and pause on \"I paused before pressing send\".",
+        "visual": "A rising step chart labelled 'expectations', then a looping build → fix → adapt ring with a small Duet icon in the middle.",
+        "feel": "the thesis lands: expectations rise, so learn the loop",
+        "motion": "steps climb, then the ring draws and spins",
+        "broll": [
+          {
+            "id": "b-send",
+            "title": "Cursor over send (screen recording)",
+            "desc": "A real API chat or code call about to send a (redacted) client document; cursor hovers, stops."
+          }
+        ]
+      }
     },
     {
-      "key": "t43090",
-      "t": 43.09,
-      "kind": "scene-start",
-      "img": "/video/frames/initial-format-v1/t43090.jpg",
+      "key": "s2-2",
+      "t": 27.23,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s2.jpg",
+      "sceneId": "s2",
+      "sceneLabel": "S2 · The core message: build, fix, adapt",
+      "sceneTitle": "EXPECTATIONS ↑ · BUILD → FIX → ADAPT",
+      "sceneStart": 19.79,
+      "sceneEnd": 42.49,
+      "line": "Claude Duet is Anthropic's bet that you would rather have an agent that comes to you.",
+      "lineStart": 24.83,
+      "lineEnd": 29.62,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Matter-of-fact about the FDE work; slow down and pause on \"I paused before pressing send\".",
+        "visual": "A rising step chart labelled 'expectations', then a looping build → fix → adapt ring with a small Duet icon in the middle.",
+        "feel": "the thesis lands: expectations rise, so learn the loop",
+        "motion": "steps climb, then the ring draws and spins",
+        "broll": [
+          {
+            "id": "b-send",
+            "title": "Cursor over send (screen recording)",
+            "desc": "A real API chat or code call about to send a (redacted) client document; cursor hovers, stops."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s2-3",
+      "t": 30.59,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s2.jpg",
+      "sceneId": "s2",
+      "sceneLabel": "S2 · The core message: build, fix, adapt",
+      "sceneTitle": "EXPECTATIONS ↑ · BUILD → FIX → ADAPT",
+      "sceneStart": 19.79,
+      "sceneEnd": 42.49,
+      "line": "You cannot out-memorise the change.",
+      "lineStart": 29.62,
+      "lineEnd": 31.55,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Matter-of-fact about the FDE work; slow down and pause on \"I paused before pressing send\".",
+        "visual": "A rising step chart labelled 'expectations', then a looping build → fix → adapt ring with a small Duet icon in the middle.",
+        "feel": "the thesis lands: expectations rise, so learn the loop",
+        "motion": "steps climb, then the ring draws and spins",
+        "broll": [
+          {
+            "id": "b-send",
+            "title": "Cursor over send (screen recording)",
+            "desc": "A real API chat or code call about to send a (redacted) client document; cursor hovers, stops."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s2-4",
+      "t": 34.74,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s2.jpg",
+      "sceneId": "s2",
+      "sceneLabel": "S2 · The core message: build, fix, adapt",
+      "sceneTitle": "EXPECTATIONS ↑ · BUILD → FIX → ADAPT",
+      "sceneStart": 19.79,
+      "sceneEnd": 42.49,
+      "line": "The sustainable move is to self-learn: build with AI, break it, fix it, and repeat until you can adapt on purpose.",
+      "lineStart": 31.55,
+      "lineEnd": 37.94,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Matter-of-fact about the FDE work; slow down and pause on \"I paused before pressing send\".",
+        "visual": "A rising step chart labelled 'expectations', then a looping build → fix → adapt ring with a small Duet icon in the middle.",
+        "feel": "the thesis lands: expectations rise, so learn the loop",
+        "motion": "steps climb, then the ring draws and spins",
+        "broll": [
+          {
+            "id": "b-send",
+            "title": "Cursor over send (screen recording)",
+            "desc": "A real API chat or code call about to send a (redacted) client document; cursor hovers, stops."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s2-5",
+      "t": 39.86,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s2.jpg",
+      "sceneId": "s2",
+      "sceneLabel": "S2 · The core message: build, fix, adapt",
+      "sceneTitle": "EXPECTATIONS ↑ · BUILD → FIX → ADAPT",
+      "sceneStart": 19.79,
+      "sceneEnd": 42.49,
+      "line": "Duet shortens that loop: it does the first pass, I do the judgement.",
+      "lineStart": 37.94,
+      "lineEnd": 41.79,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Matter-of-fact about the FDE work; slow down and pause on \"I paused before pressing send\".",
+        "visual": "A rising step chart labelled 'expectations', then a looping build → fix → adapt ring with a small Duet icon in the middle.",
+        "feel": "the thesis lands: expectations rise, so learn the loop",
+        "motion": "steps climb, then the ring draws and spins",
+        "broll": [
+          {
+            "id": "b-send",
+            "title": "Cursor over send (screen recording)",
+            "desc": "A real API chat or code call about to send a (redacted) client document; cursor hovers, stops."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s3-1",
+      "t": 43.23,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s3.jpg",
+      "first": true,
       "sceneId": "s3",
       "sceneLabel": "S3 · What it is",
       "sceneTitle": "IT MESSAGES YOU FIRST · OWN CLOUD COMPUTER · ASKS FIRST",
       "sceneStart": 42.49,
       "sceneEnd": 65.55,
-      "line": "So what is it? Normal Claude waits for a question. Duet messages you first: every morning, a short brief of what needs you and what can wait. It watches email, calendar and Slack, and uses your own data sources — a second brain, a GitHub repo — as context. It has its own computer in the cloud, so bigger jobs keep running, and it asks before anything sensitive. A junior colleague with better manners.",
+      "line": "So what is it?",
       "lineStart": 42.79,
-      "lineEnd": 64.85
+      "lineEnd": 43.67,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Plain and simple. Count the three plan items on fingers.",
+        "visual": "Inversion panels: 'you ask' vs 'Duet asks you'. Morning card, cloud computer, permission dialog, model badge OPUS 5.5.",
+        "feel": "inversion: it comes to you",
+        "motion": "split panels draw, bubble arrives on its own",
+        "broll": []
+      }
     },
     {
-      "key": "t66150",
-      "t": 66.15,
-      "kind": "scene-start",
-      "img": "/video/frames/initial-format-v1/t66150.jpg",
+      "key": "s3-2",
+      "t": 44.64,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s3.jpg",
+      "sceneId": "s3",
+      "sceneLabel": "S3 · What it is",
+      "sceneTitle": "IT MESSAGES YOU FIRST · OWN CLOUD COMPUTER · ASKS FIRST",
+      "sceneStart": 42.49,
+      "sceneEnd": 65.55,
+      "line": "Normal Claude waits for a question.",
+      "lineStart": 43.67,
+      "lineEnd": 45.61,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Plain and simple. Count the three plan items on fingers.",
+        "visual": "Inversion panels: 'you ask' vs 'Duet asks you'. Morning card, cloud computer, permission dialog, model badge OPUS 5.5.",
+        "feel": "inversion: it comes to you",
+        "motion": "split panels draw, bubble arrives on its own",
+        "broll": []
+      }
+    },
+    {
+      "key": "s3-3",
+      "t": 48.11,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s3.jpg",
+      "sceneId": "s3",
+      "sceneLabel": "S3 · What it is",
+      "sceneTitle": "IT MESSAGES YOU FIRST · OWN CLOUD COMPUTER · ASKS FIRST",
+      "sceneStart": 42.49,
+      "sceneEnd": 65.55,
+      "line": "Duet messages you first: every morning, a short brief of what needs you and what can wait.",
+      "lineStart": 45.61,
+      "lineEnd": 50.61,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Plain and simple. Count the three plan items on fingers.",
+        "visual": "Inversion panels: 'you ask' vs 'Duet asks you'. Morning card, cloud computer, permission dialog, model badge OPUS 5.5.",
+        "feel": "inversion: it comes to you",
+        "motion": "split panels draw, bubble arrives on its own",
+        "broll": []
+      }
+    },
+    {
+      "key": "s3-4",
+      "t": 53.77,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s3.jpg",
+      "sceneId": "s3",
+      "sceneLabel": "S3 · What it is",
+      "sceneTitle": "IT MESSAGES YOU FIRST · OWN CLOUD COMPUTER · ASKS FIRST",
+      "sceneStart": 42.49,
+      "sceneEnd": 65.55,
+      "line": "It watches email, calendar and Slack, and uses your own data sources — a second brain, a GitHub repo — as context.",
+      "lineStart": 50.61,
+      "lineEnd": 56.94,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Plain and simple. Count the three plan items on fingers.",
+        "visual": "Inversion panels: 'you ask' vs 'Duet asks you'. Morning card, cloud computer, permission dialog, model badge OPUS 5.5.",
+        "feel": "inversion: it comes to you",
+        "motion": "split panels draw, bubble arrives on its own",
+        "broll": []
+      }
+    },
+    {
+      "key": "s3-5",
+      "t": 59.83,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s3.jpg",
+      "sceneId": "s3",
+      "sceneLabel": "S3 · What it is",
+      "sceneTitle": "IT MESSAGES YOU FIRST · OWN CLOUD COMPUTER · ASKS FIRST",
+      "sceneStart": 42.49,
+      "sceneEnd": 65.55,
+      "line": "It has its own computer in the cloud, so bigger jobs keep running, and it asks before anything sensitive.",
+      "lineStart": 56.94,
+      "lineEnd": 62.72,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Plain and simple. Count the three plan items on fingers.",
+        "visual": "Inversion panels: 'you ask' vs 'Duet asks you'. Morning card, cloud computer, permission dialog, model badge OPUS 5.5.",
+        "feel": "inversion: it comes to you",
+        "motion": "split panels draw, bubble arrives on its own",
+        "broll": []
+      }
+    },
+    {
+      "key": "s3-6",
+      "t": 63.79,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s3.jpg",
+      "sceneId": "s3",
+      "sceneLabel": "S3 · What it is",
+      "sceneTitle": "IT MESSAGES YOU FIRST · OWN CLOUD COMPUTER · ASKS FIRST",
+      "sceneStart": 42.49,
+      "sceneEnd": 65.55,
+      "line": "A junior colleague with better manners.",
+      "lineStart": 62.72,
+      "lineEnd": 64.85,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Plain and simple. Count the three plan items on fingers.",
+        "visual": "Inversion panels: 'you ask' vs 'Duet asks you'. Morning card, cloud computer, permission dialog, model badge OPUS 5.5.",
+        "feel": "inversion: it comes to you",
+        "motion": "split panels draw, bubble arrives on its own",
+        "broll": []
+      }
+    },
+    {
+      "key": "s4-1",
+      "t": 66.24,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s4.jpg",
+      "first": true,
       "sceneId": "s4",
       "sceneLabel": "S4 · What changed this week",
       "sceneTitle": "150+ COUNTRIES · WAITLIST POSSIBLE · BILLING COUNTRY",
       "sceneStart": 65.55,
       "sceneEnd": 78.67,
-      "line": "What changed? It is live in 150-plus countries, but there can still be a waitlist, and your billing country can decide access. That is the headline; the details can wait — the useful part is what it does next.",
+      "line": "What changed?",
       "lineStart": 65.85,
-      "lineEnd": 77.97
+      "lineEnd": 66.63,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Calm, protective. Tap the desk on \"my own desk\".",
+        "visual": "World map, then a waitlist card and a billing-country check.",
+        "feel": "trust through control",
+        "motion": "laptop closes, cloud ring spins, dialog appears",
+        "broll": []
+      }
     },
     {
-      "key": "t79270",
-      "t": 79.27,
-      "kind": "scene-start",
-      "img": "/video/frames/initial-format-v1/t79270.jpg",
+      "key": "s4-2",
+      "t": 69.87,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s4.jpg",
+      "sceneId": "s4",
+      "sceneLabel": "S4 · What changed this week",
+      "sceneTitle": "150+ COUNTRIES · WAITLIST POSSIBLE · BILLING COUNTRY",
+      "sceneStart": 65.55,
+      "sceneEnd": 78.67,
+      "line": "It is live in 150-plus countries, but there can still be a waitlist, and your billing country can decide access.",
+      "lineStart": 66.63,
+      "lineEnd": 73.1,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Calm, protective. Tap the desk on \"my own desk\".",
+        "visual": "World map, then a waitlist card and a billing-country check.",
+        "feel": "trust through control",
+        "motion": "laptop closes, cloud ring spins, dialog appears",
+        "broll": []
+      }
+    },
+    {
+      "key": "s4-3",
+      "t": 75.54,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s4.jpg",
+      "sceneId": "s4",
+      "sceneLabel": "S4 · What changed this week",
+      "sceneTitle": "150+ COUNTRIES · WAITLIST POSSIBLE · BILLING COUNTRY",
+      "sceneStart": 65.55,
+      "sceneEnd": 78.67,
+      "line": "That is the headline; the details can wait — the useful part is what it does next.",
+      "lineStart": 73.1,
+      "lineEnd": 77.97,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Calm, protective. Tap the desk on \"my own desk\".",
+        "visual": "World map, then a waitlist card and a billing-country check.",
+        "feel": "trust through control",
+        "motion": "laptop closes, cloud ring spins, dialog appears",
+        "broll": []
+      }
+    },
+    {
+      "key": "s5-1",
+      "t": 82.08,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s5.jpg",
+      "first": true,
       "sceneId": "s5",
       "sceneLabel": "S5 · One short demo",
       "sceneTitle": "HISTORY · CHANNELS · SEND/EDIT · VOICE · TASKS · MAKE",
       "sceneStart": 78.67,
       "sceneEnd": 103.55,
-      "line": "On my phone it already knew my Claude history, even chats from my laptop — slightly terrifying, very useful. Channels feel like Slack inside Duet. It drafts an email and lets you send or edit, which is my whole editing career in one button. Voice mode, live task statuses, and Make, which repeats a job daily. I set it to triage my inbox. My inbox is more active now, because the tools are getting their AI brains.",
+      "line": "On my phone it already knew my Claude history, even chats from my laptop — slightly terrifying, very useful.",
       "lineStart": 78.97,
-      "lineEnd": 102.85
+      "lineEnd": 85.18,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Wry on \"a line on the bill\"; relaxed on \"loop as much as I want\".",
+        "visual": "Phone capture with callouts popping on each surface. Blur personal data.",
+        "feel": "this is genuinely available now",
+        "motion": "cards drop, map dots light up",
+        "broll": []
+      }
     },
     {
-      "key": "t104150",
-      "t": 104.15,
-      "kind": "scene-start",
-      "img": "/video/frames/initial-format-v1/t104150.jpg",
+      "key": "s5-2",
+      "t": 86.25,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s5.jpg",
+      "sceneId": "s5",
+      "sceneLabel": "S5 · One short demo",
+      "sceneTitle": "HISTORY · CHANNELS · SEND/EDIT · VOICE · TASKS · MAKE",
+      "sceneStart": 78.67,
+      "sceneEnd": 103.55,
+      "line": "Channels feel like Slack inside Duet.",
+      "lineStart": 85.18,
+      "lineEnd": 87.32,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Wry on \"a line on the bill\"; relaxed on \"loop as much as I want\".",
+        "visual": "Phone capture with callouts popping on each surface. Blur personal data.",
+        "feel": "this is genuinely available now",
+        "motion": "cards drop, map dots light up",
+        "broll": []
+      }
+    },
+    {
+      "key": "s5-3",
+      "t": 90.06,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s5.jpg",
+      "sceneId": "s5",
+      "sceneLabel": "S5 · One short demo",
+      "sceneTitle": "HISTORY · CHANNELS · SEND/EDIT · VOICE · TASKS · MAKE",
+      "sceneStart": 78.67,
+      "sceneEnd": 103.55,
+      "line": "It drafts an email and lets you send or edit, which is my whole editing career in one button.",
+      "lineStart": 87.32,
+      "lineEnd": 92.8,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Wry on \"a line on the bill\"; relaxed on \"loop as much as I want\".",
+        "visual": "Phone capture with callouts popping on each surface. Blur personal data.",
+        "feel": "this is genuinely available now",
+        "motion": "cards drop, map dots light up",
+        "broll": []
+      }
+    },
+    {
+      "key": "s5-4",
+      "t": 94.77,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s5.jpg",
+      "sceneId": "s5",
+      "sceneLabel": "S5 · One short demo",
+      "sceneTitle": "HISTORY · CHANNELS · SEND/EDIT · VOICE · TASKS · MAKE",
+      "sceneStart": 78.67,
+      "sceneEnd": 103.55,
+      "line": "Voice mode, live task statuses, and Make, which repeats a job daily.",
+      "lineStart": 92.8,
+      "lineEnd": 96.73,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Wry on \"a line on the bill\"; relaxed on \"loop as much as I want\".",
+        "visual": "Phone capture with callouts popping on each surface. Blur personal data.",
+        "feel": "this is genuinely available now",
+        "motion": "cards drop, map dots light up",
+        "broll": []
+      }
+    },
+    {
+      "key": "s5-5",
+      "t": 97.61,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s5.jpg",
+      "sceneId": "s5",
+      "sceneLabel": "S5 · One short demo",
+      "sceneTitle": "HISTORY · CHANNELS · SEND/EDIT · VOICE · TASKS · MAKE",
+      "sceneStart": 78.67,
+      "sceneEnd": 103.55,
+      "line": "I set it to triage my inbox.",
+      "lineStart": 96.73,
+      "lineEnd": 98.48,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Wry on \"a line on the bill\"; relaxed on \"loop as much as I want\".",
+        "visual": "Phone capture with callouts popping on each surface. Blur personal data.",
+        "feel": "this is genuinely available now",
+        "motion": "cards drop, map dots light up",
+        "broll": []
+      }
+    },
+    {
+      "key": "s5-6",
+      "t": 100.67,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s5.jpg",
+      "sceneId": "s5",
+      "sceneLabel": "S5 · One short demo",
+      "sceneTitle": "HISTORY · CHANNELS · SEND/EDIT · VOICE · TASKS · MAKE",
+      "sceneStart": 78.67,
+      "sceneEnd": 103.55,
+      "line": "My inbox is more active now, because the tools are getting their AI brains.",
+      "lineStart": 98.48,
+      "lineEnd": 102.85,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Wry on \"a line on the bill\"; relaxed on \"loop as much as I want\".",
+        "visual": "Phone capture with callouts popping on each surface. Blur personal data.",
+        "feel": "this is genuinely available now",
+        "motion": "cards drop, map dots light up",
+        "broll": []
+      }
+    },
+    {
+      "key": "s6-1",
+      "t": 110.12,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s6.jpg",
+      "first": true,
       "sceneId": "s6",
       "sceneLabel": "S6 · Three jobs, one loop",
       "sceneTitle": "REPO AS DATA · INVITES + FAST REPLIES · INBOX TRIAGE",
       "sceneStart": 103.55,
       "sceneEnd": 131.12,
-      "line": "I gave it three jobs: use my Skool community, which is cloned to a repo, as a data source; draft and send member invitations or fast replies proactively; and sort my inbox every morning into reply today, can wait, ignore. It read the repo, drafted the replies, checked who needed an invite, and asked before sending. At my volume I do not read everything, so it takes the admin and I keep the judgement. Useful if you already have Claude and proactive work to hand it.",
+      "line": "I gave it three jobs: use my Skool community, which is cloned to a repo, as a data source; draft and send member invitations or fast replies proactively; and sort my inbox every morning into reply today, can wait, ignore.",
       "lineStart": 103.85,
-      "lineEnd": 130.42
+      "lineEnd": 116.39,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Honest admission. Mime the light switch on \"I press it, it works\".",
+        "visual": "Three prompt cards (repo, invites/replies, triage), then the drafted reply and invite.",
+        "feel": "hands-on, \"I can see it\"",
+        "motion": "callout circles pop one by one over the capture",
+        "broll": []
+      }
     },
     {
-      "key": "t131720",
-      "t": 131.72,
-      "kind": "scene-start",
-      "img": "/video/frames/initial-format-v1/t131720.jpg",
+      "key": "s6-2",
+      "t": 119.05,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s6.jpg",
+      "sceneId": "s6",
+      "sceneLabel": "S6 · Three jobs, one loop",
+      "sceneTitle": "REPO AS DATA · INVITES + FAST REPLIES · INBOX TRIAGE",
+      "sceneStart": 103.55,
+      "sceneEnd": 131.12,
+      "line": "It read the repo, drafted the replies, checked who needed an invite, and asked before sending.",
+      "lineStart": 116.39,
+      "lineEnd": 121.71,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Honest admission. Mime the light switch on \"I press it, it works\".",
+        "visual": "Three prompt cards (repo, invites/replies, triage), then the drafted reply and invite.",
+        "feel": "hands-on, \"I can see it\"",
+        "motion": "callout circles pop one by one over the capture",
+        "broll": []
+      }
+    },
+    {
+      "key": "s6-3",
+      "t": 124.22,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s6.jpg",
+      "sceneId": "s6",
+      "sceneLabel": "S6 · Three jobs, one loop",
+      "sceneTitle": "REPO AS DATA · INVITES + FAST REPLIES · INBOX TRIAGE",
+      "sceneStart": 103.55,
+      "sceneEnd": 131.12,
+      "line": "At my volume I do not read everything, so it takes the admin and I keep the judgement.",
+      "lineStart": 121.71,
+      "lineEnd": 126.73,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Honest admission. Mime the light switch on \"I press it, it works\".",
+        "visual": "Three prompt cards (repo, invites/replies, triage), then the drafted reply and invite.",
+        "feel": "hands-on, \"I can see it\"",
+        "motion": "callout circles pop one by one over the capture",
+        "broll": []
+      }
+    },
+    {
+      "key": "s6-4",
+      "t": 128.58,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s6.jpg",
+      "sceneId": "s6",
+      "sceneLabel": "S6 · Three jobs, one loop",
+      "sceneTitle": "REPO AS DATA · INVITES + FAST REPLIES · INBOX TRIAGE",
+      "sceneStart": 103.55,
+      "sceneEnd": 131.12,
+      "line": "Useful if you already have Claude and proactive work to hand it.",
+      "lineStart": 126.73,
+      "lineEnd": 130.42,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Honest admission. Mime the light switch on \"I press it, it works\".",
+        "visual": "Three prompt cards (repo, invites/replies, triage), then the drafted reply and invite.",
+        "feel": "hands-on, \"I can see it\"",
+        "motion": "callout circles pop one by one over the capture",
+        "broll": []
+      }
+    },
+    {
+      "key": "s7-1",
+      "t": 134.44,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s7.jpg",
+      "first": true,
       "sceneId": "s7",
       "sceneLabel": "S7 · Fast comparison",
       "sceneTitle": "VALUE, NOT JUST COST",
       "sceneStart": 131.12,
       "sceneEnd": 158.14,
-      "line": "Compared with the other agents: Duet starts at 20 dollars a month, Grok bot at 30, ChatGPT Dots at 20. The cost rises with your use cases, and the real question is the value. If you build your own harness like me, Duet might not add much. For most people it is a great start — if you already have the account. On setup, Duet wins on the same login and memory; Dots wins if you live in ChatGPT; Grok bot gives each bot its own empty computer.",
+      "line": "Compared with the other agents: Duet starts at 20 dollars a month, Grok bot at 30, ChatGPT Dots at 20.",
       "lineStart": 131.42,
-      "lineEnd": 157.44
+      "lineEnd": 137.46,
+      "shot": {
+        "framing": "Insert + medium",
+        "direction": "Hands on the machine, then face. Read the real specs and price from your notes.",
+        "visual": "Three price bars, then three setup cards. Prices verified 2026-12-11 from /strategy; re-check on publish day.",
+        "feel": "effortless, one minute",
+        "motion": "timer counts 0:00 to 1:00",
+        "broll": [
+          {
+            "id": "b-specs",
+            "title": "About-this-machine screen + ports close-up",
+            "desc": "System info showing memory, then a macro shot of the machine. Values must match the [CONFIRM] card."
+          }
+        ]
+      }
     },
     {
-      "key": "t158740",
-      "t": 158.74,
-      "kind": "scene-start",
-      "img": "/video/frames/initial-format-v1/t158740.jpg",
+      "key": "s7-2",
+      "t": 139.57,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s7.jpg",
+      "sceneId": "s7",
+      "sceneLabel": "S7 · Fast comparison",
+      "sceneTitle": "VALUE, NOT JUST COST",
+      "sceneStart": 131.12,
+      "sceneEnd": 158.14,
+      "line": "The cost rises with your use cases, and the real question is the value.",
+      "lineStart": 137.46,
+      "lineEnd": 141.68,
+      "shot": {
+        "framing": "Insert + medium",
+        "direction": "Hands on the machine, then face. Read the real specs and price from your notes.",
+        "visual": "Three price bars, then three setup cards. Prices verified 2026-12-11 from /strategy; re-check on publish day.",
+        "feel": "effortless, one minute",
+        "motion": "timer counts 0:00 to 1:00",
+        "broll": [
+          {
+            "id": "b-specs",
+            "title": "About-this-machine screen + ports close-up",
+            "desc": "System info showing memory, then a macro shot of the machine. Values must match the [CONFIRM] card."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s7-3",
+      "t": 143.57,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s7.jpg",
+      "sceneId": "s7",
+      "sceneLabel": "S7 · Fast comparison",
+      "sceneTitle": "VALUE, NOT JUST COST",
+      "sceneStart": 131.12,
+      "sceneEnd": 158.14,
+      "line": "If you build your own harness like me, Duet might not add much.",
+      "lineStart": 141.68,
+      "lineEnd": 145.46,
+      "shot": {
+        "framing": "Insert + medium",
+        "direction": "Hands on the machine, then face. Read the real specs and price from your notes.",
+        "visual": "Three price bars, then three setup cards. Prices verified 2026-12-11 from /strategy; re-check on publish day.",
+        "feel": "effortless, one minute",
+        "motion": "timer counts 0:00 to 1:00",
+        "broll": [
+          {
+            "id": "b-specs",
+            "title": "About-this-machine screen + ports close-up",
+            "desc": "System info showing memory, then a macro shot of the machine. Values must match the [CONFIRM] card."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s7-4",
+      "t": 147.57,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s7.jpg",
+      "sceneId": "s7",
+      "sceneLabel": "S7 · Fast comparison",
+      "sceneTitle": "VALUE, NOT JUST COST",
+      "sceneStart": 131.12,
+      "sceneEnd": 158.14,
+      "line": "For most people it is a great start — if you already have the account.",
+      "lineStart": 145.46,
+      "lineEnd": 149.68,
+      "shot": {
+        "framing": "Insert + medium",
+        "direction": "Hands on the machine, then face. Read the real specs and price from your notes.",
+        "visual": "Three price bars, then three setup cards. Prices verified 2026-12-11 from /strategy; re-check on publish day.",
+        "feel": "effortless, one minute",
+        "motion": "timer counts 0:00 to 1:00",
+        "broll": [
+          {
+            "id": "b-specs",
+            "title": "About-this-machine screen + ports close-up",
+            "desc": "System info showing memory, then a macro shot of the machine. Values must match the [CONFIRM] card."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s7-5",
+      "t": 153.56,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s7.jpg",
+      "sceneId": "s7",
+      "sceneLabel": "S7 · Fast comparison",
+      "sceneTitle": "VALUE, NOT JUST COST",
+      "sceneStart": 131.12,
+      "sceneEnd": 158.14,
+      "line": "On setup, Duet wins on the same login and memory; Dots wins if you live in ChatGPT; Grok bot gives each bot its own empty computer.",
+      "lineStart": 149.68,
+      "lineEnd": 157.44,
+      "shot": {
+        "framing": "Insert + medium",
+        "direction": "Hands on the machine, then face. Read the real specs and price from your notes.",
+        "visual": "Three price bars, then three setup cards. Prices verified 2026-12-11 from /strategy; re-check on publish day.",
+        "feel": "effortless, one minute",
+        "motion": "timer counts 0:00 to 1:00",
+        "broll": [
+          {
+            "id": "b-specs",
+            "title": "About-this-machine screen + ports close-up",
+            "desc": "System info showing memory, then a macro shot of the machine. Values must match the [CONFIRM] card."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s8-1",
+      "t": 159.27,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s8.jpg",
+      "first": true,
       "sceneId": "s8",
       "sceneLabel": "S8 · The point, one warning, CTA",
       "sceneTitle": "DELIVERY PILOT · FREE FOR STUDENTS",
       "sceneStart": 158.14,
       "sceneEnd": 184,
-      "line": "The point is not another app. Expectations keep rising, and the people who adapt keep building, fixing and learning with the tools. One warning: Duet shares usage with Claude and Claude Code, and its check-ins count toward your weekly limit. So I am creating the AI courses inside Delivery Pilot, my Skool community. Join the membership — free for students — get a mentor to help you get your value recognised, and attend the live sessions or watch them online.",
+      "line": "The point is not another app.",
       "lineStart": 158.44,
-      "lineEnd": 183.3
+      "lineEnd": 160.09,
+      "shot": {
+        "framing": "Screen + medium",
+        "direction": "Teacher energy. Point left then right for the two paths.",
+        "visual": "Loop ring closes, limit meter fills, then the Delivery Pilot end card with “Free for students” and room for the community link.",
+        "feel": "honest surprise: it saved me",
+        "motion": "cards flip, the lead card scales up",
+        "broll": [
+          {
+            "id": "b-paths",
+            "title": "LM Studio model browser and Ollama terminal",
+            "desc": "Browse and download a model in LM Studio; run `ollama run <model>`; show the base_url swap in your code."
+          }
+        ]
+      }
     },
     {
-      "key": "t183960",
+      "key": "s8-2",
+      "t": 162.8,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s8.jpg",
+      "sceneId": "s8",
+      "sceneLabel": "S8 · The point, one warning, CTA",
+      "sceneTitle": "DELIVERY PILOT · FREE FOR STUDENTS",
+      "sceneStart": 158.14,
+      "sceneEnd": 184,
+      "line": "Expectations keep rising, and the people who adapt keep building, fixing and learning with the tools.",
+      "lineStart": 160.09,
+      "lineEnd": 165.5,
+      "shot": {
+        "framing": "Screen + medium",
+        "direction": "Teacher energy. Point left then right for the two paths.",
+        "visual": "Loop ring closes, limit meter fills, then the Delivery Pilot end card with “Free for students” and room for the community link.",
+        "feel": "honest surprise: it saved me",
+        "motion": "cards flip, the lead card scales up",
+        "broll": [
+          {
+            "id": "b-paths",
+            "title": "LM Studio model browser and Ollama terminal",
+            "desc": "Browse and download a model in LM Studio; run `ollama run <model>`; show the base_url swap in your code."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s8-3",
+      "t": 168.44,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s8.jpg",
+      "sceneId": "s8",
+      "sceneLabel": "S8 · The point, one warning, CTA",
+      "sceneTitle": "DELIVERY PILOT · FREE FOR STUDENTS",
+      "sceneStart": 158.14,
+      "sceneEnd": 184,
+      "line": "One warning: Duet shares usage with Claude and Claude Code, and its check-ins count toward your weekly limit.",
+      "lineStart": 165.5,
+      "lineEnd": 171.37,
+      "shot": {
+        "framing": "Screen + medium",
+        "direction": "Teacher energy. Point left then right for the two paths.",
+        "visual": "Loop ring closes, limit meter fills, then the Delivery Pilot end card with “Free for students” and room for the community link.",
+        "feel": "honest surprise: it saved me",
+        "motion": "cards flip, the lead card scales up",
+        "broll": [
+          {
+            "id": "b-paths",
+            "title": "LM Studio model browser and Ollama terminal",
+            "desc": "Browse and download a model in LM Studio; run `ollama run <model>`; show the base_url swap in your code."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s8-4",
+      "t": 173.39,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s8.jpg",
+      "sceneId": "s8",
+      "sceneLabel": "S8 · The point, one warning, CTA",
+      "sceneTitle": "DELIVERY PILOT · FREE FOR STUDENTS",
+      "sceneStart": 158.14,
+      "sceneEnd": 184,
+      "line": "So I am creating the AI courses inside Delivery Pilot, my Skool community.",
+      "lineStart": 171.37,
+      "lineEnd": 175.41,
+      "shot": {
+        "framing": "Screen + medium",
+        "direction": "Teacher energy. Point left then right for the two paths.",
+        "visual": "Loop ring closes, limit meter fills, then the Delivery Pilot end card with “Free for students” and room for the community link.",
+        "feel": "honest surprise: it saved me",
+        "motion": "cards flip, the lead card scales up",
+        "broll": [
+          {
+            "id": "b-paths",
+            "title": "LM Studio model browser and Ollama terminal",
+            "desc": "Browse and download a model in LM Studio; run `ollama run <model>`; show the base_url swap in your code."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s8-5",
+      "t": 179.36,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v1/s8.jpg",
+      "sceneId": "s8",
+      "sceneLabel": "S8 · The point, one warning, CTA",
+      "sceneTitle": "DELIVERY PILOT · FREE FOR STUDENTS",
+      "sceneStart": 158.14,
+      "sceneEnd": 184,
+      "line": "Join the membership — free for students — get a mentor to help you get your value recognised, and attend the live sessions or watch them online.",
+      "lineStart": 175.41,
+      "lineEnd": 183.3,
+      "shot": {
+        "framing": "Screen + medium",
+        "direction": "Teacher energy. Point left then right for the two paths.",
+        "visual": "Loop ring closes, limit meter fills, then the Delivery Pilot end card with “Free for students” and room for the community link.",
+        "feel": "honest surprise: it saved me",
+        "motion": "cards flip, the lead card scales up",
+        "broll": [
+          {
+            "id": "b-paths",
+            "title": "LM Studio model browser and Ollama terminal",
+            "desc": "Browse and download a model in LM Studio; run `ollama run <model>`; show the base_url swap in your code."
+          }
+        ]
+      }
+    },
+    {
+      "key": "end",
       "t": 183.96,
       "kind": "end",
-      "img": "/video/frames/initial-format-v1/t183960.jpg",
+      "img": "/video/frames/initial-format-v1/end.jpg",
       "sceneId": "s8",
       "sceneLabel": "S8 · The point, one warning, CTA",
       "sceneTitle": "DELIVERY PILOT · FREE FOR STUDENTS",
@@ -194,7 +1156,21 @@
       "sceneEnd": 184,
       "line": "",
       "lineStart": 184.058659,
-      "lineEnd": 184.058659
+      "lineEnd": 184.058659,
+      "shot": {
+        "framing": "Screen + medium",
+        "direction": "Teacher energy. Point left then right for the two paths.",
+        "visual": "Loop ring closes, limit meter fills, then the Delivery Pilot end card with “Free for students” and room for the community link.",
+        "feel": "honest surprise: it saved me",
+        "motion": "cards flip, the lead card scales up",
+        "broll": [
+          {
+            "id": "b-paths",
+            "title": "LM Studio model browser and Ollama terminal",
+            "desc": "Browse and download a model in LM Studio; run `ollama run <model>`; show the base_url swap in your code."
+          }
+        ]
+      }
     }
   ]
 }

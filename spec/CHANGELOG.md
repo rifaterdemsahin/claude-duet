@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.39.0 · Sentences and shots on /frames
+
+- **Sentence-level frames:** the draft storyboard is now one card per sentence (39 across 8 scenes) plus the end card. Sentence times are distributed across each scene's VO span; the static scene frame is reused, so the storyboard stays 9 images.
+- **Shots from `/shotlist`:** each scene header shows the A-roll framing + direction, visual reference, feel/motion and B-roll, pulled from `public/data/shotlist.json` (`direction` + `broll`), which `/shotlist` and `extract-frames.mjs` now share. Frames carry the scene `shot` object too.
+- **Page behavior:** `Scene starts only` = the first sentence of each scene; `prev`/`next` context follows sentences; the kind badge says `💬 Sentence`; legacy HyperFrames renders still use caption lines.
+- **Compatibility:** the stage deck keeps embedding the same 9 scene/end frames via the new `first` flag.
+
 ## 0.38.1 · Menu defaults match the saved order
 
 - **Plan & Script:** default order now ends `… Kanban → Menu manager → Canva`, matching the order saved on 2026-12-12 17:42.

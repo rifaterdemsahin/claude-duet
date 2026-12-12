@@ -2,6 +2,18 @@
   "updatedAt": "2026-12-12",
   "entries": [
     {
+      "version": "0.39.0",
+      "date": "2026-12-12",
+      "title": "Sentences and shots on /frames",
+      "items": [
+        "\ud83d\udde3\ufe0f /frames now shows one card per sentence \u2014 39 sentences across 8 scenes, timed across each scene VO span.",
+        "\ud83d\uddbc\ufe0f Sentence cards reuse the extracted scene frame, so the storyboard stays 9 images instead of 40 duplicates.",
+        "\ud83c\udfa5 Scene headers pull the shot from /shotlist: A-roll framing + direction, visual reference, feel/motion and B-roll where it exists.",
+        "\ud83d\udcc4 Direction and B-roll now live in public/data/shotlist.json, shared by /shotlist and the frame extractor.",
+        "\ud83d\udd0e \u201cScene starts only\u201d shows the first sentence of each scene (8), and prev/next follows the sentence order."
+      ]
+    },
+    {
       "version": "0.38.1",
       "date": "2026-12-12",
       "title": "Menu defaults match the saved order",

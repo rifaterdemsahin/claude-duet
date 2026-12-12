@@ -29,6 +29,8 @@
     .scene-head summary { cursor: pointer; color: var(--muted); font-size: 13px; }
     .scene-head .vo { background: #0d1426; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 6px; line-height: 1.6; }
     .frame { display: grid; grid-template-columns: minmax(320px, 520px) 1fr; gap: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+    .shot-block { background: #0d1426; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-top: 8px; font-size: 12.5px; line-height: 1.55; }
+    .shot-block b { color: var(--text); }
     .frame.has-fb { border-color: rgba(245,158,11,.6); }
     .frame.focus { box-shadow: 0 0 0 2px var(--accent); }
     textarea.fb:focus { outline: none; border-color: var(--accent); }
@@ -66,7 +68,7 @@
   <div id="nav"></div>
   <main>
     <h1>🖼️ Frames · storyboard review</h1>
-    <p class="lead">Every scene of the rendered video, image by image. Each frame shows its exact timecode and the voice-over line being spoken at that moment. Leave feedback on any frame or scene: it saves to the server as you type, and you can copy it all as one prompt for the next render. In a feedback box, <b>Tab</b> or <b>↓</b> jumps to the next frame's box and <b>Shift+Tab</b> or <b>↑</b> goes back.</p>
+    <p class="lead">Every sentence of the rendered video, frame by frame. Each card shows its exact timecode and the sentence being spoken; the scene header carries the shot from <a href="/shotlist">/shotlist</a> — A-roll framing, visual reference, feel/motion and B-roll — where that scene has one. Leave feedback on any sentence or scene: it saves to the server as you type, and you can copy it all as one prompt for the next render. In a feedback box, <b>Tab</b> or <b>↓</b> jumps to the next frame's box and <b>Shift+Tab</b> or <b>↑</b> goes back.</p>
 
     <div class="vtabs" id="vtabs"></div>
     <div class="stats" id="stats"></div>
@@ -161,7 +163,7 @@
       const fs = $('fScene').value, show = $('fShow').value, startsOnly = $('fScenesOnly').checked;
       visible = data.frames.filter((f) => {
         if (fs && f.sceneId !== fs) return false;
-        if (startsOnly && f.kind !== 'scene-start') return false;
+        if (startsOnly && !(f.kind === 'scene-start' || f.first)) return false;
         const e = fb[f.key];
         if (show === 'fb' && !hasFb(e)) return false;
         if (show === 'open' && !(hasFb(e) && e.status === 'open')) return false;
@@ -174,20 +176,27 @@
           lastScene = f.sceneId;
           const s = data.scenes.find((x) => x.id === f.sceneId);
           const n = data.frames.filter((x) => x.sceneId === s.id).length;
+          const shot = s.shot;
           html += `<div class="scene-head" id="scene-${s.id}">
             <h2>${esc(s.label)}</h2>
             <div><span class="tc">${tc(s.start)} → ${tc(s.end)}</span> <span class="stat">· ${(s.end - s.start).toFixed(1)} s · ${n} frames</span></div>
             <div style="margin-top:4px;font-weight:700">${esc(s.title)}</div>
+            ${shot ? `<div class="shot-block">
+              <div><b>🎥 ${esc(shot.framing || 'Shot')}</b>${shot.direction ? ` — ${esc(shot.direction)}` : ''}</div>
+              ${shot.visual ? `<div><b>Visual:</b> ${esc(shot.visual)}</div>` : ''}
+              ${(shot.feel || shot.motion) ? `<div class="stat">${esc(shot.feel)}${shot.motion ? ` · ${esc(shot.motion)}` : ''}</div>` : ''}
+              ${(shot.broll && shot.broll.length) ? `<div class="stat">B-roll: ${shot.broll.map((b) => esc(b.title)).join(' · ')}</div>` : ''}
+            </div>` : ''}
             <details><summary>Full scene voice-over (${s.vo.split(/\s+/).length} words)</summary><div class="vo">${esc(s.vo)}</div></details>
             <details><summary>Scene-level feedback${hasFb(fb['scene-' + s.id]) ? ' 💬' : ''}</summary>${fbBlock('scene-' + s.id, { t: s.start, scene: s.label, placeholder: 'Feedback on the whole scene: pacing, story, voice-over, layout…' })}</details>
           </div>`;
         }
         const e = fb[f.key];
-        const sceneFrames = data.frames.filter((x) => x.sceneId === f.sceneId && x.kind === 'line');
+        const sceneFrames = data.frames.filter((x) => x.sceneId === f.sceneId && (x.kind === 'line' || x.kind === 'sentence'));
         const li = sceneFrames.findIndex((x) => x.key === f.key);
         const prev = li > 0 ? sceneFrames[li - 1].line : '';
         const next = li >= 0 && li < sceneFrames.length - 1 ? sceneFrames[li + 1].line : '';
-        const kindLbl = { 'scene-start': '🎬 Scene start', line: '💬 Caption line', end: '🏁 Final frame' }[f.kind];
+        const kindLbl = { 'scene-start': '🎬 Scene start', sentence: '💬 Sentence', line: '💬 Caption line', end: '🏁 Final frame' }[f.kind];
         html += `<div class="frame ${hasFb(e) ? 'has-fb ' + (e.severity || '') : ''} ${e && e.status !== 'open' && hasFb(e) ? 'done' : ''}" id="f-${f.key}">
           <div><img loading="lazy" src="${f.img}" alt="Frame at ${tc(f.t)}" data-i="${i}"></div>
           <div>
