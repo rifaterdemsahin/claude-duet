@@ -2,6 +2,12 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.25.0 · Reference checkbox + editable text and use case
+
+- **Checkbox:** the Use / Don’t-use button is now a native **☑ Use** checkbox on every reference card and in the modal; the summary (`N use · N don’t use · N undecided`) and filter follow it.
+- **✏️ Edit:** a new Edit button (and the card itself) opens the modal focused on **Text on this reference**; a **Use case** field sits under it. Both save per reference in `dp-shotlist-ref-edits`, update the card live, and are used everywhere the caption is shown.
+- **Copy:** Copy reference prints the edited caption, Use state, image and use case; Copy reference notes prefixes each note with the Use state and appends the use case.
+
 ## 0.24.0 · Use / don’t-use toggle on reference shots
 
 - **Gallery:** every competitor reference card has a toggle (✅ Use → 🚫 Don’t use → ✅ Use). State lives in `dp-shotlist-ref-use` (browser), the card is colour-coded, and a “use · don’t use · undecided” summary sits above the grid.

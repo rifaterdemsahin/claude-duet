@@ -2,6 +2,17 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.25.0",
+      "date": "2026-12-12",
+      "title": "Checkbox + editable text and use case",
+      "items": [
+        "☑️ Native Use checkbox on each reference card and in the modal.",
+        "✏️ Edit opens the modal on a new Text field; a Use case field sits under it.",
+        "💾 Caption and use case persist per reference (dp-shotlist-ref-edits) and update the card live.",
+        "📋 Copy reference / Copy reference notes include the edited text and use case."
+      ]
+    },
+    {
       "version": "0.24.0",
       "date": "2026-12-12",
       "title": "Use / don’t-use toggle for reference shots",

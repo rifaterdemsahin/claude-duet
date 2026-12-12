@@ -168,10 +168,19 @@
     const shotIndex = {};
     const REF_NOTE_KEY = 'dp-shotlist-ref-notes';
     const REF_USE_KEY = 'dp-shotlist-ref-use';
+    const REF_EDIT_KEY = 'dp-shotlist-ref-edits';
     let refNotes = {};
     let refUse = {};
+    let refEdits = {};
     try { refNotes = JSON.parse(localStorage.getItem(REF_NOTE_KEY) || '{}'); } catch (e) {}
     try { refUse = JSON.parse(localStorage.getItem(REF_USE_KEY) || '{}'); } catch (e) {}
+    try { refEdits = JSON.parse(localStorage.getItem(REF_EDIT_KEY) || '{}'); } catch (e) {}
+    const refCaption = (s) => (refEdits[s.id] && refEdits[s.id].caption) || s.caption;
+    const refUseCase = (s) => (refEdits[s.id] && refEdits[s.id].useCase) || '';
+    const saveRefEdit = (id, patch) => {
+      refEdits[id] = { ...(refEdits[id] || {}), ...patch };
+      localStorage.setItem(REF_EDIT_KEY, JSON.stringify(refEdits));
+    };
     let refShots = [];
     const useText = (id) => refUse[id] === true ? '✅ Use' : refUse[id] === false ? '🚫 Don’t use' : '• Undecided';
     const useStyle = (id) => refUse[id] === true ? 'background:#064e3b;color:#d1fae5;border-color:#065f46'
@@ -343,7 +352,7 @@
       note.focus();
     }
 
-    function openRefModal(id) {
+    function openRefModal(id, focusEdit = false) {
       const s = refShots.find((r) => r.id === id);
       if (!s) return;
       slOpen(`
@@ -351,13 +360,17 @@
           <a href="${s.azureUrl || s.file}" target="_blank" rel="noopener"><img class="sl-img" src="${s.file}" alt="${esc(s.caption)}"></a>
           <div>
             <div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding-right:30px">
-              <span class="pill">${esc(s.time)}</span><b style="font-size:18px">${esc(s.caption)}</b>
+              <span class="pill">${esc(s.time)}</span><b style="font-size:18px" id="slRefTitle">${esc(refCaption(s))}</b>
             </div>
             <div class="stat" style="margin-top:6px">${esc(s.chapter)}${s.azureUrl ? ' · ☁️ Azure' : ' · local file'}</div>
-            <label class="stat" style="display:block;margin-top:14px"><b>Your note on this reference</b></label>
+            <label class="stat" style="display:block;margin-top:12px"><b>Text on this reference</b></label>
+            <input id="slRefCaption" type="text" value="${esc(refCaption(s))}" style="width:100%" placeholder="Short caption">
+            <label class="stat" style="display:block;margin-top:10px"><b>Use case</b></label>
+            <textarea id="slRefUseCase" style="width:100%;min-height:64px" placeholder="How should this reference be used? e.g. S3 data sources — copy the split panel">${esc(refUseCase(s))}</textarea>
+            <label class="stat" style="display:flex;gap:6px;align-items:center;margin-top:10px"><input type="checkbox" id="slUseCheck" ${refUse[s.id] === true ? 'checked' : ''}> <b>Use this reference</b></label>
+            <label class="stat" style="display:block;margin-top:12px"><b>Your note on this reference</b></label>
             <textarea id="slRefNote" style="width:100%;min-height:110px" placeholder="What to copy, what to avoid, which scene it informs…">${esc(refNotes[s.id] || '')}</textarea>
             <div class="toolbar" style="margin-top:8px">
-              <button class="btn" type="button" id="slUseBtn" style="${useStyle(s.id)}">${useText(s.id)}</button>
               <button class="btn" type="button" id="slCopyRef">📋 Copy reference</button>
               <a class="btn" href="${s.azureUrl || s.file}" target="_blank" rel="noopener">↗ Open image</a>
               <span class="status" id="slRefStatus">Saved in this browser</span>
@@ -370,27 +383,38 @@
         localStorage.setItem(REF_NOTE_KEY, JSON.stringify(refNotes));
         document.getElementById('slRefStatus').textContent = '✅ Saved locally ' + new Date().toLocaleTimeString();
       });
-      document.getElementById('slUseBtn').addEventListener('click', () => {
-        toggleUse(s.id);
-        const btn = document.getElementById('slUseBtn');
-        btn.textContent = useText(s.id);
-        btn.style.cssText = useStyle(s.id);
-        document.getElementById('slRefStatus').textContent = 'Use: ' + useText(s.id).replace(/^[^ ]+ /, '');
+      const markSaved = () => { document.getElementById('slRefStatus').textContent = '✅ Saved locally ' + new Date().toLocaleTimeString(); };
+      document.getElementById('slUseCheck').addEventListener('change', (e) => {
+        refUse[s.id] = e.target.checked;
+        localStorage.setItem(REF_USE_KEY, JSON.stringify(refUse));
+        document.getElementById('slRefStatus').textContent = e.target.checked ? '✅ Use' : '🚫 Don’t use';
+        if (window.renderRefGallery) window.renderRefGallery();
+      });
+      document.getElementById('slRefCaption').addEventListener('input', (e) => {
+        saveRefEdit(s.id, { caption: e.target.value });
+        document.getElementById('slRefTitle').textContent = e.target.value || s.caption;
+        markSaved();
+        if (window.renderRefGallery) window.renderRefGallery();
+      });
+      document.getElementById('slRefUseCase').addEventListener('input', (e) => {
+        saveRefEdit(s.id, { useCase: e.target.value });
+        markSaved();
         if (window.renderRefGallery) window.renderRefGallery();
       });
       document.getElementById('slCopyRef').addEventListener('click', async () => {
         const st = document.getElementById('slRefStatus');
         const text = [
-          `# Reference: ${s.caption}`,
+          `# Reference: ${document.getElementById('slRefCaption').value || refCaption(s)}`,
           `Time: ${s.time} · Chapter: ${s.chapter}`,
           `Use: ${useText(s.id)}`,
           `Image: ${s.azureUrl || s.file}`,
+          `Use case: ${document.getElementById('slRefUseCase').value.trim() || '(none)'}`,
           '', '## Note', (document.getElementById('slRefNote').value || '(none)'),
         ].join('\n');
         try { await navigator.clipboard.writeText(text); st.textContent = '📋 Copied reference'; }
         catch { st.textContent = 'Clipboard blocked'; }
       });
-      n.focus();
+      (focusEdit ? document.getElementById('slRefCaption') : n).focus();
     }
 
     document.getElementById('list').addEventListener('click', (e) => {
@@ -430,9 +454,13 @@
               <img src="${s.file}" alt="${s.caption}" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--line)">
               <figcaption style="margin-top:8px">
                 <div style="display:flex;gap:6px;align-items:flex-start">
-                  <div style="flex:1"><span class="pill">${s.time}</span> <b>${s.caption}</b></div>
-                  <button class="btn" type="button" data-use="${s.id}" style="font-size:11px;padding:3px 8px;${useStyle(s.id)}" title="Toggle use / don't use">${useText(s.id)}</button>
+                  <div style="flex:1"><span class="pill">${s.time}</span> <b>${esc(refCaption(s))}</b></div>
+                  <label class="stat" style="display:flex;gap:4px;align-items:center;white-space:nowrap" title="Use this reference">
+                    <input type="checkbox" data-use-check="${s.id}" ${refUse[s.id] === true ? 'checked' : ''}> Use
+                  </label>
+                  <button class="btn" type="button" data-edit="${s.id}" style="font-size:11px;padding:3px 8px" title="Change text and use case">✏️ Edit</button>
                 </div>
+                ${refUseCase(s) ? `<div class="stat" style="font-size:12px;margin-top:4px"><b>Use case:</b> ${esc(refUseCase(s))}</div>` : ''}
                 <div class="stat" style="font-size:12px;margin-top:4px">${s.chapter}${s.azureUrl ? ' · ☁️ Azure' : ' · local'}${refNotes[s.id] ? ' · 📝 note' : ''}</div>
               </figcaption>
             </figure>`).join('') || '<p class="stat">No references match this filter.</p>';
@@ -444,9 +472,18 @@
         window.renderRefGallery = renderRefGallery;
         const filterEl = document.getElementById('refUseFilter');
         if (filterEl) filterEl.onchange = () => window.renderRefGallery();
+        box.addEventListener('change', (e) => {
+          const cb = e.target.closest('[data-use-check]');
+          if (!cb) return;
+          e.stopPropagation();
+          refUse[cb.dataset.useCheck] = cb.checked;
+          localStorage.setItem(REF_USE_KEY, JSON.stringify(refUse));
+          renderRefGallery();
+        });
         box.addEventListener('click', (e) => {
-          const useBtn = e.target.closest('[data-use]');
-          if (useBtn) { e.stopPropagation(); toggleUse(useBtn.dataset.use); renderRefGallery(); return; }
+          const editBtn = e.target.closest('[data-edit]');
+          if (editBtn) { e.stopPropagation(); openRefModal(editBtn.dataset.edit, true); return; }
+          if (e.target.closest('[data-use-check]')) return;
           const fig = e.target.closest('[data-ref]');
           if (fig) openRefModal(fig.dataset.ref);
         });
@@ -455,7 +492,7 @@
           const st = document.getElementById('refCopyStatus');
           const withNotes = refShots.filter((s) => (refNotes[s.id] || '').trim());
           if (!withNotes.length) { st.textContent = 'No reference notes yet.'; return; }
-          const text = ['# Competitor reference notes', ...withNotes.map((s) => `- [${useText(s.id)}] ${s.time} · ${s.caption} (${s.chapter}): ${refNotes[s.id].trim()}`)].join('\n');
+          const text = ['# Competitor reference notes', ...withNotes.map((s) => `- [${useText(s.id)}] ${s.time} · ${refCaption(s)} (${s.chapter})${refUseCase(s) ? ` · use case: ${refUseCase(s)}` : ''}: ${refNotes[s.id].trim()}`)].join('\n');
           try { await navigator.clipboard.writeText(text); st.textContent = `📋 Copied ${withNotes.length} note(s)`; }
           catch { st.textContent = 'Clipboard blocked'; }
         };
