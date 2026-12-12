@@ -2,6 +2,12 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.24.0 · Use / don’t-use toggle on reference shots
+
+- **Gallery:** every competitor reference card has a toggle (✅ Use → 🚫 Don’t use → ✅ Use). State lives in `dp-shotlist-ref-use` (browser), the card is colour-coded, and a “use · don’t use · undecided” summary sits above the grid.
+- **Filter:** All references / ✅ Use / 🚫 Don’t use / • Undecided, with an empty-state message.
+- **Modal:** the same toggle sits beside Copy reference and Open image; Copy reference prints the current Use state, and Copy reference notes prefixes each note with it.
+
 ## 0.23.1 · Copy buttons in the shot list
 
 - **Shot modal:** **📋 Copy shot** copies scene, shot key, framing, direction, status/takes, timecoded lines and the note.

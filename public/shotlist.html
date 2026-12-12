@@ -111,6 +111,15 @@
     <h2 id="competitor2">🖼️ Competitor reference shots</h2>
     <div class="bar">
       <button class="btn" type="button" id="copyRefNotes">📋 Copy reference notes</button>
+      <label class="stat">Show
+        <select id="refUseFilter" style="width:auto">
+          <option value="all">All references</option>
+          <option value="use">✅ Use</option>
+          <option value="dont">🚫 Don’t use</option>
+          <option value="undecided">• Undecided</option>
+        </select>
+      </label>
+      <span class="stat" id="refUseSummary"></span>
       <span class="status" id="refCopyStatus"></span>
     </div>
     <p class="stat">Reverse-engineered from <a href="https://youtu.be/tDE2FVehUw4" target="_blank" rel="noopener">Master 97% of Claude Duet in Under 23 Minutes</a> — one frame per surface, cropped to the content pane. Captions are our notes; their claims still need verification.</p>
@@ -158,9 +167,20 @@
     let data = null, manifest = null, state = {}, prompter = false;
     const shotIndex = {};
     const REF_NOTE_KEY = 'dp-shotlist-ref-notes';
+    const REF_USE_KEY = 'dp-shotlist-ref-use';
     let refNotes = {};
+    let refUse = {};
     try { refNotes = JSON.parse(localStorage.getItem(REF_NOTE_KEY) || '{}'); } catch (e) {}
+    try { refUse = JSON.parse(localStorage.getItem(REF_USE_KEY) || '{}'); } catch (e) {}
     let refShots = [];
+    const useText = (id) => refUse[id] === true ? '✅ Use' : refUse[id] === false ? '🚫 Don’t use' : '• Undecided';
+    const useStyle = (id) => refUse[id] === true ? 'background:#064e3b;color:#d1fae5;border-color:#065f46'
+      : refUse[id] === false ? 'background:#7f1d1d;color:#fee2e2;border-color:#991b1b'
+      : 'background:#1f2937;color:#e5e7eb;border-color:#374151';
+    const toggleUse = (id) => {
+      refUse[id] = refUse[id] === true ? false : true;
+      localStorage.setItem(REF_USE_KEY, JSON.stringify(refUse));
+    };
     let modalNoteTimer = null;
 
     async function load() {
@@ -337,6 +357,7 @@
             <label class="stat" style="display:block;margin-top:14px"><b>Your note on this reference</b></label>
             <textarea id="slRefNote" style="width:100%;min-height:110px" placeholder="What to copy, what to avoid, which scene it informs…">${esc(refNotes[s.id] || '')}</textarea>
             <div class="toolbar" style="margin-top:8px">
+              <button class="btn" type="button" id="slUseBtn" style="${useStyle(s.id)}">${useText(s.id)}</button>
               <button class="btn" type="button" id="slCopyRef">📋 Copy reference</button>
               <a class="btn" href="${s.azureUrl || s.file}" target="_blank" rel="noopener">↗ Open image</a>
               <span class="status" id="slRefStatus">Saved in this browser</span>
@@ -349,11 +370,20 @@
         localStorage.setItem(REF_NOTE_KEY, JSON.stringify(refNotes));
         document.getElementById('slRefStatus').textContent = '✅ Saved locally ' + new Date().toLocaleTimeString();
       });
+      document.getElementById('slUseBtn').addEventListener('click', () => {
+        toggleUse(s.id);
+        const btn = document.getElementById('slUseBtn');
+        btn.textContent = useText(s.id);
+        btn.style.cssText = useStyle(s.id);
+        document.getElementById('slRefStatus').textContent = 'Use: ' + useText(s.id).replace(/^[^ ]+ /, '');
+        if (window.renderRefGallery) window.renderRefGallery();
+      });
       document.getElementById('slCopyRef').addEventListener('click', async () => {
         const st = document.getElementById('slRefStatus');
         const text = [
           `# Reference: ${s.caption}`,
           `Time: ${s.time} · Chapter: ${s.chapter}`,
+          `Use: ${useText(s.id)}`,
           `Image: ${s.azureUrl || s.file}`,
           '', '## Note', (document.getElementById('slRefNote').value || '(none)'),
         ].join('\n');
@@ -389,15 +419,34 @@
       try {
         const d = await fetch('/data/competitor2-shots.json').then(r => r.json());
         refShots = d.shots || [];
-        box.innerHTML = refShots.map(s => `
-          <figure class="card" style="margin:0;cursor:zoom-in" data-ref="${s.id}" title="Open and take a note">
-            <img src="${s.file}" alt="${s.caption}" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--line)">
-            <figcaption style="margin-top:8px">
-              <span class="pill">${s.time}</span> <b>${s.caption}</b>
-              <div class="stat" style="font-size:12px">${s.chapter}${s.azureUrl ? ' · ☁️ Azure' : ' · local'}${refNotes[s.id] ? ' · 📝 note' : ''}</div>
-            </figcaption>
-          </figure>`).join('');
+        window.renderRefGallery = () => {
+          const filter = (document.getElementById('refUseFilter') || {}).value || 'all';
+          const shown = refShots.filter((s) => filter === 'all' ? true
+            : filter === 'use' ? refUse[s.id] === true
+            : filter === 'dont' ? refUse[s.id] === false
+            : refUse[s.id] === undefined);
+          box.innerHTML = shown.map(s => `
+            <figure class="card" style="margin:0;cursor:zoom-in" data-ref="${s.id}" title="Open and take a note">
+              <img src="${s.file}" alt="${s.caption}" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--line)">
+              <figcaption style="margin-top:8px">
+                <div style="display:flex;gap:6px;align-items:flex-start">
+                  <div style="flex:1"><span class="pill">${s.time}</span> <b>${s.caption}</b></div>
+                  <button class="btn" type="button" data-use="${s.id}" style="font-size:11px;padding:3px 8px;${useStyle(s.id)}" title="Toggle use / don't use">${useText(s.id)}</button>
+                </div>
+                <div class="stat" style="font-size:12px;margin-top:4px">${s.chapter}${s.azureUrl ? ' · ☁️ Azure' : ' · local'}${refNotes[s.id] ? ' · 📝 note' : ''}</div>
+              </figcaption>
+            </figure>`).join('') || '<p class="stat">No references match this filter.</p>';
+          const use = refShots.filter((s) => refUse[s.id] === true).length;
+          const dont = refShots.filter((s) => refUse[s.id] === false).length;
+          document.getElementById('refUseSummary').textContent = `${use} use · ${dont} don’t use · ${refShots.length - use - dont} undecided`;
+        };
+        renderRefGallery();
+        window.renderRefGallery = renderRefGallery;
+        const filterEl = document.getElementById('refUseFilter');
+        if (filterEl) filterEl.onchange = () => window.renderRefGallery();
         box.addEventListener('click', (e) => {
+          const useBtn = e.target.closest('[data-use]');
+          if (useBtn) { e.stopPropagation(); toggleUse(useBtn.dataset.use); renderRefGallery(); return; }
           const fig = e.target.closest('[data-ref]');
           if (fig) openRefModal(fig.dataset.ref);
         });
@@ -406,7 +455,7 @@
           const st = document.getElementById('refCopyStatus');
           const withNotes = refShots.filter((s) => (refNotes[s.id] || '').trim());
           if (!withNotes.length) { st.textContent = 'No reference notes yet.'; return; }
-          const text = ['# Competitor reference notes', ...withNotes.map((s) => `- ${s.time} · ${s.caption} (${s.chapter}): ${refNotes[s.id].trim()}`)].join('\n');
+          const text = ['# Competitor reference notes', ...withNotes.map((s) => `- [${useText(s.id)}] ${s.time} · ${s.caption} (${s.chapter}): ${refNotes[s.id].trim()}`)].join('\n');
           try { await navigator.clipboard.writeText(text); st.textContent = `📋 Copied ${withNotes.length} note(s)`; }
           catch { st.textContent = 'Clipboard blocked'; }
         };

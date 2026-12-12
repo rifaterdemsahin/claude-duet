@@ -2,6 +2,17 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.24.0",
+      "date": "2026-12-12",
+      "title": "Use / don’t-use toggle for reference shots",
+      "items": [
+        "✅🚫 Each reference card toggles Use → Don’t use; summary counts sit above the grid.",
+        "🔎 Filter by Use / Don’t use / Undecided.",
+        "📋 Copy reference and Copy reference notes include the Use state.",
+        "💾 State persists in this browser (dp-shotlist-ref-use)."
+      ]
+    },
+    {
       "version": "0.23.1",
       "date": "2026-12-11",
       "title": "Copy buttons on the shot list",
