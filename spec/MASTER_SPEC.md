@@ -3,7 +3,7 @@
 > **How to use this file:** This is the comprehensive, reusable master specification for producing **release-breakdown and explainer videos (this workspace: **Claude Duet**). Everything in `spec/` is designed to be copied into any new video repository.
 > **Living spec:** every new feature added to a workspace is written back here as a reusable pattern (see §11), so the next video starts with it.
 > Setup & prerequisites: [`/prerequisites`](/prerequisites) · Kokoro guide & alerts: [`/kokoro`](/kokoro) · Workflow tracker & UML: [`/workflow`](/workflow) · Skill kit: [`spec/README.md`](/spec/README.md) · Agent rules: `AGENTS.md`
-> **Spec version:** matches app `v0.15.0` (see the feature index in §0 and `spec/CHANGELOG.md`).
+> **Spec version:** matches app `v0.32.0` (see the feature index in §0 and `spec/CHANGELOG.md`).
 
 ---
 
@@ -22,6 +22,7 @@
 | `/about` alias + a feedback box on every page | §16 | `server.mjs`, `public/assets/feedback.js`, `nav.js` | v0.5 |
 | `/changes` log, `/menu` manager, `/strategy` go-ahead, `/okr` line deletes → feedback | §16 | `public/changes.html`, `menu.html`, `strategy.html`, `okr.html`, `/api/menu`, `/api/strategy`, `/api/okr` | v0.8–v0.10 |
 | Screenplay scene notes + Kokoro listen buttons + Mac tunnel | §17 | `/script?view=play`, `public/assets/kokoro.js`, `tools/kokoro/tunnel.sh` | v0.12–v0.14 |
+| Review notes with guide images (`/review`) | §6 | `public/review.html` (`compressImage`, lightbox) | v0.32 |
 
 ---
 
@@ -146,6 +147,7 @@ The nav bar also carries, on every page: the **Script vN / App vX** pills, **�
 
 - **Honesty & Claims:** Every claim maps to the About copy or verifiable experience. Never invent member results, guarantees, or fake pricing.
 - **Expected A-Roll vs B-Roll & Red Gaps (`/review` & `/critic`):** Every scene tracks its expected **Voiceover**, **A-Roll (face-cam framing)**, and **B-Roll/screen capture**, flagging missing recordings or captures visually in **red**.
+- **Review guide images (`/review`):** a feedback note can carry up to four images, added by file picker, drag-and-drop onto the note form, or paste. They are compressed in the browser (`compressImage`: ≤1280 px wide, JPEG quality walked down until ≤320 KB, navy matte for transparency), stored inside the note in the same per-version `localStorage` record (so they never leave the browser), and copied into Implemented Review History when notes are archived. Thumbnails in notes and history open a lightbox (←/→, Esc, ⬇ Save image); markdown exports list each note's image names. Image-only notes are allowed; a full quota alerts instead of failing silently. **To reuse:** copy `compressImage`, `addFiles`, `openLb` and the `.thumb` / `.lightbox` styles for any local-only attachment UI.
 - **Reverse-engineering a long reference (`/competitor` competitor 2, v2):** download the video, scan it into candidate frames, OCR them to find screens that explain the product, crop to the content pane, and keep a versioned manifest (`public/data/competitor2-shots.json`) with `version`, time, chapter, caption, `useCase`, `use`, `sourceType`, `original` and storage URL. **Rights rule:** frames derived from the video are *generation references only* — never in the final video; original graphics built for v2 are cleared for use. Per-shot edits (caption, use case, use checkbox) live in the browser; the manifest carries the defaults. Upload with `tools/azure/upload-competitor-shots.mjs` (`AZURE_SAS_URL` env). **Cost:** fal drafts (`flux/schnell`) are ~$0.003/MP, selects (`flux/dev`) ~$0.025/MP; v2 graphics were built deterministically with Pillow at $0 because the fal key returned 401. Spend on final selects, not iterations.
 - **Reference images & model escalation (`/storyboard` + `tools/fal/reference-images.mjs`):** storyboard cards show AI reference drafts generated from `public/previs/manifest.json`. Start with the cheapest model that expresses the idea (`fal-ai/flux/schnell`, 4 steps, fractions of a cent), and step up (`fal-ai/flux/dev`, then premium/retouch) only when the scene, wording and composition have stopped changing. Iteration is where the cost goes; the final selects deserve the better model. Better inputs make better references: improve the script and the visual brief before paying for a better model. `FAL_KEY` is read from the environment only. Images and a manifest (model, steps, seed, prompt) land in `public/storyboard/refs/`. Text-looking artifacts in the art are expected: all words belong in the layout layer, and the final plates are text-free.
 - **Critic & Page Readiness Slideshow (`/critic` + `public/assets/critic.js`):**

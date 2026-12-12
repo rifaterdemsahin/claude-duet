@@ -41,6 +41,7 @@ Every feature the user asks for gets written back into [`spec/MASTER_SPEC.md`](s
 - Local ↔ Fly.io sync (`syncDoc`, `mergeVersions`, `/api/sync`, spec §13): never write versions straight into `data/scripts.json`. Go through the API so they sync. When testing, use `SYNC_URL=off` and a temp `DATA_DIR` so test versions don't reach the live site.
 - `/api/workflow` + `public/assets/bell.js` for the stage tracker and reminders on every page (spec §12).
 - `public/assets/save-status.js` for animated, verified saves and quiet autosave with one rolling version (spec §9). Use it on any page that POSTs data.
+- **Review guide images (spec §6):** `/review` notes accept pick/drop/paste screenshots, compressed client-side (`compressImage`) and stored with the note in `localStorage`; thumbnails open a shared lightbox. Reuse that pair for any local-only attachment UI.
 
 ## Keep the workflow current
 

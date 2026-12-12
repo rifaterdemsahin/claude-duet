@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.32.0 · Review notes can carry guide images
+
+- **`/review`:** each note can hold up to four images, added with the 🖼️ Add image picker, by dropping files on the note form, or by pasting a screenshot into the note box. Images are downscaled in the browser (≤1280 px wide, JPEG walked to ≤320 KB, navy matte for transparency), saved with the note in the same per-version `localStorage` record, and allowed without text.
+- **Viewing:** thumbnails in the note list and in Implemented Review History open a lightbox with ◀/▶, ←/→, Esc and ⬇ Save image. Pending thumbnails preview before saving and can be removed one by one.
+- **Exports and limits:** copied/downloaded markdown lists each note's image names; images stay local to the browser. Quota errors now name the problem instead of silently dropping the save.
+- **Spec:** §6 documents the attachment pattern (compression, storage, lightbox); §0 feature index updated.
+
 ## 0.31.0 · Review page plays the draft
 
 - **`/review`:** the render selector and player now point at `initial-format-v1.mp4` (184 s). The page builds its 8-scene timeline from `initial-format-v1.json` plus the latest script, so labels, durations and the scrub bar match the draft; the old `local-ai-vs-api-v1.mp4` option is gone.
