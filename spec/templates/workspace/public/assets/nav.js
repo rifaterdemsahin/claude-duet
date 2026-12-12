@@ -15,6 +15,7 @@
         { href: '/shotlist', label: '🎥 Shotlist', key: 'shotlist' },
         { href: '/competitor', label: '🆚 Competitor', key: 'competitor' },
         { href: '/changes', label: '🔀 Changes', key: 'changes' },
+        { href: '/feedback', label: '🗨️ Feedback hub', key: 'feedback' },
         { href: '/research', label: '🔎 Research', key: 'research' },
         { href: '/kanban', label: '🗂️ Kanban', key: 'kanban' },
         { href: '/menu', label: '🧭 Menu manager', key: 'menu' },

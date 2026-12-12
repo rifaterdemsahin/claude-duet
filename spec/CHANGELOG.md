@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.40.0 · Highlight feedback on every page
+
+- **Select → annotate:** on any page, select ≥3 chars and press **💬 Feedback on this**; the composer stores the quote, nearest section, priority and note through `POST /api/page-feedback`. Saved open quotes re-highlight with the CSS Custom Highlight API.
+- **Dock + collection:** a fixed 💬 dock lists the page's annotations, counts all open items across pages, and **📋 Collect prompt** copies/downloads one markdown brief grouped by page (`window.DuetFeedback.formatPrompt`). The bottom card now saves whole-page notes into the same collection.
+- **`/feedback` hub:** filter by status/page, preview/copy/download the bulk prompt, mark done or won't-do, reopen, delete. Live stats for open/pages/done/total.
+- **API/store:** `GET/POST/DELETE /api/page-feedback` with clamping (quote ≤600, note ≤2000, max 500), store migration `pageFeedback`, and 🗨️ activity entries. Menu entry after Changes.
+
 ## 0.39.0 · Sentences and shots on /frames
 
 - **Sentence-level frames:** the draft storyboard is now one card per sentence (39 across 8 scenes) plus the end card. Sentence times are distributed across each scene's VO span; the static scene frame is reused, so the storyboard stays 9 images.

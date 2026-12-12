@@ -42,7 +42,7 @@ const MIME = {
   '.ico': 'image/x-icon',
 };
 
-const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban', 'canva']);
+const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban', 'canva', 'feedback']);
 
 
 // ---------- Kokoro local controls ----------
@@ -456,6 +456,7 @@ async function readStore() {
     existing.menu = existing.menu || { order: {}, updatedAt: null };
     existing.menu.favorites = Array.isArray(existing.menu.favorites) ? existing.menu.favorites : ['frames'];
     existing.okrHidden = existing.okrHidden || [];
+    existing.pageFeedback = existing.pageFeedback || [];
     existing.strategy = existing.strategy || defaultStrategy();
     existing.kanban = existing.kanban || defaultKanban();
     existing.canva = existing.canva || defaultCanva();
@@ -473,6 +474,7 @@ async function readStore() {
     workflow: defaultWorkflow(),
     menu: defaultMenu(),
     okrHidden: [],
+    pageFeedback: [],
     strategy: defaultStrategy(),
     kanban: defaultKanban(),
     canva: defaultCanva(),
@@ -1205,6 +1207,63 @@ const server = createServer(async (req, res) => {
       }
       await writeStore(store);
       return send(res, 200, { ok: true, key, entry: empty ? null : entry });
+    }
+
+    // ---------- page feedback annotations (select text → prompt) ----------
+    if (path === '/api/page-feedback' && req.method === 'GET') {
+      const store = await readStore();
+      return send(res, 200, { items: store.pageFeedback || [] });
+    }
+    if (path === '/api/page-feedback' && req.method === 'POST') {
+      let body;
+      try { body = JSON.parse(await readBody(req, 256 * 1024)); } catch (err) { return send(res, 400, { error: err.message }); }
+      const store = await readStore();
+      store.pageFeedback = store.pageFeedback || [];
+      const now = new Date().toISOString();
+      const STATUS = ['open', 'done', 'wont'];
+      const PRI = ['P0', 'P1', 'P2', ''];
+      if (body.id) {
+        const item = store.pageFeedback.find((x) => x.id === body.id);
+        if (!item) return send(res, 404, { error: 'unknown feedback id' });
+        if (typeof body.note === 'string') item.note = body.note.slice(0, 2000);
+        if (STATUS.includes(body.status)) item.status = body.status;
+        if (PRI.includes(body.priority)) item.priority = body.priority;
+        item.updatedAt = now;
+        await writeStore(store);
+        return send(res, 200, { ok: true, item });
+      }
+      const page = String(body.page || '/').slice(0, 160);
+      if (!page.startsWith('/')) return send(res, 400, { error: 'page must be a path' });
+      const quote = String(body.quote || '').trim().slice(0, 600);
+      const note = String(body.note || '').trim().slice(0, 2000);
+      if (!quote && !note) return send(res, 400, { error: 'quote or note required' });
+      if (store.pageFeedback.length >= 500) return send(res, 429, { error: 'feedback limit reached (500)' });
+      const item = {
+        id: randomUUID(),
+        page,
+        pageLabel: String(body.pageLabel || page).slice(0, 80),
+        section: String(body.section || '').slice(0, 160),
+        quote,
+        note,
+        priority: PRI.includes(body.priority) ? body.priority : '',
+        status: 'open',
+        createdAt: now,
+        updatedAt: now,
+      };
+      store.pageFeedback.unshift(item);
+      store.activity.push({ id: randomUUID(), at: now, action: 'page feedback', detail: `${page}: ${(note || quote).replace(/\s+/g, ' ').slice(0, 160)}` });
+      store.activity = store.activity.slice(-300);
+      await writeStore(store);
+      return send(res, 201, { ok: true, item });
+    }
+    if (path === '/api/page-feedback' && req.method === 'DELETE') {
+      const id = String(url.searchParams.get('id') || '');
+      const store = await readStore();
+      const before = (store.pageFeedback || []).length;
+      store.pageFeedback = (store.pageFeedback || []).filter((x) => x.id !== id);
+      if (store.pageFeedback.length === before) return send(res, 404, { error: 'unknown feedback id' });
+      await writeStore(store);
+      return send(res, 200, { ok: true, removed: id });
     }
 
     // ---------- shoot tracking (/shotlist) ----------

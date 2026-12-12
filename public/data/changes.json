@@ -2,6 +2,18 @@
   "updatedAt": "2026-12-12",
   "entries": [
     {
+      "version": "0.40.0",
+      "date": "2026-12-12",
+      "title": "Highlight feedback on every page",
+      "items": [
+        "\ud83d\udd8d\ufe0f Select any text \u2192 \ud83d\udcac Feedback on this \u2192 quote, note and priority saved to /api/page-feedback.",
+        "\u2728 Saved quotes re-highlight on load (CSS Custom Highlight API) and the \ud83d\udcac dock counts/opens the page notes.",
+        "\ud83d\udccb Collect prompt turns every open annotation into one markdown brief; /feedback previews, copies and downloads it.",
+        "\ud83d\uddc2\ufe0f /feedback hub filters by status/page and marks items done, won't-do or deleted; the bottom page-note card saves into the same collection.",
+        "\ud83e\udded Feedback hub added to Plan & Script after Changes; activity logged with \ud83d\udde8\ufe0f."
+      ]
+    },
+    {
       "version": "0.39.0",
       "date": "2026-12-12",
       "title": "Sentences and shots on /frames",
