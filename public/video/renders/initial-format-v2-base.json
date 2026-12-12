@@ -1,0 +1,62 @@
+{
+  "script": "v8 (onscreen fixes for the draft render)",
+  "total": 183.158659,
+  "scenes": [
+    [
+      "S1",
+      "A",
+      "18.79",
+      "19.79",
+      "CLAUDE DUET \u00b7 3-MINUTE EXPLAINER"
+    ],
+    [
+      "S2",
+      "C",
+      "21.70",
+      "22.70",
+      "EXPECTATIONS \u2191 \u00b7 BUILD \u2192 FIX \u2192 ADAPT"
+    ],
+    [
+      "S3",
+      "A",
+      "22.06",
+      "23.06",
+      "IT MESSAGES YOU FIRST \u00b7 OWN CLOUD COMPUTER \u00b7 ASKS FIRST"
+    ],
+    [
+      "S4",
+      "C",
+      "12.12",
+      "13.12",
+      "150+ COUNTRIES \u00b7 WAITLIST POSSIBLE \u00b7 BILLING COUNTRY"
+    ],
+    [
+      "S5",
+      "B",
+      "23.88",
+      "24.88",
+      "HISTORY \u00b7 CHANNELS \u00b7 SEND/EDIT \u00b7 VOICE \u00b7 TASKS \u00b7 MAKE"
+    ],
+    [
+      "S6",
+      "A",
+      "26.57",
+      "27.57",
+      "REPO AS DATA \u00b7 INVITES + FAST REPLIES \u00b7 INBOX TRIAGE"
+    ],
+    [
+      "S7",
+      "C",
+      "26.02",
+      "27.02",
+      "VALUE, NOT JUST COST"
+    ],
+    [
+      "S8",
+      "C",
+      "23.95",
+      "24.95",
+      "DELIVERY PILOT \u00b7 MEMBERSHIP \u00b7 LIVE + ONLINE"
+    ]
+  ]
+}

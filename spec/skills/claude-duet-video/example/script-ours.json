@@ -1,8 +1,8 @@
 {
   "doc": "ours",
-  "title": "Claude Duet · simple 3-minute explainer · v8 (onscreen fixes for the draft render)",
+  "title": "Claude Duet · simple 3-minute explainer · v9 (CTA: free for students)",
   "format": "1920x1080, 30 fps. Face cam + phone screen captures, line-art overlays on navy. ~170 wpm, 8 scenes, about 3:23. Light self-deprecating comedy; the reference video is structure only.",
-  "source": "v8 is a render-support pass on v7: S1 on-screen drops the outdated \"NO WAITLIST\" (waitlist is possible), copy unchanged elsewhere. Prices verified 2026-12-11; membership/mentor and countries stay [CONFIRM]; screens [PROOF].",
+  "source": "v9 changes only the CTA: Delivery Pilot membership is free for students (eligibility [CONFIRM]). v8 copy, verified prices and [PROOF] screens otherwise stand.",
   "scenes": [
     {
       "id": "S1",
@@ -87,9 +87,9 @@
       "name": "The point, one warning, CTA",
       "path": "Core",
       "framing": "Face",
-      "vo": "The point is not another app. Expectations keep rising, and the people who adapt keep building, fixing and learning with the tools. One warning: Duet shares usage with Claude and Claude Code, and its check-ins count toward your weekly limit. So I am creating the AI courses inside Delivery Pilot, my Skool community. Join the membership, get a mentor to help you get your value recognised, and attend the live sessions or watch them online. [CONFIRM: membership + mentor details]",
-      "onscreen": "DELIVERY PILOT · MEMBERSHIP · LIVE + ONLINE",
-      "visual": "Loop ring closes, limit meter fills, then the Delivery Pilot end card with room for the community link. [CONFIRM: Skool URL, membership + mentor details]",
+      "vo": "The point is not another app. Expectations keep rising, and the people who adapt keep building, fixing and learning with the tools. One warning: Duet shares usage with Claude and Claude Code, and its check-ins count toward your weekly limit. So I am creating the AI courses inside Delivery Pilot, my Skool community. Join the membership — free for students — get a mentor to help you get your value recognised, and attend the live sessions or watch them online. [CONFIRM: student eligibility + mentor details]",
+      "onscreen": "DELIVERY PILOT · FREE FOR STUDENTS",
+      "visual": "Loop ring closes, limit meter fills, then the Delivery Pilot end card with “Free for students” and room for the community link. [CONFIRM: Skool URL, student eligibility + mentor details]",
       "inspired": "R12-R14"
     }
   ]

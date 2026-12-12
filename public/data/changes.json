@@ -2,6 +2,17 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.30.0",
+      "date": "2026-12-12",
+      "title": "CTA free for students + Kanban",
+      "items": [
+        "🎓 Script v9: Delivery Pilot membership is free for students ([CONFIRM] eligibility).",
+        "🗂️ /kanban: drag-and-drop Todo/Doing/Done with add, edit, notes, delete and copy board.",
+        "💾 Board persists via /api/kanban and logs a 🗂️ activity entry.",
+        "📋 14 seeded cards: the current todo list, including the blocked subtitle and Azure cards."
+      ]
+    },
+    {
       "version": "0.29.0",
       "date": "2026-12-12",
       "title": "Format executed + initial render",

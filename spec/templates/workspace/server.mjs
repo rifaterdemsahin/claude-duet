@@ -37,7 +37,7 @@ const MIME = {
   '.ico': 'image/x-icon',
 };
 
-const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research']);
+const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban']);
 
 
 // ---------- Kokoro local controls ----------
@@ -90,6 +90,28 @@ function defaultStrategy() {
   };
 }
 
+
+function defaultKanban() {
+  const now = new Date().toISOString();
+  const card = (id, title, status, note = '', order = 0) => ({ id, title, status, note, order, updatedAt: now });
+  return { cards: [
+    card('K1', 'Add animated subtitles to the draft', 'doing', 'ffmpeg here has no libass; install a build with libass or burn with drawtext.', 0),
+    card('K2', 'Upload the v2 reference shots to Azure', 'todo', 'Waiting on a container SAS: dpsbimages/images.', 0),
+    card('K3', 'Record the five face-cam scenes', 'todo', 'S1, S2, S5, S7, S8 — same mic, 1080p30.', 1),
+    card('K4', 'Capture the phone walkthrough + App Store flow', 'todo', 'Blur names, emails and leads.', 2),
+    card('K5', 'Swap the S5 phone mock for the real capture', 'todo', 'Then re-run tools/render/initial-format-render.py.', 3),
+    card('K6', 'Approve or drop strategy holds 3–5', 'doing', 'Screens, face takes, phone capture on /strategy.', 1),
+    card('K7', 'Confirm Skool URL, student eligibility and mentor details', 'todo', 'All are [CONFIRM] in v9.', 4),
+    card('K8', 'Re-verify prices and countries on publish day', 'todo', 'Duet $20 · Dots $20 · Grok $30+ (~$200) · 150+ countries.', 5),
+    card('K9', 'Decide the 15:25 data-source reference', 'todo', 'Still undecided in the shot list.', 6),
+    card('K10', 'Publish to YouTube + deploy + log the change', 'todo', 'After the final capture pass.', 7),
+    card('K11', 'Adapt the spec kit to this repo', 'done', 'Skill rename, seed script, workflow, tokens.', 0),
+    card('K12', 'Reverse-engineer competitor 2', 'done', '8 chapters, 16 screenshots, v2 graphics.', 1),
+    card('K13', 'Initial format render', 'done', 'initial-format-v1.mp4 — A/B/C, 3:03.', 2),
+    card('K14', 'Script v8 / v9', 'done', 'v9 adds “free for students” to the CTA.', 3),
+  ], updatedAt: now };
+}
+
 async function readStore() {
   if (existsSync(DATA_FILE)) {
     const existing = JSON.parse(await readFile(DATA_FILE, 'utf8'));
@@ -99,6 +121,7 @@ async function readStore() {
     existing.menu = existing.menu || { order: {}, updatedAt: null };
     existing.okrHidden = existing.okrHidden || [];
     existing.strategy = existing.strategy || defaultStrategy();
+    existing.kanban = existing.kanban || defaultKanban();
     // Migrate: add newly introduced docs (e.g. competitor2) without wiping the store.
     for (const key of DOCS_KEYS) {
       if (existing[key] && Array.isArray(existing[key].versions)) continue;
@@ -114,6 +137,7 @@ async function readStore() {
     menu: { order: {}, updatedAt: null },
     okrHidden: [],
     strategy: defaultStrategy(),
+    kanban: defaultKanban(),
   };
   for (const key of DOCS_KEYS) {
     const seed = await loadSeed(key);
@@ -532,6 +556,33 @@ const server = createServer(async (req, res) => {
       store.activity = store.activity.slice(-300);
       await writeStore(store);
       return send(res, 200, store.currentPage);
+    }
+
+
+    // ---------- kanban board (/kanban) ----------
+    if (path === '/api/kanban' && req.method === 'GET') {
+      const store = await readStore();
+      return send(res, 200, store.kanban || defaultKanban());
+    }
+    if (path === '/api/kanban' && req.method === 'POST') {
+      let body;
+      try { body = JSON.parse(await readBody(req, 128 * 1024)); } catch (err) { return send(res, 400, { error: err.message }); }
+      const statuses = ['todo', 'doing', 'done'];
+      const cards = (Array.isArray(body.cards) ? body.cards : []).slice(0, 200).map((c, i) => ({
+        id: String(c && c.id ? c.id : `K${Date.now()}${i}`).replace(/[^\w.-]/g, '').slice(0, 30),
+        title: String((c && c.title) || '').slice(0, 160),
+        note: String((c && c.note) || '').slice(0, 600),
+        status: statuses.includes(c && c.status) ? c.status : 'todo',
+        order: Number.isFinite(Number(c && c.order)) ? Number(c.order) : i,
+        updatedAt: new Date().toISOString(),
+      })).filter((c) => c.title.trim());
+      const store = await readStore();
+      store.kanban = { cards, updatedAt: new Date().toISOString() };
+      const count = (s) => cards.filter((c) => c.status === s).length;
+      store.activity.push({ id: randomUUID(), at: store.kanban.updatedAt, action: 'kanban', detail: `${count('todo')} todo · ${count('doing')} doing · ${count('done')} done` });
+      store.activity = store.activity.slice(-300);
+      await writeStore(store);
+      return send(res, 200, store.kanban);
     }
 
     // ---------- pre-production strategy (/strategy) ----------

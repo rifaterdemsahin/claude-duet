@@ -16,6 +16,7 @@
         { href: '/competitor', label: '🆚 Competitor', key: 'competitor' },
         { href: '/changes', label: '🔀 Changes', key: 'changes' },
         { href: '/research', label: '🔎 Research', key: 'research' },
+        { href: '/kanban', label: '🗂️ Kanban', key: 'kanban' },
         { href: '/menu', label: '🧭 Menu manager', key: 'menu' },
       ],
     },

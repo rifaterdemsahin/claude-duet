@@ -81,7 +81,7 @@ def frame_html(s, layout, img_abs):
       <div class="top"><span class="chip">{s['id']} · {stage}</span><span style="color:#8fa3c4;font-size:20px">{s.get('time','')}</span><span class="brand">Claude Duet · 3-minute explainer</span></div>
       {f'<div class="title">{title}</div>' if layout=='A' else ''}
       {body}
-      <div class="cap">{html.escape(caption)}</div>
+      {'' if os.environ.get('HIDE_CAP') else f'<div class="cap">{html.escape(caption)}</div>'}
       <div class="meta">layout {layout} · 1920×1080 · 30 fps</div>
     </div></body>'''
 
@@ -118,10 +118,10 @@ def main():
         print(f'{sid} layout {layout} audio {ad:.2f}s -> {vd:.2f}s')
     lst=os.path.join(FRAMES,'list.txt')
     open(lst,'w').write('\n'.join(f"file '{p}'" for p in parts))
-    out=os.path.join(OUT,'initial-format-v1.mp4')
+    out=os.path.join(OUT, os.environ.get('OUT_NAME','initial-format-v1.mp4'))
     subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',lst,'-c','copy',out], check=True)
     total=dur(out)
-    json.dump({'script':latest['label'],'total':total,'scenes':report[1:]}, open(os.path.join(OUT,'initial-format-v1.json'),'w'), indent=2)
+    json.dump({'script':latest['label'],'total':total,'scenes':report[1:]}, open(os.path.join(OUT, os.environ.get('OUT_JSON','initial-format-v1.json')),'w'), indent=2)
     print('rendered', out, 'total', total, 's')
 
 if __name__=='__main__': main()

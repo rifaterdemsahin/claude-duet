@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.30.0 · CTA “free for students” + Kanban board
+
+- **Script v9:** the CTA now says the membership is **free for students** (eligibility stays `[CONFIRM]`); S8 on-screen is `DELIVERY PILOT · FREE FOR STUDENTS`. `/format` S8 row and `/strategy` P1 updated.
+- **`/kanban`:** three columns (Todo / Doing / Done) with drag-and-drop and ← → moves, add card, edit modal (title, note, column), delete, copy board (markdown), and counts. Saved through `GET/POST /api/kanban` on the Fly volume; a `kanban` activity entry records counts.
+- **Seeded todo list:** 14 cards from this project — subtitles blocked (no libass), Azure SAS, face-cam takes, phone capture, S5 swap, strategy holds, Skool/eligibility confirms, publish-day re-verification, 15:25 decision, publish; done: spec adaptation, competitor 2, initial render, v8/v9.
+- **Registered** in `CLEAN_PAGES`, ✍️ Plan & Script (after Research), and `critic.js`; activity emoji 🗂️.
+
 ## 0.29.0 · Format executed + initial draft render
 
 - **Format locked:** A is marked Recommended and is the default preview; the per-scene map is A for S1/S3/S6, B for S5, C for S2/S4/S7/S8. `/format` embeds the render and links the MP4.

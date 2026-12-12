@@ -1,0 +1,151 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Arial,66,&H000B9EF5,&H00FFFFFF,&H00101828,&H80000000,-1,0,0,0,100,100,1,0,1,5,2,2,90,90,74,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.33,0:00:01.68,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf38}AI {\kf22}just {\kf31}raised {\kf9}the {\kf36}bar
+Dialogue: 0,0:00:01.60,0:00:03.28,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf52}again {\kf11}. {\kf56}Anthropic {\kf48}released
+Dialogue: 0,0:00:03.20,0:00:04.73,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf30}Claude {\kf30}Duet {\kf12}to {\kf65}everyone {\kf16},
+Dialogue: 0,0:00:04.65,0:00:05.93,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf11}and {\kf11}I {\kf11}am {\kf56}installing {\kf38}every
+Dialogue: 0,0:00:05.85,0:00:07.07,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf27}bot {\kf12}that {\kf12}is {\kf56}available {\kf13}—
+Dialogue: 0,0:00:06.99,0:00:08.23,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf9}the {\kf29}ones {\kf12}that {\kf44}actually {\kf31}make
+Dialogue: 0,0:00:08.15,0:00:09.88,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf18}my {\kf29}life {\kf64}easier {\kf11}. {\kf52}Welcome
+Dialogue: 0,0:00:09.80,0:00:11.16,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf5}, {\kf72}Claude {\kf11}. {\kf12}It {\kf34}found
+Dialogue: 0,0:00:11.08,0:00:12.27,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf6}a {\kf24}lead {\kf10}I {\kf14}had {\kf65}forgotten
+Dialogue: 0,0:00:12.19,0:00:13.04,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf10}, {\kf18}so {\kf28}either {\kf11}I {\kf19}am
+Dialogue: 0,0:00:12.96,0:00:14.14,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf34}getting {\kf44}sharper {\kf5}, {\kf10}or {\kf26}my
+Dialogue: 0,0:00:14.06,0:00:15.84,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf40}memory {\kf17}has {\kf18}been {\kf103}outsourced
+Dialogue: 0,0:00:15.76,0:00:16.87,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf10}. {\kf27}Here {\kf15}is {\kf14}the {\kf44}simple
+Dialogue: 0,0:00:16.79,0:00:17.93,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf55}version {\kf7}, {\kf11}and {\kf9}the {\kf32}one
+Dialogue: 0,0:00:17.85,0:00:19.22,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf36}idea {\kf12}to {\kf60}keep {\kf28}.
+Dialogue: 0,0:00:20.10,0:00:21.40,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf10}The {\kf25}core {\kf52}message {\kf7}: {\kf36}every
+Dialogue: 0,0:00:21.32,0:00:22.85,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf19}few {\kf24}months {\kf30}AI {\kf25}gets {\kf55}better
+Dialogue: 0,0:00:22.77,0:00:24.06,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf10}, {\kf11}and {\kf9}the {\kf81}expectations {\kf18}on
+Dialogue: 0,0:00:23.98,0:00:25.38,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf19}us {\kf20}go {\kf48}up {\kf14}. {\kf39}Claude
+Dialogue: 0,0:00:25.30,0:00:26.95,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf41}Duet {\kf18}is {\kf64}Anthropic's {\kf22}bet {\kf20}that
+Dialogue: 0,0:00:26.87,0:00:27.84,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf11}you {\kf16}would {\kf32}rather {\kf16}have {\kf20}an
+Dialogue: 0,0:00:27.76,0:00:29.18,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf38}agent {\kf11}that {\kf33}comes {\kf12}to {\kf48}you
+Dialogue: 0,0:00:29.10,0:00:30.69,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf10}. {\kf15}You {\kf35}cannot {\kf77}out-memorise {\kf22}the
+Dialogue: 0,0:00:30.61,0:00:32.59,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf81}change {\kf13}. {\kf7}The {\kf65}sustainable {\kf32}move
+Dialogue: 0,0:00:32.51,0:00:33.96,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf14}is {\kf12}to {\kf78}self-learn {\kf10}: {\kf32}build
+Dialogue: 0,0:00:33.88,0:00:35.05,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf18}with {\kf41}AI {\kf5}, {\kf30}break {\kf23}it
+Dialogue: 0,0:00:34.97,0:00:35.70,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf8}, {\kf27}fix {\kf12}it {\kf5}, {\kf20}and
+Dialogue: 0,0:00:35.62,0:00:37.01,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf42}repeat {\kf27}until {\kf12}you {\kf12}can {\kf44}adapt
+Dialogue: 0,0:00:36.93,0:00:38.85,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf16}on {\kf83}purpose {\kf10}. {\kf31}Duet {\kf52}shortens
+Dialogue: 0,0:00:38.77,0:00:39.79,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf20}that {\kf38}loop {\kf8}: {\kf9}it {\kf28}does
+Dialogue: 0,0:00:39.71,0:00:40.70,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf10}the {\kf34}first {\kf33}pass {\kf4}, {\kf19}I
+Dialogue: 0,0:00:40.62,0:00:41.90,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf14}do {\kf9}the {\kf80}judgement {\kf26}.
+Dialogue: 0,0:00:42.83,0:00:43.61,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf15}So {\kf20}what {\kf15}is {\kf15}it {\kf13}?
+Dialogue: 0,0:00:43.53,0:00:44.71,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf35}Normal {\kf33}Claude {\kf25}waits {\kf11}for {\kf14}a
+Dialogue: 0,0:00:44.63,0:00:46.42,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf70}question {\kf10}. {\kf32}Duet {\kf45}messages {\kf22}you
+Dialogue: 0,0:00:46.34,0:00:47.69,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf54}first {\kf10}: {\kf27}every {\kf33}morning {\kf12},
+Dialogue: 0,0:00:47.61,0:00:48.58,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf10}a {\kf29}short {\kf29}brief {\kf7}of {\kf22}what
+Dialogue: 0,0:00:48.50,0:00:49.43,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf27}needs {\kf11}you {\kf11}and {\kf17}what {\kf26}can
+Dialogue: 0,0:00:49.35,0:00:50.88,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf55}wait {\kf8}. {\kf12}It {\kf39}watches {\kf39}email
+Dialogue: 0,0:00:50.80,0:00:51.98,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf5}, {\kf45}calendar {\kf14}and {\kf41}Slack {\kf13},
+Dialogue: 0,0:00:51.90,0:00:53.04,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf12}and {\kf29}uses {\kf11}your {\kf20}own {\kf42}data
+Dialogue: 0,0:00:52.96,0:00:54.48,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf55}sources {\kf5}— {\kf9}a {\kf35}second {\kf48}brain
+Dialogue: 0,0:00:54.40,0:00:55.42,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf4}, {\kf6}a {\kf38}GitHub {\kf40}repo {\kf14}—
+Dialogue: 0,0:00:55.34,0:00:56.94,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf14}as {\kf98}context {\kf11}. {\kf12}It {\kf25}has
+Dialogue: 0,0:00:56.86,0:00:58.04,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf18}its {\kf25}own {\kf50}computer {\kf9}in {\kf17}the
+Dialogue: 0,0:00:57.96,0:00:59.54,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf55}cloud {\kf10}, {\kf19}so {\kf27}bigger {\kf47}jobs
+Dialogue: 0,0:00:59.46,0:01:00.44,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf23}keep {\kf40}running {\kf8}, {\kf11}and {\kf17}it
+Dialogue: 0,0:01:00.36,0:01:02.51,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf38}asks {\kf38}before {\kf41}anything {\kf99}sensitive
+Dialogue: 0,0:01:02.43,0:01:03.74,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf11}. {\kf12}A {\kf39}junior {\kf44}colleague {\kf24}with
+Dialogue: 0,0:01:03.66,0:01:04.94,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf27}better {\kf75}manners {\kf25}.
+Dialogue: 0,0:01:05.84,0:01:06.95,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf21}What {\kf51}changed {\kf4}? {\kf11}It {\kf23}is
+Dialogue: 0,0:01:06.87,0:01:08.09,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf29}live {\kf11}in {\kf23}one {\kf39}hundred {\kf20}and
+Dialogue: 0,0:01:08.01,0:01:09.44,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf56}fifty-plus {\kf58}countries {\kf8}, {\kf22}but
+Dialogue: 0,0:01:09.36,0:01:10.25,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf14}there {\kf17}can {\kf27}still {\kf14}be {\kf17}a
+Dialogue: 0,0:01:10.17,0:01:11.70,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf70}waitlist {\kf10}, {\kf11}and {\kf19}your {\kf43}billing
+Dialogue: 0,0:01:11.62,0:01:13.60,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf40}country {\kf15}can {\kf42}decide {\kf83}access {\kf18}.
+Dialogue: 0,0:01:13.52,0:01:14.51,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf20}That {\kf15}is {\kf10}the {\kf42}headline {\kf12};
+Dialogue: 0,0:01:14.43,0:01:15.74,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf9}the {\kf45}details {\kf20}can {\kf42}wait {\kf14}—
+Dialogue: 0,0:01:15.66,0:01:16.86,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf9}the {\kf40}useful {\kf35}part {\kf15}is {\kf22}what
+Dialogue: 0,0:01:16.78,0:01:18.07,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf9}it {\kf22}does {\kf70}next {\kf28}.
+Dialogue: 0,0:01:18.96,0:01:20.02,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf11}On {\kf18}my {\kf30}phone {\kf8}it {\kf39}already
+Dialogue: 0,0:01:19.94,0:01:21.27,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf16}knew {\kf16}my {\kf30}Claude {\kf52}history {\kf18},
+Dialogue: 0,0:01:21.19,0:01:22.72,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf34}even {\kf31}chats {\kf14}from {\kf16}my {\kf58}laptop
+Dialogue: 0,0:01:22.64,0:01:24.07,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf8}— {\kf38}slightly {\kf58}terrifying {\kf5}, {\kf36}very
+Dialogue: 0,0:01:23.99,0:01:25.74,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf72}useful {\kf11}. {\kf41}Channels {\kf21}feel {\kf29}like
+Dialogue: 0,0:01:25.66,0:01:27.39,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf31}Slack {\kf49}inside {\kf60}Duet {\kf10}. {\kf23}It
+Dialogue: 0,0:01:27.31,0:01:28.58,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf41}drafts {\kf12}an {\kf34}email {\kf11}and {\kf28}lets
+Dialogue: 0,0:01:28.50,0:01:29.74,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf12}you {\kf39}send {\kf16}or {\kf41}edit {\kf16},
+Dialogue: 0,0:01:29.66,0:01:30.92,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf20}which {\kf12}is {\kf17}my {\kf25}whole {\kf50}editing
+Dialogue: 0,0:01:30.84,0:01:32.59,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf42}career {\kf15}in {\kf22}one {\kf68}button {\kf28}.
+Dialogue: 0,0:01:32.42,0:01:33.80,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf30}Voice {\kf35}mode {\kf5}, {\kf25}live {\kf43}task
+Dialogue: 0,0:01:33.72,0:01:34.98,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf60}statuses {\kf5}, {\kf12}and {\kf35}Make {\kf14},
+Dialogue: 0,0:01:34.90,0:01:36.57,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf19}which {\kf41}repeats {\kf10}a {\kf26}job {\kf70}daily
+Dialogue: 0,0:01:36.49,0:01:37.22,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf10}. {\kf15}I {\kf19}set {\kf9}it {\kf20}to
+Dialogue: 0,0:01:37.14,0:01:38.85,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf45}triage {\kf18}my {\kf72}inbox {\kf10}. {\kf26}My
+Dialogue: 0,0:01:38.77,0:01:40.17,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf42}inbox {\kf12}is {\kf17}more {\kf35}active {\kf33}now
+Dialogue: 0,0:01:40.09,0:01:41.07,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf4}, {\kf26}because {\kf14}the {\kf38}tools {\kf17}are
+Dialogue: 0,0:01:40.99,0:01:42.97,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf33}getting {\kf21}their {\kf36}AI {\kf82}brains {\kf26}.
+Dialogue: 0,0:01:43.85,0:01:45.23,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf10}I {\kf19}gave {\kf10}it {\kf27}three {\kf72}jobs
+Dialogue: 0,0:01:45.15,0:01:46.68,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf10}: {\kf23}use {\kf17}my {\kf33}Skool {\kf70}community
+Dialogue: 0,0:01:46.60,0:01:47.45,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf4}, {\kf19}which {\kf15}is {\kf30}cloned {\kf18}to
+Dialogue: 0,0:01:47.37,0:01:48.25,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf10}a {\kf42}repo {\kf8}, {\kf11}as {\kf17}a
+Dialogue: 0,0:01:48.17,0:01:49.83,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf36}data {\kf59}source {\kf11}; {\kf40}draft {\kf19}and
+Dialogue: 0,0:01:49.75,0:01:51.37,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf30}send {\kf31}member {\kf76}invitations {\kf24}or
+Dialogue: 0,0:01:51.29,0:01:53.50,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf44}fast {\kf50}replies {\kf103}proactively {\kf25};
+Dialogue: 0,0:01:53.34,0:01:54.62,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf10}and {\kf21}sort {\kf16}my {\kf42}inbox {\kf38}every
+Dialogue: 0,0:01:54.54,0:01:55.82,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf29}morning {\kf20}into {\kf36}reply {\kf30}today {\kf13},
+Dialogue: 0,0:01:55.74,0:01:57.07,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf15}can {\kf20}wait {\kf5}, {\kf75}ignore {\kf18}.
+Dialogue: 0,0:01:56.99,0:01:58.07,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf17}It {\kf20}read {\kf10}the {\kf45}repo {\kf16},
+Dialogue: 0,0:01:57.99,0:01:59.58,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf44}drafted {\kf9}the {\kf62}replies {\kf9}, {\kf36}checked
+Dialogue: 0,0:01:59.50,0:02:00.57,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf14}who {\kf29}needed {\kf9}an {\kf42}invite {\kf13},
+Dialogue: 0,0:02:00.49,0:02:02.39,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf14}and {\kf36}asked {\kf36}before {\kf79}sending {\kf25}.
+Dialogue: 0,0:02:02.20,0:02:03.17,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf11}At {\kf16}my {\kf36}volume {\kf11}I {\kf22}do
+Dialogue: 0,0:02:03.09,0:02:04.40,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf19}not {\kf23}read {\kf60}everything {\kf8}, {\kf22}so
+Dialogue: 0,0:02:04.32,0:02:05.50,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf9}it {\kf26}takes {\kf15}the {\kf49}admin {\kf19}and
+Dialogue: 0,0:02:05.42,0:02:06.87,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf14}I {\kf24}keep {\kf10}the {\kf79}judgement {\kf19}.
+Dialogue: 0,0:02:06.79,0:02:08.12,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf44}Useful {\kf11}if {\kf11}you {\kf38}already {\kf29}have
+Dialogue: 0,0:02:08.04,0:02:09.61,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf42}Claude {\kf11}and {\kf55}proactive {\kf27}work {\kf21}to
+Dialogue: 0,0:02:09.53,0:02:10.51,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf28}hand {\kf45}it {\kf25}.
+Dialogue: 0,0:02:11.42,0:02:13.05,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf44}Compared {\kf10}with {\kf11}the {\kf25}other {\kf73}agents
+Dialogue: 0,0:02:12.97,0:02:14.18,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf7}: {\kf35}Duet {\kf29}starts {\kf9}at {\kf41}twenty
+Dialogue: 0,0:02:14.10,0:02:15.28,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf32}dollars {\kf10}a {\kf33}month {\kf7}, {\kf36}Grok
+Dialogue: 0,0:02:15.20,0:02:16.95,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf20}bot {\kf15}at {\kf45}thirty {\kf8}, {\kf88}ChatGPT
+Dialogue: 0,0:02:16.87,0:02:18.33,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf28}Dots {\kf10}at {\kf75}twenty {\kf12}. {\kf21}The
+Dialogue: 0,0:02:18.25,0:02:19.68,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf35}cost {\kf45}rises {\kf15}with {\kf17}your {\kf31}use
+Dialogue: 0,0:02:19.60,0:02:20.68,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf47}cases {\kf5}, {\kf11}and {\kf9}the {\kf36}real
+Dialogue: 0,0:02:20.60,0:02:22.35,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf47}question {\kf15}is {\kf10}the {\kf80}value {\kf23}.
+Dialogue: 0,0:02:22.17,0:02:23.07,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf14}If {\kf11}you {\kf24}build {\kf11}your {\kf31}own
+Dialogue: 0,0:02:22.99,0:02:24.17,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf40}harness {\kf22}like {\kf20}me {\kf5}, {\kf31}Duet
+Dialogue: 0,0:02:24.09,0:02:25.40,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf19}might {\kf19}not {\kf23}add {\kf52}much {\kf18}.
+Dialogue: 0,0:02:25.32,0:02:26.36,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf15}For {\kf28}most {\kf34}people {\kf9}it {\kf19}is
+Dialogue: 0,0:02:26.28,0:02:27.28,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf6}a {\kf29}great {\kf42}start {\kf5}— {\kf18}if
+Dialogue: 0,0:02:27.20,0:02:28.72,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf11}you {\kf35}already {\kf16}have {\kf14}the {\kf75}account
+Dialogue: 0,0:02:28.64,0:02:29.77,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf10}. {\kf21}On {\kf41}setup {\kf5}, {\kf36}Duet
+Dialogue: 0,0:02:29.69,0:02:30.95,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf26}wins {\kf10}on {\kf10}the {\kf31}same {\kf48}login
+Dialogue: 0,0:02:30.87,0:02:32.54,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf12}and {\kf75}memory {\kf7}; {\kf28}Dots {\kf46}wins
+Dialogue: 0,0:02:32.46,0:02:34.37,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf12}if {\kf12}you {\kf22}live {\kf16}in {\kf127}ChatGPT
+Dialogue: 0,0:02:34.29,0:02:35.54,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf10}; {\kf28}Grok {\kf25}bot {\kf26}gives {\kf37}each
+Dialogue: 0,0:02:35.46,0:02:37.32,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf19}bot {\kf16}its {\kf25}own {\kf33}empty {\kf93}computer
+Dialogue: 0,0:02:37.24,0:02:37.52,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf28}.
+Dialogue: 0,0:02:38.44,0:02:39.57,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf7}The {\kf30}point {\kf12}is {\kf20}not {\kf43}another
+Dialogue: 0,0:02:39.49,0:02:41.60,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf43}app {\kf10}. {\kf82}Expectations {\kf23}keep {\kf53}rising
+Dialogue: 0,0:02:41.52,0:02:42.30,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf4}, {\kf10}and {\kf9}the {\kf34}people {\kf22}who
+Dialogue: 0,0:02:42.22,0:02:43.77,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf38}adapt {\kf22}keep {\kf40}building {\kf5}, {\kf50}fixing
+Dialogue: 0,0:02:43.69,0:02:45.25,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf12}and {\kf29}learning {\kf10}with {\kf10}the {\kf94}tools
+Dialogue: 0,0:02:45.17,0:02:46.53,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf11}. {\kf24}One {\kf53}warning {\kf7}: {\kf42}Duet
+Dialogue: 0,0:02:46.45,0:02:47.80,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf31}shares {\kf36}usage {\kf16}with {\kf31}Claude {\kf19}and
+Dialogue: 0,0:02:47.72,0:02:48.88,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf33}Claude {\kf40}Code {\kf8}, {\kf11}and {\kf26}its
+Dialogue: 0,0:02:48.80,0:02:50.02,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf49}check-ins {\kf27}count {\kf26}toward {\kf19}your
+Dialogue: 0,0:02:49.94,0:02:51.42,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf33}weekly {\kf67}limit {\kf13}. {\kf15}So {\kf19}I
+Dialogue: 0,0:02:51.34,0:02:53.00,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf11}am {\kf46}creating {\kf15}the {\kf39}AI {\kf56}courses
+Dialogue: 0,0:02:52.92,0:02:54.58,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf45}inside {\kf38}Delivery {\kf50}Pilot {\kf8}, {\kf25}my
+Dialogue: 0,0:02:54.50,0:02:56.35,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf33}Skool {\kf95}community {\kf14}. {\kf28}Join {\kf17}the
+Dialogue: 0,0:02:56.27,0:02:57.60,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf55}membership {\kf5}, {\kf14}get {\kf6}a {\kf53}mentor
+Dialogue: 0,0:02:57.52,0:02:58.30,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf10}to {\kf19}help {\kf11}you {\kf17}get {\kf21}your
+Dialogue: 0,0:02:58.22,0:02:59.99,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf33}value {\kf85}recognised {\kf10}, {\kf11}and {\kf38}attend
+Dialogue: 0,0:02:59.91,0:03:01.32,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf9}the {\kf33}live {\kf51}sessions {\kf16}or {\kf32}watch
+Dialogue: 0,0:03:01.24,0:03:02.50,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx107\fscy107)\t(110,210,\fscx100\fscy100)}{\kf19}them {\kf82}online {\kf26}.
