@@ -22,13 +22,58 @@
     .caption .lower { font-size: clamp(9px, 1.2vw, 16px); color: var(--text); }
     .spec td, .spec th { font-size: 14px; }
     .guide { position: absolute; right: 2%; top: 2%; font-size: clamp(8px, 0.9vw, 12px); color: #5d6b8f; }
+    .frame.layout-b .visual { left: 2%; width: 96%; top: 21%; height: 68%; }
+    .frame.layout-b .presenter { left: 2%; top: 70%; width: 15%; height: auto; aspect-ratio: 1 / 1; border-radius: 50%; border-width: 3px; z-index: 6; }
+    .frame.layout-b .caption { left: 2%; width: 96%; top: 90%; }
+    .frame.layout-c .visual { left: 3%; width: 94%; top: 21%; height: 64%; }
+    .frame.layout-c .presenter { display: none; }
+    .frame.layout-c .caption { left: 3%; width: 94%; }
   </style>
 </head>
 <body data-page="format">
   <div id="nav"></div>
   <main>
     <h1>🖼️ Format</h1>
-    <p class="lead">The layout every scene follows, at 1920×1080. Stage on top, title under it, your picture as a tall column bottom-left, and the visual content beside it. Matches the S1 sketch.</p>
+    <p class="lead">Suggested format for <b>this</b> project: a <b>3:23, 8-scene</b> explainer at 1920×1080 / 30 fps. One idea per scene, face-cam on the left, proof on the right, captions in the lower third. Prices, countries and repo/invite cards are on screen as cards — never read out as a list.</p>
+
+    <h2>🎬 Suggested format</h2>
+    <div class="grid cols-3">
+      <div class="card">
+        <span class="pill green">A</span> <b>Face left, proof right</b>
+        <p class="stat" style="margin:6px 0 0">Face-cam column 23% on the left; UI capture, diagram or cards fill 67% on the right. Default for S1, S3, S6.</p>
+      </div>
+      <div class="card">
+        <span class="pill gold">B</span> <b>Full screen + face inset</b>
+        <p class="stat" style="margin:6px 0 0">The screen fills the frame and your face becomes a small circle bottom-left. Use for the phone demo (S5) and any dense UI.</p>
+      </div>
+      <div class="card">
+        <span class="pill">C</span> <b>Slide / card only</b>
+        <p class="stat" style="margin:6px 0 0">No presenter. One diagram, one number or one idea, big type. Use for the thesis (S2), what changed (S4), value (S7) and the CTA (S8).</p>
+      </div>
+    </div>
+
+    <div class="card" style="overflow-x:auto;margin-top:12px">
+      <table class="spec">
+        <thead><tr><th>Scene</th><th>Layout</th><th>Visual motif</th><th>On-screen text</th></tr></thead>
+        <tbody>
+          <tr><td>S1 Hook · 0:00–0:19</td><td><b>A</b></td><td>Phone + found-lead card</td><td>CLAUDE DUET · NO WAITLIST?</td></tr>
+          <tr><td>S2 Thesis · 0:19–0:44</td><td><b>C</b></td><td>Expectations ↑ → build/fix/adapt loop</td><td>BUILD → FIX → ADAPT</td></tr>
+          <tr><td>S3 What it is · 0:44–1:10</td><td><b>A</b></td><td>Inversion panels + data-source chips</td><td>IT MESSAGES YOU FIRST</td></tr>
+          <tr><td>S4 What changed · 1:10–1:20</td><td><b>C</b></td><td>150+ map · waitlist card · billing check</td><td>150+ COUNTRIES · WAITLIST POSSIBLE</td></tr>
+          <tr><td>S5 Demo · 1:20–1:47</td><td><b>B</b></td><td>Phone UI full screen, face circle</td><td>HISTORY · CHANNELS · TASKS · MAKE</td></tr>
+          <tr><td>S6 Jobs · 1:47–2:13</td><td><b>A</b></td><td>Repo → invites → triage cards</td><td>REPO AS DATA · INVITES · TRIAGE</td></tr>
+          <tr><td>S7 Value · 2:13–2:36</td><td><b>C</b></td><td>Price/value bars, “value not just cost”</td><td>$20 / $20 · $30+ · VALUE</td></tr>
+          <tr><td>S8 CTA · 2:36–3:23</td><td><b>C</b> + face inset</td><td>Limit meter + Delivery Pilot end card</td><td>DELIVERY PILOT · MEMBERSHIP</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="toolbar" style="margin-top:10px">
+      <button class="btn" type="button" data-layout="layout-a">🅰️ Face left</button>
+      <button class="btn" type="button" data-layout="layout-b">🅱️ Full screen + face</button>
+      <button class="btn" type="button" data-layout="layout-c">🅲 Slide only</button>
+      <span class="stat">Preview switches between the three suggested layouts.</span>
+    </div>
 
     <div class="toolbar">
       <label class="stat">Preview scene
@@ -73,11 +118,11 @@
       <table class="spec">
         <thead><tr><th>Zone</th><th>Position</th><th>Rule</th></tr></thead>
         <tbody>
-          <tr><td>Stage</td><td>Top band, full width, 0–14% of height</td><td>Shows the scene's stage name (Hook, Who, Mission, Two paths, Path A, Path B, Proof, Classroom, Onsite, Roadmap, CTA).</td></tr>
+          <tr><td>Stage</td><td>Top band, full width, 0–14% of height</td><td>Scene stage chip: Hook · Thesis · What it is · What changed · Demo · Jobs · Value · CTA.</td></tr>
           <tr><td>Title</td><td>Full width under the stage, 21–34% of height, left 3%</td><td>One line. The on-screen text for the scene.</td></tr>
           <tr><td>Visual content</td><td>Right of the presenter, x 28–95%, y 37–89%</td><td>The shot or slide: B-roll, screen recording, diagram, or card.</td></tr>
           <tr><td>Presenter picture</td><td>Tall column bottom-left, x 2–25%, y 43–97%</td><td>Your photo, in the frame on face-cam scenes. Leave the corner clear on end-card scenes.</td></tr>
-          <tr><td>Caption</td><td>Under the visual, x 28–95%, y 90–98%</td><td>Lower-third name or caption. Keep to one line.</td></tr>
+          <tr><td>Caption</td><td>Under the visual, x 28–95%, y 90–98%</td><td>Caption of 8–12 words per beat. One line at 1920; never covers the visual.</td></tr>
         </tbody>
       </table>
     </div>
@@ -87,6 +132,7 @@
       <table class="spec">
         <tbody>
           <tr><th>Size</th><td>1920×1080, 16:9</td></tr>
+          <tr><th>Duration</th><td>About 3:23 (8 scenes, ~574 words at 170 wpm)</td></tr>
           <tr><th>Frame rate</th><td>30 fps</td></tr>
           <tr><th>Safe area</th><td>96 px margin on all sides</td></tr>
           <tr><th>Title text</th><td>At least 40 px at 1920 wide</td></tr>
@@ -116,6 +162,15 @@
     function save() { localStorage.setItem(KEY, JSON.stringify(drawings)); }
     const pct = (v) => Math.round(v * 100);
     const noteCount = (d) => d.items.filter(i => i.t === 'note').length;
+
+    document.querySelectorAll('[data-layout]').forEach((btn) => {
+      btn.onclick = () => {
+        frame.classList.remove('layout-a', 'layout-b', 'layout-c');
+        frame.classList.add(btn.dataset.layout);
+        showStatus('Preview: ' + btn.textContent.trim());
+        resize();
+      };
+    });
 
     function resize() {
       const dpr = window.devicePixelRatio || 1;

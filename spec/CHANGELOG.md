@@ -2,6 +2,12 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.28.0 · /format suggests a format for this project
+
+- **Suggested format:** three layouts — **A** face left + proof right (S1, S3, S6), **B** full screen + face circle (S5 and dense UI), **C** slide/card only (S2, S4, S7, S8). A per-scene table maps all 8 scenes to layout, visual motif and on-screen text.
+- **Live previews:** 🅰️/🅱️/🅲 buttons switch the frame between the three layouts (the drawing/notes tools still work).
+- **Rules updated:** stage chips now name this video's beats; captions are 8–12 words per beat; the spec block adds the ~3:23 runtime.
+
 ## 0.27.0 · Bell notifications: done/ack, notes, copy state
 
 - **Done/ack:** the 🔔 panel's “Do next” item gets a checkbox — manual tasks post `task.done` to `/api/workflow`, live-check tasks are acknowledged only (the check still fails until fixed). Failing checks each get an Acknowledge checkbox. States persist in `dp-bell-done`.
