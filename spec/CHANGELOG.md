@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.41.0 · Add frames between frames
+
+- **`/frames` insert:** every card is followed by **＋ Add frame here** (including after the last). The dialog prefills the midpoint time, captures the render at that time via canvas (or accepts an uploaded still), and takes an optional beat note.
+- **Storage:** `POST /api/frames` writes the JPEG to `DATA_DIR/frames/<render>/<id>.jpg` and metadata to `store.manualFrames`; `GET /api/frames?render=` lists with image URLs, `DELETE` removes frame + file, `GET /api/frame-image` streams the JPEG. JPEG only, ≤2.5 MB, image optional when editing.
+- **Page:** manual frames merge into time order, count in the stats (`➕ N added`) and scene totals, carry feedback boxes, support edit (keep/replace image) and delete, and survive reload. `frames.json` stays generated.
+- **Spec:** §3.1 endpoints, §6 frames pattern, §0 index and the reusable index updated; activity logs with 🖼️.
+
 ## 0.40.0 · Highlight feedback on every page
 
 - **Select → annotate:** on any page, select ≥3 chars and press **💬 Feedback on this**; the composer stores the quote, nearest section, priority and note through `POST /api/page-feedback`. Saved open quotes re-highlight with the CSS Custom Highlight API.

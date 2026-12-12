@@ -2,6 +2,17 @@
   "updatedAt": "2026-12-12",
   "entries": [
     {
+      "version": "0.41.0",
+      "date": "2026-12-12",
+      "title": "Add frames between frames",
+      "items": [
+        "\u2795 /frames now has an \u201cAdd frame here\u201d control between every card.",
+        "\ud83c\udf9e\ufe0f The dialog captures the render at that time (or uploads a still), with an optional beat note; the JPEG is stored under DATA_DIR/frames and metadata in the store.",
+        "\ud83d\uddbc\ufe0f Added frames merge into time order, count in the stats (\u201c\u2795 N added\u201d), get feedback boxes, and can be edited or deleted (image kept or replaced).",
+        "\ud83d\udd0c New GET/POST/DELETE /api/frames + GET /api/frame-image; activity logs frames with \ud83d\uddbc\ufe0f."
+      ]
+    },
+    {
       "version": "0.40.0",
       "date": "2026-12-12",
       "title": "Highlight feedback on every page",

@@ -17,6 +17,7 @@ const DATA_DIR = process.env.DATA_DIR || join(ROOT, 'data');
 const DATA_FILE = join(DATA_DIR, 'scripts.json');
 const CANVA_DIR = join(DATA_DIR, 'canva');
 const CANVA_PDF = join(CANVA_DIR, 'source.pdf');
+const FRAMES_DIR = join(DATA_DIR, 'frames');
 const PORT = Number(process.env.PORT || 8080);
 const DOCS_KEYS = ['ours', 'competitor', 'competitor2'];
 const KOKORO_BASE = (process.env.KOKORO_BASE || 'http://localhost:8880').replace(/\/$/, '');
@@ -457,6 +458,7 @@ async function readStore() {
     existing.menu.favorites = Array.isArray(existing.menu.favorites) ? existing.menu.favorites : ['frames'];
     existing.okrHidden = existing.okrHidden || [];
     existing.pageFeedback = existing.pageFeedback || [];
+    existing.manualFrames = existing.manualFrames || {};
     existing.strategy = existing.strategy || defaultStrategy();
     existing.kanban = existing.kanban || defaultKanban();
     existing.canva = existing.canva || defaultCanva();
@@ -475,6 +477,7 @@ async function readStore() {
     menu: defaultMenu(),
     okrHidden: [],
     pageFeedback: [],
+    manualFrames: {},
     strategy: defaultStrategy(),
     kanban: defaultKanban(),
     canva: defaultCanva(),
@@ -1264,6 +1267,76 @@ const server = createServer(async (req, res) => {
       if (store.pageFeedback.length === before) return send(res, 404, { error: 'unknown feedback id' });
       await writeStore(store);
       return send(res, 200, { ok: true, removed: id });
+    }
+
+    // ---------- manually added storyboard frames (/frames) ----------
+    if (path === '/api/frames' && req.method === 'GET') {
+      const render = String(url.searchParams.get('render') || '').replace(/[^\w.-]/g, '').slice(0, 40);
+      const store = await readStore();
+      const list = ((store.manualFrames || {})[render] || []).slice().sort((a, b) => a.t - b.t);
+      return send(res, 200, { render, items: list.map((m) => ({ ...m, img: `/api/frame-image?render=${encodeURIComponent(render)}&id=${m.id}&v=${encodeURIComponent(m.updatedAt)}` })) });
+    }
+    if (path === '/api/frames' && req.method === 'POST') {
+      let body;
+      try { body = JSON.parse(await readBody(req, 8 * 1024 * 1024)); } catch (err) { return send(res, 400, { error: err.message }); }
+      const render = String(body.render || '').replace(/[^\w.-]/g, '').slice(0, 40);
+      if (!render) return send(res, 400, { error: 'render required' });
+      const t = Math.max(0, Math.min(36000, Number(body.t)));
+      if (!Number.isFinite(t)) return send(res, 400, { error: 'valid t required' });
+      const line = String(body.line || '').slice(0, 300);
+      const store = await readStore();
+      store.manualFrames = store.manualFrames || {};
+      const list = store.manualFrames[render] = store.manualFrames[render] || [];
+      const now = new Date().toISOString();
+      let item = body.id ? list.find((x) => x.id === String(body.id)) : null;
+      if (body.id && !item) return send(res, 404, { error: 'unknown frame id' });
+      let wroteImage = false;
+      if (typeof body.image === 'string' && body.image) {
+        const raw = body.image.replace(/^data:image\/jpeg;base64,/, '').replace(/\s+/g, '');
+        if (!/^[A-Za-z0-9+/=]+$/.test(raw)) return send(res, 400, { error: 'image must be base64 JPEG' });
+        const buf = Buffer.from(raw, 'base64');
+        if (!buf.length || buf.length > 2.5 * 1024 * 1024) return send(res, 413, { error: 'image must be under 2.5 MB' });
+        if (buf[0] !== 0xFF || buf[1] !== 0xD8) return send(res, 400, { error: 'image must be JPEG' });
+        if (!item) item = { id: randomUUID(), createdAt: now };
+        await mkdir(join(FRAMES_DIR, render), { recursive: true });
+        await writeFile(join(FRAMES_DIR, render, `${item.id}.jpg`), buf);
+        item.size = buf.length;
+        wroteImage = true;
+      }
+      if (!item) item = { id: randomUUID(), createdAt: now };
+      if (!item.size && !wroteImage) return send(res, 400, { error: 'image required' });
+      item.t = Math.round(t * 100) / 100;
+      item.line = line;
+      item.updatedAt = now;
+      if (!list.includes(item)) list.push(item);
+      list.sort((a, b) => a.t - b.t);
+      store.activity.push({ id: randomUUID(), at: now, action: 'frames', detail: `${body.id ? 'frame updated' : 'frame added'} ${render} @${item.t.toFixed(2)}s` });
+      store.activity = store.activity.slice(-300);
+      await writeStore(store);
+      return send(res, 200, { ok: true, item: { ...item, img: `/api/frame-image?render=${encodeURIComponent(render)}&id=${item.id}&v=${encodeURIComponent(item.updatedAt)}` } });
+    }
+    if (path === '/api/frames' && req.method === 'DELETE') {
+      const render = String(url.searchParams.get('render') || '').replace(/[^\w.-]/g, '').slice(0, 40);
+      const id = String(url.searchParams.get('id') || '').replace(/[^\w-]/g, '');
+      const store = await readStore();
+      const list = ((store.manualFrames || {})[render] || []);
+      const item = list.find((x) => x.id === id);
+      if (!item) return send(res, 404, { error: 'unknown frame id' });
+      store.manualFrames[render] = list.filter((x) => x.id !== id);
+      await rm(join(FRAMES_DIR, render, `${id}.jpg`), { force: true });
+      store.activity.push({ id: randomUUID(), at: new Date().toISOString(), action: 'frames', detail: `frame removed ${render} @${Number(item.t || 0).toFixed(2)}s` });
+      store.activity = store.activity.slice(-300);
+      await writeStore(store);
+      return send(res, 200, { ok: true, removed: id });
+    }
+    if (path === '/api/frame-image' && req.method === 'GET') {
+      const render = String(url.searchParams.get('render') || '').replace(/[^\w.-]/g, '').slice(0, 40);
+      const id = String(url.searchParams.get('id') || '').replace(/[^\w-]/g, '');
+      const file = join(FRAMES_DIR, render, `${id}.jpg`);
+      if (!render || !id || !existsSync(file)) return send(res, 404, { error: 'no image' });
+      const buf = await readFile(file);
+      res.writeHead(200, { 'content-type': 'image/jpeg', 'content-length': buf.length, 'cache-control': 'no-store' });
+      return res.end(buf);
     }
 
     // ---------- shoot tracking (/shotlist) ----------

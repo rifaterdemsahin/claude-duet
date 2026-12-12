@@ -61,6 +61,15 @@
     .lightbox .lcap { color: var(--text); font-size: 15px; text-align: center; max-width: 1000px; }
     .lightbox .lnav { display: flex; gap: 8px; }
     textarea.prompt { width: 100%; min-height: 180px; background: #0d1426; color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font: 12.5px ui-monospace, monospace; }
+    .insert-row { text-align: center; margin: -3px 0 9px; }
+    .insert-row button { opacity: .38; font-size: 11px; }
+    .insert-row:hover button { opacity: 1; }
+    .modal { position: fixed; inset: 0; z-index: 9700; background: rgba(3,6,14,.84); display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .modal[hidden] { display: none; }
+    .modal .card { width: min(720px, 100%); max-height: 90vh; overflow: auto; background: #0f1830; border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .modal h3 { margin: 0 0 8px; }
+    .fa-preview { aspect-ratio: 16 / 9; background: #070b16; border: 1px solid var(--line); border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin: 8px 0; color: var(--muted); font-size: 13px; }
+    .fa-preview img { width: 100%; height: 100%; object-fit: contain; }
     @media (max-width: 820px) { .frame { grid-template-columns: 1fr; } .player video { width: 100%; max-width: none; } .player.show { flex-direction: column; } }
   </style>
 </head>
@@ -103,6 +112,29 @@
     <textarea class="prompt" id="prompt" readonly></textarea>
   </main>
 
+  <div class="modal" id="addModal" hidden>
+    <div class="card" role="dialog" aria-modal="true" aria-label="Add a frame">
+      <h3>＋ Add a frame</h3>
+      <p class="stat" style="margin-top:0">Capture the render at a time between frames, or upload a still for a missing beat. The frame is saved to the workspace and appears in time order.</p>
+      <div class="toolbar" style="margin:0 0 6px">
+        <label class="stat" style="display:flex;gap:6px;align-items:center">⏱️ Time <input id="faT" type="number" min="0" step="0.1" style="width:96px;background:#0b1020;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:5px 7px"></label>
+        <span class="stat" id="faScene"></span>
+        <span style="flex:1"></span>
+        <button class="btn-sm" type="button" id="faCapture">🎞️ Capture at time</button>
+        <button class="btn-sm" type="button" id="faPick">🖼️ Upload image</button>
+        <input id="faFile" type="file" accept="image/*" hidden>
+        <span class="status" id="faMsg"></span>
+      </div>
+      <div class="fa-preview"><img id="faImg" alt="Frame preview" hidden><span id="faEmpty">No image yet — capture from the video or upload a still.</span></div>
+      <label class="stat" for="faLine"><b>Beat / line</b> (optional)</label>
+      <textarea id="faLine" rows="2" style="width:100%" placeholder="What happens at this frame?"></textarea>
+      <div class="toolbar" style="margin-bottom:0">
+        <button class="btn primary" type="button" id="faSave">Insert frame</button>
+        <button class="btn" type="button" id="faCancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
   <div class="lightbox" id="lb">
     <img id="lbImg" alt="">
     <div class="lcap" id="lbCap"></div>
@@ -118,17 +150,47 @@
     const FPS = 30;
     const tc = (t) => { const m = Math.floor(t / 60), s = Math.floor(t % 60), f = Math.round((t % 1) * FPS) % FPS; return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}:${String(f).padStart(2, '0')}`; };
     let versions = [], data = null, fb = {}, visible = [], lbIdx = -1, stopAt = null;
+    let manualItems = [];
+    let addState = { id: null, image: '', t: 0 };
 
     async function loadVersion(v) {
-      data = await fetch(`/video/frames/${v}/frames.json?ts=${Date.now()}`).then((r) => r.json());
-      const r = await fetch(`/api/frame-feedback?render=${v}`).then((x) => x.json()).catch(() => ({ items: {} }));
-      fb = r.items || {};
+      const [framesRes, fbRes, manualRes] = await Promise.all([
+        fetch(`/video/frames/${v}/frames.json?ts=${Date.now()}`).then((r) => r.json()),
+        fetch(`/api/frame-feedback?render=${v}`).then((x) => x.json()).catch(() => ({ items: {} })),
+        fetch(`/api/frames?render=${v}`).then((x) => x.json()).catch(() => ({ items: [] })),
+      ]);
+      data = framesRes;
+      fb = fbRes.items || {};
+      manualItems = manualRes.items || [];
+      data.generatedFrames = data.frames.slice();
+      mergeFrames();
       history.replaceState(null, '', '?v=' + v);
       $('vtabs').innerHTML = versions.map((x) => `<button class="vtab ${x.version === v ? 'active' : ''}" data-v="${x.version}">Render ${x.version} · ${x.frames} frames</button>`).join('');
       $('vtabs').querySelectorAll('.vtab').forEach((b) => b.onclick = () => loadVersion(b.dataset.v));
       $('fScene').innerHTML = '<option value="">All scenes</option>' + data.scenes.map((s) => `<option value="${s.id}">${esc(s.label)}</option>`).join('');
       $('watchLink').href = data.render;
       $('vid').src = data.render;
+      render();
+    }
+
+    function sceneAtTime(t) {
+      return data.scenes.find((s) => t >= s.start && t < s.end) || data.scenes[data.scenes.length - 1];
+    }
+    function mergeFrames() {
+      const manual = manualItems.map((m) => {
+        const s = sceneAtTime(m.t);
+        return {
+          key: 'm-' + m.id, id: m.id, manual: true, kind: 'manual', t: m.t, img: m.img,
+          line: m.line || '', lineStart: m.t, lineEnd: Math.min(m.t + 1, s.end),
+          sceneId: s.id, sceneLabel: s.label, sceneTitle: s.title || s.label, sceneStart: s.start, sceneEnd: s.end,
+        };
+      });
+      data.frames = [...(data.generatedFrames || []), ...manual].sort((a, b) => a.t - b.t || (a.manual ? 1 : 0) - (b.manual ? 1 : 0));
+    }
+    async function reloadManual() {
+      const r = await fetch(`/api/frames?render=${data.version}`).then((x) => x.json()).catch(() => ({ items: [] }));
+      manualItems = r.items || [];
+      mergeFrames();
       render();
     }
 
@@ -139,10 +201,13 @@
       const vals = Object.values(fb).filter(hasFb);
       const open = vals.filter((e) => e.status === 'open');
       const p0 = open.filter((e) => e.severity === 'P0').length;
-      $('stats').innerHTML = [
+      const added = data.frames.filter((f) => f.manual).length;
+      const chips = [
         ['🖼️', data.frames.length, 'frames'], ['🎬', data.scenes.length, 'scenes'], ['⏱️', `${Math.floor(data.totalDuration / 60)}:${String(Math.round(data.totalDuration % 60)).padStart(2, '0')}`, 'runtime'],
         ['💬', vals.length, 'with feedback'], ['🟠', open.length, 'open'], ['🔴', p0, 'open P0'],
-      ].map(([i, n, l]) => `<span class="stat-chip">${i} <b>${n}</b>${l}</span>`).join('');
+      ];
+      if (added) chips.push(['➕', added, 'added']);
+      $('stats').innerHTML = chips.map(([i, n, l]) => `<span class="stat-chip">${i} <b>${n}</b>${l}</span>`).join('');
       buildPrompt();
     }
 
@@ -196,18 +261,22 @@
         const li = sceneFrames.findIndex((x) => x.key === f.key);
         const prev = li > 0 ? sceneFrames[li - 1].line : '';
         const next = li >= 0 && li < sceneFrames.length - 1 ? sceneFrames[li + 1].line : '';
-        const kindLbl = { 'scene-start': '🎬 Scene start', sentence: '💬 Sentence', line: '💬 Caption line', end: '🏁 Final frame' }[f.kind];
+        const kindLbl = { 'scene-start': '🎬 Scene start', sentence: '💬 Sentence', line: '💬 Caption line', manual: '🖼️ Added frame', end: '🏁 Final frame' }[f.kind];
         html += `<div class="frame ${hasFb(e) ? 'has-fb ' + (e.severity || '') : ''} ${e && e.status !== 'open' && hasFb(e) ? 'done' : ''}" id="f-${f.key}">
           <div><img loading="lazy" src="${f.img}" alt="Frame at ${tc(f.t)}" data-i="${i}"></div>
           <div>
             <div class="fmeta"><span class="tcode">${tc(f.t)}</span><span>${f.t.toFixed(2)} s · frame ${Math.round(f.t * FPS)}</span><span class="kind">${kindLbl}</span>
+              ${f.manual ? `<button class="btn-sm" data-edit="${f.id}" title="Edit frame">✎</button><button class="btn-sm" data-del="${f.id}" title="Delete frame">🗑</button>` : ''}
               <span style="flex:1"></span><button class="btn-sm" data-play="${i}">▶ Play line</button></div>
-            ${f.line ? `<div class="spoken"><div class="lbl">🎙️ Spoken now · ${tc(f.lineStart)} → ${tc(f.lineEnd)} (${(f.lineEnd - f.lineStart).toFixed(1)} s)</div>
+            ${f.line ? `<div class="spoken"><div class="lbl">${f.manual ? '🎬 Beat' : `🎙️ Spoken now · ${tc(f.lineStart)} → ${tc(f.lineEnd)} (${(f.lineEnd - f.lineStart).toFixed(1)} s)`}</div>
               <div class="now">“${esc(f.line)}”</div>
-              ${prev || next ? `<div class="ctx">${prev ? '… ' + esc(prev) : ''}${prev && next ? '<br>' : ''}${next ? '→ ' + esc(next) : ''}</div>` : ''}</div>` : '<div class="spoken"><div class="lbl">🎙️ No voice-over here</div></div>'}
+              ${prev || next ? `<div class="ctx">${prev ? '… ' + esc(prev) : ''}${prev && next ? '<br>' : ''}${next ? '→ ' + esc(next) : ''}</div>` : ''}</div>` : `<div class="spoken"><div class="lbl">${f.manual ? '🖼️ Added frame — no beat note yet' : '🎙️ No voice-over here'}</div></div>`}
             ${fbBlock(f.key, { t: f.t, scene: f.sceneLabel, placeholder: 'What do you see at this exact moment? Visual, text, timing, voice-over…' })}
           </div>
         </div>`;
+        const nf = visible[i + 1];
+        const addT = nf ? Math.min(nf.t, (f.t + nf.t) / 2) : Math.min(data.totalDuration, f.t + 1);
+        html += `<div class="insert-row"><button class="btn-sm" type="button" data-add="${addT.toFixed(2)}">＋ Add frame here</button></div>`;
       });
       $('board').innerHTML = html || '<p class="stat">No frames match the filters.</p>';
       wire();
@@ -249,6 +318,161 @@
       document.querySelectorAll('.frame img').forEach((img) => img.onclick = () => openLb(Number(img.dataset.i)));
       document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => playFrame(visible[Number(b.dataset.play)]));
     }
+
+
+    // ---- add / edit / delete manual frames between frames ----
+    function updateFaScene() {
+      const t = Number($('faT').value);
+      const s = sceneAtTime(Number.isFinite(t) ? t : 0);
+      $('faScene').textContent = s ? `${s.label}` : '';
+    }
+    function setFaPreview(url, dataUrl = '') {
+      addState.image = dataUrl;
+      $('faImg').src = url || '';
+      $('faImg').hidden = !url;
+      $('faEmpty').hidden = !!url;
+    }
+    function openAdd({ t, id = null, line = '', img = '' }) {
+      const max = Number(data.totalDuration) || 0;
+      const tt = Math.max(0, Math.min(max, Number(t) || 0));
+      addState = { id, image: '', t: tt };
+      $('faT').max = max.toFixed(2);
+      $('faT').value = tt.toFixed(2);
+      $('faLine').value = line || '';
+      $('faSave').textContent = id ? 'Save changes' : 'Insert frame';
+      $('faEmpty').textContent = id ? 'Keep the current image, or capture / upload a replacement.' : 'No image yet — capture from the video or upload a still.';
+      $('faMsg').textContent = '';
+      setFaPreview(img, '');
+      updateFaScene();
+      $('addModal').hidden = false;
+      setTimeout(() => $('faT').focus(), 50);
+    }
+    function closeAdd() { $('addModal').hidden = true; }
+
+    async function captureFrame(t) {
+      const vid = document.createElement('video');
+      vid.src = data.render;
+      vid.muted = true;
+      vid.preload = 'auto';
+      vid.playsInline = true;
+      vid.style.display = 'none';
+      document.body.appendChild(vid);
+      try {
+        await new Promise((res, rej) => {
+          if (vid.readyState >= 1) return res();
+          vid.addEventListener('loadedmetadata', res, { once: true });
+          vid.addEventListener('error', () => rej(new Error('could not load the render')), { once: true });
+          setTimeout(res, 4000);
+        });
+        await new Promise((res) => {
+          let done = false;
+          const fin = () => { if (!done) { done = true; res(); } };
+          vid.addEventListener('seeked', fin, { once: true });
+          try { vid.currentTime = Math.max(0, t); } catch (e) {}
+          setTimeout(fin, 2500);
+        });
+        if (vid.readyState < 2) await new Promise((res) => { vid.addEventListener('loadeddata', res, { once: true }); setTimeout(res, 2000); });
+        const canvas = document.createElement('canvas');
+        canvas.width = 960; canvas.height = 540;
+        canvas.getContext('2d').drawImage(vid, 0, 0, 960, 540);
+        return canvas.toDataURL('image/jpeg', 0.82);
+      } finally {
+        vid.remove();
+      }
+    }
+
+    function fileToJpeg(file) {
+      return new Promise((res, rej) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 960; canvas.height = 540;
+          const g = canvas.getContext('2d');
+          g.fillStyle = '#0b1020'; g.fillRect(0, 0, 960, 540);
+          const scale = Math.max(960 / img.width, 540 / img.height);
+          const w = img.width * scale, h = img.height * scale;
+          g.drawImage(img, (960 - w) / 2, (540 - h) / 2, w, h);
+          URL.revokeObjectURL(url);
+          res(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('could not read the image')); };
+        img.src = url;
+      });
+    }
+
+    $('board').addEventListener('click', async (e) => {
+      const add = e.target.closest('[data-add]');
+      if (add) { openAdd({ t: Number(add.dataset.add) }); return; }
+      const edit = e.target.closest('[data-edit]');
+      if (edit) {
+        const m = manualItems.find((x) => x.id === edit.dataset.edit);
+        if (m) openAdd({ t: m.t, id: m.id, line: m.line, img: m.img });
+        return;
+      }
+      const del = e.target.closest('[data-del]');
+      if (del) {
+        if (!confirm('Delete this added frame?')) return;
+        try {
+          const r = await fetch(`/api/frames?render=${encodeURIComponent(data.version)}&id=${encodeURIComponent(del.dataset.del)}`, { method: 'DELETE' });
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          await reloadManual();
+        } catch (err) { alert(`Could not delete: ${err.message}`); }
+      }
+    });
+    $('faT').addEventListener('input', updateFaScene);
+    $('faT').addEventListener('change', () => {
+      const max = Number($('faT').max) || 0;
+      const t = Math.max(0, Math.min(max, Number($('faT').value) || 0));
+      $('faT').value = t.toFixed(2);
+      updateFaScene();
+    });
+    $('faCapture').onclick = async () => {
+      const btn = $('faCapture');
+      btn.disabled = true;
+      $('faMsg').textContent = 'Capturing…';
+      try {
+        const url = await captureFrame(Number($('faT').value) || 0);
+        setFaPreview(url, url);
+        $('faMsg').textContent = 'Captured.';
+      } catch (err) {
+        $('faMsg').textContent = `Capture failed: ${err.message} — upload an image instead.`;
+      } finally { btn.disabled = false; }
+    };
+    $('faPick').onclick = () => $('faFile').click();
+    $('faFile').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      $('faMsg').textContent = 'Reading image…';
+      try {
+        const url = await fileToJpeg(file);
+        setFaPreview(url, url);
+        $('faMsg').textContent = 'Image ready.';
+      } catch (err) { $('faMsg').textContent = `Could not read image: ${err.message}`; }
+    });
+    $('faSave').onclick = async () => {
+      const t = Math.max(0, Math.min(Number(data.totalDuration) || 0, Number($('faT').value) || 0));
+      const line = $('faLine').value.trim();
+      if (!addState.image && !addState.id) { $('faMsg').textContent = 'Capture or upload a frame first.'; return; }
+      const btn = $('faSave');
+      btn.disabled = true;
+      $('faMsg').textContent = 'Saving…';
+      const body = { render: data.version, t, line, ...(addState.id ? { id: addState.id } : {}), ...(addState.image ? { image: addState.image } : {}) };
+      try {
+        const r = await fetch('/api/frames', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        closeAdd();
+        await reloadManual();
+        const saved = manualItems.find((m) => addState.id ? m.id === addState.id : Math.abs(m.t - t) < 0.02);
+        if (saved) document.getElementById('f-m-' + saved.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (err) {
+        $('faMsg').textContent = `Could not save: ${err.message}`;
+      } finally { btn.disabled = false; }
+    };
+    $('faCancel').onclick = closeAdd;
+    $('addModal').addEventListener('click', (e) => { if (e.target === $('addModal')) closeAdd(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('addModal').hidden) closeAdd(); });
 
     // ---- playback of the spoken line ----
     function playFrame(f) {
