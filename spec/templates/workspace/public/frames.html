@@ -320,8 +320,8 @@
       });
       $('prompt').value = lines.length ? [
         `Apply this frame-by-frame review feedback to the {{VIDEO_TITLE}} video (render ${data.version}, ${data.render}).`,
-        'Sources: tools/hyperframes/build-composition.mjs (layout, cards, captions), public/previs/manifest.json (titles, voice-over), tools/hyperframes/build-audio.mjs (audio).',
-        'Rebuild, re-render as the next version, and re-extract frames with tools/hyperframes/extract-frames.mjs.',
+        'Sources: tools/render/initial-format-render.py + tools/render/make-clean-assets.py for the draft render (or tools/hyperframes/build-composition.mjs for a HyperFrames render), plus the latest script version.',
+        'Rebuild, re-render as the next version, then re-extract frames with tools/hyperframes/extract-frames.mjs <version>.',
         '',
         ...lines,
       ].join('\n') : '(No open feedback yet: write some on the frames above.)';
@@ -340,10 +340,10 @@
 
     fetch('/video/frames/index.json?ts=' + Date.now()).then((r) => r.json()).then((idx) => {
       versions = idx.versions || [];
-      if (!versions.length) { $('board').innerHTML = '<p class="stat">No frames extracted yet. Run <code>node tools/hyperframes/extract-frames.mjs v5</code>.</p>'; return; }
+      if (!versions.length) { $('board').innerHTML = '<p class="stat">No frames extracted yet. Run <code>node tools/hyperframes/extract-frames.mjs initial-format-v1</code>.</p>'; return; }
       const want = new URLSearchParams(location.search).get('v');
       loadVersion(versions.some((v) => v.version === want) ? want : versions[versions.length - 1].version);
-    }).catch(() => { $('board').innerHTML = '<p class="stat">No frames extracted yet. Run <code>node tools/hyperframes/extract-frames.mjs v5</code>.</p>'; });
+    }).catch(() => { $('board').innerHTML = '<p class="stat">No frames extracted yet. Run <code>node tools/hyperframes/extract-frames.mjs initial-format-v1</code>.</p>'; });
   })();
   </script>
 </body>

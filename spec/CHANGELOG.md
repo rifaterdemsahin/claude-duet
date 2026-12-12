@@ -2,6 +2,12 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.33.0 · /frames storyboard for the draft render
+
+- **`/frames` now has data:** `extract-frames.mjs` supports draft renders. `node tools/hyperframes/extract-frames.mjs initial-format-v1` reads `renders/initial-format-v1.json` for per-scene durations, pulls labels and voice-over from the latest script, and writes one 960×540 JPEG per scene plus the end card (9 frames) into `public/video/frames/initial-format-v1/`, with `frames.json` and a rewritten `index.json`. Legacy `vN` HyperFrames renders still use `renders/skool-intro-<vN>.mp4` + `scenes.json` `subs`.
+- **Page:** `/frames` loads the draft storyboard with 8 scene heads (full VO), per-frame and per-scene feedback, the sticky spoken-line player, lightbox and prompt export. Empty-state hint and prompt sources now name the draft pipeline (`initial-format-render.py` + `make-clean-assets.py`).
+- **Spec:** §6 records the extraction contract and the commit-`public/video/frames/` rule; §0 feature index updated.
+
 ## 0.32.0 · Review notes can carry guide images
 
 - **`/review`:** each note can hold up to four images, added with the 🖼️ Add image picker, by dropping files on the note form, or by pasting a screenshot into the note box. Images are downscaled in the browser (≤1280 px wide, JPEG walked to ≤320 KB, navy matte for transparency), saved with the note in the same per-version `localStorage` record, and allowed without text.

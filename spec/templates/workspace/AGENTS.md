@@ -42,6 +42,7 @@ Every feature the user asks for gets written back into [`spec/MASTER_SPEC.md`](s
 - `/api/workflow` + `public/assets/bell.js` for the stage tracker and reminders on every page (spec §12).
 - `public/assets/save-status.js` for animated, verified saves and quiet autosave with one rolling version (spec §9). Use it on any page that POSTs data.
 - **Review guide images (spec §6):** `/review` notes accept pick/drop/paste screenshots, compressed client-side (`compressImage`) and stored with the note in `localStorage`; thumbnails open a shared lightbox. Reuse that pair for any local-only attachment UI.
+- **Storyboard frames (spec §6):** after every render run `node tools/hyperframes/extract-frames.mjs <version>` (draft ids like `initial-format-v1` work) and commit `public/video/frames/`; `/frames` reads `index.json`, so a skipped run leaves the page empty.
 
 ## Keep the workflow current
 

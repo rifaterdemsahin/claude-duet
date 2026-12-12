@@ -1,60 +1,126 @@
 #!/usr/bin/env node
 // Extract a reviewable storyboard of frames from a rendered video for the /frames page.
-// Usage: node tools/hyperframes/extract-frames.mjs v5
-// Takes one frame per caption line (its midpoint) plus one at each scene start, so every image is
-// paired with the exact voice-over line being spoken. Timings come from public/video/scenes.json,
-// which must match the render (run right after rendering that version).
+//
+// Usage:
+//   node tools/hyperframes/extract-frames.mjs v5
+//   node tools/hyperframes/extract-frames.mjs initial-format-v1
+//   node tools/hyperframes/extract-frames.mjs initial-format-v1 --script path/to/script.json
+//
+// Legacy HyperFrames renders use renders/skool-intro-<vN>.mp4 plus public/video/scenes.json
+// (which carries per-scene `subs` timings). Draft renders use renders/<id>.mp4 plus
+// renders/<id>.json for the scene durations, and the latest /api/scripts version for titles and
+// voice-over lines. One frame is taken per caption line in legacy mode; draft scenes are static
+// slides, so each draft scene gets one frame at its start and the last frame is the end card.
+//
 // Output: public/video/frames/<version>/*.jpg, frames.json, and public/video/frames/index.json.
 import { mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { join, resolve } from 'node:path';
+import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const VIDEO = join(ROOT, 'public/video');
-const version = process.argv[2];
-if (!/^v\d+$/.test(version || '')) {
-  console.error('usage: extract-frames.mjs v<N>');
+const args = process.argv.slice(2);
+const version = args[0];
+const flag = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
+if (!version || !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(version)) {
+  console.error('usage: extract-frames.mjs <version> [--script path|url]   (e.g. v5, initial-format-v1)');
   process.exit(1);
 }
-const render = `renders/skool-intro-${version}.mp4`;
-const renderPath = join(VIDEO, render);
-if (!existsSync(renderPath)) throw new Error(`missing ${render}`);
 
-const scenes = JSON.parse(await readFile(join(VIDEO, 'scenes.json'), 'utf8'));
+const renderPath = [join(VIDEO, 'renders', `${version}.mp4`), join(VIDEO, 'renders', `skool-intro-${version}.mp4`)]
+  .find((p) => existsSync(p));
+if (!renderPath) throw new Error(`missing renders/${version}.mp4 or renders/skool-intro-${version}.mp4`);
+const renderJsonPath = join(VIDEO, 'renders', `${version}.json`);
+const isDraft = existsSync(renderJsonPath);
+const renderUrl = `/video/${relative(VIDEO, renderPath).split('\\').join('/')}`;
+
+const clean = (s) => String(s ?? '').replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+const r2 = (n) => Number(n.toFixed(2));
+
+async function latestScript() {
+  const src = flag('--script') || process.env.SCRIPT_URL || 'http://localhost:8080/api/scripts?doc=ours';
+  if (/^https?:/.test(src)) {
+    const data = await fetch(src).then((r) => r.json());
+    return data.versions ? data.versions[data.versions.length - 1] : data;
+  }
+  const data = JSON.parse(await readFile(src, 'utf8'));
+  return data.versions ? data.versions[data.versions.length - 1] : data;
+}
+
 const outDir = join(VIDEO, 'frames', version);
 await rm(outDir, { recursive: true, force: true });
 await mkdir(outDir, { recursive: true });
 
-const r2 = (n) => Number(n.toFixed(2));
 const frames = [];
-scenes.scenes.forEach((s, si) => {
-  const sceneEnd = r2(s.start + s.duration);
-  const subs = s.subs || [];
-  frames.push({ kind: 'scene-start', t: r2(s.start + 0.6), line: subs[0]?.text || '', lineStart: subs[0]?.start ?? s.start, lineEnd: subs[0]?.end ?? sceneEnd, si });
-  subs.forEach((u, ui) => {
-    frames.push({ kind: 'line', t: r2((u.start + u.end) / 2), line: u.text, lineStart: u.start, lineEnd: u.end, si, ui });
+let scenes;
+let totalDuration;
+
+if (isDraft) {
+  const rj = JSON.parse(await readFile(renderJsonPath, 'utf8'));
+  const script = await latestScript();
+  const byId = Object.fromEntries((script.scenes || []).map((s) => [String(s.id).toUpperCase(), s]));
+  let start = 0;
+  scenes = (rj.scenes || []).map((r) => {
+    const src = byId[r.scene] || {};
+    const dur = Number(r.video_s) || 0;
+    const scene = {
+      id: String(r.scene).toLowerCase(),
+      label: `${r.scene} · ${src.name || ''}`.trim(),
+      title: clean(src.onscreen || src.name || ''),
+      start: r2(start),
+      end: r2(start + dur),
+      duration: dur,
+      vo: clean(src.vo),
+      audioStart: 0.3,
+      audioDur: Number(r.audio_s) || Math.max(0, dur - 1),
+    };
+    start += dur;
+    return scene;
   });
-  if (si === scenes.scenes.length - 1) frames.push({ kind: 'end', t: r2(scenes.totalDuration - 0.1), line: '', lineStart: sceneEnd, lineEnd: sceneEnd, si });
-});
+  totalDuration = Number(rj.total) || r2(start);
+
+  for (const s of scenes) {
+    const t = r2(Math.min(s.start + 0.6, s.end - 0.1));
+    const lineStart = r2(s.start + s.audioStart);
+    const lineEnd = r2(Math.min(s.end - 0.05, lineStart + s.audioDur));
+    frames.push({
+      kind: 'scene-start', t, si: scenes.indexOf(s),
+      line: s.vo, lineStart, lineEnd,
+    });
+  }
+  frames.push({ kind: 'end', t: r2(Math.max(0, totalDuration - 0.1)), si: scenes.length - 1, line: '', lineStart: totalDuration, lineEnd: totalDuration });
+  scenes = scenes.map(({ audioStart, audioDur, ...s }) => s);
+} else {
+  const scenesFile = JSON.parse(await readFile(join(VIDEO, 'scenes.json'), 'utf8'));
+  scenes = scenesFile.scenes;
+  totalDuration = scenesFile.totalDuration;
+  scenes.forEach((s, si) => {
+    const sceneEnd = r2(s.start + s.duration);
+    const subs = s.subs || [];
+    frames.push({ kind: 'scene-start', t: r2(s.start + 0.6), line: subs[0]?.text || '', lineStart: subs[0]?.start ?? s.start, lineEnd: subs[0]?.end ?? sceneEnd, si });
+    subs.forEach((u, ui) => frames.push({ kind: 'line', t: r2((u.start + u.end) / 2), line: u.text, lineStart: u.start, lineEnd: u.end, si, ui }));
+    if (si === scenes.length - 1) frames.push({ kind: 'end', t: r2(totalDuration - 0.1), line: '', lineStart: sceneEnd, lineEnd: sceneEnd, si });
+  });
+}
 
 const out = [];
 for (const f of frames) {
-  const s = scenes.scenes[f.si];
+  const s = scenes[f.si];
   const key = `t${Math.round(f.t * 1000)}`;
   const file = `${key}.jpg`;
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(f.t), '-i', renderPath, '-frames:v', '1', '-vf', 'scale=960:-1', '-q:v', '4', join(outDir, file)]);
   out.push({
     key, t: f.t, kind: f.kind, img: `/video/frames/${version}/${file}`,
-    sceneId: s.id, sceneLabel: s.label, sceneTitle: s.title, sceneStart: s.start, sceneEnd: r2(s.start + s.duration),
+    sceneId: s.id, sceneLabel: s.label, sceneTitle: s.title || s.label, sceneStart: s.start, sceneEnd: r2(s.start + s.duration) || s.end,
     line: f.line, lineStart: f.lineStart, lineEnd: f.lineEnd,
   });
 }
 
 const data = {
-  version, render: `/video/${render}`, createdAt: new Date().toISOString(), totalDuration: scenes.totalDuration,
-  scenes: scenes.scenes.map((s) => ({ id: s.id, label: s.label, title: s.title, start: s.start, end: r2(s.start + s.duration), vo: s.vo })),
+  version, render: renderUrl, createdAt: new Date().toISOString(), totalDuration,
+  scenes: scenes.map((s) => ({ id: s.id, label: s.label, title: s.title || s.label, start: s.start, end: r2(s.start + s.duration) || s.end, vo: s.vo })),
   frames: out,
 };
 await writeFile(join(outDir, 'frames.json'), JSON.stringify(data, null, 2));
@@ -63,6 +129,6 @@ const idxPath = join(VIDEO, 'frames', 'index.json');
 const idx = existsSync(idxPath) ? JSON.parse(await readFile(idxPath, 'utf8')) : { versions: [] };
 idx.versions = idx.versions.filter((v) => v.version !== version);
 idx.versions.push({ version, render: data.render, frames: out.length, totalDuration: data.totalDuration, createdAt: data.createdAt });
-idx.versions.sort((a, b) => Number(a.version.slice(1)) - Number(b.version.slice(1)));
+idx.versions.sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));
 await writeFile(idxPath, JSON.stringify(idx, null, 2));
 console.log(`Extracted ${out.length} frames for ${version} → public/video/frames/${version}/`);

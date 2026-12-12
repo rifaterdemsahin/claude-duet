@@ -1,0 +1,200 @@
+{
+  "version": "initial-format-v1",
+  "render": "/video/renders/initial-format-v1.mp4",
+  "createdAt": "2026-12-12T02:00:39.943Z",
+  "totalDuration": 184.058659,
+  "scenes": [
+    {
+      "id": "s1",
+      "label": "S1 · Hook: the bar went up again",
+      "title": "CLAUDE DUET · 3-MINUTE EXPLAINER",
+      "start": 0,
+      "end": 19.79,
+      "vo": "AI just raised the bar again. Anthropic released Claude Duet to everyone, and I am installing every bot that is available — the ones that actually make my life easier. Welcome, Claude. It found a lead I had forgotten, so either I am getting sharper, or my memory has been outsourced. Here is the simple version, and the one idea to keep."
+    },
+    {
+      "id": "s2",
+      "label": "S2 · The core message: build, fix, adapt",
+      "title": "EXPECTATIONS ↑ · BUILD → FIX → ADAPT",
+      "start": 19.79,
+      "end": 42.49,
+      "vo": "The core message: every few months AI gets better, and the expectations on us go up. Claude Duet is Anthropic's bet that you would rather have an agent that comes to you. You cannot out-memorise the change. The sustainable move is to self-learn: build with AI, break it, fix it, and repeat until you can adapt on purpose. Duet shortens that loop: it does the first pass, I do the judgement."
+    },
+    {
+      "id": "s3",
+      "label": "S3 · What it is",
+      "title": "IT MESSAGES YOU FIRST · OWN CLOUD COMPUTER · ASKS FIRST",
+      "start": 42.49,
+      "end": 65.55,
+      "vo": "So what is it? Normal Claude waits for a question. Duet messages you first: every morning, a short brief of what needs you and what can wait. It watches email, calendar and Slack, and uses your own data sources — a second brain, a GitHub repo — as context. It has its own computer in the cloud, so bigger jobs keep running, and it asks before anything sensitive. A junior colleague with better manners."
+    },
+    {
+      "id": "s4",
+      "label": "S4 · What changed this week",
+      "title": "150+ COUNTRIES · WAITLIST POSSIBLE · BILLING COUNTRY",
+      "start": 65.55,
+      "end": 78.67,
+      "vo": "What changed? It is live in 150-plus countries, but there can still be a waitlist, and your billing country can decide access. That is the headline; the details can wait — the useful part is what it does next."
+    },
+    {
+      "id": "s5",
+      "label": "S5 · One short demo",
+      "title": "HISTORY · CHANNELS · SEND/EDIT · VOICE · TASKS · MAKE",
+      "start": 78.67,
+      "end": 103.55,
+      "vo": "On my phone it already knew my Claude history, even chats from my laptop — slightly terrifying, very useful. Channels feel like Slack inside Duet. It drafts an email and lets you send or edit, which is my whole editing career in one button. Voice mode, live task statuses, and Make, which repeats a job daily. I set it to triage my inbox. My inbox is more active now, because the tools are getting their AI brains."
+    },
+    {
+      "id": "s6",
+      "label": "S6 · Three jobs, one loop",
+      "title": "REPO AS DATA · INVITES + FAST REPLIES · INBOX TRIAGE",
+      "start": 103.55,
+      "end": 131.12,
+      "vo": "I gave it three jobs: use my Skool community, which is cloned to a repo, as a data source; draft and send member invitations or fast replies proactively; and sort my inbox every morning into reply today, can wait, ignore. It read the repo, drafted the replies, checked who needed an invite, and asked before sending. At my volume I do not read everything, so it takes the admin and I keep the judgement. Useful if you already have Claude and proactive work to hand it."
+    },
+    {
+      "id": "s7",
+      "label": "S7 · Fast comparison",
+      "title": "VALUE, NOT JUST COST",
+      "start": 131.12,
+      "end": 158.14,
+      "vo": "Compared with the other agents: Duet starts at 20 dollars a month, Grok bot at 30, ChatGPT Dots at 20. The cost rises with your use cases, and the real question is the value. If you build your own harness like me, Duet might not add much. For most people it is a great start — if you already have the account. On setup, Duet wins on the same login and memory; Dots wins if you live in ChatGPT; Grok bot gives each bot its own empty computer."
+    },
+    {
+      "id": "s8",
+      "label": "S8 · The point, one warning, CTA",
+      "title": "DELIVERY PILOT · FREE FOR STUDENTS",
+      "start": 158.14,
+      "end": 184,
+      "vo": "The point is not another app. Expectations keep rising, and the people who adapt keep building, fixing and learning with the tools. One warning: Duet shares usage with Claude and Claude Code, and its check-ins count toward your weekly limit. So I am creating the AI courses inside Delivery Pilot, my Skool community. Join the membership — free for students — get a mentor to help you get your value recognised, and attend the live sessions or watch them online."
+    }
+  ],
+  "frames": [
+    {
+      "key": "t600",
+      "t": 0.6,
+      "kind": "scene-start",
+      "img": "/video/frames/initial-format-v1/t600.jpg",
+      "sceneId": "s1",
+      "sceneLabel": "S1 · Hook: the bar went up again",
+      "sceneTitle": "CLAUDE DUET · 3-MINUTE EXPLAINER",
+      "sceneStart": 0,
+      "sceneEnd": 19.79,
+      "line": "AI just raised the bar again. Anthropic released Claude Duet to everyone, and I am installing every bot that is available — the ones that actually make my life easier. Welcome, Claude. It found a lead I had forgotten, so either I am getting sharper, or my memory has been outsourced. Here is the simple version, and the one idea to keep.",
+      "lineStart": 0.3,
+      "lineEnd": 19.09
+    },
+    {
+      "key": "t20390",
+      "t": 20.39,
+      "kind": "scene-start",
+      "img": "/video/frames/initial-format-v1/t20390.jpg",
+      "sceneId": "s2",
+      "sceneLabel": "S2 · The core message: build, fix, adapt",
+      "sceneTitle": "EXPECTATIONS ↑ · BUILD → FIX → ADAPT",
+      "sceneStart": 19.79,
+      "sceneEnd": 42.49,
+      "line": "The core message: every few months AI gets better, and the expectations on us go up. Claude Duet is Anthropic's bet that you would rather have an agent that comes to you. You cannot out-memorise the change. The sustainable move is to self-learn: build with AI, break it, fix it, and repeat until you can adapt on purpose. Duet shortens that loop: it does the first pass, I do the judgement.",
+      "lineStart": 20.09,
+      "lineEnd": 41.79
+    },
+    {
+      "key": "t43090",
+      "t": 43.09,
+      "kind": "scene-start",
+      "img": "/video/frames/initial-format-v1/t43090.jpg",
+      "sceneId": "s3",
+      "sceneLabel": "S3 · What it is",
+      "sceneTitle": "IT MESSAGES YOU FIRST · OWN CLOUD COMPUTER · ASKS FIRST",
+      "sceneStart": 42.49,
+      "sceneEnd": 65.55,
+      "line": "So what is it? Normal Claude waits for a question. Duet messages you first: every morning, a short brief of what needs you and what can wait. It watches email, calendar and Slack, and uses your own data sources — a second brain, a GitHub repo — as context. It has its own computer in the cloud, so bigger jobs keep running, and it asks before anything sensitive. A junior colleague with better manners.",
+      "lineStart": 42.79,
+      "lineEnd": 64.85
+    },
+    {
+      "key": "t66150",
+      "t": 66.15,
+      "kind": "scene-start",
+      "img": "/video/frames/initial-format-v1/t66150.jpg",
+      "sceneId": "s4",
+      "sceneLabel": "S4 · What changed this week",
+      "sceneTitle": "150+ COUNTRIES · WAITLIST POSSIBLE · BILLING COUNTRY",
+      "sceneStart": 65.55,
+      "sceneEnd": 78.67,
+      "line": "What changed? It is live in 150-plus countries, but there can still be a waitlist, and your billing country can decide access. That is the headline; the details can wait — the useful part is what it does next.",
+      "lineStart": 65.85,
+      "lineEnd": 77.97
+    },
+    {
+      "key": "t79270",
+      "t": 79.27,
+      "kind": "scene-start",
+      "img": "/video/frames/initial-format-v1/t79270.jpg",
+      "sceneId": "s5",
+      "sceneLabel": "S5 · One short demo",
+      "sceneTitle": "HISTORY · CHANNELS · SEND/EDIT · VOICE · TASKS · MAKE",
+      "sceneStart": 78.67,
+      "sceneEnd": 103.55,
+      "line": "On my phone it already knew my Claude history, even chats from my laptop — slightly terrifying, very useful. Channels feel like Slack inside Duet. It drafts an email and lets you send or edit, which is my whole editing career in one button. Voice mode, live task statuses, and Make, which repeats a job daily. I set it to triage my inbox. My inbox is more active now, because the tools are getting their AI brains.",
+      "lineStart": 78.97,
+      "lineEnd": 102.85
+    },
+    {
+      "key": "t104150",
+      "t": 104.15,
+      "kind": "scene-start",
+      "img": "/video/frames/initial-format-v1/t104150.jpg",
+      "sceneId": "s6",
+      "sceneLabel": "S6 · Three jobs, one loop",
+      "sceneTitle": "REPO AS DATA · INVITES + FAST REPLIES · INBOX TRIAGE",
+      "sceneStart": 103.55,
+      "sceneEnd": 131.12,
+      "line": "I gave it three jobs: use my Skool community, which is cloned to a repo, as a data source; draft and send member invitations or fast replies proactively; and sort my inbox every morning into reply today, can wait, ignore. It read the repo, drafted the replies, checked who needed an invite, and asked before sending. At my volume I do not read everything, so it takes the admin and I keep the judgement. Useful if you already have Claude and proactive work to hand it.",
+      "lineStart": 103.85,
+      "lineEnd": 130.42
+    },
+    {
+      "key": "t131720",
+      "t": 131.72,
+      "kind": "scene-start",
+      "img": "/video/frames/initial-format-v1/t131720.jpg",
+      "sceneId": "s7",
+      "sceneLabel": "S7 · Fast comparison",
+      "sceneTitle": "VALUE, NOT JUST COST",
+      "sceneStart": 131.12,
+      "sceneEnd": 158.14,
+      "line": "Compared with the other agents: Duet starts at 20 dollars a month, Grok bot at 30, ChatGPT Dots at 20. The cost rises with your use cases, and the real question is the value. If you build your own harness like me, Duet might not add much. For most people it is a great start — if you already have the account. On setup, Duet wins on the same login and memory; Dots wins if you live in ChatGPT; Grok bot gives each bot its own empty computer.",
+      "lineStart": 131.42,
+      "lineEnd": 157.44
+    },
+    {
+      "key": "t158740",
+      "t": 158.74,
+      "kind": "scene-start",
+      "img": "/video/frames/initial-format-v1/t158740.jpg",
+      "sceneId": "s8",
+      "sceneLabel": "S8 · The point, one warning, CTA",
+      "sceneTitle": "DELIVERY PILOT · FREE FOR STUDENTS",
+      "sceneStart": 158.14,
+      "sceneEnd": 184,
+      "line": "The point is not another app. Expectations keep rising, and the people who adapt keep building, fixing and learning with the tools. One warning: Duet shares usage with Claude and Claude Code, and its check-ins count toward your weekly limit. So I am creating the AI courses inside Delivery Pilot, my Skool community. Join the membership — free for students — get a mentor to help you get your value recognised, and attend the live sessions or watch them online.",
+      "lineStart": 158.44,
+      "lineEnd": 183.3
+    },
+    {
+      "key": "t183960",
+      "t": 183.96,
+      "kind": "end",
+      "img": "/video/frames/initial-format-v1/t183960.jpg",
+      "sceneId": "s8",
+      "sceneLabel": "S8 · The point, one warning, CTA",
+      "sceneTitle": "DELIVERY PILOT · FREE FOR STUDENTS",
+      "sceneStart": 158.14,
+      "sceneEnd": 184,
+      "line": "",
+      "lineStart": 184.058659,
+      "lineEnd": 184.058659
+    }
+  ]
+}
