@@ -2,6 +2,17 @@
   "updatedAt": "2026-12-12",
   "entries": [
     {
+      "version": "0.36.0",
+      "date": "2026-12-12",
+      "title": "Version and last deployment in the footer",
+      "items": [
+        "\ud83e\uddfe Every page footer shows the app version and the last deployment (machine version on Fly).",
+        "\ud83d\udd52 Deployment stamp is persisted on the volume: auto stop/start keeps the real deploy time; a new app or machine version resets it.",
+        "\ud83d\udd0c GET /api/version exposes version, deployedAt, machine, host and startedAt.",
+        "\ud83d\udcda spec/REUSABLE_PATTERNS.md consolidates the reusable parts scanned from this change log."
+      ]
+    },
+    {
       "version": "0.35.0",
       "date": "2026-12-12",
       "title": "Favorites in the top menu",
@@ -21,6 +32,28 @@
         "\u2b07 Source PDF downloads back unchanged; the direction exports as its own PDF.",
         "\u270d\ufe0f Global note + per-scene direction for all script scenes, saved with the verified save panel.",
         "\ud83d\uddc4\ufe0f PDF lives at DATA_DIR/canva/source.pdf; metadata and direction stay in the store."
+      ]
+    },
+    {
+      "version": "0.33.0",
+      "date": "2026-12-12",
+      "title": "/frames storyboard for the draft render",
+      "items": [
+        "\ud83d\uddbc\ufe0f /frames now builds from initial-format-v1.mp4: 9 frames (8 scene starts + the end card).",
+        "\ud83c\udf9e\ufe0f extract-frames.mjs resolves any render id, reads draft durations from renders/<id>.json and labels from the latest script; legacy vN still uses scenes.json subs.",
+        "\ud83d\udcdd Scene heads with full VO, per-frame and per-scene feedback, sticky spoken-line player, lightbox and prompt export.",
+        "\u2705 Frames and index.json are committed so Fly serves them; the page sorts versions by createdAt."
+      ]
+    },
+    {
+      "version": "0.32.0",
+      "date": "2026-12-12",
+      "title": "Review notes can carry guide images",
+      "items": [
+        "\ud83d\uddbc\ufe0f /review notes accept up to 4 images by picker, drag-and-drop or paste.",
+        "\ud83d\udd0e Images are compressed in the browser (\u22641280 px, JPEG \u2264320 KB) and saved with the note in localStorage; image-only notes are allowed.",
+        "\ud83d\udda5\ufe0f Thumbnails in notes and history open a lightbox (\u2190/\u2192, Esc, \u2b07 Save image).",
+        "\ud83d\udccb Markdown exports list image names; a full quota now explains what to remove."
       ]
     },
     {

@@ -85,6 +85,7 @@ pre { white-space: pre-wrap; background: #0d1426; border: 1px solid var(--line);
 .md pre code { background: none; padding: 0; }
 .md table th, .md table td { border-bottom: 1px solid var(--line); }
 footer { color: var(--muted); font-size: 13px; text-align: center; padding: 24px; }
+.foot-meta { display: block; margin-top: 6px; font-size: 12px; opacity: .8; font-variant-numeric: tabular-nums; }
 .status { font-size: 13px; color: var(--muted); }
 .status.ok { color: var(--ok); }
 .status.err { color: var(--bad); }

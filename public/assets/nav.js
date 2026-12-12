@@ -317,6 +317,27 @@
     document.querySelectorAll('[data-app-version]').forEach((el) => { el.textContent = 'v' + d.version; });
   }).catch(() => {});
 
+  // ---- footer: app version + last deployment (from the persisted deploy stamp) ----
+  (function mountFootMeta() {
+    let foot = document.querySelector('footer');
+    if (!foot) { foot = document.createElement('footer'); document.body.appendChild(foot); }
+    let meta = foot.querySelector('.foot-meta');
+    if (!meta) { meta = document.createElement('span'); meta.className = 'foot-meta'; foot.appendChild(meta); }
+    const v0 = document.querySelector('meta[name="app-version"]')?.content || '';
+    if (v0) meta.textContent = `App v${v0}`;
+    fetch('/api/version', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
+      const local = d.fly === false || d.host === 'localhost';
+      const when = d.deployedAt ? new Date(d.deployedAt) : null;
+      const stamp = when ? when.toLocaleString(undefined, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+      const parts = [`App v${d.version || v0}`];
+      if (local) parts.push('local server');
+      else if (stamp) parts.push(`deployed ${stamp}`);
+      if (!local && d.machine && d.machine !== 'local') parts.push(`machine ${d.machine}`);
+      meta.textContent = parts.join(' · ');
+      meta.title = [`App v${d.version}`, `last deployment ${d.deployedAt || 'unknown'}`, d.machine ? `machine ${d.machine}` : '', d.host || ''].filter(Boolean).join(' · ');
+    }).catch(() => {});
+  })();
+
   if (!document.querySelector('script[src*="/assets/bell.js"]')) {
     const bs = document.createElement('script');
     bs.src = '/assets/bell.js?v=' + (document.querySelector('meta[name="app-version"]')?.content || '');

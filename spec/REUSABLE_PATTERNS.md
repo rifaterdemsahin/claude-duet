@@ -1,0 +1,102 @@
+# Reusable Patterns — scanned from `/changes`
+
+This is the consolidated, portable index of the parts built in this workspace. It was scanned on
+**2026-12-12 at v0.36.0** from the 41 entries in [`public/data/changes.json`](../public/data/changes.json)
+(the live page is `/changes`), the corresponding `spec/CHANGELOG.md` releases, and the code they point at.
+
+**Where the code lives.** The executable copies of every workspace file are captured by
+`npm run templates:update` into [`templates/workspace/`](templates/workspace/) (tokenized, do not
+hand-edit). This file is the map: what each reusable part is, its contract, and how to carry it to the
+next video. Section references are to [`MASTER_SPEC.md`](MASTER_SPEC.md).
+
+---
+
+## 1. Workspace shell (every page)
+
+| Part | Files | Contract / how to reuse |
+|---|---|---|
+| Top menu + groups | `public/assets/nav.js` | 4 groups (`plan`, `previs`, `video`, `spec`), dropdowns, 📍 current-page pill, Script/App pills. New page: add `{ href, label, key }` here, register the key in `server.mjs` `CLEAN_PAGES`, and add a `critic.js` score row (§5). |
+| ⭐ Favorites | `nav.js` (`paintFavGroup`, `toggleFavorite`), `/api/menu`, `site.css` | `frames` is the default favorite; every item has a ☆/⭐ toggle that saves `{favorites}` without navigating; the pinned group hides when empty (§16). |
+| Footer version + deployment | `nav.js` (`mountFootMeta`), `/api/version`, `site.css` `.foot-meta` | Every `footer` gets `App vX · deployed <time> · machine N` (local shows “local server”). The deploy stamp is persisted in the store, so Fly auto stop/start does not fake a new deployment (§16). |
+| Feedback box | `public/assets/feedback.js` | Injected by `nav.js`; per-page drafts in `localStorage`, save to `/api/activity` (§16). |
+| Workflow bell | `public/assets/bell.js`, `/api/workflow`, `spec/workflow.json` | Progress, do-next, live checks, desktop reminders; stages/tasks live in `workflow.json`, never in the store spec (§12). |
+| Critic scores + strip | `public/assets/critic.js` | Page readiness registry and the per-page strip; `nav.js` paints group averages (§6, §16). |
+| Kokoro controls | `public/assets/kokoro.js`, `/api/kokoro/speak`, `/api/prereq-status` | TTS playback, queueing, readiness stages; browser-side only (§8, §17). |
+| Animated verified saves | `public/assets/save-status.js` | `SaveStatus.run({save, verify})` panel, `SaveStatus.pill()`, `quiet()` autosave; use on any page that POSTs (§9). |
+
+---
+
+## 2. Server, store and APIs (`server.mjs`)
+
+- **Zero dependencies**, `node:http` only. Router is a chain of `if (path === … && req.method === …)`; JSON out through `send()`; bodies through `readBody(req, limit)`; every input clamped (see `sanitizeScenes`). (§3)
+- **Persistence:** metadata through `readStore()` / `writeStore()` in `DATA_DIR/scripts.json`; large binaries beside it (`DATA_DIR/canva/source.pdf`) with name/size/date recorded in the store. Defaults live in `default*()` helpers and are migrated on read.
+- **Deployment stamp:** `recordDeployment()` on boot stores `{version, machine, host, at}`; it rewrites only when the app version or `FLY_MACHINE_VERSION` changes.
+- **APIs to copy:**
+
+| Endpoint | Purpose | Spec |
+|---|---|---|
+| `GET/POST /api/scripts?doc=ours` | Versioned scenes, autosave rolling version, named save | §9 |
+| `GET/POST /api/activity` | Activity feed used by `/changes` and the bell | §12 |
+| `GET/POST /api/workflow` | Stage progress, tasks, notes, live checks | §12 |
+| `GET/POST /api/current-page` | 📍 Here marker | §5 |
+| `GET/POST /api/menu` | Nav order + `favorites` (order-only posts keep favorites) | §16 |
+| `GET/POST /api/kanban` | Whole board `{cards}` (POST replaces; clamp/validate) | §16 |
+| `GET/POST /api/strategy`, `/api/okr` | Go-ahead items, hidden OKR lines | §16 |
+| `GET/POST /api/frame-feedback` | Per-frame/per-scene notes by render | §6 |
+| `GET/POST /api/canva`, `GET/DELETE /api/canva/file`, `GET /api/canva/direction.pdf` | Canva PDF + direction + generated PDF | §16 |
+| `GET /api/version` | `{version, deployedAt, machine, host, startedAt, fly}` for the footer | §16 |
+| `GET /api/prereq-status`, `POST /api/kokoro/speak` | Local service readiness and TTS proxy | §8 |
+
+- **Dependency-free PDF writer:** `buildDirectionPdf()` — Helvetica text, letter pages, manual xref; reuse for any text-only export.
+- **Local ↔ Fly sync:** `syncDoc()` / `mergeVersions()` / `/api/sync`; never write versions straight into `data/scripts.json` when testing — use `SYNC_URL=off` + a temp `DATA_DIR` (§13).
+
+---
+
+## 3. Review and direction pages
+
+| Page | Files | Reuse notes |
+|---|---|---|
+| `/review` | `public/review.html` | Timecoded notes per render version in `localStorage`, gap flags, guide images (pick/drop/paste, client-side compression via `compressImage`, lightbox), archive to history; markdown export lists image names (§6). |
+| `/frames` | `public/frames.html`, `tools/hyperframes/extract-frames.mjs`, `public/video/frames/` | Run the extractor after every render and commit the frames. Draft ids use `renders/<id>.json` + latest script; legacy `vN` uses `scenes.json` `subs`. The page reads `frames/index.json` for versions, scene heads, spoken-line player, feedback and prompt export (§6). |
+| `/canva` | `public/canva.html`, three `/api/canva` routes, `DATA_DIR/canva/source.pdf` | Import a Canva PDF, preview inline, global + per-scene direction, source download unchanged, generated direction PDF. Use for any external-deck handoff (§16). |
+
+---
+
+## 4. Planning, workflow and feedback pages
+
+`/kanban` (drag-and-drop board), `/strategy` (pre-production go-ahead + copyable brief), `/okr`
+(delete a line → feedback), `/menu` (nav order, favorites preserved), `/changes` (curated log +
+live versions/activity), `/workflow` (stepper, do-next, reminders), `/script?view=play` (scene notes
++ Kokoro listen). All follow the same shape: static HTML → small JSON API → store state → activity
+entry. See §16 and §12; `critic.js` supplies the scores and `nav.js` the % pills.
+
+---
+
+## 5. Render and media tooling
+
+- **`tools/render/make-clean-assets.py`** — PIL slide assets S1–S8 (gradients, cards, bars); regenerate with `python3 tools/render/make-clean-assets.py`. Keep pure-black shapes out of the safe area.
+- **`tools/render/initial-format-render.py`** — draft render: script from `/api/scripts`, Kokoro VO per scene, Chrome screenshots of layouts A/B/C, ffmpeg concat → `public/video/renders/initial-format-v1.mp4` + JSON. Run after regenerating assets.
+- **`tools/hyperframes/extract-frames.mjs`** — storyboard frames for `/frames` (§6).
+- **`tools/hyperframes/build-composition*.mjs`, `build-lineart.mjs`, `build-audio.mjs`, `extract-frames.mjs`** — HyperFrames composition, line-art and audio builders; `npm run build:video` chains VO → line-art → mix.
+- **Kokoro:** `tools/kokoro/start.sh`, `generate-previs.mjs`, `generate-captioned.mjs`, `tunnel.sh`; readiness via `/api/prereq-status` (§8, §17).
+- **Previs:** `spec/skills/claude-duet-video/src/previs.py` → `public/previs/manifest.json` + frames (§4, §6).
+
+---
+
+## 6. Spec, templates and the done loop
+
+- `npm run new-video -- <dir> --title "…"` scaffolds a tokenized workspace from `spec/templates/`.
+- After any workspace change: `npm run templates:update`, then `npm run check` (fails while templates are stale).
+- Every user-visible change: bump `package.json`, add to `spec/CHANGELOG.md` **and** `public/data/changes.json`, update the relevant `MASTER_SPEC` section, update `AGENTS.md` if a rule/building block changed, update `/workflow`, then commit → push → `fly deploy` → `/healthz` (§10, §11).
+- When you add a reusable part, add it here and in §0's feature index, then re-run `templates:update` so `spec/templates/workspace/` carries the code.
+
+---
+
+## 7. Checklist to carry a part to a new video
+
+1. Copy the live file(s) or let `templates:update` capture them; never edit `spec/templates/workspace/` by hand.
+2. Replace identity tokens (`VIDEO_TITLE`, `APP_NAME`, `SKOOL_URL`, story words in `templates/tokens.json`).
+3. Register pages in `CLEAN_PAGES`, `nav.js` and `critic.js` (§10).
+4. Add API routes with validation/clamping and store defaults + migration for existing stores.
+5. Document the contract in the matching MASTER_SPEC section and this file; log the version in both changelogs.
+6. Test with a temp `DATA_DIR` and `SYNC_URL=off`; verify the API and the page, then deploy.

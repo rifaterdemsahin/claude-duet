@@ -3,7 +3,7 @@
 > **How to use this file:** This is the comprehensive, reusable master specification for producing **release-breakdown and explainer videos (this workspace: **Claude Duet**). Everything in `spec/` is designed to be copied into any new video repository.
 > **Living spec:** every new feature added to a workspace is written back here as a reusable pattern (see §11), so the next video starts with it.
 > Setup & prerequisites: [`/prerequisites`](/prerequisites) · Kokoro guide & alerts: [`/kokoro`](/kokoro) · Workflow tracker & UML: [`/workflow`](/workflow) · Skill kit: [`spec/README.md`](/spec/README.md) · Agent rules: `AGENTS.md`
-> **Spec version:** matches app `v0.35.0` (see the feature index in §0 and `spec/CHANGELOG.md`).
+> **Spec version:** matches app `v0.36.0` (see the feature index in §0 and `spec/CHANGELOG.md`).
 
 ---
 
@@ -26,6 +26,9 @@
 | Frame-by-frame storyboard review (`/frames`) | §6 | `public/frames.html`, `tools/hyperframes/extract-frames.mjs`, `public/video/frames/` | v0.33 |
 | Canva PDF direction board (`/canva`) | §16 | `public/canva.html`, `/api/canva` + `/api/canva/file` + `/api/canva/direction.pdf`, `DATA_DIR/canva/source.pdf` | v0.34 |
 | ⭐ Menu favorites (every page) | §16 | `public/assets/nav.js` (favorites group + star toggles), `/api/menu` `{favorites}` | v0.35 |
+| Version + last deployment in the footer (every page) | §16 | `nav.js` (`mountFootMeta`), `GET /api/version`, store `deploy` stamp | v0.36 |
+
+**Portable index:** [`spec/REUSABLE_PATTERNS.md`](REUSABLE_PATTERNS.md) is the consolidated, scanned catalogue of every reusable part (files, API contract, reuse steps); update it when a pattern is added or changed.
 
 ---
 
@@ -98,6 +101,7 @@ Every video workspace follows this layout so `spec/` and `tools/` are 100% porta
 | `/api/current-page` | GET, POST | The 📌 marked page shown in the nav pill | §5 |
 | `/api/frame-feedback`, `/api/shotlist` | GET, POST | Per-frame notes, shot list | §6 |
 | `/api/menu` | GET, POST | `{ order: { group: [keys] }, favorites: [keys] }` for the nav manager; order-only posts keep favorites; auto-saved with a note | §16 |
+| `/api/version` | GET | `{ version, deployedAt, machine, host, startedAt, fly }`: the persisted deploy stamp for the footer | §16 |
 | `/api/canva` | GET, POST | Canva direction metadata `{file, notes, directions}`; POST `{pdf:base64?, name?, notes?, directions?}` (PDF ≤12 MB) | §16 |
 | `/api/canva/file` | GET, DELETE | The imported source PDF (`?download=1` attachment), or remove it | §16 |
 | `/api/canva/direction.pdf` | GET | Generated direction brief PDF (notes + per-scene direction) | §16 |
@@ -145,7 +149,7 @@ The top menu (`public/assets/nav.js`) is organized into **4 logical groups**:
 3. **▶️ Video & Review**: `▶️ Player` (`/player`) · `📝 Review` (`/review`) · `🎭 Critic & EDL` (`/critic`) · `🖼️ Frames` (`/frames`) · `💡 Recommendations` (`/recommendations`) · `🤖 AI Studio` (`/ai-studio-feedback`) · `🎬 Videos` (`/videos`)
 4. **📐 Spec & Ops**: `🩺 Sanity` (`/sanity`) · `💸 Cost` (`/cost`) · `🔄 Workflow` (`/workflow`) · `📐 Master spec` (`/spec`) · `✅ Prerequisites` (`/prerequisites`) · `🔊 Kokoro guide & alerts` (`/kokoro`, sub-page of Prerequisites) · `🧰 Tools` (`/tools`) · `🧩 Skills` (`/skills`) · `🐙 GitHub Repo ↗`
 
-The nav bar also carries, on every page: the **⭐ Favorites** group (starred pages, `frames` by default), the **Script vN / App vX** pills, **📍 Here** (the marked page, `/api/current-page`), **📌 Mark current**, the **🔔 workflow bell** (§12), the **Critic slide strip** (§6), and percentage pills from the critic scores (§16). Every menu item has a **☆/⭐ star toggle**; stars save through `POST /api/menu {favorites}` without following the link. `nav.js` also injects `bell.js`, `critic.js`, `feedback.js` and `kokoro.js`, so every page gets reminders, scoring, a feedback box and TTS without per-page code. To add a page: create `public/<name>.html`, then register it in `CLEAN_PAGES`, `nav.js` and `critic.js` (§10).
+The nav bar also carries, on every page: the **⭐ Favorites** group (starred pages, `frames` by default), the **Script vN / App vX** pills, **📍 Here** (the marked page, `/api/current-page`), **📌 Mark current**, the **🔔 workflow bell** (§12), the **Critic slide strip** (§6), and percentage pills from the critic scores (§16). Every menu item has a **☆/⭐ star toggle**; stars save through `POST /api/menu {favorites}` without following the link. `nav.js` also injects `bell.js`, `critic.js`, `feedback.js` and `kokoro.js`, so every page gets reminders, scoring, a feedback box and TTS without per-page code. Every page **footer** ends with `App vX · deployed <time> · machine N` (local servers say “local server”), read from `/api/version`; the deploy stamp is persisted in the store so an auto stop/start does not look like a deploy. To add a page: create `public/<name>.html`, then register it in `CLEAN_PAGES`, `nav.js` and `critic.js` (§10).
 
 ---
 
@@ -242,6 +246,7 @@ This file is iterated, not frozen. When the user asks for a new feature:
 - Update §3 (layout), §5 (navigation) and §10 (done) when files, pages or steps change.
 - Run `npm run templates:update` so the change reaches the next video (§15).
 - Log the change in `spec/CHANGELOG.md` under the new version, and mention the spec section touched. Add or update its row in the **§0 Feature index**, and bump the *Spec version* line at the top.
+- **Scan `/changes` for reusable parts:** when a release adds a page, API, asset or tool, add it to [`spec/REUSABLE_PATTERNS.md`](REUSABLE_PATTERNS.md) (files, contract, reuse steps) alongside the matching MASTER_SPEC section. That file is the consolidated kit index; the executable copies still live in the workspace and reach `spec/templates/workspace/` through `templates:update`.
 - **Reconcile, don't just append:** before closing a change, re-read every section the change touches and check it against the code. That includes fixes made after the first write-up, such as edge cases found in testing. Update endpoints (§3.1), env vars (§3.2), layout (§3) and navigation (§5) so the spec never describes an older behaviour.
 
 ---
@@ -323,6 +328,7 @@ These pages make the workspace self-managing. They all follow the same shape: st
 - **`/okr`:** one outcome + delivery objectives. Any understood line, open question or key result has 🗑; deleting hides it, stores `{hidden:[ids]}` in `/api/okr`, logs `/okr: deleted line — …` as `feedback`, and shows it in a "Deleted lines, sent to feedback" section. ↩ Undo (15 s) and ♻️ Restore all; *Collect feedback* includes deleted lines.
 - **`/kanban`:** three columns with drag-and-drop and ← → moves, add/edit/delete, notes, copy board, counts. State `{cards:[{id,title,note,status,order}]}` via `GET/POST /api/kanban`, logged as 🗂️. Seed the per-video todo list here.
 - **`/canva`:** import the PDF exported from Canva (picker or drop, ≤12 MB) and preview it inline; write a global direction note plus one direction line per script scene. `GET/POST /api/canva` keeps `{file,notes,directions}` in the store, while the bytes live at `DATA_DIR/canva/source.pdf`. `GET /api/canva/file` returns the untouched source (`?download=1` = attachment) and `DELETE` removes it without touching the notes; `GET /api/canva/direction.pdf` runs the dependency-free `buildDirectionPdf` writer (Helvetica text, letter pages, xref) so the editor gets the direction as a PDF. Saves use `SaveStatus.run` with read-back verification; activity action `canva`. **To reuse:** change the import source and keep the same three endpoints plus the binary-beside-the-store layout.
+- **Footer version + last deployment:** on boot `recordDeployment()` compares `APP_VERSION` and `FLY_MACHINE_VERSION` with `store.deploy`; it rewrites `{version, machine, host, at}` only when either changes, so Fly auto stop/start keeps the real deploy time. `GET /api/version` returns that stamp plus `startedAt` and `fly`; `nav.js` (`mountFootMeta`) appends it to every `footer` as `App vX · deployed <time> · machine N` (local: “local server”). **To reuse:** keep the API and the footer mount; the stamp is the honest alternative to using process start time.
 - **Completion percentages:** `critic.js` exposes `window.DUET_CRITIC_PAGES` and fires `duet-critic-ready`; `nav.js` appends a % pill per item and the group average, and `/menu` shows per-item/group %.
 - **To reuse:** replace the strategy seed items and the OKR arrays for the new video; keep the APIs, the auto-save notes and the activity logging. Add the new story words to `tokens.json` `review`.
 

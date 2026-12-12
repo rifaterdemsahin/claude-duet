@@ -45,6 +45,7 @@ Every feature the user asks for gets written back into [`spec/MASTER_SPEC.md`](s
 - **Storyboard frames (spec §6):** after every render run `node tools/hyperframes/extract-frames.mjs <version>` (draft ids like `initial-format-v1` work) and commit `public/video/frames/`; `/frames` reads `index.json`, so a skipped run leaves the page empty.
 - **Canva direction board (spec §16):** `/canva` imports the Canva PDF to `DATA_DIR/canva/source.pdf`, keeps notes + per-scene direction in the store, and exports a text-only PDF through `buildDirectionPdf`. Reuse the three `/api/canva` routes for any external-deck handoff.
 - **Menu favorites (spec §16):** ☆/⭐ toggles on every nav item save `favorites` through `/api/menu`; `nav.js` paints the **⭐ Favorites** group (default `frames`). Order-only menu saves keep favorites.
+- **Portable index (spec §11):** when you add a page, API, asset or tool, add it to [`spec/REUSABLE_PATTERNS.md`](spec/REUSABLE_PATTERNS.md) (files, contract, reuse steps) and re-run `npm run templates:update` so the kit carries the code.
 
 ## Keep the workflow current
 

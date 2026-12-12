@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.36.0 · Version and last deployment in the footer
+
+- **Footer:** every page footer now ends with `App vX · deployed <time> · machine N` (local servers say “local server”), loaded from `GET /api/version`.
+- **Honest deploy stamp:** `recordDeployment()` persists `{version, machine, host, at}` in the store and only rewrites it when the app version or `FLY_MACHINE_VERSION` changes, so Fly auto stop/start keeps the real deployment time. `/api/version` also returns `startedAt` and `fly`.
+- **Reusable index:** new [`spec/REUSABLE_PATTERNS.md`](REUSABLE_PATTERNS.md) scans `/changes` (41 entries) and consolidates the parts to carry to the next video; linked from §0/§11, the spec README and AGENTS.
+- **Changed-log gaps:** added the missing 0.32.0 (review images) and 0.33.0 (`/frames` storyboard) entries to `public/data/changes.json` and sorted the log newest-first.
+
 ## 0.35.0 · Favorites in the top menu
 
 - **⭐ Frames:** favorited by default and starred in the Video & Review menu; the new **⭐ Favorites** group at the front of the top menu lists it.

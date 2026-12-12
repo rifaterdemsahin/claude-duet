@@ -21,6 +21,8 @@ const PORT = Number(process.env.PORT || 8080);
 const DOCS_KEYS = ['ours', 'competitor', 'competitor2'];
 const KOKORO_BASE = (process.env.KOKORO_BASE || 'http://localhost:8880').replace(/\/$/, '');
 const APP_VERSION = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version;
+const SERVER_STARTED_AT = new Date().toISOString();
+let DEPLOY = null;
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -239,6 +241,23 @@ async function readStore() {
 async function writeStore(store) {
   await mkdir(DATA_DIR, { recursive: true });
   await writeFile(DATA_FILE, JSON.stringify(store, null, 2));
+}
+
+// A deployment stamp that survives machine stop/start: it changes only when the app version or
+// the Fly machine version changes, so auto-restarts keep the real "last deployment" time.
+async function recordDeployment() {
+  const machine = process.env.FLY_MACHINE_VERSION || 'local';
+  const host = process.env.FLY_APP_NAME ? `${process.env.FLY_APP_NAME}.fly.dev` : 'localhost';
+  try {
+    const store = await readStore();
+    if (!store.deploy || store.deploy.version !== APP_VERSION || store.deploy.machine !== machine) {
+      store.deploy = { version: APP_VERSION, machine, host, at: new Date().toISOString() };
+      await writeStore(store);
+    }
+    DEPLOY = store.deploy;
+  } catch {
+    DEPLOY = { version: APP_VERSION, machine, host, at: SERVER_STARTED_AT };
+  }
 }
 
 function sanitizeScenes(scenes) {
@@ -817,6 +836,17 @@ const server = createServer(async (req, res) => {
     }
 
     // ---------- menu manager (/menu) ----------
+    if (path === '/api/version' && req.method === 'GET') {
+      return send(res, 200, {
+        version: APP_VERSION,
+        deployedAt: (DEPLOY && DEPLOY.at) || SERVER_STARTED_AT,
+        machine: (DEPLOY && DEPLOY.machine) || process.env.FLY_MACHINE_VERSION || 'local',
+        host: (DEPLOY && DEPLOY.host) || (process.env.FLY_APP_NAME ? `${process.env.FLY_APP_NAME}.fly.dev` : 'localhost'),
+        startedAt: SERVER_STARTED_AT,
+        fly: !!process.env.FLY_APP_NAME,
+      });
+    }
+
     if (path === '/api/menu' && req.method === 'GET') {
       const store = await readStore();
       return send(res, 200, store.menu || defaultMenu());
@@ -1019,6 +1049,8 @@ const server = createServer(async (req, res) => {
     return send(res, 500, { error: 'internal error' });
   }
 });
+
+await recordDeployment();
 
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`claude-duet listening on :${PORT} (data: ${DATA_DIR}; sync: ${SYNC_URL || 'off'})`);
