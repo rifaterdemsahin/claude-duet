@@ -29,7 +29,7 @@ fly deploy -a {{APP_NAME}} # deploy (after every finished change)
 - **One page = one file.** A new page is `public/<name>.html`. Register it in `CLEAN_PAGES` in `server.mjs` (for the `/<name>` route) and in `public/assets/nav.js` (for the menu). Copy the head, `<div id="nav">` and footer pattern from an existing page.
 - **Version stamping.** Write `{{APP_VERSION}}` in HTML for the meta tag and `?v=` asset links. The server replaces it from `package.json`. Never hard-code a version.
 - **Styling.** Use the classes in `public/assets/site.css` (`card`, `grid cols-3`, `btn`, `pill green|gold`, `stat`, `toolbar`) and the palette in MASTER_SPEC §2. No inline colour values that duplicate the palette.
-- **APIs.** Add routes in the router in `server.mjs`, return through `send(res, status, json)`, validate and clamp all input (see `sanitizeScenes`). Persist only through `readStore` / `writeStore` under `DATA_DIR`.
+- **APIs.** Add routes in the router in `server.mjs`, return through `send(res, status, json)`, validate and clamp all input (see `sanitizeScenes`). Persist metadata only through `readStore` / `writeStore` under `DATA_DIR`; large binaries (the Canva PDF at `DATA_DIR/canva/source.pdf`) sit beside the store under `DATA_DIR`, with their name/size/date recorded in the store.
 - **Local-only services.** Docker, Kokoro (`:8880`), Ollama and mflux exist only on the developer's Mac. Checks against them must time out quickly and fail soft. They will fail on Fly.io, and that's expected.
 
 ## Keep the spec alive
@@ -43,6 +43,7 @@ Every feature the user asks for gets written back into [`spec/MASTER_SPEC.md`](s
 - `public/assets/save-status.js` for animated, verified saves and quiet autosave with one rolling version (spec §9). Use it on any page that POSTs data.
 - **Review guide images (spec §6):** `/review` notes accept pick/drop/paste screenshots, compressed client-side (`compressImage`) and stored with the note in `localStorage`; thumbnails open a shared lightbox. Reuse that pair for any local-only attachment UI.
 - **Storyboard frames (spec §6):** after every render run `node tools/hyperframes/extract-frames.mjs <version>` (draft ids like `initial-format-v1` work) and commit `public/video/frames/`; `/frames` reads `index.json`, so a skipped run leaves the page empty.
+- **Canva direction board (spec §16):** `/canva` imports the Canva PDF to `DATA_DIR/canva/source.pdf`, keeps notes + per-scene direction in the store, and exports a text-only PDF through `buildDirectionPdf`. Reuse the three `/api/canva` routes for any external-deck handoff.
 
 ## Keep the workflow current
 

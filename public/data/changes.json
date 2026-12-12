@@ -1,15 +1,26 @@
 {
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-12",
   "entries": [
+    {
+      "version": "0.34.0",
+      "date": "2026-12-12",
+      "title": "Canva direction board",
+      "items": [
+        "\ud83d\udcc4 /canva in Plan & Script: drop a Canva PDF (max 12 MB) and preview it beside the direction.",
+        "\u2b07 Source PDF downloads back unchanged; the direction exports as its own PDF.",
+        "\u270d\ufe0f Global note + per-scene direction for all script scenes, saved with the verified save panel.",
+        "\ud83d\uddc4\ufe0f PDF lives at DATA_DIR/canva/source.pdf; metadata and direction stay in the store."
+      ]
+    },
     {
       "version": "0.31.0",
       "date": "2026-12-12",
       "title": "Review page plays the draft",
       "items": [
-        "📝 /review player → initial-format-v1.mp4 (184 s), 8-scene timeline from the render metadata.",
-        "🧭 Selector label now format-v1; stale local-ai-vs-api option removed.",
-        "🎓 S8 audio re-synthesised for the free-for-students CTA.",
-        "🛠️ Render JSON uses objects; /format and /videos show 3:04."
+        "\ud83d\udcdd /review player \u2192 initial-format-v1.mp4 (184 s), 8-scene timeline from the render metadata.",
+        "\ud83e\udded Selector label now format-v1; stale local-ai-vs-api option removed.",
+        "\ud83c\udf93 S8 audio re-synthesised for the free-for-students CTA.",
+        "\ud83d\udee0\ufe0f Render JSON uses objects; /format and /videos show 3:04."
       ]
     },
     {
@@ -17,10 +28,10 @@
       "date": "2026-12-12",
       "title": "CTA free for students + Kanban",
       "items": [
-        "🎓 Script v9: Delivery Pilot membership is free for students ([CONFIRM] eligibility).",
-        "🗂️ /kanban: drag-and-drop Todo/Doing/Done with add, edit, notes, delete and copy board.",
-        "💾 Board persists via /api/kanban and logs a 🗂️ activity entry.",
-        "📋 14 seeded cards: the current todo list, including the blocked subtitle and Azure cards."
+        "\ud83c\udf93 Script v9: Delivery Pilot membership is free for students ([CONFIRM] eligibility).",
+        "\ud83d\uddc2\ufe0f /kanban: drag-and-drop Todo/Doing/Done with add, edit, notes, delete and copy board.",
+        "\ud83d\udcbe Board persists via /api/kanban and logs a \ud83d\uddc2\ufe0f activity entry.",
+        "\ud83d\udccb 14 seeded cards: the current todo list, including the blocked subtitle and Azure cards."
       ]
     },
     {
@@ -28,11 +39,11 @@
       "date": "2026-12-12",
       "title": "Format executed + initial render",
       "items": [
-        "🎬 A is recommended/default; B for S5, C for the big-idea beats.",
-        "▶️ initial-format-v1.mp4: 1920×1080, 30 fps, 3:03, Kokoro VO, A/B/C layouts.",
-        "🖼️ Clean graphics for S2/S5/S7/S8; refs only where they read well.",
-        "📃 Script v8 fixes the S1 'NO WAITLIST' on-screen line.",
-        "🧰 tools/render/initial-format-render.py reproduces the draft."
+        "\ud83c\udfac A is recommended/default; B for S5, C for the big-idea beats.",
+        "\u25b6\ufe0f initial-format-v1.mp4: 1920\u00d71080, 30 fps, 3:03, Kokoro VO, A/B/C layouts.",
+        "\ud83d\uddbc\ufe0f Clean graphics for S2/S5/S7/S8; refs only where they read well.",
+        "\ud83d\udcc3 Script v8 fixes the S1 'NO WAITLIST' on-screen line.",
+        "\ud83e\uddf0 tools/render/initial-format-render.py reproduces the draft."
       ]
     },
     {
@@ -40,10 +51,10 @@
       "date": "2026-12-12",
       "title": "Format page suggests the project format",
       "items": [
-        "🎬 Three layouts: A face-left, B full-screen + face circle, C slide-only.",
-        "🗺️ Per-scene table maps S1–S8 to layout, motif and on-screen text.",
-        "🖱️ A/B/C buttons switch the live preview; drawing/notes still work.",
-        "📐 Rules updated for this video: stage chips, 8–12 word captions, ~3:23."
+        "\ud83c\udfac Three layouts: A face-left, B full-screen + face circle, C slide-only.",
+        "\ud83d\uddfa\ufe0f Per-scene table maps S1\u2013S8 to layout, motif and on-screen text.",
+        "\ud83d\uddb1\ufe0f A/B/C buttons switch the live preview; drawing/notes still work.",
+        "\ud83d\udcd0 Rules updated for this video: stage chips, 8\u201312 word captions, ~3:23."
       ]
     },
     {
@@ -51,10 +62,10 @@
       "date": "2026-12-12",
       "title": "Bell: done/ack, notes, copy state",
       "items": [
-        "☑️ Do-next gets a checkbox: manual tasks post task.done; auto checks are acknowledged only.",
-        "📝 Per-stage note box, saved as you type.",
-        "📋 Copy notification state exports stage, progress, next, failing checks, acks and notes.",
-        "🧹 Clear acknowledgements resets the current stage."
+        "\u2611\ufe0f Do-next gets a checkbox: manual tasks post task.done; auto checks are acknowledged only.",
+        "\ud83d\udcdd Per-stage note box, saved as you type.",
+        "\ud83d\udccb Copy notification state exports stage, progress, next, failing checks, acks and notes.",
+        "\ud83e\uddf9 Clear acknowledgements resets the current stage."
       ]
     },
     {
@@ -62,10 +73,10 @@
       "date": "2026-12-12",
       "title": "Competitor references v2",
       "items": [
-        "🖼️ v2 set: Rifat profile edit, $250 usage zoom, data-source graph, colourful playbook slide, example rules.",
-        "✍️ 12 captions/use cases rewritten; 15 use, data sources undecided.",
-        "🎞️ Video-derived frames marked ref-only; original v2 graphics cleared for the final video.",
-        "💸 Cost noted (fal schnell ~$0.003/MP, dev ~$0.025/MP); v2 graphics cost $0, built deterministically."
+        "\ud83d\uddbc\ufe0f v2 set: Rifat profile edit, $250 usage zoom, data-source graph, colourful playbook slide, example rules.",
+        "\u270d\ufe0f 12 captions/use cases rewritten; 15 use, data sources undecided.",
+        "\ud83c\udf9e\ufe0f Video-derived frames marked ref-only; original v2 graphics cleared for the final video.",
+        "\ud83d\udcb8 Cost noted (fal schnell ~$0.003/MP, dev ~$0.025/MP); v2 graphics cost $0, built deterministically."
       ]
     },
     {
@@ -73,21 +84,21 @@
       "date": "2026-12-12",
       "title": "Checkbox + editable text and use case",
       "items": [
-        "☑️ Native Use checkbox on each reference card and in the modal.",
-        "✏️ Edit opens the modal on a new Text field; a Use case field sits under it.",
-        "💾 Caption and use case persist per reference (dp-shotlist-ref-edits) and update the card live.",
-        "📋 Copy reference / Copy reference notes include the edited text and use case."
+        "\u2611\ufe0f Native Use checkbox on each reference card and in the modal.",
+        "\u270f\ufe0f Edit opens the modal on a new Text field; a Use case field sits under it.",
+        "\ud83d\udcbe Caption and use case persist per reference (dp-shotlist-ref-edits) and update the card live.",
+        "\ud83d\udccb Copy reference / Copy reference notes include the edited text and use case."
       ]
     },
     {
       "version": "0.24.0",
       "date": "2026-12-12",
-      "title": "Use / don’t-use toggle for reference shots",
+      "title": "Use / don\u2019t-use toggle for reference shots",
       "items": [
-        "✅🚫 Each reference card toggles Use → Don’t use; summary counts sit above the grid.",
-        "🔎 Filter by Use / Don’t use / Undecided.",
-        "📋 Copy reference and Copy reference notes include the Use state.",
-        "💾 State persists in this browser (dp-shotlist-ref-use)."
+        "\u2705\ud83d\udeab Each reference card toggles Use \u2192 Don\u2019t use; summary counts sit above the grid.",
+        "\ud83d\udd0e Filter by Use / Don\u2019t use / Undecided.",
+        "\ud83d\udccb Copy reference and Copy reference notes include the Use state.",
+        "\ud83d\udcbe State persists in this browser (dp-shotlist-ref-use)."
       ]
     },
     {
@@ -95,9 +106,9 @@
       "date": "2026-12-11",
       "title": "Copy buttons on the shot list",
       "items": [
-        "📋 Copy shot: scene, key, framing, direction, status, lines, note.",
-        "📋 Copy reference: time, chapter, image URL, note.",
-        "📋 Copy reference notes: all notes from the competitor gallery in one block."
+        "\ud83d\udccb Copy shot: scene, key, framing, direction, status, lines, note.",
+        "\ud83d\udccb Copy reference: time, chapter, image URL, note.",
+        "\ud83d\udccb Copy reference notes: all notes from the competitor gallery in one block."
       ]
     },
     {
@@ -105,22 +116,22 @@
       "date": "2026-12-11",
       "title": "Shot list modals and notes",
       "items": [
-        "🪟 Clicking a shot opens a modal with framing, lines, status and a note.",
-        "💾 Shot notes mirror the row and save to /api/shotlist.",
-        "🖼️ Clicking a competitor frame opens it large with a per-shot note saved in the browser.",
-        "⌨️ Esc/backdrop closes; body scroll locks."
+        "\ud83e\ude9f Clicking a shot opens a modal with framing, lines, status and a note.",
+        "\ud83d\udcbe Shot notes mirror the row and save to /api/shotlist.",
+        "\ud83d\uddbc\ufe0f Clicking a competitor frame opens it large with a per-shot note saved in the browser.",
+        "\u2328\ufe0f Esc/backdrop closes; body scroll locks."
       ]
     },
     {
       "version": "0.22.0",
       "date": "2026-12-11",
-      "title": "Script v7 · waitlist, repo data, Delivery Pilot",
+      "title": "Script v7 \u00b7 waitlist, repo data, Delivery Pilot",
       "items": [
-        "✍️ v7 applies all seven storyboard notes; 8 scenes, 574 words, ~3:23.",
-        "⏳ S4 now says there can still be a waitlist and billing country can decide access.",
-        "🗂️ S6 jobs use the Delivery Pilot Skool repo as data and send invites/fast replies.",
-        "🏷️ S8 names Delivery Pilot for the membership/mentor CTA.",
-        "🧠 Research sourcing note now matches v7; critic, OKR and strategy point at v7."
+        "\u270d\ufe0f v7 applies all seven storyboard notes; 8 scenes, 574 words, ~3:23.",
+        "\u23f3 S4 now says there can still be a waitlist and billing country can decide access.",
+        "\ud83d\uddc2\ufe0f S6 jobs use the Delivery Pilot Skool repo as data and send invites/fast replies.",
+        "\ud83c\udff7\ufe0f S8 names Delivery Pilot for the membership/mentor CTA.",
+        "\ud83e\udde0 Research sourcing note now matches v7; critic, OKR and strategy point at v7."
       ]
     },
     {
@@ -128,10 +139,10 @@
       "date": "2026-12-11",
       "title": "Storyboard modal + tunnel restored",
       "items": [
-        "🪟 Clicking a storyboard card opens a modal: full reference, scene meta, VO, on-screen, shot, Listen, note.",
-        "⌨️ Prev/next and arrow keys; Esc or backdrop closes; notes stay in sync with the card.",
-        "🧠 Curated text-free prompts added for all 8 scenes (fal key currently 401; ready for a valid key or local mflux).",
-        "🌍 Kokoro tunnel had dropped: restarted, new KOKORO_BASE set, hosted speak verified (200, 26 KB)."
+        "\ud83e\ude9f Clicking a storyboard card opens a modal: full reference, scene meta, VO, on-screen, shot, Listen, note.",
+        "\u2328\ufe0f Prev/next and arrow keys; Esc or backdrop closes; notes stay in sync with the card.",
+        "\ud83e\udde0 Curated text-free prompts added for all 8 scenes (fal key currently 401; ready for a valid key or local mflux).",
+        "\ud83c\udf0d Kokoro tunnel had dropped: restarted, new KOKORO_BASE set, hosted speak verified (200, 26 KB)."
       ]
     },
     {
@@ -139,9 +150,9 @@
       "date": "2026-12-11",
       "title": "Research after Changes",
       "items": [
-        "🧭 🔎 Research moved directly after 🔀 Changes in the Plan & Script menu.",
-        "💾 Default order and the saved order on local + Fly updated.",
-        "📐 MASTER_SPEC §5 matches the live menu."
+        "\ud83e\udded \ud83d\udd0e Research moved directly after \ud83d\udd00 Changes in the Plan & Script menu.",
+        "\ud83d\udcbe Default order and the saved order on local + Fly updated.",
+        "\ud83d\udcd0 MASTER_SPEC \u00a75 matches the live menu."
       ]
     },
     {
@@ -149,8 +160,8 @@
       "date": "2026-12-11",
       "title": "Research: waitlist status",
       "items": [
-        "📍 /research now says you are on the Claude Duet waitlist and have no access yet.",
-        "🧭 Repeats it under Who can use it; the UK/CH/EEA sourcing warning stays."
+        "\ud83d\udccd /research now says you are on the Claude Duet waitlist and have no access yet.",
+        "\ud83e\udded Repeats it under Who can use it; the UK/CH/EEA sourcing warning stays."
       ]
     },
     {
@@ -158,9 +169,9 @@
       "date": "2026-12-11",
       "title": "Research page under Plan & Script",
       "items": [
-        "🔎 /research holds the Claude Duet research note: eligibility, setup steps, approvals, limits.",
-        "⚠️ A sourcing callout flags the waitlist/UK-EEA conflict with script v6 before publishing.",
-        "🧭 Registered in the menu, critic and workflow; templates recaptured."
+        "\ud83d\udd0e /research holds the Claude Duet research note: eligibility, setup steps, approvals, limits.",
+        "\u26a0\ufe0f A sourcing callout flags the waitlist/UK-EEA conflict with script v6 before publishing.",
+        "\ud83e\udded Registered in the menu, critic and workflow; templates recaptured."
       ]
     },
     {
@@ -168,8 +179,8 @@
       "date": "2026-12-11",
       "title": "Shot list no longer crashes on missing audioDur",
       "items": [
-        "🛠️ /shotlist defaults missing timings and labels instead of throwing.",
-        "✅ 5 scene rows and the 16 competitor frames render with zero console errors."
+        "\ud83d\udee0\ufe0f /shotlist defaults missing timings and labels instead of throwing.",
+        "\u2705 5 scene rows and the 16 competitor frames render with zero console errors."
       ]
     },
     {
@@ -177,11 +188,11 @@
       "date": "2026-12-11",
       "title": "Competitor 2 reverse-engineered into shots",
       "items": [
-        "🎥 Added the 23-minute Claude Duet walkthrough as competitor 2 (8 chapters, coverage checklist).",
-        "🧠 Scanned 274 frames, OCR-selected 16 screens, cropped the content pane.",
-        "🖼️ /shotlist#competitor2 shows the gallery with time + chapter captions.",
-        "☁️ Upload tool ready (tools/azure/upload-competitor-shots.mjs); waiting on an Azure SAS because the default subscription is read-only.",
-        "⚠️ Their limits/prices/regions remain [CONFIRM], never copied as fact."
+        "\ud83c\udfa5 Added the 23-minute Claude Duet walkthrough as competitor 2 (8 chapters, coverage checklist).",
+        "\ud83e\udde0 Scanned 274 frames, OCR-selected 16 screens, cropped the content pane.",
+        "\ud83d\uddbc\ufe0f /shotlist#competitor2 shows the gallery with time + chapter captions.",
+        "\u2601\ufe0f Upload tool ready (tools/azure/upload-competitor-shots.mjs); waiting on an Azure SAS because the default subscription is read-only.",
+        "\u26a0\ufe0f Their limits/prices/regions remain [CONFIRM], never copied as fact."
       ]
     },
     {
@@ -189,24 +200,24 @@
       "date": "2026-12-11",
       "title": "Storyboard reference drafts + Kokoro buttons",
       "items": [
-        "🖼️ 8 AI reference drafts generated with fal: flux/schnell for the draft, flux/dev for S1/S2/S8 selects.",
-        "🔊 Every storyboard card has Listen; Listen to all / Stop sit above the board.",
-        "🧰 tools/fal/reference-images.mjs reads FAL_KEY from the environment and writes a model/seed/prompt manifest.",
-        "🧠 Spec: cheap model first, step up only when the scene stops changing — better inputs make better references.",
-        "🧹 Removed the missing source-video frame sections; fixed the scene-note key so notes display again."
+        "\ud83d\uddbc\ufe0f 8 AI reference drafts generated with fal: flux/schnell for the draft, flux/dev for S1/S2/S8 selects.",
+        "\ud83d\udd0a Every storyboard card has Listen; Listen to all / Stop sit above the board.",
+        "\ud83e\uddf0 tools/fal/reference-images.mjs reads FAL_KEY from the environment and writes a model/seed/prompt manifest.",
+        "\ud83e\udde0 Spec: cheap model first, step up only when the scene stops changing \u2014 better inputs make better references.",
+        "\ud83e\uddf9 Removed the missing source-video frame sections; fixed the scene-note key so notes display again."
       ]
     },
     {
       "version": "0.17.0",
       "date": "2026-12-11",
-      "title": "Script v6 · proactive AI and the Skool CTA",
+      "title": "Script v6 \u00b7 proactive AI and the Skool CTA",
       "items": [
-        "✍️ v6 applied all seven screenplay notes; 8 scenes, 522 words, ~3:04.",
-        "🤖 S1 welcomes Claude and the bots; S3 frames reactive → proactive AI.",
-        "🌍 S4 teases countries as 'spreading fast'; S5 inbox is 'more active' with AI brains.",
-        "📥 S6 adds volume constraints; S7 asks about value, not just cost.",
-        "🎓 S8 CTA now points to Skool membership, a value-recognition mentor and live/online courses.",
-        "🔖 [CONFIRM] kept on Skool URL, membership and mentor details."
+        "\u270d\ufe0f v6 applied all seven screenplay notes; 8 scenes, 522 words, ~3:04.",
+        "\ud83e\udd16 S1 welcomes Claude and the bots; S3 frames reactive \u2192 proactive AI.",
+        "\ud83c\udf0d S4 teases countries as 'spreading fast'; S5 inbox is 'more active' with AI brains.",
+        "\ud83d\udce5 S6 adds volume constraints; S7 asks about value, not just cost.",
+        "\ud83c\udf93 S8 CTA now points to Skool membership, a value-recognition mentor and live/online courses.",
+        "\ud83d\udd16 [CONFIRM] kept on Skool URL, membership and mentor details."
       ]
     },
     {
@@ -214,10 +225,10 @@
       "date": "2026-12-11",
       "title": "Watch the Kokoro network",
       "items": [
-        "🌐 A bottom panel opens when you click 🔊 Listen and shows the request, the proxy hop, status, bytes and ms.",
-        "📋 Copy log exports the whole trace as JSON; each row expands for details.",
-        "🔁 Cache hits are labelled 'no request', and readiness checks log the Kokoro base.",
-        "⚠️ Autoplay blocks are a playback note, not a network error."
+        "\ud83c\udf10 A bottom panel opens when you click \ud83d\udd0a Listen and shows the request, the proxy hop, status, bytes and ms.",
+        "\ud83d\udccb Copy log exports the whole trace as JSON; each row expands for details.",
+        "\ud83d\udd01 Cache hits are labelled 'no request', and readiness checks log the Kokoro base.",
+        "\u26a0\ufe0f Autoplay blocks are a playback note, not a network error."
       ]
     },
     {
@@ -225,12 +236,12 @@
       "date": "2026-12-11",
       "title": "Spec reconciled for the next video",
       "items": [
-        "📐 MASTER_SPEC: §16 planning/feedback/menu pages, §17 Kokoro listening + Mac tunnel, new APIs and menu entries in the index.",
-        "🧩 SKILL/SETUP/README: strategy go-ahead, screenplay notes, listen-before-shoot, tunnel commands, per-video replace list.",
-        "🔄 workflow.json: strategy task added; listen task points at the 🔊 buttons; afterEveryChange covers §16–§17.",
-        "🏷️ tokens.json review words now flag Duet, Grok bot, Dots, build → fix → adapt and 3-minute in new repos.",
-        "⚠️ Reminder: strategy/OKR seeds and changes.json are per-video data to replace, not reusable code.",
-        "🧪 templates.mjs: --source/{{SOURCE_URL}} and {{SKILL_DIR}} fix app-name mangling of the skill path; templates:test passes."
+        "\ud83d\udcd0 MASTER_SPEC: \u00a716 planning/feedback/menu pages, \u00a717 Kokoro listening + Mac tunnel, new APIs and menu entries in the index.",
+        "\ud83e\udde9 SKILL/SETUP/README: strategy go-ahead, screenplay notes, listen-before-shoot, tunnel commands, per-video replace list.",
+        "\ud83d\udd04 workflow.json: strategy task added; listen task points at the \ud83d\udd0a buttons; afterEveryChange covers \u00a716\u2013\u00a717.",
+        "\ud83c\udff7\ufe0f tokens.json review words now flag Duet, Grok bot, Dots, build \u2192 fix \u2192 adapt and 3-minute in new repos.",
+        "\u26a0\ufe0f Reminder: strategy/OKR seeds and changes.json are per-video data to replace, not reusable code.",
+        "\ud83e\uddea templates.mjs: --source/{{SOURCE_URL}} and {{SKILL_DIR}} fix app-name mangling of the skill path; templates:test passes."
       ]
     },
     {
@@ -238,24 +249,24 @@
       "date": "2026-12-11",
       "title": "Tunnel the Mac's Kokoro to the hosted app",
       "items": [
-        "🌍 tools/kokoro/tunnel.sh starts a Cloudflare quick tunnel to 127.0.0.1:8880.",
-        "🔑 --fly sets KOKORO_BASE as a Fly secret and restarts the app; --test checks /health first.",
-        "✅ Verified hosted speak through the tunnel: 67 voices, 36 KB MP3, extension call 88 KB.",
-        "📖 /kokoro documents the command, URL rotation, keep-it-open and exposure caveats.",
-        "🛠️ npm run kokoro:tunnel / kokoro:start / kokoro:stop shortcuts added."
+        "\ud83c\udf0d tools/kokoro/tunnel.sh starts a Cloudflare quick tunnel to 127.0.0.1:8880.",
+        "\ud83d\udd11 --fly sets KOKORO_BASE as a Fly secret and restarts the app; --test checks /health first.",
+        "\u2705 Verified hosted speak through the tunnel: 67 voices, 36 KB MP3, extension call 88 KB.",
+        "\ud83d\udcd6 /kokoro documents the command, URL rotation, keep-it-open and exposure caveats.",
+        "\ud83d\udee0\ufe0f npm run kokoro:tunnel / kokoro:start / kokoro:stop shortcuts added."
       ]
     },
     {
       "version": "0.13.0",
       "date": "2026-12-11",
-      "title": "Kokoro scan → find → test → fix",
+      "title": "Kokoro scan \u2192 find \u2192 test \u2192 fix",
       "items": [
-        "🩺 /kokoro names the first failing stage and the exact command to fix it.",
-        "🔧 Fix starts the container; ♻️ Restart restarts it; both are local-only and 501 on Fly.",
-        "🧩 Test extension call sends the exact /v1/audio/speech payload and reports bytes + ms.",
-        "🔊 Test voice speaks the sample line; the log records each step with a timestamp.",
-        "📖 The Chrome extension is documented: what it calls, permissions, reload, first-run load and port changes.",
-        "🌐 Hosted pages now explain that Fly cannot reach localhost:8880 and point to localhost:8080 or the extension."
+        "\ud83e\ude7a /kokoro names the first failing stage and the exact command to fix it.",
+        "\ud83d\udd27 Fix starts the container; \u267b\ufe0f Restart restarts it; both are local-only and 501 on Fly.",
+        "\ud83e\udde9 Test extension call sends the exact /v1/audio/speech payload and reports bytes + ms.",
+        "\ud83d\udd0a Test voice speaks the sample line; the log records each step with a timestamp.",
+        "\ud83d\udcd6 The Chrome extension is documented: what it calls, permissions, reload, first-run load and port changes.",
+        "\ud83c\udf10 Hosted pages now explain that Fly cannot reach localhost:8880 and point to localhost:8080 or the extension."
       ]
     },
     {
@@ -263,11 +274,11 @@
       "date": "2026-12-11",
       "title": "Scene feedback in the screenplay + Kokoro buttons",
       "items": [
-        "🎞️ /script?view=play has a feedback textarea per scene, shared with the editor and flagged with ✓ note.",
-        "📋 Copy feedback and 🗑 Clear notes collect the whole screenplay's notes in one block.",
-        "🔊 Listen buttons per scene (screenplay and editor), Listen all, Stop.",
-        "🎙️ Voice and speed selectors in the editor; a readiness pill shows whether local Kokoro is up.",
-        "⚡ Synthesis is cached per line, so replaying a scene is instant."
+        "\ud83c\udf9e\ufe0f /script?view=play has a feedback textarea per scene, shared with the editor and flagged with \u2713 note.",
+        "\ud83d\udccb Copy feedback and \ud83d\uddd1 Clear notes collect the whole screenplay's notes in one block.",
+        "\ud83d\udd0a Listen buttons per scene (screenplay and editor), Listen all, Stop.",
+        "\ud83c\udf99\ufe0f Voice and speed selectors in the editor; a readiness pill shows whether local Kokoro is up.",
+        "\u26a1 Synthesis is cached per line, so replaying a scene is instant."
       ]
     },
     {
@@ -275,11 +286,11 @@
       "date": "2026-12-11",
       "title": "Verified prices and the pre-production go-ahead",
       "items": [
-        "✳️ Strategy now records 4/10 approved (script lock, numbers, boards, VO); 3–5 on hold, 8–10 proposed.",
-        "✅ Verified: Duet $20, Grok bot $30 (≈$200 realistic), ChatGPT Dots $20; 150+ countries, not worldwide yet.",
-        "✍️ Script v5 corrects Dots to $20 and the 'cheapest by far' claim → same price, but Duet lives inside Claude.",
-        "🔖 Price [CONFIRM] resolved; EU list and [PROOF] screenshots stay flagged.",
-        "📋 Strategy brief regenerated with the new details and saved on local and Fly."
+        "\u2733\ufe0f Strategy now records 4/10 approved (script lock, numbers, boards, VO); 3\u20135 on hold, 8\u201310 proposed.",
+        "\u2705 Verified: Duet $20, Grok bot $30 (\u2248$200 realistic), ChatGPT Dots $20; 150+ countries, not worldwide yet.",
+        "\u270d\ufe0f Script v5 corrects Dots to $20 and the 'cheapest by far' claim \u2192 same price, but Duet lives inside Claude.",
+        "\ud83d\udd16 Price [CONFIRM] resolved; EU list and [PROOF] screenshots stay flagged.",
+        "\ud83d\udccb Strategy brief regenerated with the new details and saved on local and Fly."
       ]
     },
     {
@@ -287,10 +298,10 @@
       "date": "2026-12-11",
       "title": "Pre-production strategy page",
       "items": [
-        "✳️ /strategy lists 10 strategic changes to settle before production.",
-        "✅ Each item can be approved (go-ahead) or put on hold, with your own note; Approve all is one click.",
-        "📋 A copyable brief textarea can be edited, saved and regenerated from the list.",
-        "💾 Everything auto-saves via /api/strategy and logs a ✳️ strategy entry to the feedback feed."
+        "\u2733\ufe0f /strategy lists 10 strategic changes to settle before production.",
+        "\u2705 Each item can be approved (go-ahead) or put on hold, with your own note; Approve all is one click.",
+        "\ud83d\udccb A copyable brief textarea can be edited, saved and regenerated from the list.",
+        "\ud83d\udcbe Everything auto-saves via /api/strategy and logs a \u2733\ufe0f strategy entry to the feedback feed."
       ]
     },
     {
@@ -298,11 +309,11 @@
       "date": "2026-12-11",
       "title": "Script v3: build with AI, fix it, adapt",
       "items": [
-        "✍️ v3 saved through the API and synced: 8 scenes, 531 words, ~3:07 at 170 wpm.",
-        "🎯 Core message added: rapid AI raises skill expectations, so we self-learn by building, fixing and adapting.",
-        "😂 Comedy kept self-deprecating; the reference stays structure-only.",
-        "🔖 [CONFIRM] prices/plans/countries/dates and [PROOF] screenshots are kept, not invented.",
-        "🎬 Previs S2/S8 prompts and /okr O1.KR1 now reflect v3."
+        "\u270d\ufe0f v3 saved through the API and synced: 8 scenes, 531 words, ~3:07 at 170 wpm.",
+        "\ud83c\udfaf Core message added: rapid AI raises skill expectations, so we self-learn by building, fixing and adapting.",
+        "\ud83d\ude02 Comedy kept self-deprecating; the reference stays structure-only.",
+        "\ud83d\udd16 [CONFIRM] prices/plans/countries/dates and [PROOF] screenshots are kept, not invented.",
+        "\ud83c\udfac Previs S2/S8 prompts and /okr O1.KR1 now reflect v3."
       ]
     },
     {
@@ -310,11 +321,11 @@
       "date": "2026-12-11",
       "title": "OKRs focused on the 3-minute delivery",
       "items": [
-        "🎯 /okr now lists one outcome and three delivery objectives with measurable targets.",
-        "🗑 Any understood line, open question or key result can be deleted in one click.",
-        "📝 Deletes are saved server-side via /api/okr and logged as feedback, visible on the page and /changes.",
-        "↩ Undo (15 s) and ♻️ Restore all are one click away.",
-        "📋 Collect feedback now includes the deleted lines."
+        "\ud83c\udfaf /okr now lists one outcome and three delivery objectives with measurable targets.",
+        "\ud83d\uddd1 Any understood line, open question or key result can be deleted in one click.",
+        "\ud83d\udcdd Deletes are saved server-side via /api/okr and logged as feedback, visible on the page and /changes.",
+        "\u21a9 Undo (15 s) and \u267b\ufe0f Restore all are one click away.",
+        "\ud83d\udccb Collect feedback now includes the deleted lines."
       ]
     },
     {
@@ -322,9 +333,9 @@
       "date": "2026-12-11",
       "title": "Copy the saved menu order",
       "items": [
-        "📋 New Copy order button on /menu: saved JSON + readable group → item list + timestamp.",
-        "⚡ If a reorder is still saving, Copy order saves first so it never copies a stale order.",
-        "🔢 Status reports how many items and groups were copied."
+        "\ud83d\udccb New Copy order button on /menu: saved JSON + readable group \u2192 item list + timestamp.",
+        "\u26a1 If a reorder is still saving, Copy order saves first so it never copies a stale order.",
+        "\ud83d\udd22 Status reports how many items and groups were copied."
       ]
     },
     {
@@ -332,11 +343,11 @@
       "date": "2026-12-11",
       "title": "Auto-saved order + completion percentages",
       "items": [
-        "⚡ Reordering now saves automatically after ~450 ms; no Save click required.",
-        "🧭 Every order change writes a feedback/activity entry with the item and group moved.",
-        "📊 Menu items and group buttons show completion percentages (critic readiness score).",
-        "📄 /menu shows per-item and per-group percentages next to each row.",
-        "📍 The current-page marker no longer wipes the percentage pills."
+        "\u26a1 Reordering now saves automatically after ~450 ms; no Save click required.",
+        "\ud83e\udded Every order change writes a feedback/activity entry with the item and group moved.",
+        "\ud83d\udcca Menu items and group buttons show completion percentages (critic readiness score).",
+        "\ud83d\udcc4 /menu shows per-item and per-group percentages next to each row.",
+        "\ud83d\udccd The current-page marker no longer wipes the percentage pills."
       ]
     },
     {
@@ -344,11 +355,11 @@
       "date": "2026-12-11",
       "title": "Menu manager",
       "items": [
-        "🧭 New /menu page under ✍️ Plan & Script.",
-        "⬆️⬇️ Reorder any item inside its group; \"Move to\" moves it to another group.",
-        "💾 Save order is stored server-side via /api/menu, so it applies on every device and survives deploys.",
-        "↺ Reset restores the default order from nav.js.",
-        "📝 The page carries the same feedback box as every other page."
+        "\ud83e\udded New /menu page under \u270d\ufe0f Plan & Script.",
+        "\u2b06\ufe0f\u2b07\ufe0f Reorder any item inside its group; \"Move to\" moves it to another group.",
+        "\ud83d\udcbe Save order is stored server-side via /api/menu, so it applies on every device and survives deploys.",
+        "\u21ba Reset restores the default order from nav.js.",
+        "\ud83d\udcdd The page carries the same feedback box as every other page."
       ]
     },
     {
@@ -356,10 +367,10 @@
       "date": "2026-12-11",
       "title": "Emojis in the core text",
       "items": [
-        "📝 Every entry in this log now carries an emoji per item, not just the headings.",
-        "🕒 Activity rows get an emoji per action: 💾 saved, 🔄 workflow, 📝 feedback, ✏️ edit.",
-        "✍️ Script versions are labelled 🚀 latest and ✍️ for history.",
-        "➕ The how-to steps are numbered with emojis so scanning is faster."
+        "\ud83d\udcdd Every entry in this log now carries an emoji per item, not just the headings.",
+        "\ud83d\udd52 Activity rows get an emoji per action: \ud83d\udcbe saved, \ud83d\udd04 workflow, \ud83d\udcdd feedback, \u270f\ufe0f edit.",
+        "\u270d\ufe0f Script versions are labelled \ud83d\ude80 latest and \u270d\ufe0f for history.",
+        "\u2795 The how-to steps are numbered with emojis so scanning is faster."
       ]
     },
     {
@@ -367,10 +378,10 @@
       "date": "2026-12-11",
       "title": "About at /about; feedback on every page",
       "items": [
-        "🏠 About is now reachable at /about (route alias to the home page) and the menu links there.",
-        "📝 Every page gets a '📝 Feedback on this page' card: text box, Copy feedback, Save to activity, Clear. Drafts persist in the browser.",
-        "⚙️ The card is injected by public/assets/feedback.js via nav.js, so new pages inherit it automatically.",
-        "🔗 External header link renamed from 'Skool ↗' to 'Source video ↗'."
+        "\ud83c\udfe0 About is now reachable at /about (route alias to the home page) and the menu links there.",
+        "\ud83d\udcdd Every page gets a '\ud83d\udcdd Feedback on this page' card: text box, Copy feedback, Save to activity, Clear. Drafts persist in the browser.",
+        "\u2699\ufe0f The card is injected by public/assets/feedback.js via nav.js, so new pages inherit it automatically.",
+        "\ud83d\udd17 External header link renamed from 'Skool \u2197' to 'Source video \u2197'."
       ]
     },
     {
@@ -378,9 +389,9 @@
       "date": "2026-12-11",
       "title": "Changes page",
       "items": [
-        "✨ Added /changes under ✍️ Plan & Script, registered in server.mjs, nav.js and critic.js.",
-        "🧭 Curated log lives in public/data/changes.json; script versions and activity render live from /api/scripts and /api/activity.",
-        "🌱 Documented 0.2.0–0.4.0 below so the history is visible without reading git."
+        "\u2728 Added /changes under \u270d\ufe0f Plan & Script, registered in server.mjs, nav.js and critic.js.",
+        "\ud83e\udded Curated log lives in public/data/changes.json; script versions and activity render live from /api/scripts and /api/activity.",
+        "\ud83c\udf31 Documented 0.2.0\u20130.4.0 below so the history is visible without reading git."
       ]
     },
     {
@@ -388,10 +399,10 @@
       "date": "2026-12-11",
       "title": "Competitor set; script cut to 3 minutes",
       "items": [
-        "🎯 /competitor now names the reference video (youtu.be/7chPHR49EA0) and shows its 15 beats as notes.",
-        "🎬 New 'Our angle' card: the same story as a simple 3-minute explainer — 8 scenes, numbers on screen, one short demo.",
-        "✍️ Script v2: 8 scenes, 485 words (~3:00 at 160 wpm), saved through the API. v1 (13 scenes) stays in history.",
-        "🗂️ public/data/reference-script.json replaced placeholders with the real title, URL and beats."
+        "\ud83c\udfaf /competitor now names the reference video (youtu.be/7chPHR49EA0) and shows its 15 beats as notes.",
+        "\ud83c\udfac New 'Our angle' card: the same story as a simple 3-minute explainer \u2014 8 scenes, numbers on screen, one short demo.",
+        "\u270d\ufe0f Script v2: 8 scenes, 485 words (~3:00 at 160 wpm), saved through the API. v1 (13 scenes) stays in history.",
+        "\ud83d\uddc2\ufe0f public/data/reference-script.json replaced placeholders with the real title, URL and beats."
       ]
     },
     {
@@ -399,10 +410,10 @@
       "date": "2026-12-11",
       "title": "Workspace scaffolded and deployed",
       "items": [
-        "📦 Spec kit cloned from local-ai-versus-apo and adapted: skill renamed to claude-duet-video, seed rebuilt from the transcript.",
-        "🧱 server.mjs plus 26 pages and tools scaffolded; /script served the 13-scene seed.",
-        "☁️ Fly app claude-duet deployed with the dp_data volume in fra; /healthz reported 0.2.0.",
-        "📝 AGENTS.md and SETUP.md rewritten for this video; templates recaptured."
+        "\ud83d\udce6 Spec kit cloned from local-ai-versus-apo and adapted: skill renamed to claude-duet-video, seed rebuilt from the transcript.",
+        "\ud83e\uddf1 server.mjs plus 26 pages and tools scaffolded; /script served the 13-scene seed.",
+        "\u2601\ufe0f Fly app claude-duet deployed with the dp_data volume in fra; /healthz reported 0.2.0.",
+        "\ud83d\udcdd AGENTS.md and SETUP.md rewritten for this video; templates recaptured."
       ]
     }
   ]

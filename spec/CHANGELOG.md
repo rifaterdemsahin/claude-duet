@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.34.0 · Canva direction board
+
+- **`/canva`** (Plan & Script): drop or choose the PDF exported from Canva (≤12 MB), preview it inline, and write a global direction note plus one line of direction per script scene. Registered in `CLEAN_PAGES`, the nav and `critic.js`.
+- **Import/export:** `POST /api/canva` stores the PDF at `DATA_DIR/canva/source.pdf` and its metadata (`name`, `size`, `notes`, `directions`) in the store; `GET /api/canva/file` returns the untouched source (`?download=1` for attachment) and `DELETE` removes it while keeping the notes. The direction exports through `GET /api/canva/direction.pdf`, built by a dependency-free PDF writer.
+- **Save confidence:** direction saves use `SaveStatus.run` with a read-back check; the pill, panel and quota errors are shared with the rest of the workspace.
+- **Spec:** §3.1 API table, §3 tree, §5 nav, §16 pattern and §0 index updated; §11 version bumped.
+
 ## 0.33.0 · /frames storyboard for the draft render
 
 - **`/frames` now has data:** `extract-frames.mjs` supports draft renders. `node tools/hyperframes/extract-frames.mjs initial-format-v1` reads `renders/initial-format-v1.json` for per-scene durations, pulls labels and voice-over from the latest script, and writes one 960×540 JPEG per scene plus the end card (9 frames) into `public/video/frames/initial-format-v1/`, with `frames.json` and a rewritten `index.json`. Legacy `vN` HyperFrames renders still use `renders/skool-intro-<vN>.mp4` + `scenes.json` `subs`.

@@ -1,7 +1,7 @@
 // Skool intro video workspace: static site + versioned script store.
 // Zero dependencies. Runs on Fly.io (see fly.toml) or locally with `npm start`.
 import { createServer } from 'node:http';
-import { readFile, writeFile, mkdir, stat, readdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, stat, readdir, rm } from 'node:fs/promises';
 import { existsSync, readFileSync, createReadStream } from 'node:fs';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +15,8 @@ const SKILLS = join(SPEC, 'skills');
 const SEED_DIR = join(SKILLS, '{{SKILL_DIR}}', 'example');
 const DATA_DIR = process.env.DATA_DIR || join(ROOT, 'data');
 const DATA_FILE = join(DATA_DIR, 'scripts.json');
+const CANVA_DIR = join(DATA_DIR, 'canva');
+const CANVA_PDF = join(CANVA_DIR, 'source.pdf');
 const PORT = Number(process.env.PORT || 8080);
 const DOCS_KEYS = ['ours', 'competitor', 'competitor2'];
 const KOKORO_BASE = (process.env.KOKORO_BASE || 'http://localhost:8880').replace(/\/$/, '');
@@ -27,6 +29,7 @@ const MIME = {
   '.mjs': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.md': 'text/markdown; charset=utf-8',
+  '.pdf': 'application/pdf',
   '.txt': 'text/plain; charset=utf-8',
   '.jpg': 'image/jpeg',
   '.png': 'image/png',
@@ -37,7 +40,7 @@ const MIME = {
   '.ico': 'image/x-icon',
 };
 
-const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban']);
+const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban', 'canva']);
 
 
 // ---------- Kokoro local controls ----------
@@ -112,6 +115,83 @@ function defaultKanban() {
   ], updatedAt: now };
 }
 
+function defaultCanva() {
+  return { file: null, notes: '', directions: {}, updatedAt: null };
+}
+
+// Minimal, dependency-free PDF writer for the Canva direction brief (text-only, Helvetica).
+const pdfEscape = (s) => String(s).replace(/[\\()]/g, (m) => '\\' + m).replace(/[\r\n]+/g, ' ').replace(/[^\x20-\x7E]/g, '?');
+function pdfWrap(text, size, maxWidth, bold = false) {
+  const max = Math.max(8, Math.floor(maxWidth / (size * (bold ? 0.54 : 0.5))));
+  const lines = [];
+  let line = '';
+  for (let word of String(text).split(/\s+/).filter(Boolean)) {
+    while (word.length > max) {
+      if (line) { lines.push(line); line = ''; }
+      lines.push(word.slice(0, max)); word = word.slice(max);
+    }
+    if (!line) line = word;
+    else if ((line + ' ' + word).length <= max) line += ' ' + word;
+    else { lines.push(line); line = word; }
+  }
+  if (line) lines.push(line);
+  return lines.length ? lines : [''];
+}
+function buildDirectionPdf(canva, scenes, scriptLabel) {
+  const W = 612, H = 792, M = 54, maxW = W - M * 2;
+  const pages = [];
+  let ops = [];
+  let y = H - M;
+  const newPage = () => { if (ops.length) pages.push(ops); ops = []; y = H - M; };
+  const text = (str, { size = 11, bold = false, gap = 4 } = {}) => {
+    for (const line of pdfWrap(str, size, maxW, bold)) {
+      if (y < M + size) newPage();
+      ops.push(`BT ${bold ? '/F2' : '/F1'} ${size} Tf ${M} ${y.toFixed(1)} Td (${pdfEscape(line)}) Tj ET`);
+      y -= size * 1.5 + gap;
+    }
+  };
+  const when = (iso) => (iso ? new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : '—');
+  text('{{VIDEO_TITLE}} · Canva direction', { size: 19, bold: true, gap: 8 });
+  text(`Script: ${scriptLabel || 'latest'} · exported ${when(new Date().toISOString())}`, { size: 9, gap: 14 });
+  text('Source PDF', { size: 12, bold: true, gap: 3 });
+  text(canva.file ? `${canva.file.name} · ${Math.round(canva.file.size / 1024)} KB · imported ${when(canva.file.updatedAt)}` : 'No PDF imported yet.', { size: 10, gap: 12 });
+  text('Direction notes', { size: 12, bold: true, gap: 3 });
+  text(canva.notes?.trim() || '—', { size: 11, gap: 12 });
+  text('Scene direction', { size: 12, bold: true, gap: 3 });
+  if (!scenes.length) text('No script scenes found.', { size: 10 });
+  for (const s of scenes) {
+    text(`${String(s.id).toUpperCase()} · ${s.name || ''}`, { size: 10, bold: true, gap: 2 });
+    text(canva.directions?.[String(s.id).toLowerCase()]?.trim() || '—', { size: 11, gap: 9 });
+  }
+  newPage();
+  if (!pages.length) pages.push([]);
+
+  const objs = [];
+  const setObj = (id, body) => { objs[id - 1] = body; };
+  setObj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  setObj(3, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  setObj(4, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  let next = 5;
+  const kids = [];
+  for (const page of pages) {
+    const pageId = next++, contentId = next++;
+    kids.push(`${pageId} 0 R`);
+    const stream = page.join('\n');
+    setObj(pageId, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contentId} 0 R >>`);
+    setObj(contentId, `<< /Length ${Buffer.byteLength(stream, 'latin1')} >>\nstream\n${stream}\nendstream`);
+  }
+  setObj(2, `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`);
+
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';
+  const offsets = [];
+  for (let i = 0; i < objs.length; i++) { offsets[i] = out.length; out += `${i + 1} 0 obj\n${objs[i]}\nendobj\n`; }
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+  for (const off of offsets) out += `${String(off).padStart(10, '0')} 00000 n \n`;
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  return Buffer.from(out, 'latin1');
+}
+
 async function readStore() {
   if (existsSync(DATA_FILE)) {
     const existing = JSON.parse(await readFile(DATA_FILE, 'utf8'));
@@ -122,6 +202,7 @@ async function readStore() {
     existing.okrHidden = existing.okrHidden || [];
     existing.strategy = existing.strategy || defaultStrategy();
     existing.kanban = existing.kanban || defaultKanban();
+    existing.canva = existing.canva || defaultCanva();
     // Migrate: add newly introduced docs (e.g. competitor2) without wiping the store.
     for (const key of DOCS_KEYS) {
       if (existing[key] && Array.isArray(existing[key].versions)) continue;
@@ -138,6 +219,7 @@ async function readStore() {
     okrHidden: [],
     strategy: defaultStrategy(),
     kanban: defaultKanban(),
+    canva: defaultCanva(),
   };
   for (const key of DOCS_KEYS) {
     const seed = await loadSeed(key);
@@ -583,6 +665,93 @@ const server = createServer(async (req, res) => {
       store.activity = store.activity.slice(-300);
       await writeStore(store);
       return send(res, 200, store.kanban);
+    }
+
+    // ---------- Canva direction board (/canva) ----------
+    if (path === '/api/canva' && req.method === 'GET') {
+      const store = await readStore();
+      const c = store.canva || defaultCanva();
+      return send(res, 200, {
+        ...c,
+        pdfUrl: c.file ? `/api/canva/file?v=${encodeURIComponent(c.file.updatedAt || '')}` : null,
+        directionPdfUrl: '/api/canva/direction.pdf',
+      });
+    }
+    if (path === '/api/canva' && req.method === 'POST') {
+      let body;
+      try { body = JSON.parse(await readBody(req, 20 * 1024 * 1024)); } catch (err) { return send(res, 400, { error: err.message }); }
+      const store = await readStore();
+      const c = store.canva || defaultCanva();
+      let changed = false;
+      if (typeof body.notes === 'string') { c.notes = body.notes.slice(0, 4000); changed = true; }
+      if (body.directions && typeof body.directions === 'object' && !Array.isArray(body.directions)) {
+        const dirs = {};
+        for (const [k, v] of Object.entries(body.directions).slice(0, 60)) {
+          const key = String(k).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 20);
+          if (key) dirs[key] = String(v ?? '').slice(0, 1200);
+        }
+        c.directions = dirs;
+        changed = true;
+      }
+      if (typeof body.pdf === 'string' && body.pdf) {
+        const raw = body.pdf.replace(/^data:application\/pdf;base64,/, '').replace(/\s+/g, '');
+        if (!/^[A-Za-z0-9+/=]+$/.test(raw)) return send(res, 400, { error: 'pdf must be base64' });
+        const buf = Buffer.from(raw, 'base64');
+        if (!buf.length || buf.length > 12 * 1024 * 1024) return send(res, 413, { error: 'PDF must be under 12 MB' });
+        if (buf.subarray(0, 5).toString('latin1') !== '%PDF-') return send(res, 400, { error: 'not a PDF' });
+        await mkdir(CANVA_DIR, { recursive: true });
+        await writeFile(CANVA_PDF, buf);
+        c.file = {
+          name: String(body.name || 'canva.pdf').replace(/[\\/\r\n"]/g, ' ').slice(0, 120).trim() || 'canva.pdf',
+          size: buf.length,
+          updatedAt: new Date().toISOString(),
+        };
+        changed = true;
+      }
+      if (!changed) return send(res, 400, { error: 'nothing to update' });
+      c.updatedAt = new Date().toISOString();
+      store.canva = c;
+      store.activity.push({ id: randomUUID(), at: c.updatedAt, action: 'canva', detail: c.file ? `PDF ${c.file.name} (${Math.round(c.file.size / 1024)} KB)` : 'direction saved' });
+      store.activity = store.activity.slice(-300);
+      await writeStore(store);
+      return send(res, 200, { ok: true, canva: c, sync: { mode: 'off' }, pdfUrl: c.file ? `/api/canva/file?v=${encodeURIComponent(c.file.updatedAt || '')}` : null });
+    }
+    if (path === '/api/canva/file' && req.method === 'GET') {
+      const store = await readStore();
+      const c = store.canva || defaultCanva();
+      if (!c.file || !existsSync(CANVA_PDF)) return send(res, 404, { error: 'no PDF imported' });
+      const buf = await readFile(CANVA_PDF);
+      const download = url.searchParams.get('download') === '1';
+      res.writeHead(200, {
+        'content-type': 'application/pdf',
+        'content-length': buf.length,
+        'cache-control': 'no-store',
+        'content-disposition': `${download ? 'attachment' : 'inline'}; filename="${c.file.name.replace(/"/g, '')}"`,
+      });
+      return res.end(buf);
+    }
+    if (path === '/api/canva/file' && req.method === 'DELETE') {
+      const store = await readStore();
+      if (existsSync(CANVA_PDF)) await rm(CANVA_PDF, { force: true });
+      store.canva = { ...(store.canva || defaultCanva()), file: null, updatedAt: new Date().toISOString() };
+      store.activity.push({ id: randomUUID(), at: store.canva.updatedAt, action: 'canva', detail: 'PDF removed' });
+      store.activity = store.activity.slice(-300);
+      await writeStore(store);
+      return send(res, 200, { ok: true, canva: store.canva });
+    }
+    if (path === '/api/canva/direction.pdf' && req.method === 'GET') {
+      const store = await readStore();
+      const c = store.canva || defaultCanva();
+      const latest = (store.ours?.versions || []).slice(-1)[0];
+      const scenes = (latest?.scenes || []).map((s) => ({ id: s.id, name: s.name }));
+      const pdf = buildDirectionPdf(c, scenes, latest?.label || '');
+      res.writeHead(200, {
+        'content-type': 'application/pdf',
+        'content-length': pdf.length,
+        'content-disposition': 'attachment; filename="{{APP_NAME}}-canva-direction.pdf"',
+        'cache-control': 'no-store',
+      });
+      return res.end(pdf);
     }
 
     // ---------- pre-production strategy (/strategy) ----------

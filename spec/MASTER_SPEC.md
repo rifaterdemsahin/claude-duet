@@ -3,7 +3,7 @@
 > **How to use this file:** This is the comprehensive, reusable master specification for producing **release-breakdown and explainer videos (this workspace: **Claude Duet**). Everything in `spec/` is designed to be copied into any new video repository.
 > **Living spec:** every new feature added to a workspace is written back here as a reusable pattern (see §11), so the next video starts with it.
 > Setup & prerequisites: [`/prerequisites`](/prerequisites) · Kokoro guide & alerts: [`/kokoro`](/kokoro) · Workflow tracker & UML: [`/workflow`](/workflow) · Skill kit: [`spec/README.md`](/spec/README.md) · Agent rules: `AGENTS.md`
-> **Spec version:** matches app `v0.33.0` (see the feature index in §0 and `spec/CHANGELOG.md`).
+> **Spec version:** matches app `v0.34.0` (see the feature index in §0 and `spec/CHANGELOG.md`).
 
 ---
 
@@ -24,6 +24,7 @@
 | Screenplay scene notes + Kokoro listen buttons + Mac tunnel | §17 | `/script?view=play`, `public/assets/kokoro.js`, `tools/kokoro/tunnel.sh` | v0.12–v0.14 |
 | Review notes with guide images (`/review`) | §6 | `public/review.html` (`compressImage`, lightbox) | v0.32 |
 | Frame-by-frame storyboard review (`/frames`) | §6 | `public/frames.html`, `tools/hyperframes/extract-frames.mjs`, `public/video/frames/` | v0.33 |
+| Canva PDF direction board (`/canva`) | §16 | `public/canva.html`, `/api/canva` + `/api/canva/file` + `/api/canva/direction.pdf`, `DATA_DIR/canva/source.pdf` | v0.34 |
 
 ---
 
@@ -78,7 +79,7 @@ Every video workspace follows this layout so `spec/` and `tools/` are 100% porta
 │   ├── previs/                       # manifest.json, generated/ (Flux PNGs), footage/ (JPGs), audio/ (Kokoro MP3s)
 │   ├── video/                        # HyperFrames project: index.html, player.html (/player), scenes.json, assets/, renders/
 │   └── *.html                        # Workspace pages (see §5)
-└── data/                             # Runtime store scripts.json: script versions, activity, currentPage, workflow progress (Fly volume dp_data in production; git-ignored)
+└── data/                             # Runtime store scripts.json + canva/source.pdf: script versions, activity, currentPage, workflow progress, Canva direction (Fly volume dp_data in production; git-ignored)
 ```
 
 ### 3.1 API reference
@@ -96,6 +97,9 @@ Every video workspace follows this layout so `spec/` and `tools/` are 100% porta
 | `/api/current-page` | GET, POST | The 📌 marked page shown in the nav pill | §5 |
 | `/api/frame-feedback`, `/api/shotlist` | GET, POST | Per-frame notes, shot list | §6 |
 | `/api/menu` | GET, POST | `{ order: { group: [keys] } }` for the nav manager; auto-saved with a note | §16 |
+| `/api/canva` | GET, POST | Canva direction metadata `{file, notes, directions}`; POST `{pdf:base64?, name?, notes?, directions?}` (PDF ≤12 MB) | §16 |
+| `/api/canva/file` | GET, DELETE | The imported source PDF (`?download=1` attachment), or remove it | §16 |
+| `/api/canva/direction.pdf` | GET | Generated direction brief PDF (notes + per-scene direction) | §16 |
 | `/api/strategy` | GET, POST | Pre-production items `{id,title,detail,note,status}` + `brief` | §16 |
 | `/api/okr` | GET, POST | `{ hidden: [lineIds] }` for deleted OKR lines (deletes also log feedback) | §16 |
 | `/api/kokoro/start`, `/api/kokoro/restart` | POST | Local-only: start/restart the container (501 on Fly) | §17 |
@@ -135,7 +139,7 @@ Every video workspace follows this layout so `spec/` and `tools/` are 100% porta
 
 The top menu (`public/assets/nav.js`) is organized into **4 logical groups**:
 
-1. **✍️ Plan & Script**: `🏠 About` (`/about`, same page as `/`) · `🎯 OKRs` (`/okr`, delete any line to feedback) · `✳️ Strategy` (`/strategy`, pre-production go-ahead) · `💡 Script inspiration` (`/inspiration`, side-by-side editor with autosave + sync) · `✍️ Script` (`/script`) · `🎞️ Screenplay` (`/script?view=play`, scene notes + 🔊) · `🎨 Design` (`/design`) · `🎥 Shotlist` (`/shotlist`) · `🆚 Competitor` (`/competitor`) · `🔀 Changes` (`/changes`) · `🔎 Research` (`/research`) · `🧭 Menu manager` (`/menu`)
+1. **✍️ Plan & Script**: `🏠 About` (`/about`, same page as `/`) · `🎯 OKRs` (`/okr`, delete any line to feedback) · `✳️ Strategy` (`/strategy`, pre-production go-ahead) · `💡 Script inspiration` (`/inspiration`, side-by-side editor with autosave + sync) · `✍️ Script` (`/script`) · `🎞️ Screenplay` (`/script?view=play`, scene notes + 🔊) · `🎨 Design` (`/design`) · `📄 Canva` (`/canva`, import/export the Canva PDF + direction) · `🎥 Shotlist` (`/shotlist`) · `🆚 Competitor` (`/competitor`) · `🔀 Changes` (`/changes`) · `🔎 Research` (`/research`) · `🧭 Menu manager` (`/menu`)
 2. **🎬 Previs & B-roll**: `🎞️ Storyboard` (`/storyboard`) · `🖼️ Format` (`/format`) · `🎞️ B-roll` (`/broll`) · `🎬 Previs` (`/previs`) · `🧑‍🎤 Avatar` (`/avatar`)
 3. **▶️ Video & Review**: `▶️ Player` (`/player`) · `📝 Review` (`/review`) · `🎭 Critic & EDL` (`/critic`) · `🖼️ Frames` (`/frames`) · `💡 Recommendations` (`/recommendations`) · `🤖 AI Studio` (`/ai-studio-feedback`) · `🎬 Videos` (`/videos`)
 4. **📐 Spec & Ops**: `🩺 Sanity` (`/sanity`) · `💸 Cost` (`/cost`) · `🔄 Workflow` (`/workflow`) · `📐 Master spec` (`/spec`) · `✅ Prerequisites` (`/prerequisites`) · `🔊 Kokoro guide & alerts` (`/kokoro`, sub-page of Prerequisites) · `🧰 Tools` (`/tools`) · `🧩 Skills` (`/skills`) · `🐙 GitHub Repo ↗`
@@ -317,6 +321,7 @@ These pages make the workspace self-managing. They all follow the same shape: st
 - **`/strategy`:** pre-production changes. The server seeds `defaultStrategy()` (10 items: script lock, number verification, `[PROOF]` captures, face takes, phone walkthrough, boards, VO, comparison graphics, end card, QA gate). Each item has editable title/detail/note and `status` `proposed|approved|hold`; **✅ Go ahead**, **⏸ Hold**, **✅ Approve all**. `POST /api/strategy` stores items + `brief` and logs ✳️. The brief textarea is editable, copyable, and regenerable.
 - **`/okr`:** one outcome + delivery objectives. Any understood line, open question or key result has 🗑; deleting hides it, stores `{hidden:[ids]}` in `/api/okr`, logs `/okr: deleted line — …` as `feedback`, and shows it in a "Deleted lines, sent to feedback" section. ↩ Undo (15 s) and ♻️ Restore all; *Collect feedback* includes deleted lines.
 - **`/kanban`:** three columns with drag-and-drop and ← → moves, add/edit/delete, notes, copy board, counts. State `{cards:[{id,title,note,status,order}]}` via `GET/POST /api/kanban`, logged as 🗂️. Seed the per-video todo list here.
+- **`/canva`:** import the PDF exported from Canva (picker or drop, ≤12 MB) and preview it inline; write a global direction note plus one direction line per script scene. `GET/POST /api/canva` keeps `{file,notes,directions}` in the store, while the bytes live at `DATA_DIR/canva/source.pdf`. `GET /api/canva/file` returns the untouched source (`?download=1` = attachment) and `DELETE` removes it without touching the notes; `GET /api/canva/direction.pdf` runs the dependency-free `buildDirectionPdf` writer (Helvetica text, letter pages, xref) so the editor gets the direction as a PDF. Saves use `SaveStatus.run` with read-back verification; activity action `canva`. **To reuse:** change the import source and keep the same three endpoints plus the binary-beside-the-store layout.
 - **Completion percentages:** `critic.js` exposes `window.DUET_CRITIC_PAGES` and fires `duet-critic-ready`; `nav.js` appends a % pill per item and the group average, and `/menu` shows per-item/group %.
 - **To reuse:** replace the strategy seed items and the OKR arrays for the new video; keep the APIs, the auto-save notes and the activity logging. Add the new story words to `tokens.json` `review`.
 
