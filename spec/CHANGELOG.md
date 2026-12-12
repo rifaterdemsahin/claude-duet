@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.31.0 · Review page plays the draft
+
+- **`/review`:** the render selector and player now point at `initial-format-v1.mp4` (184 s). The page builds its 8-scene timeline from `initial-format-v1.json` plus the latest script, so labels, durations and the scrub bar match the draft; the old `local-ai-vs-api-v1.mp4` option is gone.
+- **Render metadata:** `initial-format-v1.json` now stores objects (`scene`, `layout`, `audio_s`, `video_s`, `onscreen`) instead of arrays.
+- **v9 audio:** S8 re-synthesised so the draft CTA says “free for students”; runtime 184 s. `/format` and `/videos` updated to 3:04.
+- **Kanban:** /kanban shipped in 0.30.0 with the seeded todo list.
+
 ## 0.30.0 · CTA “free for students” + Kanban board
 
 - **Script v9:** the CTA now says the membership is **free for students** (eligibility stays `[CONFIRM]`); S8 on-screen is `DELIVERY PILOT · FREE FOR STUDENTS`. `/format` S8 row and `/strategy` P1 updated.

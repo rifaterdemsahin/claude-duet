@@ -2,6 +2,17 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.31.0",
+      "date": "2026-12-12",
+      "title": "Review page plays the draft",
+      "items": [
+        "📝 /review player → initial-format-v1.mp4 (184 s), 8-scene timeline from the render metadata.",
+        "🧭 Selector label now format-v1; stale local-ai-vs-api option removed.",
+        "🎓 S8 audio re-synthesised for the free-for-students CTA.",
+        "🛠️ Render JSON uses objects; /format and /videos show 3:04."
+      ]
+    },
+    {
       "version": "0.30.0",
       "date": "2026-12-12",
       "title": "CTA free for students + Kanban",

@@ -31,12 +31,12 @@
   <div id="nav"></div>
   <main>
     <h1>📝 Video Review Tool</h1>
-    <p class="lead">Watch the rendered HyperFrames v1 draft (<code>local-ai-vs-api-v1.mp4</code>), jump by scene, and leave timecoded feedback notes.</p>
+    <p class="lead">Watch the current draft (<code>initial-format-v1.mp4</code>, 3:04, layouts A/B/C), jump by scene, and leave timecoded feedback notes. Notes are stored per render version.</p>
 
     <div class="toolbar" style="margin:0 0 12px">
       <label class="stat">Render version
         <select id="vsel" style="width:auto;min-width:220px">
-          <option value="v1" data-src="/video/renders/local-ai-vs-api-v1.mp4">v1 · Initial render: Kokoro VO + line-art previs (current)</option>
+          <option value="format-v1" data-src="/video/renders/initial-format-v1.mp4">format-v1 · Initial format render · 3:04 · A/B/C (current)</option>
         </select>
       </label>
       <button class="btn" id="implementedBtn" title="Archive current notes as implemented and clear active notes">✅ Mark Implemented &amp; Clear Notes</button>
@@ -44,7 +44,7 @@
 
     <div class="rev-grid">
       <div class="rev-left">
-        <video id="vid" controls preload="metadata" playsinline src="/video/renders/local-ai-vs-api-v1.mp4?v={{APP_VERSION}}"></video>
+        <video id="vid" controls preload="metadata" playsinline src="/video/renders/initial-format-v1.mp4?v={{APP_VERSION}}"></video>
         <div class="toolbar" style="margin:0">
           <button class="btn" data-k="j">⏪ J −5s</button>
           <button class="btn primary" data-k="k">⏯ K / Space</button>
@@ -374,20 +374,42 @@
     });
 
     Promise.all([
-      fetch('/video/scenes.json').then(r => r.json()),
+      fetch('/video/renders/initial-format-v1.json').then(r => r.json()),
+      fetch('/api/scripts?doc=ours').then(r => r.json()),
       fetch('/previs/manifest.json').then(r => r.json())
-    ]).then(([sc, mf]) => {
-      scenes = sc.scenes || [];
-      total = sc.totalDuration || 262;
+    ]).then(([render, script, mf]) => {
+      const latest = script.versions[script.versions.length - 1];
+      const byId = Object.fromEntries((latest.scenes || []).map((s) => [s.id, s]));
+      let start = 0;
+      scenes = (render.scenes || []).map((r) => {
+        const src = byId[r.scene] || {};
+        const dur = Number(r.video_s) || 0;
+        const scene = {
+          id: r.scene.toLowerCase(),
+          label: `${r.scene} · ${src.name || ''}`,
+          start,
+          duration: dur,
+          audioDur: Number(r.audio_s) || 0,
+          vo: String(src.vo || '').replace(/\[[^\]]*\]/g, '').trim(),
+          onscreen: src.onscreen || '',
+          layout: r.layout,
+        };
+        start += dur;
+        return scene;
+      });
+      total = Number(render.total) || start;
       (mf.frames || []).forEach(f => {
         const key = f.id.toUpperCase();
         lines[key] = f.vo;
         framesById[key] = f;
       });
+      document.getElementById('nowScene').textContent = `${latest.label} · ${render.total.toFixed(1)} s · ${scenes.length} scenes`;
       drawTimeline();
       renderList();
       renderHistory();
       updateNow();
+    }).catch((err) => {
+      document.getElementById('nowLine').textContent = `Could not load the render metadata: ${err.message}`;
     });
   </script>
 </body>

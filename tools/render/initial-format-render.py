@@ -88,7 +88,7 @@ def frame_html(s, layout, img_abs):
 def main():
     latest = get_script(); scenes = latest['scenes']
     print('script:', latest['label'], len(scenes), 'scenes')
-    parts=[]; report=[['scene','layout','audio_s','video_s','onscreen']]
+    parts=[]; report=[]
     for s in scenes:
         sid=s['id']; layout=LAYOUT.get(sid,'A')
         img=os.path.join(ROOT,'public','storyboard','refs',f'{sid}.jpg')
@@ -114,14 +114,14 @@ def main():
         subprocess.run(['ffmpeg','-y','-v','error','-loop','1','-i',png,'-i',audio,'-filter_complex',
                         f'[1:a]adelay=300|300,apad=pad_dur=0.7,volume=1.0[a]','-map','0:v','-map','[a]','-t',f'{vd:.3f}','-r','30',
                         '-c:v','libx264','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k',seg], check=True)
-        parts.append(seg); report.append([sid,layout,f'{ad:.2f}',f'{vd:.2f}',s.get('onscreen','')])
+        parts.append(seg); report.append({'scene':sid,'layout':layout,'audio_s':round(ad,2),'video_s':round(vd,2),'onscreen':s.get('onscreen','')})
         print(f'{sid} layout {layout} audio {ad:.2f}s -> {vd:.2f}s')
     lst=os.path.join(FRAMES,'list.txt')
     open(lst,'w').write('\n'.join(f"file '{p}'" for p in parts))
     out=os.path.join(OUT, os.environ.get('OUT_NAME','initial-format-v1.mp4'))
     subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',lst,'-c','copy',out], check=True)
     total=dur(out)
-    json.dump({'script':latest['label'],'total':total,'scenes':report[1:]}, open(os.path.join(OUT, os.environ.get('OUT_JSON','initial-format-v1.json')),'w'), indent=2)
+    json.dump({'script':latest['label'],'total':total,'scenes':report}, open(os.path.join(OUT, os.environ.get('OUT_JSON','initial-format-v1.json')),'w'), indent=2)
     print('rendered', out, 'total', total, 's')
 
 if __name__=='__main__': main()

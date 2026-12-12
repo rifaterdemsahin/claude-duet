@@ -1,62 +1,62 @@
 {
-  "script": "v8 (onscreen fixes for the draft render)",
-  "total": 183.158659,
+  "script": "v9 (CTA: free for students)",
+  "total": 184.058659,
   "scenes": [
-    [
-      "S1",
-      "A",
-      "18.79",
-      "19.79",
-      "CLAUDE DUET \u00b7 3-MINUTE EXPLAINER"
-    ],
-    [
-      "S2",
-      "C",
-      "21.70",
-      "22.70",
-      "EXPECTATIONS \u2191 \u00b7 BUILD \u2192 FIX \u2192 ADAPT"
-    ],
-    [
-      "S3",
-      "A",
-      "22.06",
-      "23.06",
-      "IT MESSAGES YOU FIRST \u00b7 OWN CLOUD COMPUTER \u00b7 ASKS FIRST"
-    ],
-    [
-      "S4",
-      "C",
-      "12.12",
-      "13.12",
-      "150+ COUNTRIES \u00b7 WAITLIST POSSIBLE \u00b7 BILLING COUNTRY"
-    ],
-    [
-      "S5",
-      "B",
-      "23.88",
-      "24.88",
-      "HISTORY \u00b7 CHANNELS \u00b7 SEND/EDIT \u00b7 VOICE \u00b7 TASKS \u00b7 MAKE"
-    ],
-    [
-      "S6",
-      "A",
-      "26.57",
-      "27.57",
-      "REPO AS DATA \u00b7 INVITES + FAST REPLIES \u00b7 INBOX TRIAGE"
-    ],
-    [
-      "S7",
-      "C",
-      "26.02",
-      "27.02",
-      "VALUE, NOT JUST COST"
-    ],
-    [
-      "S8",
-      "C",
-      "23.95",
-      "24.95",
-      "DELIVERY PILOT \u00b7 MEMBERSHIP \u00b7 LIVE + ONLINE"
-    ]
+    {
+      "scene": "S1",
+      "layout": "A",
+      "audio_s": 18.79,
+      "video_s": 19.79,
+      "onscreen": "CLAUDE DUET \u00b7 3-MINUTE EXPLAINER"
+    },
+    {
+      "scene": "S2",
+      "layout": "C",
+      "audio_s": 21.7,
+      "video_s": 22.7,
+      "onscreen": "EXPECTATIONS \u2191 \u00b7 BUILD \u2192 FIX \u2192 ADAPT"
+    },
+    {
+      "scene": "S3",
+      "layout": "A",
+      "audio_s": 22.06,
+      "video_s": 23.06,
+      "onscreen": "IT MESSAGES YOU FIRST \u00b7 OWN CLOUD COMPUTER \u00b7 ASKS FIRST"
+    },
+    {
+      "scene": "S4",
+      "layout": "C",
+      "audio_s": 12.12,
+      "video_s": 13.12,
+      "onscreen": "150+ COUNTRIES \u00b7 WAITLIST POSSIBLE \u00b7 BILLING COUNTRY"
+    },
+    {
+      "scene": "S5",
+      "layout": "B",
+      "audio_s": 23.88,
+      "video_s": 24.88,
+      "onscreen": "HISTORY \u00b7 CHANNELS \u00b7 SEND/EDIT \u00b7 VOICE \u00b7 TASKS \u00b7 MAKE"
+    },
+    {
+      "scene": "S6",
+      "layout": "A",
+      "audio_s": 26.57,
+      "video_s": 27.57,
+      "onscreen": "REPO AS DATA \u00b7 INVITES + FAST REPLIES \u00b7 INBOX TRIAGE"
+    },
+    {
+      "scene": "S7",
+      "layout": "C",
+      "audio_s": 26.02,
+      "video_s": 27.02,
+      "onscreen": "VALUE, NOT JUST COST"
+    },
+    {
+      "scene": "S8",
+      "layout": "C",
+      "audio_s": 24.86,
+      "video_s": 25.86,
+      "onscreen": "DELIVERY PILOT \u00b7 FREE FOR STUDENTS"
+    }
   ]
 }
