@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.45.0 · X-sheet keyframe beside the frame + sign-off fixes
+
+- **Layout:** on `/frames` the 🎬 animation keyframe (X-sheet) panel now sits open in the left column under the frame image, so picture and keyframe read together; the right column keeps the spoken line and feedback.
+- **Exposure clamp 240 → 900 frames** (client + `/api/animation`): a long hold such as the S5→S6 cell (284 f) was shown but silently cut to 240 on save.
+- **Workflow checks:** `vo-audio` also counts the raw Kokoro MP3s in `public/video/assets/audio/` (the normalized `audio/vo/` mixes are git-ignored, so Fly.io always reported 0 / 8); `render` picks the latest render by modified time, not by name.
+- **Spec:** §6 frames pattern notes the left-column X-sheet panel and the 900-frame exposure limit.
+
 ## 0.44.0 · Storyboard + X-sheet PDF export
 
 - **Export PDF:** the `/frames` toolbar links `GET /api/frames.pdf?render=…`, producing a cover plus one 16:9 page per frame with the embedded frame image, scene, timecode, spoken/beat line and the full X-sheet keyframe (frame, exposure, layer, keyframe, action, tween, note).

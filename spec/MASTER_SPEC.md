@@ -26,6 +26,7 @@
 | Frame-by-frame storyboard review (`/frames`) | §6 | `public/frames.html`, `tools/hyperframes/extract-frames.mjs`, `public/video/frames/`, `public/data/shotlist.json`, `/api/frames` | v0.33–v0.42 |
 | Animation keyframes + OpenToonz X-sheet handoff (`/frames`) | §6 | `/api/animation`, `/api/animation/xsheet`, `spec/OPENTOONZ_MCP.md` | v0.43 |
 | Storyboard + X-sheet PDF export (`/frames`) | §6 | `GET /api/frames.pdf?render=`, `buildStoryboardPdf`, `/frames` toolbar | v0.44 |
+| X-sheet panel open in the left column under each frame image; exposure 1–900 frames | §6 | `/frames` `.fleft`, `/api/animation` clamp | v0.45 |
 | Canva PDF direction board (`/canva`) | §16 | `public/canva.html`, `/api/canva` + `/api/canva/file` + `/api/canva/direction.pdf`, `DATA_DIR/canva/source.pdf` | v0.34 |
 | ⭐ Menu favorites (every page) | §16 | `public/assets/nav.js` (favorites group + star toggles), `/api/menu` `{favorites}` | v0.35 |
 | Text-selection feedback + bulk prompt (`/feedback`) | §16 | `public/assets/feedback.js` (`DuetFeedback`), `/api/page-feedback`, `public/feedback.html` | v0.40 |
@@ -109,7 +110,7 @@ Every video workspace follows this layout so `spec/` and `tools/` are 100% porta
 | `/api/page-feedback` | GET, POST, DELETE | Text-selection + page annotations `{id,page,pageLabel,section,quote,note,priority,status,createdAt}`; POST creates or updates by `id`, DELETE `?id=` removes | §16 |
 | `/api/frames` | GET, POST, DELETE | Manual storyboard frames for a render: `GET ?render=` lists, `POST {render,t,line,image}` creates/updates (JPEG ≤2.5 MB, image optional on update), `DELETE ?render=&id=` removes | §6 |
 | `/api/frame-image` | GET | Streams the stored JPEG for a manual frame (`?render=&id=`) | §6 |
-| `/api/animation` | GET, POST | Per-frame X-sheet state `store.animations[render][key]`: exposure, layer, keyframe, action, tween, note | §6 |
+| `/api/animation` | GET, POST | Per-frame X-sheet state `store.animations[render][key]`: exposure (1–900 frames), layer, keyframe, action, tween, note | §6 |
 | `/api/animation/xsheet` | GET | Merged generated + manual X-sheet rows for OpenToonz (`?render=`): frame, exposure, layer, keyframe, action, tween, note, scene | §6 |
 | `/api/frames.pdf` | GET | Storyboard + X-sheet PDF (`?render=`): cover + one 16:9 page per frame with its image, sentence/beat and keyframe columns | §6 |
 | `/api/canva` | GET, POST | Canva direction metadata `{file, notes, directions}`; POST `{pdf:base64?, name?, notes?, directions?}` (PDF ≤12 MB) | §16 |

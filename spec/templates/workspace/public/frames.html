@@ -69,6 +69,8 @@
     .xgrid label { font-size: 11px; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
     .xgrid input, .xgrid select, .xgrid textarea { background: #070b16; color: var(--text); border: 1px solid var(--line); border-radius: 7px; padding: 5px 7px; font: inherit; font-size: 12px; }
     .xgrid .wide { grid-column: span 2; }
+    .fleft .xgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fleft .xgrid input, .fleft .xgrid select, .fleft .xgrid textarea { min-width: 0; width: 100%; box-sizing: border-box; }
     .xstat { font-size: 11px; color: var(--muted); }
     .insert-row { text-align: center; margin: -3px 0 9px; }
     .insert-row button { opacity: .38; font-size: 11px; }
@@ -240,11 +242,11 @@
     function xsheetBlock(f, a) {
       const LAYERS = ['Graphics', 'Captions', 'A-roll', 'B-roll', 'FX'];
       const TWEENS = ['Hold', 'Push in', 'Pull out', 'Pan left', 'Pan right', 'Pop', 'Fade'];
-      return `<details class="xsheet" data-key="${esc(f.key)}" data-frame="${a.frame}">
+      return `<details class="xsheet" open data-key="${esc(f.key)}" data-frame="${a.frame}">
         <summary>🎬 Animation keyframe · X-sheet <span class="xsum">${esc(a.layer)} · ${esc(a.tween)} · ${a.exposure}f</span></summary>
         <div class="xgrid">
           <label>X-sheet frame<input value="${a.frame}" readonly></label>
-          <label>Exposure (frames)<input type="number" min="1" max="240" data-af="exposure" value="${a.exposure}"></label>
+          <label>Exposure (frames)<input type="number" min="1" max="900" data-af="exposure" value="${a.exposure}"></label>
           <label>Layer<select data-af="layer">${LAYERS.map((l) => `<option ${a.layer === l ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
           <label>Keyframe<input data-af="keyframe" value="${esc(a.keyframe)}"></label>
           <label class="wide">Action / dialogue<textarea data-af="action" rows="2">${esc(a.action)}</textarea></label>
@@ -324,7 +326,8 @@
         const next = li >= 0 && li < sceneFrames.length - 1 ? sceneFrames[li + 1].line : '';
         const kindLbl = { 'scene-start': '🎬 Scene start', sentence: '💬 Sentence', line: '💬 Caption line', manual: '🖼️ Added frame', end: '🏁 Final frame' }[f.kind];
         html += `<div class="frame ${hasFb(e) ? 'has-fb ' + (e.severity || '') : ''} ${e && e.status !== 'open' && hasFb(e) ? 'done' : ''}" id="f-${f.key}">
-          <div><img loading="lazy" src="${f.img}" alt="Frame at ${tc(f.t)}" data-i="${i}"></div>
+          <div class="fleft"><img loading="lazy" src="${f.img}" alt="Frame at ${tc(f.t)}" data-i="${i}">
+            ${xsheetBlock(f, animFor(f))}</div>
           <div>
             <div class="fmeta"><span class="tcode">${tc(f.t)}</span><span>${f.t.toFixed(2)} s · frame ${Math.round(f.t * FPS)}</span><span class="kind">${kindLbl}</span>
               ${f.manual ? `<button class="btn-sm" data-edit="${f.id}" title="Edit frame">✎</button><button class="btn-sm" data-del="${f.id}" title="Delete frame">🗑</button>` : ''}
@@ -332,7 +335,6 @@
             ${f.line ? `<div class="spoken"><div class="lbl">${f.manual ? '🎬 Beat' : `🎙️ Spoken now · ${tc(f.lineStart)} → ${tc(f.lineEnd)} (${(f.lineEnd - f.lineStart).toFixed(1)} s)`}</div>
               <div class="now">“${esc(f.line)}”</div>
               ${prev || next ? `<div class="ctx">${prev ? '… ' + esc(prev) : ''}${prev && next ? '<br>' : ''}${next ? '→ ' + esc(next) : ''}</div>` : ''}</div>` : `<div class="spoken"><div class="lbl">${f.manual ? '🖼️ Added frame — no beat note yet' : '🎙️ No voice-over here'}</div></div>`}
-            ${xsheetBlock(f, animFor(f))}
             ${fbBlock(f.key, { t: f.t, scene: f.sceneLabel, placeholder: 'What do you see at this exact moment? Visual, text, timing, voice-over…' })}
           </div>
         </div>`;

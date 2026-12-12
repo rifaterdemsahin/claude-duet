@@ -771,14 +771,16 @@ async function workflowChecks(store, need) {
     out.kokoro = p.kokoro.ok ? { ok: true, detail: p.kokoro.detail } : { ok: false, detail: `${p.kokoro.detail} (see /kokoro)` };
   }
   if (need.has('vo-audio')) {
-    const dir = join(PUBLIC, 'video', 'assets', 'audio', 'vo');
-    const have = existsSync(dir) ? (await readdir(dir)).filter((f) => /^S\d+\.mp3$/.test(f)).length : 0;
+    // Normalized mixes land in audio/vo (git-ignored, local only); the raw Kokoro MP3s in audio/ ship to Fly.io.
+    const count = async (d) => existsSync(d) ? (await readdir(d)).filter((f) => /^S\d+\.mp3$/.test(f)).length : 0;
+    const have = Math.max(await count(join(PUBLIC, 'video', 'assets', 'audio', 'vo')), await count(join(PUBLIC, 'video', 'assets', 'audio')));
     const want = latest.scenes.length;
-    out['vo-audio'] = { ok: have >= want, detail: `${have} / ${want} scene MP3s in public/video/assets/audio/vo` };
+    out['vo-audio'] = { ok: have >= want, detail: `${have} / ${want} scene MP3s in public/video/assets/audio` };
   }
   if (need.has('render')) {
     const dir = join(PUBLIC, 'video', 'renders');
-    const files = existsSync(dir) ? (await readdir(dir)).filter((f) => f.endsWith('.mp4')).sort() : [];
+    const names = existsSync(dir) ? (await readdir(dir)).filter((f) => f.endsWith('.mp4')) : [];
+    const files = (await Promise.all(names.map(async (f) => ({ f, m: (await stat(join(dir, f))).mtimeMs })))).sort((x, y) => x.m - y.m).map((x) => x.f);
     out.render = files.length ? { ok: true, detail: `${files.length} render(s), latest ${files[files.length - 1]}` } : { ok: false, detail: 'no render in public/video/renders' };
   }
   return out;
@@ -1501,7 +1503,7 @@ const server = createServer(async (req, res) => {
       const prev = items[key] || {};
       const item = {
         key,
-        exposure: Math.max(1, Math.min(240, Math.round(Number(body.exposure ?? prev.exposure ?? 1)) || 1)),
+        exposure: Math.max(1, Math.min(900, Math.round(Number(body.exposure ?? prev.exposure ?? 1)) || 1)),
         layer: LAYERS.includes(body.layer) ? body.layer : (prev.layer || 'Graphics'),
         keyframe: String(body.keyframe ?? prev.keyframe ?? '').slice(0, 80),
         action: String(body.action ?? prev.action ?? '').slice(0, 300),
