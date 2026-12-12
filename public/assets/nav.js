@@ -95,6 +95,77 @@
   const allItems = groups.flatMap((g) => g.items);
   const currentMeta = allItems.find((i) => i.key === page) || { href: location.pathname, label: document.title.split('·')[0].trim() };
 
+  // ---- ⭐ favorites: a pinned group in the top menu, saved with the menu state ----
+  let favoriteKeys = ['frames'];
+  const favByKey = new Map(allItems.filter((i) => !i.external).map((i) => [i.key, i]));
+  function paintNavStars() {
+    nav.querySelectorAll('.nav-menu a[data-key]').forEach((a) => {
+      const key = a.dataset.key;
+      let s = a.querySelector('.nav-star');
+      if (!s) { s = document.createElement('span'); s.className = 'nav-star'; a.appendChild(s); }
+      const on = favoriteKeys.includes(key);
+      s.dataset.fav = key;
+      s.textContent = on ? '⭐' : '☆';
+      s.classList.toggle('on', on);
+      s.title = on ? 'Remove from favorites' : 'Add to favorites';
+      s.setAttribute('role', 'button');
+      s.setAttribute('aria-label', s.title);
+      s.tabIndex = 0;
+    });
+  }
+  function paintFavGroup() {
+    const inner = nav.querySelector('.nav-inner');
+    let group = document.getElementById('navFavGroup');
+    if (!group && inner) {
+      group = document.createElement('div');
+      group.className = 'nav-group';
+      group.id = 'navFavGroup';
+      group.dataset.group = 'favorites';
+      group.innerHTML = '<button type="button" class="nav-drop-btn" aria-expanded="false">⭐ Favorites ▾</button><div class="nav-menu"></div>';
+      inner.insertBefore(group, nav.querySelector('.nav-group'));
+    }
+    if (!group) return;
+    const items = favoriteKeys.map((k) => favByKey.get(k)).filter(Boolean);
+    group.style.display = items.length ? '' : 'none';
+    group.querySelector('.nav-menu').innerHTML = items.map((it) => `<a href="${it.href}" data-key="${it.key}" class="${it.key === page ? 'active' : ''}"><span class="nav-label">${it.label}</span></a>`).join('');
+    paintNavStars();
+  }
+  function applyFavorites(keys) {
+    if (Array.isArray(keys)) favoriteKeys = [...new Set(keys.map(String).filter(Boolean))];
+    paintFavGroup();
+  }
+  window.applyDuetFavorites = applyFavorites;
+  window.paintNavStars = paintNavStars;
+  paintFavGroup();
+
+  async function toggleFavorite(key) {
+    if (!key) return;
+    const before = favoriteKeys.slice();
+    favoriteKeys = favoriteKeys.includes(key) ? favoriteKeys.filter((k) => k !== key) : [...favoriteKeys, key];
+    paintFavGroup();
+    try {
+      const res = await fetch('/api/menu', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ favorites: favoriteKeys }) });
+      if (!res.ok) throw new Error('save failed');
+      const m = await res.json();
+      if (Array.isArray(m.favorites)) favoriteKeys = m.favorites;
+      paintFavGroup();
+    } catch {
+      favoriteKeys = before;
+      paintFavGroup();
+    }
+  }
+  nav.addEventListener('click', (e) => {
+    const star = e.target.closest('.nav-star');
+    if (!star) return;
+    e.preventDefault();
+    e.stopPropagation();
+    toggleFavorite(star.dataset.fav);
+  });
+  nav.addEventListener('keydown', (e) => {
+    if (!e.target.classList || !e.target.classList.contains('nav-star')) return;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggleFavorite(e.target.dataset.fav); }
+  });
+
   function applyCurrentPageUI(cp) {
     if (!cp || !cp.path) return;
     const pillEl = document.getElementById('whereNowPill');
@@ -160,7 +231,7 @@
     });
   }
   window.applyDuetMenuOrder = applyMenuOrder;
-  fetch('/api/menu').then((r) => r.json()).then((m) => applyMenuOrder(m && m.order)).catch(() => {});
+  fetch('/api/menu').then((r) => r.json()).then((m) => { applyMenuOrder(m && m.order); applyFavorites(m && m.favorites); }).catch(() => applyFavorites(['frames']));
 
   // Completion percentages (page readiness) from critic.js on the group buttons and items.
   function applyMenuScores(pages) {
@@ -229,6 +300,7 @@
     const general = notes.general && notes.general.trim() ? 1 : 0;
     const total = items + general;
     link.innerHTML = '🎯 OKRs' + (total ? ` <span style="background:#22c55e;color:#06210f;border-radius:999px;padding:0 7px;font-size:12px;font-weight:800">✓ ${total}</span>` : '');
+    if (window.paintNavStars) window.paintNavStars();
   };
   window.refreshNavBadge();
 

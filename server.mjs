@@ -119,6 +119,10 @@ function defaultCanva() {
   return { file: null, notes: '', directions: {}, updatedAt: null };
 }
 
+function defaultMenu() {
+  return { order: {}, favorites: ['frames'], updatedAt: null };
+}
+
 // Minimal, dependency-free PDF writer for the Canva direction brief (text-only, Helvetica).
 const pdfEscape = (s) => String(s).replace(/[\\()]/g, (m) => '\\' + m).replace(/[\r\n]+/g, ' ').replace(/[^\x20-\x7E]/g, '?');
 function pdfWrap(text, size, maxWidth, bold = false) {
@@ -199,6 +203,7 @@ async function readStore() {
     existing.currentPage = existing.currentPage || { path: '/review', label: '📝 Review', note: '', updatedAt: new Date().toISOString() };
     existing.workflow = existing.workflow || defaultWorkflow();
     existing.menu = existing.menu || { order: {}, updatedAt: null };
+    existing.menu.favorites = Array.isArray(existing.menu.favorites) ? existing.menu.favorites : ['frames'];
     existing.okrHidden = existing.okrHidden || [];
     existing.strategy = existing.strategy || defaultStrategy();
     existing.kanban = existing.kanban || defaultKanban();
@@ -215,7 +220,7 @@ async function readStore() {
     activity: [],
     currentPage: { path: '/review', label: '📝 Review', note: '', updatedAt: new Date().toISOString() },
     workflow: defaultWorkflow(),
-    menu: { order: {}, updatedAt: null },
+    menu: defaultMenu(),
     okrHidden: [],
     strategy: defaultStrategy(),
     kanban: defaultKanban(),
@@ -814,7 +819,7 @@ const server = createServer(async (req, res) => {
     // ---------- menu manager (/menu) ----------
     if (path === '/api/menu' && req.method === 'GET') {
       const store = await readStore();
-      return send(res, 200, store.menu || { order: {}, updatedAt: null });
+      return send(res, 200, store.menu || defaultMenu());
     }
 
     if (path === '/api/menu' && req.method === 'POST') {
@@ -824,7 +829,8 @@ const server = createServer(async (req, res) => {
       } catch (err) {
         return send(res, 400, { error: err.message });
       }
-      const raw = body && typeof body.order === 'object' && body.order ? body.order : {};
+      const hasOrder = !!(body && typeof body.order === 'object' && body.order);
+      const raw = hasOrder ? body.order : {};
       const note = String((body && body.note) || '').slice(0, 200);
       const order = {};
       let count = 0;
@@ -835,12 +841,18 @@ const server = createServer(async (req, res) => {
         count += order[g].length;
       }
       const store = await readStore();
-      store.menu = { order, updatedAt: new Date().toISOString() };
-      const groupsN = Object.keys(order).length;
+      const prev = store.menu || defaultMenu();
+      let favorites = Array.isArray(prev.favorites) ? prev.favorites : ['frames'];
+      if (Array.isArray(body && body.favorites)) {
+        favorites = [...new Set(body.favorites.map((k) => String(k).replace(/[^\w-]/g, '').slice(0, 40)).filter(Boolean))].slice(0, 60);
+      }
+      store.menu = { order: hasOrder ? order : (prev.order || {}), favorites, updatedAt: new Date().toISOString() };
+      const groupsN = Object.keys(store.menu.order).length;
       const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+      const favText = `${favorites.length} favorite${favorites.length === 1 ? '' : 's'}`;
       const detail = note
-        ? `${note} · ${plural(count, 'item')} across ${plural(groupsN, 'group')}`
-        : groupsN ? `order saved (${plural(count, 'item')}, ${plural(groupsN, 'group')})` : 'order reset to default';
+        ? `${note} · ${plural(count, 'item')} across ${plural(groupsN, 'group')} · ${favText}`
+        : hasOrder ? `order saved (${plural(count, 'item')}, ${plural(groupsN, 'group')}) · ${favText}` : `favorites saved (${favorites.join(', ') || 'none'})`;
       store.activity.push({ id: randomUUID(), at: store.menu.updatedAt, action: 'menu', detail });
       store.activity = store.activity.slice(-300);
       await writeStore(store);

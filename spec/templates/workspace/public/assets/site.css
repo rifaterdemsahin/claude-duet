@@ -30,6 +30,10 @@ header.nav {
 .nav-menu a { color: var(--muted); text-decoration: none; padding: 7px 10px; border-radius: 8px; font-weight: 600; font-size: 13px; display: flex; align-items: center; justify-content: space-between; white-space: nowrap; }
 .nav-menu a:hover { color: var(--text); background: #1a2440; }
 .nav-menu a.active { color: #111; background: var(--brand); }
+.nav-star { margin-left: 6px; font-size: 12px; line-height: 1; opacity: .35; cursor: pointer; padding: 0 2px; user-select: none; }
+.nav-menu a:hover .nav-star, .nav-star.on { opacity: 1; }
+.nav-menu a.active .nav-star { opacity: .9; }
+.nav-star:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 4px; }
 main { max-width: 1180px; margin: 0 auto; padding: 26px 18px 60px; }
 h1 { font-size: 28px; margin: 0 0 6px; }
 h2 { font-size: 20px; margin: 28px 0 10px; color: var(--brand); }

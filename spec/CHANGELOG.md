@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.35.0 · Favorites in the top menu
+
+- **⭐ Frames:** favorited by default and starred in the Video & Review menu; the new **⭐ Favorites** group at the front of the top menu lists it.
+- **Star toggles:** every menu item has a ☆/⭐ control that saves through `POST /api/menu {favorites}` without following the link. Favorites paint on load, persist across reloads and hide the group when empty.
+- **Menu state:** `GET/POST /api/menu` now carries `{order, favorites}`; order-only saves from `/menu` keep favorites, keys are sanitized to word chars/`-`, de-duped and capped at 60.
+- **Spec:** §5 nav, §16 menu pattern, §3.1 API and §0 index updated; default favorites migrate into existing stores.
+
 ## 0.34.0 · Canva direction board
 
 - **`/canva`** (Plan & Script): drop or choose the PDF exported from Canva (≤12 MB), preview it inline, and write a global direction note plus one line of direction per script scene. Registered in `CLEAN_PAGES`, the nav and `critic.js`.

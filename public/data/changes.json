@@ -2,6 +2,17 @@
   "updatedAt": "2026-12-12",
   "entries": [
     {
+      "version": "0.35.0",
+      "date": "2026-12-12",
+      "title": "Favorites in the top menu",
+      "items": [
+        "\u2b50 Frames is a favorite by default and shows a star in the Video & Review menu.",
+        "\u2606 Every menu item has a star toggle; clicking it saves without navigating.",
+        "\u2b50 Favorites group at the front of the menu lists starred pages and hides when empty.",
+        "\ud83d\uddc2\ufe0f /menu order saves still work and now preserve favorites; keys are sanitized and de-duped."
+      ]
+    },
+    {
       "version": "0.34.0",
       "date": "2026-12-12",
       "title": "Canva direction board",

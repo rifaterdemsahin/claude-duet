@@ -3,7 +3,7 @@
 > **How to use this file:** This is the comprehensive, reusable master specification for producing **release-breakdown and explainer videos (this workspace: **Claude Duet**). Everything in `spec/` is designed to be copied into any new video repository.
 > **Living spec:** every new feature added to a workspace is written back here as a reusable pattern (see §11), so the next video starts with it.
 > Setup & prerequisites: [`/prerequisites`](/prerequisites) · Kokoro guide & alerts: [`/kokoro`](/kokoro) · Workflow tracker & UML: [`/workflow`](/workflow) · Skill kit: [`spec/README.md`](/spec/README.md) · Agent rules: `AGENTS.md`
-> **Spec version:** matches app `v0.34.0` (see the feature index in §0 and `spec/CHANGELOG.md`).
+> **Spec version:** matches app `v0.35.0` (see the feature index in §0 and `spec/CHANGELOG.md`).
 
 ---
 
@@ -25,6 +25,7 @@
 | Review notes with guide images (`/review`) | §6 | `public/review.html` (`compressImage`, lightbox) | v0.32 |
 | Frame-by-frame storyboard review (`/frames`) | §6 | `public/frames.html`, `tools/hyperframes/extract-frames.mjs`, `public/video/frames/` | v0.33 |
 | Canva PDF direction board (`/canva`) | §16 | `public/canva.html`, `/api/canva` + `/api/canva/file` + `/api/canva/direction.pdf`, `DATA_DIR/canva/source.pdf` | v0.34 |
+| ⭐ Menu favorites (every page) | §16 | `public/assets/nav.js` (favorites group + star toggles), `/api/menu` `{favorites}` | v0.35 |
 
 ---
 
@@ -96,7 +97,7 @@ Every video workspace follows this layout so `spec/` and `tools/` are 100% porta
 | `/api/activity` | GET, POST | Activity feed (saves, syncs, workflow changes) | §12 |
 | `/api/current-page` | GET, POST | The 📌 marked page shown in the nav pill | §5 |
 | `/api/frame-feedback`, `/api/shotlist` | GET, POST | Per-frame notes, shot list | §6 |
-| `/api/menu` | GET, POST | `{ order: { group: [keys] } }` for the nav manager; auto-saved with a note | §16 |
+| `/api/menu` | GET, POST | `{ order: { group: [keys] }, favorites: [keys] }` for the nav manager; order-only posts keep favorites; auto-saved with a note | §16 |
 | `/api/canva` | GET, POST | Canva direction metadata `{file, notes, directions}`; POST `{pdf:base64?, name?, notes?, directions?}` (PDF ≤12 MB) | §16 |
 | `/api/canva/file` | GET, DELETE | The imported source PDF (`?download=1` attachment), or remove it | §16 |
 | `/api/canva/direction.pdf` | GET | Generated direction brief PDF (notes + per-scene direction) | §16 |
@@ -144,7 +145,7 @@ The top menu (`public/assets/nav.js`) is organized into **4 logical groups**:
 3. **▶️ Video & Review**: `▶️ Player` (`/player`) · `📝 Review` (`/review`) · `🎭 Critic & EDL` (`/critic`) · `🖼️ Frames` (`/frames`) · `💡 Recommendations` (`/recommendations`) · `🤖 AI Studio` (`/ai-studio-feedback`) · `🎬 Videos` (`/videos`)
 4. **📐 Spec & Ops**: `🩺 Sanity` (`/sanity`) · `💸 Cost` (`/cost`) · `🔄 Workflow` (`/workflow`) · `📐 Master spec` (`/spec`) · `✅ Prerequisites` (`/prerequisites`) · `🔊 Kokoro guide & alerts` (`/kokoro`, sub-page of Prerequisites) · `🧰 Tools` (`/tools`) · `🧩 Skills` (`/skills`) · `🐙 GitHub Repo ↗`
 
-The nav bar also carries, on every page: the **Script vN / App vX** pills, **📍 Here** (the marked page, `/api/current-page`), **📌 Mark current**, the **🔔 workflow bell** (§12), the **Critic slide strip** (§6), and percentage pills from the critic scores (§16). `nav.js` also injects `bell.js`, `critic.js`, `feedback.js` and `kokoro.js`, so every page gets reminders, scoring, a feedback box and TTS without per-page code. To add a page: create `public/<name>.html`, then register it in `CLEAN_PAGES`, `nav.js` and `critic.js` (§10).
+The nav bar also carries, on every page: the **⭐ Favorites** group (starred pages, `frames` by default), the **Script vN / App vX** pills, **📍 Here** (the marked page, `/api/current-page`), **📌 Mark current**, the **🔔 workflow bell** (§12), the **Critic slide strip** (§6), and percentage pills from the critic scores (§16). Every menu item has a **☆/⭐ star toggle**; stars save through `POST /api/menu {favorites}` without following the link. `nav.js` also injects `bell.js`, `critic.js`, `feedback.js` and `kokoro.js`, so every page gets reminders, scoring, a feedback box and TTS without per-page code. To add a page: create `public/<name>.html`, then register it in `CLEAN_PAGES`, `nav.js` and `critic.js` (§10).
 
 ---
 
@@ -317,7 +318,7 @@ These pages make the workspace self-managing. They all follow the same shape: st
 - **`/about`:** `server.mjs` serves `index.html` for `/about` as well as `/`; the menu's 🏠 item points at `/about`. No duplicate page.
 - **Feedback everywhere (`public/assets/feedback.js`):** loaded by `nav.js`, so all pages get a "📝 Feedback on this page" card with a textarea, **Copy feedback** (page URL + timestamp + text), **Save to activity** (`POST /api/activity`, action `feedback`) and **Clear**. Drafts persist per path in `localStorage` (`duet-page-feedback:<path>`). New pages inherit it automatically.
 - **`/changes`:** the curated log lives in `public/data/changes.json` (`entries: [{version,date,title,items}]`, newest first, emoji per item). The page also renders live script versions (`/api/scripts?doc=ours`) and activity (`/api/activity`), with an emoji per action (💾 save, 🔄 workflow, 📝 feedback, ✏️ edit, 🧭 menu, ✳️ strategy). The workflow's `afterEveryChange` requires an entry here.
-- **`/menu`:** reorders nav groups. State `{order:{groupId:[keys]}}` is stored via `/api/menu`; every up/down/move auto-saves after ~450 ms with a human note, and `/api/menu` logs it. **📋 Copy order** copies the JSON plus a readable list (saving first if a change is pending). `nav.js` exposes `window.DUET_NAV` (defaults) and applies the saved order.
+- **`/menu`:** reorders nav groups. State `{order:{groupId:[keys]}, favorites:[keys]}` is stored via `/api/menu`; every up/down/move auto-saves after ~450 ms with a human note, and `/api/menu` logs it. **📋 Copy order** copies the JSON plus a readable list (saving first if a change is pending). Order-only posts keep the existing favorites. `nav.js` exposes `window.DUET_NAV` (defaults), applies the saved order, paints a **⭐ Favorites** group from `favorites` (hidden when empty; default `frames`), and adds a ☆/⭐ toggle to every menu item that saves without navigating. Server sanitizes keys (word chars and `-`, unique, ≤60) and returns the stored list.
 - **`/strategy`:** pre-production changes. The server seeds `defaultStrategy()` (10 items: script lock, number verification, `[PROOF]` captures, face takes, phone walkthrough, boards, VO, comparison graphics, end card, QA gate). Each item has editable title/detail/note and `status` `proposed|approved|hold`; **✅ Go ahead**, **⏸ Hold**, **✅ Approve all**. `POST /api/strategy` stores items + `brief` and logs ✳️. The brief textarea is editable, copyable, and regenerable.
 - **`/okr`:** one outcome + delivery objectives. Any understood line, open question or key result has 🗑; deleting hides it, stores `{hidden:[ids]}` in `/api/okr`, logs `/okr: deleted line — …` as `feedback`, and shows it in a "Deleted lines, sent to feedback" section. ↩ Undo (15 s) and ♻️ Restore all; *Collect feedback* includes deleted lines.
 - **`/kanban`:** three columns with drag-and-drop and ← → moves, add/edit/delete, notes, copy board, counts. State `{cards:[{id,title,note,status,order}]}` via `GET/POST /api/kanban`, logged as 🗂️. Seed the per-video todo list here.
