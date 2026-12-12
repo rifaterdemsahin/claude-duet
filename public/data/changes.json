@@ -2,6 +2,17 @@
   "updatedAt": "2026-12-11",
   "entries": [
     {
+      "version": "0.27.0",
+      "date": "2026-12-12",
+      "title": "Bell: done/ack, notes, copy state",
+      "items": [
+        "☑️ Do-next gets a checkbox: manual tasks post task.done; auto checks are acknowledged only.",
+        "📝 Per-stage note box, saved as you type.",
+        "📋 Copy notification state exports stage, progress, next, failing checks, acks and notes.",
+        "🧹 Clear acknowledgements resets the current stage."
+      ]
+    },
+    {
       "version": "0.26.0",
       "date": "2026-12-12",
       "title": "Competitor references v2",

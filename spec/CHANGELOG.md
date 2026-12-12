@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.27.0 · Bell notifications: done/ack, notes, copy state
+
+- **Done/ack:** the 🔔 panel's “Do next” item gets a checkbox — manual tasks post `task.done` to `/api/workflow`, live-check tasks are acknowledged only (the check still fails until fixed). Failing checks each get an Acknowledge checkbox. States persist in `dp-bell-done`.
+- **Notes:** a per-stage note box saves to `dp-bell-notes` as you type.
+- **📋 Copy notification state:** copies the stage, progress, next action, failing checks, acknowledgements, your note, the workflow note, page and timestamp. “Clear acknowledgements” resets the current stage.
+- **Spec:** §12 records the pattern.
+
 ## 0.26.0 · Competitor-2 reference set v2
 
 - **12 captions/use cases rewritten** from the feedback; 15 of 16 references default to ✅ Use, 15:25 (data sources) stays undecided until reviewed.

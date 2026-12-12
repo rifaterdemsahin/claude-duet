@@ -238,6 +238,8 @@ This file is iterated, not frozen. When the user asks for a new feature:
 
 ## 12. Workflow Tracker, Bell & Reminders (reusable pattern)
 
+- **Acknowledge / done + notes (bell):** every reminder can be acknowledged, and a manual task can be marked done through `POST /api/workflow` (`task.done`). Auto live checks are ack-only (they still fail until fixed). Per-stage notes and acknowledgements live in `dp-bell-notes` / `dp-bell-done`; **📋 Copy notification state** exports stage, progress, next action, failing checks, acknowledgements, your note and the workflow note. "Clear acknowledgements" resets the current stage.
+
 Keeps you oriented: **where the video is, what to do next, and which direction to take**, on every page.
 
 - **Stages live in `spec/workflow.json`** (reusable). Each stage has `id, name, emoji, page, goal, doneWhen, direction[]` and `tasks[]` (`id, t, page?, cmd?, check?`). The file also has `afterEveryChange[]`, the housekeeping list (spec, CHANGELOG, **AGENTS.md**, workflow, commit → push → deploy). Default stages for this video: Script → Storyboard & gags → Previs render → Shoot → Final cut & publish.
