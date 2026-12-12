@@ -2,6 +2,11 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.37.1 · Short machine label
+
+- **Footer + deck:** the Fly machine label is shortened to its last 6 characters (`machine 3KJH9Z`) so it fits the footer; the full value remains in the footer tooltip. The stage deck cover uses the same label.
+- **Placed deck:** regenerated and re-placed on `/canva` at v0.37.1.
+
 ## 0.37.0 · Stage deck for Canva
 
 - **`/canva` → 🪄 Create + place stage deck:** builds a 16-page 16:9 PDF from the live workspace — cover (current stage, app/deploy), where-we-are (stage/task progress, next task, workflow note), script at a glance, one slide per rendered scene (on-screen text, VO excerpt, direction, layout/time), review state, open kanban fixes, direction notes, and the Canva loop — then imports it as the source PDF.

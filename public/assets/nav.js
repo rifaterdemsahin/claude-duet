@@ -332,7 +332,7 @@
       const parts = [`App v${d.version || v0}`];
       if (local) parts.push('local server');
       else if (stamp) parts.push(`deployed ${stamp}`);
-      if (!local && d.machine && d.machine !== 'local') parts.push(`machine ${d.machine}`);
+      if (!local && d.machine && d.machine !== 'local') parts.push(`machine ${String(d.machine).slice(-6)}`);
       meta.textContent = parts.join(' · ');
       meta.title = [`App v${d.version}`, `last deployment ${d.deployedAt || 'unknown'}`, d.machine ? `machine ${d.machine}` : '', d.host || ''].filter(Boolean).join(' · ');
     }).catch(() => {});

@@ -244,7 +244,7 @@ function buildStageDeckPdf(ctx) {
   };
   const cur = wf.stages.find((s) => s.id === wf.current) || wf.stages[0];
   const deployed = DEPLOY && DEPLOY.at ? new Date(DEPLOY.at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : 'not recorded';
-  const machine = DEPLOY && DEPLOY.machine && DEPLOY.machine !== 'local' ? ` · machine ${DEPLOY.machine}` : '';
+  const machine = DEPLOY && DEPLOY.machine && DEPLOY.machine !== 'local' ? ` · machine ${String(DEPLOY.machine).slice(-6)}` : '';
 
   // Cover
   bg();

@@ -2,6 +2,15 @@
   "updatedAt": "2026-12-12",
   "entries": [
     {
+      "version": "0.37.1",
+      "date": "2026-12-12",
+      "title": "Short machine label",
+      "items": [
+        "\ud83c\udff7\ufe0f Footer shows the last 6 characters of the Fly machine version; the full value stays in the tooltip.",
+        "\ud83c\udf9e\ufe0f The stage deck uses the same short label; the placed deck is regenerated."
+      ]
+    },
+    {
       "version": "0.37.0",
       "date": "2026-12-12",
       "title": "Stage deck for Canva",
