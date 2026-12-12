@@ -1,7 +1,7 @@
 # Reusable Patterns — scanned from `/changes`
 
 This is the consolidated, portable index of the parts built in this workspace. It was scanned on
-**2026-12-12 at v0.36.0** from the 41 entries in [`public/data/changes.json`](../public/data/changes.json)
+**2026-12-12 at v0.37.1** from the 43 entries in [`public/data/changes.json`](../public/data/changes.json)
 (the live page is `/changes`), the corresponding `spec/CHANGELOG.md` releases, and the code they point at.
 
 **Where the code lives.** The executable copies of every workspace file are captured by
