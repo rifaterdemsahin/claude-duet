@@ -143,6 +143,33 @@ function pdfWrap(text, size, maxWidth, bold = false) {
   if (line) lines.push(line);
   return lines.length ? lines : [''];
 }
+function serializePdfPages(pages, W, H) {
+  const objs = [];
+  const setObj = (id, body) => { objs[id - 1] = body; };
+  setObj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  setObj(3, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  setObj(4, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  let next = 5;
+  const kids = [];
+  for (const page of pages) {
+    const pageId = next++, contentId = next++;
+    kids.push(`${pageId} 0 R`);
+    const stream = page.join('\n');
+    setObj(pageId, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contentId} 0 R >>`);
+    setObj(contentId, `<< /Length ${Buffer.byteLength(stream, 'latin1')} >>\nstream\n${stream}\nendstream`);
+  }
+  setObj(2, `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`);
+
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';
+  const offsets = [];
+  for (let i = 0; i < objs.length; i++) { offsets[i] = out.length; out += `${i + 1} 0 obj\n${objs[i]}\nendobj\n`; }
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+  for (const off of offsets) out += `${String(off).padStart(10, '0')} 00000 n \n`;
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  return Buffer.from(out, 'latin1');
+}
+
 function buildDirectionPdf(canva, scenes, scriptLabel) {
   const W = 612, H = 792, M = 54, maxW = W - M * 2;
   const pages = [];
@@ -171,31 +198,150 @@ function buildDirectionPdf(canva, scenes, scriptLabel) {
   }
   newPage();
   if (!pages.length) pages.push([]);
+  return serializePdfPages(pages, W, H);
+}
 
-  const objs = [];
-  const setObj = (id, body) => { objs[id - 1] = body; };
-  setObj(1, '<< /Type /Catalog /Pages 2 0 R >>');
-  setObj(3, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
-  setObj(4, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
-  let next = 5;
-  const kids = [];
-  for (const page of pages) {
-    const pageId = next++, contentId = next++;
-    kids.push(`${pageId} 0 R`);
-    const stream = page.join('\n');
-    setObj(pageId, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contentId} 0 R >>`);
-    setObj(contentId, `<< /Length ${Buffer.byteLength(stream, 'latin1')} >>\nstream\n${stream}\nendstream`);
+// 16:9 stage deck for Canva: status, script, one slide per scene, review state, open fixes and
+// the direction notes. Text-and-shape drawing only, so it stays dependency-free.
+const DECK_ASCII = { '·': ' - ', '—': ' - ', '–': '-', '→': '->', '←': '<-', '↑': '^', '↓': 'v', '✓': 'ok', '•': '-', '’': "'", '‘': "'", '“': '"', '”': '"', '…': '...', '≈': '~', '×': 'x' };
+const deckAscii = (s) => String(s ?? '').replace(/[·—–→←↑↓✓•’‘“”…≈×]/g, (c) => DECK_ASCII[c]).replace(/[^\x20-\x7E]/g, '?');
+const wordCut = (s, max) => { const w = String(s ?? '').split(/\s+/).filter(Boolean); return w.slice(0, max).join(' ') + (w.length > max ? ' ...' : ''); };
+
+function buildStageDeckPdf(ctx) {
+  const { wf, latest, render, frames, kanban, direction } = ctx;
+  const W = 720, H = 405, M = 48;
+  const COL = {
+    bg: '0.043 0.063 0.125', ink: '0.91 0.93 0.97', dim: '0.56 0.64 0.77',
+    amber: '0.96 0.62 0.04', cyan: '0.22 0.74 0.97', green: '0.2 0.83 0.6',
+  };
+  const pages = [];
+  let ops = [];
+  let y = 0;
+  const flush = () => {
+    if (!ops.length) return;
+    ops.push(`${COL.dim} rg BT /F1 7.5 Tf ${M} 18 Td (${pdfEscape(`{{VIDEO_TITLE}} stage deck · v${APP_VERSION}`)}) Tj ET`);
+    ops.push(`${COL.dim} rg BT /F1 7.5 Tf ${W - M - 18} 18 Td (${pages.length + 1}) Tj ET`);
+    pages.push(ops); ops = [];
+  };
+  const bg = () => { flush(); ops = [`${COL.bg} rg 0 0 ${W} ${H} re f`]; };
+  const rect = (x, yy, w, h, color) => { ops.push(`${color} rg ${x} ${yy} ${w} ${h} re f`); };
+  const txt = (s, { x = M, y: yy = null, size = 10.5, bold = false, color = COL.ink, maxW = W - 2 * M, gap = 3 } = {}) => {
+    let cur = yy === null ? y : yy;
+    for (const line of pdfWrap(deckAscii(s), size, maxW, bold)) {
+      ops.push(`${color} rg BT ${bold ? '/F2' : '/F1'} ${size} Tf ${x.toFixed(1)} ${cur.toFixed(1)} Td (${pdfEscape(line)}) Tj ET`);
+      cur -= size * 1.55 + gap;
+    }
+    if (yy === null) y = cur;
+    return cur;
+  };
+  const slide = (kicker, title, accent = COL.amber) => {
+    bg();
+    rect(0, H - 5, W, 5, accent);
+    rect(M, H - 88, 4, 62, accent);
+    txt(kicker, { x: M + 16, y: H - 48, size: 8.5, bold: true, color: accent, gap: 0 });
+    txt(title, { x: M + 16, y: H - 74, size: 21, bold: true, gap: 4 });
+    y = H - 112;
+  };
+  const cur = wf.stages.find((s) => s.id === wf.current) || wf.stages[0];
+  const deployed = DEPLOY && DEPLOY.at ? new Date(DEPLOY.at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : 'not recorded';
+  const machine = DEPLOY && DEPLOY.machine && DEPLOY.machine !== 'local' ? ` · machine ${DEPLOY.machine}` : '';
+
+  // Cover
+  bg();
+  rect(M, H - 110, 6, 76, COL.amber);
+  txt('CLAUDE DUET · VIDEO WORKSPACE', { x: M + 20, y: H - 62, size: 9, bold: true, color: COL.amber, gap: 0 });
+  txt('Stage deck', { x: M + 20, y: H - 100, size: 36, bold: true, gap: 0 });
+  txt(`Current stage: ${cur.emoji} ${cur.name}`, { x: M + 20, y: H - 146, size: 14, color: COL.cyan, gap: 2 });
+  txt(cur.goal, { x: M + 20, y: H - 172, size: 9.5, color: COL.dim, maxW: W - M * 2 - 20 });
+  txt(`App v${APP_VERSION} · last deployment ${deployed}${machine}`, { x: M + 20, y: H - 226, size: 8.5, color: COL.dim });
+  txt('Download this PDF, art-direct it in Canva, then import it back on /canva and work the fixes.', { x: M + 20, y: H - 256, size: 10, color: COL.ink, maxW: W - M * 2 - 20 });
+  txt('/canva · /frames · /review · /workflow', { x: M + 20, y: H - 300, size: 8, color: COL.dim });
+
+  // Where we are
+  slide('WHERE WE ARE', `${cur.name} · ${cur.progress}/${cur.tasks.length} tasks`, COL.cyan);
+  for (const st of wf.stages) {
+    const mark = st.status === 'done' ? '[done]' : st.status === 'now' ? '[now] ' : '[    ]';
+    const color = st.status === 'done' ? COL.green : st.status === 'now' ? COL.amber : COL.dim;
+    txt(`${mark} ${st.name}  ${st.progress}/${st.tasks.length}`, { size: 10.5, bold: st.status === 'now', color, gap: 2 });
   }
-  setObj(2, `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`);
+  y -= 6;
+  txt(`Next: ${(wf.next && wf.next.t) || 'all tasks done'}`, { size: 10.5, bold: true, color: COL.amber, gap: 4 });
+  txt(`Note: ${wf.note || '-'}`, { size: 9, color: COL.dim });
 
-  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';
-  const offsets = [];
-  for (let i = 0; i < objs.length; i++) { offsets[i] = out.length; out += `${i + 1} 0 obj\n${objs[i]}\nendobj\n`; }
-  const xref = out.length;
-  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
-  for (const off of offsets) out += `${String(off).padStart(10, '0')} 00000 n \n`;
-  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
-  return Buffer.from(out, 'latin1');
+  // Script, 4 scenes per page
+  const scenes = latest.scenes || [];
+  for (let i = 0; i < scenes.length; i += 4) {
+    slide(`SCRIPT · ${latest.label}`, i ? 'Storyboard (continued)' : 'Storyboard at a glance');
+    scenes.slice(i, i + 4).forEach((sc) => {
+      const words = String(sc.vo || '').split(/\s+/).filter(Boolean).length;
+      txt(`${String(sc.id).toUpperCase()} · ${sc.name || ''}`, { size: 11, bold: true, gap: 1 });
+      txt(`${sc.onscreen || '-'}`, { size: 8.5, color: COL.dim, gap: 1 });
+      txt(`${words} words · ${sc.time || ''}`, { size: 8, color: COL.dim, gap: 7 });
+    });
+  }
+
+  // One slide per rendered scene
+  const renderScenes = (render && render.scenes) || [];
+  const byId = Object.fromEntries(scenes.map((s) => [String(s.id).toUpperCase(), s]));
+  for (const rs of renderScenes) {
+    const src = byId[rs.scene] || {};
+    const dir = (direction.directions || {})[String(rs.scene).toLowerCase()];
+    slide(`SCENE ${rs.scene} · ${Math.round(Number(rs.video_s) || 0)} s · layout ${rs.layout || '-'}`, src.name || rs.scene, COL.cyan);
+    txt('ON SCREEN', { size: 7.5, bold: true, color: COL.dim, gap: 1 });
+    txt(src.onscreen || '-', { size: 11, bold: true, gap: 7 });
+    txt('VOICEOVER', { size: 7.5, bold: true, color: COL.dim, gap: 1 });
+    txt(wordCut(src.vo, 38) || '-', { size: 9.2, gap: 7 });
+    txt('DIRECTION', { size: 7.5, bold: true, color: COL.dim, gap: 1 });
+    txt(dir ? wordCut(dir, 26) : 'Add the direction on /canva before sending this deck to Canva.', { size: 9.5, color: dir ? COL.ink : COL.dim });
+  }
+
+  // Review state
+  slide('REVIEW', 'What is on screen now', COL.green);
+  txt(`Render: ${(frames && frames.version) || 'none'} · ${((render && render.total) || 0).toFixed(1)} s · ${renderScenes.length} scenes`, { size: 10.5, gap: 4 });
+  txt(`Frames: ${(frames && frames.frames && frames.frames.length) || 0} images extracted for /frames`, { size: 10.5, gap: 4 });
+  txt(`Latest script: ${latest.label}`, { size: 10.5, gap: 4 });
+  y -= 4;
+  txt('Watch the cut on /review for timecoded notes and guide images. Use /frames to comment on an exact moment.', { size: 9.5, color: COL.dim });
+
+  // Fixes
+  slide('WHAT TO FIX NEXT', 'Open cards and next task', COL.amber);
+  txt(`Workflow next: ${(wf.next && wf.next.t) || 'all tasks done'}`, { size: 10.5, bold: true, color: COL.amber, gap: 8 });
+  const open = ((kanban && kanban.cards) || []).filter((c) => c.status !== 'done')
+    .sort((a, b) => (a.status === 'doing' ? 0 : 1) - (b.status === 'doing' ? 0 : 1) || (a.order || 0) - (b.order || 0)).slice(0, 8);
+  open.forEach((c) => txt(`- [${c.status}] ${c.title}`, { size: 9.5, gap: 1 }));
+  if (!open.length) txt('No open kanban cards.', { size: 10, color: COL.dim });
+
+  // Direction notes
+  slide('DIRECTION', 'Notes for the editor', COL.cyan);
+  txt(wordCut(direction.notes, 110) || 'No global note yet. Add it on /canva.', { size: 10, gap: 10 });
+  const filled = Object.values(direction.directions || {}).filter((v) => String(v || '').trim()).length;
+  txt(`Per-scene direction filled: ${filled}/${scenes.length}`, { size: 9, color: COL.dim });
+
+  // Loop
+  slide('THE LOOP', 'Canva and back', COL.amber);
+  txt('1. Download this deck (or the source PDF) from /canva.', { size: 11, gap: 5 });
+  txt('2. Import it into Canva and add the art direction, slides and notes.', { size: 11, gap: 5 });
+  txt('3. Export the PDF and drop it back on /canva. Save the direction, then work the fixes.', { size: 11, gap: 12 });
+  txt('The new PDF becomes the source of truth for this stage, and the fixes feed the next render.', { size: 9, color: COL.dim });
+
+  flush();
+  return { pdf: serializePdfPages(pages, W, H), pages: pages.length };
+}
+
+async function stageDeckData(store) {
+  const wf = await workflowView(store);
+  const latest = store.ours.versions[store.ours.versions.length - 1];
+  let frames = null, render = null;
+  try {
+    const idx = JSON.parse(await readFile(join(PUBLIC, 'video', 'frames', 'index.json'), 'utf8'));
+    const v = (idx.versions || []).slice(-1)[0];
+    if (v) {
+      frames = JSON.parse(await readFile(join(PUBLIC, 'video', 'frames', v.version, 'frames.json'), 'utf8'));
+      const rp = join(PUBLIC, 'video', 'renders', `${v.version}.json`);
+      if (existsSync(rp)) render = JSON.parse(await readFile(rp, 'utf8'));
+    }
+  } catch {}
+  return { wf, latest, frames, render, kanban: store.kanban || defaultKanban(), direction: store.canva || defaultCanva() };
 }
 
 async function readStore() {
@@ -776,6 +922,33 @@ const server = createServer(async (req, res) => {
         'cache-control': 'no-store',
       });
       return res.end(pdf);
+    }
+    if (path === '/api/canva/stage-deck' && req.method === 'GET') {
+      const store = await readStore();
+      const { pdf } = buildStageDeckPdf(await stageDeckData(store));
+      res.writeHead(200, {
+        'content-type': 'application/pdf',
+        'content-length': pdf.length,
+        'content-disposition': 'attachment; filename="{{APP_NAME}}-stage-deck.pdf"',
+        'cache-control': 'no-store',
+      });
+      return res.end(pdf);
+    }
+    if (path === '/api/canva/stage-deck' && req.method === 'POST') {
+      const store = await readStore();
+      const { pdf, pages } = buildStageDeckPdf(await stageDeckData(store));
+      await mkdir(CANVA_DIR, { recursive: true });
+      await writeFile(CANVA_PDF, pdf);
+      const at = new Date().toISOString();
+      store.canva = {
+        ...(store.canva || defaultCanva()),
+        file: { name: `{{APP_NAME}}-stage-${at.slice(0, 10)}.pdf`, size: pdf.length, updatedAt: at },
+        updatedAt: at,
+      };
+      store.activity.push({ id: randomUUID(), at, action: 'canva', detail: `stage deck generated (${pages} pages) and placed as the source PDF` });
+      store.activity = store.activity.slice(-300);
+      await writeStore(store);
+      return send(res, 200, { ok: true, canva: store.canva, pages, sync: { mode: 'off' }, pdfUrl: `/api/canva/file?v=${encodeURIComponent(at)}` });
     }
 
     // ---------- pre-production strategy (/strategy) ----------

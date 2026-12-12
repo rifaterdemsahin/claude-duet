@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.37.0 · Stage deck for Canva
+
+- **`/canva` → 🪄 Create + place stage deck:** builds a 16-page 16:9 PDF from the live workspace — cover (current stage, app/deploy), where-we-are (stage/task progress, next task, workflow note), script at a glance, one slide per rendered scene (on-screen text, VO excerpt, direction, layout/time), review state, open kanban fixes, direction notes, and the Canva loop — then imports it as the source PDF.
+- **Endpoints:** `GET /api/canva/stage-deck` previews/downloads without replacing the source; `POST` writes `DATA_DIR/canva/source.pdf` and records the file. `buildStageDeckPdf` uses the shared `serializePdfPages` writer.
+- **Flow:** download the deck, art-direct it in Canva, export the PDF, and drop it back on `/canva`; the re-import keeps the direction notes and feeds the fixes.
+- **Spec:** §3.1 API, §16 Canva pattern, §0 index and `spec/REUSABLE_PATTERNS.md` updated.
+
 ## 0.36.0 · Version and last deployment in the footer
 
 - **Footer:** every page footer now ends with `App vX · deployed <time> · machine N` (local servers say “local server”), loaded from `GET /api/version`.

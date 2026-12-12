@@ -2,6 +2,17 @@
   "updatedAt": "2026-12-12",
   "entries": [
     {
+      "version": "0.37.0",
+      "date": "2026-12-12",
+      "title": "Stage deck for Canva",
+      "items": [
+        "\ud83e\ude84 /canva: \u201cCreate + place stage deck\u201d builds a 16-page 16:9 PDF and imports it as the source PDF.",
+        "\ud83e\udded The deck uses the live workflow stage/tasks/next, latest script, render + frame metadata, open kanban cards and existing direction.",
+        "\ud83d\udc41 GET /api/canva/stage-deck previews or downloads the deck without replacing the current source.",
+        "\ud83d\udd01 Download it, art-direct it in Canva, export, and drag it back onto /canva to work the fixes."
+      ]
+    },
+    {
       "version": "0.36.0",
       "date": "2026-12-12",
       "title": "Version and last deployment in the footer",

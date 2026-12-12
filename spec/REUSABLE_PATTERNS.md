@@ -47,7 +47,7 @@ next video. Section references are to [`MASTER_SPEC.md`](MASTER_SPEC.md).
 | `GET /api/version` | `{version, deployedAt, machine, host, startedAt, fly}` for the footer | §16 |
 | `GET /api/prereq-status`, `POST /api/kokoro/speak` | Local service readiness and TTS proxy | §8 |
 
-- **Dependency-free PDF writer:** `buildDirectionPdf()` — Helvetica text, letter pages, manual xref; reuse for any text-only export.
+- **Dependency-free PDF writer:** `serializePdfPages()` (pages → PDF objects/xref) plus `buildDirectionPdf()` (letter brief) and `buildStageDeckPdf()` (16:9 stage deck); reuse for any text/shape-only export.
 - **Local ↔ Fly sync:** `syncDoc()` / `mergeVersions()` / `/api/sync`; never write versions straight into `data/scripts.json` when testing — use `SYNC_URL=off` + a temp `DATA_DIR` (§13).
 
 ---
@@ -58,7 +58,7 @@ next video. Section references are to [`MASTER_SPEC.md`](MASTER_SPEC.md).
 |---|---|---|
 | `/review` | `public/review.html` | Timecoded notes per render version in `localStorage`, gap flags, guide images (pick/drop/paste, client-side compression via `compressImage`, lightbox), archive to history; markdown export lists image names (§6). |
 | `/frames` | `public/frames.html`, `tools/hyperframes/extract-frames.mjs`, `public/video/frames/` | Run the extractor after every render and commit the frames. Draft ids use `renders/<id>.json` + latest script; legacy `vN` uses `scenes.json` `subs`. The page reads `frames/index.json` for versions, scene heads, spoken-line player, feedback and prompt export (§6). |
-| `/canva` | `public/canva.html`, three `/api/canva` routes, `DATA_DIR/canva/source.pdf` | Import a Canva PDF, preview inline, global + per-scene direction, source download unchanged, generated direction PDF. Use for any external-deck handoff (§16). |
+| `/canva` | `public/canva.html`, three `/api/canva` routes, `DATA_DIR/canva/source.pdf` | Import a Canva PDF, preview inline, global + per-scene direction, source download unchanged, generated direction PDF. **Stage deck:** `GET/POST /api/canva/stage-deck` builds a 16-page 16:9 deck from the live workflow/script/frames/kanban and can place it as the source; download → Canva → re-import closes the loop. Use for any external-deck handoff (§16). |
 
 ---
 

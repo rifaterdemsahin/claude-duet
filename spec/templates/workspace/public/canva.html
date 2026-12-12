@@ -42,6 +42,15 @@
           <button class="btn danger" id="delBtn" hidden>🗑️ Remove PDF</button>
         </div>
         <div class="status" id="importMsg"></div>
+        <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:10px">
+          <div style="font-weight:700">🪄 Stage deck</div>
+          <p class="stat" style="margin:4px 0 8px">Generate a 16:9 PDF of the current stage — status, script, one slide per scene, open fixes and direction — and place it here as the source PDF. Download it into Canva, then import your edited PDF back.</p>
+          <div class="toolbar" style="margin:0">
+            <button class="btn" id="deckBtn">🪄 Create + place stage deck</button>
+            <a class="btn" id="deckPreview" href="/api/canva/stage-deck" target="_blank" rel="noopener">👁 Preview deck</a>
+          </div>
+          <div class="status" id="deckMsg"></div>
+        </div>
       </section>
 
       <section class="card">
@@ -235,6 +244,27 @@
 
     $('importBtn').onclick = importPdf;
     $('saveBtn').onclick = saveDirection;
+    $('deckBtn').onclick = async () => {
+      if (meta && meta.file && !confirm(`Replace “${meta.file.name}” with a freshly generated stage deck?`)) return;
+      const btn = $('deckBtn');
+      btn.disabled = true;
+      $('deckMsg').textContent = 'Building the stage deck…';
+      $('deckMsg').className = 'status';
+      const saved = await SaveStatus.run({
+        save: () => fetch('/api/canva/stage-deck', { method: 'POST' }),
+        verify: async (r) => {
+          const d = await fetch('/api/canva', { cache: 'no-store' }).then((x) => x.json());
+          return !!(d.file && r.canva && d.file.name === r.canva.file.name && d.file.size === r.canva.file.size);
+        },
+      });
+      btn.disabled = false;
+      if (!saved) { $('deckMsg').textContent = 'Could not generate the stage deck.'; $('deckMsg').className = 'status err'; return; }
+      await refreshMeta();
+      renderMeta();
+      $('deckMsg').textContent = `Stage deck (${saved.pages} pages) placed. Download it for Canva, then import your edited PDF back here.`;
+      $('deckMsg').className = 'status ok';
+      msg('Source PDF replaced by the generated stage deck.', true);
+    };
     $('notes').addEventListener('input', () => pill.dirty());
     $('delBtn').onclick = async () => {
       if (!confirm('Remove the imported PDF? The direction notes stay.')) return;
