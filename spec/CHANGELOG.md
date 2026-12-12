@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.44.0 · Storyboard + X-sheet PDF export
+
+- **Export PDF:** the `/frames` toolbar links `GET /api/frames.pdf?render=…`, producing a cover plus one 16:9 page per frame with the embedded frame image, scene, timecode, spoken/beat line and the full X-sheet keyframe (frame, exposure, layer, keyframe, action, tween, note).
+- **Dependency-free:** `buildStoryboardPdf` reuses `xsheetData()` (generated + manual frames) and `serializePdfPages` with de-duplicated JPEG XObjects — a 40-frame draft is 41 pages, ~350 KB, 9 images.
+- **Downloads** as `storyboard-<render>.pdf`; manual frames and edited keyframes are included.
+- **Spec:** §3.1 endpoint, §6 frames pattern, §0 index and reusable index updated.
+
 ## 0.43.0 · Animation keyframes and OpenToonz X-sheet
 
 - **Per-frame X-sheet:** every `/frames` row gets a collapsible **🎬 Animation keyframe · X-sheet** with DeepSeek-style columns: X-sheet frame, exposure, layer, keyframe, action/dialogue, tween and note. Defaults derive from the frame/scene; edits autosave through `GET/POST /api/animation`.

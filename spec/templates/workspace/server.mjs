@@ -448,6 +448,129 @@ async function stageDeckData(store) {
   return { wf, latest, frames, render, kanban: store.kanban || defaultKanban(), direction: store.canva || defaultCanva(), images };
 }
 
+
+async function xsheetData(render) {
+  const fp = join(PUBLIC, 'video', 'frames', render, 'frames.json');
+  if (!render || !existsSync(fp)) return null;
+  const frameData = JSON.parse(await readFile(fp, 'utf8'));
+  const store = await readStore();
+  const saved = ((store.animations || {})[render]) || {};
+  const scenes = frameData.scenes || [];
+  const lastScene = scenes[scenes.length - 1] || { id: 'all', label: 'All', title: '' };
+  const manual = ((store.manualFrames || {})[render] || []).map((m) => {
+    const sc = scenes.find((x) => m.t >= x.start && m.t < x.end) || lastScene;
+    return { key: `m-${m.id}`, id: m.id, t: m.t, line: m.line || '', manual: true, kind: 'manual', sceneId: sc.id, sceneLabel: sc.label, sceneTitle: sc.title || sc.label };
+  });
+  const all = [...(frameData.frames || []), ...manual].sort((a, b) => a.t - b.t || (a.manual ? 1 : 0) - (b.manual ? 1 : 0));
+  const rows = all.map((f, i) => {
+    const next = all[i + 1];
+    const gap = ((next ? next.t : (Number(frameData.totalDuration) || f.t) + 0.1) - f.t) * 30;
+    const a = saved[f.key] || {};
+    return {
+      frame: Math.round(f.t * 30) + 1,
+      time: Number(f.t.toFixed(2)),
+      exposure: a.exposure || Math.max(1, Math.round(gap)) || 1,
+      layer: a.layer || (f.manual ? 'B-roll' : f.kind === 'end' ? 'FX' : 'Graphics'),
+      keyframe: a.keyframe || (f.manual ? 'Added beat' : f.key),
+      action: a.action ?? (f.line || f.sceneTitle || ''),
+      tween: a.tween || (f.kind === 'sentence' && f.first ? 'Push in' : 'Hold'),
+      note: a.note || '',
+      scene: f.sceneLabel, key: f.key, line: f.line || '',
+    };
+  });
+  const imagePath = new Map();
+  all.forEach((f) => {
+    if (f.manual) imagePath.set(f.key, join(FRAMES_DIR, render, `${f.id}.jpg`));
+    else if (f.img) imagePath.set(f.key, join(PUBLIC, String(f.img).replace(/^\//, '')));
+  });
+  return { render, frameData, scenes, all, rows, imagePath };
+}
+
+
+async function buildStoryboardPdf(data) {
+  const { render, frameData, rows, imagePath } = data;
+  const W = 720, H = 405, M = 48;
+  const INK = '0.09 0.12 0.2', MUT = '0.42 0.47 0.56', AMBER = '0.96 0.62 0.04', BG = '1 1 1';
+  const byPath = new Map();
+  for (const p of new Set(imagePath.values())) {
+    if (!existsSync(p)) continue;
+    const buf = await readFile(p);
+    byPath.set(p, { data: buf, ...jpegSize(buf) });
+  }
+  const imageList = [...byPath.values()];
+  const idxByPath = new Map([...byPath.keys()].map((p, i) => [p, i]));
+  const pages = [];
+  let ops = [];
+  let pageNo = 0;
+  const flush = () => {
+    if (!ops.length) return;
+    ops.push(`${MUT} rg BT /F1 7.5 Tf ${M} 18 Td (${pdfEscape(`{{VIDEO_TITLE}} · storyboard & X-sheet · ${render}`)}) Tj ET`);
+    ops.push(`${MUT} rg BT /F1 7.5 Tf ${W - M - 14} 18 Td (${pageNo}) Tj ET`);
+    pages.push(ops); ops = [];
+  };
+  const bg = () => { flush(); pageNo++; ops = [`${BG} rg 0 0 ${W} ${H} re f`]; };
+  const rect = (x, y, w, h, color) => { ops.push(`${color} rg ${x} ${y} ${w} ${h} re f`); };
+  const text = (str, { x = M, y, size = 10, bold = false, color = INK, maxW = W - 2 * M, gap = 2 } = {}) => {
+    let cur = y;
+    for (const line of pdfWrap(deckAscii(str), size, maxW, bold)) {
+      ops.push(`${color} rg BT ${bold ? '/F2' : '/F1'} ${size} Tf ${x.toFixed(1)} ${cur.toFixed(1)} Td (${pdfEscape(line)}) Tj ET`);
+      cur -= size * 1.45 + gap;
+    }
+    return cur;
+  };
+  const image = (key, x, y, w, h) => {
+    const p = imagePath.get(key);
+    const i = p !== undefined ? idxByPath.get(p) : undefined;
+    if (i === undefined) {
+      rect(x, y, w, h, '0.93 0.94 0.96');
+      text('no image', { x: x + 8, y: y + h / 2 - 3, size: 8, color: MUT });
+      return;
+    }
+    ops.push(`q ${w.toFixed(1)} 0 0 ${h.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)} cm /Im${i} Do Q`);
+  };
+  const tc = (t) => { const m = Math.floor(t / 60), s = Math.floor(t % 60), f = Math.round((t % 1) * 30) % 30; return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}:${String(f).padStart(2, '0')}`; };
+
+  // Cover
+  bg();
+  rect(0, H - 6, W, 6, AMBER);
+  rect(M, H - 112, 6, 78, AMBER);
+  text('CLAUDE DUET · VIDEO WORKSPACE', { x: M + 20, y: H - 62, size: 9, bold: true, color: AMBER });
+  text('Storyboard & X-sheet', { x: M + 20, y: H - 100, size: 30, bold: true });
+  text(`Render ${render} · ${rows.length} frames · 30 fps · ${Math.round(Number(frameData.totalDuration) || 0)} s`, { x: M + 20, y: H - 142, size: 10.5, color: MUT });
+  text(`Exported ${new Date().toISOString()}`, { x: M + 20, y: H - 160, size: 9, color: MUT });
+  let cy = H - 200;
+  cy = text('Each page carries the frame, the spoken sentence or beat, and its animation keyframe:', { x: M + 20, y: cy, size: 9.5, maxW: 320 });
+  cy = text('frame number · exposure · layer · keyframe · action · tween · note.', { x: M + 20, y: cy - 3, size: 9.5, maxW: 320 });
+  text('OpenToonz handoff: export the CSV/JSON from /frames or GET /api/animation/xsheet.', { x: M + 20, y: 92, size: 8.5, color: MUT, maxW: 330 });
+  if (rows.length) image(rows[0].key, 400, 110, 272, 153);
+
+  // One page per frame
+  for (const r of rows) {
+    bg();
+    rect(0, H - 4, W, 4, AMBER);
+    text(`SCENE ${String(r.scene || '')} · ${tc(r.time)} · X-SHEET FRAME ${r.frame}`, { x: M, y: H - 36, size: 8.5, bold: true, color: AMBER });
+    text(r.scene || '', { x: M, y: H - 58, size: 16, bold: true, gap: 4 });
+    rect(M - 2, 116, 344, 197, '0.86 0.88 0.92');
+    image(r.key, M, 118, 340, 191);
+    text(`FRAME ${tc(r.time)}`, { x: M, y: 104, size: 8, color: MUT });
+
+    const RX = 412, RW = W - RX - M;
+    let yy = text('SPOKEN / BEAT', { x: RX, y: H - 84, size: 7.5, bold: true, color: MUT });
+    yy = text(r.line || r.action || '—', { x: RX, y: yy - 2, size: 10.5, maxW: RW, gap: 8 });
+    yy = text(`FRAME ${r.frame} · EXPOSURE ${r.exposure}f`, { x: RX, y: yy - 2, size: 9, bold: true });
+    yy = text(`LAYER ${r.layer} · TWEEN ${r.tween}`, { x: RX, y: yy - 1, size: 9 });
+    yy = text(`KEYFRAME ${r.keyframe}`, { x: RX, y: yy - 1, size: 8.5, color: MUT });
+    yy = text('ACTION', { x: RX, y: yy - 8, size: 7.5, bold: true, color: MUT });
+    yy = text(r.action, { x: RX, y: yy - 1, size: 8.5, maxW: RW, gap: 6 });
+    if (r.note) {
+      yy = text('NOTE', { x: RX, y: yy - 2, size: 7.5, bold: true, color: MUT });
+      text(r.note, { x: RX, y: yy - 1, size: 8, color: MUT, maxW: RW });
+    }
+  }
+  flush();
+  return { pdf: serializePdfPages(pages, W, H, imageList), pages: pages.length };
+}
+
 async function readStore() {
   if (existsSync(DATA_FILE)) {
     const existing = JSON.parse(await readFile(DATA_FILE, 'utf8'));
@@ -1271,6 +1394,21 @@ const server = createServer(async (req, res) => {
       return send(res, 200, { ok: true, removed: id });
     }
 
+
+    if (path === '/api/frames.pdf' && req.method === 'GET') {
+      const render = String(url.searchParams.get('render') || '').replace(/[^\w.-]/g, '').slice(0, 40);
+      const data = await xsheetData(render);
+      if (!data) return send(res, 404, { error: 'no frames for render' });
+      const { pdf } = await buildStoryboardPdf(data);
+      res.writeHead(200, {
+        'content-type': 'application/pdf',
+        'content-length': pdf.length,
+        'content-disposition': `attachment; filename="storyboard-${render}.pdf"`,
+        'cache-control': 'no-store',
+      });
+      return res.end(pdf);
+    }
+
     // ---------- manually added storyboard frames (/frames) ----------
     if (path === '/api/frames' && req.method === 'GET') {
       const render = String(url.searchParams.get('render') || '').replace(/[^\w.-]/g, '').slice(0, 40);
@@ -1379,41 +1517,15 @@ const server = createServer(async (req, res) => {
 
     if (path === '/api/animation/xsheet' && req.method === 'GET') {
       const render = String(url.searchParams.get('render') || '').replace(/[^\w.-]/g, '').slice(0, 40);
-      const fp = join(PUBLIC, 'video', 'frames', render, 'frames.json');
-      if (!render || !existsSync(fp)) return send(res, 404, { error: 'no frames for render' });
-      const frameData = JSON.parse(await readFile(fp, 'utf8'));
-      const store = await readStore();
-      const saved = ((store.animations || {})[render]) || {};
-      const scenes = frameData.scenes || [];
-      const manual = ((store.manualFrames || {})[render] || []).map((m) => {
-        const sc = scenes.find((x) => m.t >= x.start && m.t < x.end) || scenes[scenes.length - 1] || { id: 'all', label: 'All', title: '' };
-        return { key: `m-${m.id}`, t: m.t, line: m.line || '', manual: true, kind: 'manual', sceneId: sc.id, sceneLabel: sc.label, sceneTitle: sc.title || sc.label };
-      });
-      const all = [...(frameData.frames || []), ...manual].sort((a, b) => a.t - b.t || (a.manual ? 1 : 0) - (b.manual ? 1 : 0));
-      const rows = all.map((f, i) => {
-        const next = all[i + 1];
-        const gap = ((next ? next.t : (Number(frameData.totalDuration) || f.t) + 0.1) - f.t) * 30;
-        const a = saved[f.key] || {};
-        return {
-          frame: Math.round(f.t * 30) + 1,
-          time: Number(f.t.toFixed(2)),
-          exposure: a.exposure || Math.max(1, Math.round(gap)) || 1,
-          layer: a.layer || (f.manual ? 'B-roll' : f.kind === 'end' ? 'FX' : 'Graphics'),
-          keyframe: a.keyframe || (f.manual ? 'Added beat' : f.key),
-          action: a.action ?? (f.line || f.sceneTitle || ''),
-          tween: a.tween || (f.kind === 'sentence' && f.first ? 'Push in' : 'Hold'),
-          note: a.note || '',
-          scene: f.sceneLabel, key: f.key,
-        };
-      });
+      const data = await xsheetData(render);
+      if (!data) return send(res, 404, { error: 'no frames for render' });
       return send(res, 200, {
         render, fps: 30, generatedAt: new Date().toISOString(),
         columns: ['frame', 'time', 'exposure', 'layer', 'keyframe', 'action', 'tween', 'note', 'scene'],
         opentoonz: { target: 'OpenToonz', vectorTween: true, handoff: 'Create one cell per row at its X-sheet frame with the exposure, on the named layer, and apply the vector tween for the exposure length.', mcp: 'No OpenToonz MCP is configured on this server.' },
-        rows,
+        rows: data.rows,
       });
     }
-
     // ---------- shoot tracking (/shotlist) ----------
     if (path === '/api/shotlist' && req.method === 'GET') {
       const store = await readStore();

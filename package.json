@@ -1,6 +1,6 @@
 {
   "name": "claude-duet",
-  "version": "0.43.0",
+  "version": "0.44.0",
   "description": "Workspace for the \"Claude Duet\" video. Created from the reusable video kit (kit v1.5.0).",
   "type": "module",
   "main": "server.mjs",

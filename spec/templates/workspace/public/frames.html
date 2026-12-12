@@ -111,6 +111,7 @@
       <span class="stat">🎬 X-sheet / OpenToonz handoff</span>
       <button class="btn-sm" type="button" id="xsheetCsv">⬇ X-sheet CSV</button>
       <button class="btn-sm" type="button" id="xsheetJson">⬇ OT handoff JSON</button>
+      <a class="btn-sm" id="framesPdf" href="#" style="text-decoration:none">⬇ Export PDF</a>
       <button class="btn-sm" type="button" id="xsheetCopy">📋 Copy OT brief</button>
       <span class="status" id="xsheetMsg"></span>
     </div>
@@ -194,6 +195,7 @@
       $('vtabs').querySelectorAll('.vtab').forEach((b) => b.onclick = () => loadVersion(b.dataset.v));
       $('fScene').innerHTML = '<option value="">All scenes</option>' + data.scenes.map((s) => `<option value="${s.id}">${esc(s.label)}</option>`).join('');
       $('watchLink').href = data.render;
+      $('framesPdf').href = `/api/frames.pdf?render=${encodeURIComponent(v)}`;
       $('vid').src = data.render;
       render();
     }

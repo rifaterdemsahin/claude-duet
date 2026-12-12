@@ -2,6 +2,17 @@
   "updatedAt": "2026-12-12",
   "entries": [
     {
+      "version": "0.44.0",
+      "date": "2026-12-12",
+      "title": "Export the storyboard and X-sheet as PDF",
+      "items": [
+        "\u2b07 /frames toolbar now has \u201cExport PDF\u201d: a cover plus one 16:9 page per frame (image, scene, timecode, spoken/beat line, X-sheet keyframe).",
+        "\ud83c\udf9e\ufe0f Pages embed the unique scene/end frames (9 images) and every X-sheet column: frame, exposure, layer, keyframe, action, tween, note.",
+        "\ud83d\udd0c GET /api/frames.pdf?render=\u2026 returns the file (attachment) with manual frames included.",
+        "\ud83d\udcd0 A 40-frame draft exports as 41 pages / ~350 KB, generated dependency-free."
+      ]
+    },
+    {
       "version": "0.43.0",
       "date": "2026-12-12",
       "title": "Animation keyframes and OpenToonz X-sheet",
