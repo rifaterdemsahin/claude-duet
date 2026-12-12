@@ -2,6 +2,12 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.38.1 · Menu defaults match the saved order
+
+- **Plan & Script:** default order now ends `… Kanban → Menu manager → Canva`, matching the order saved on 2026-12-12 17:42.
+- **Video & Review:** default order is now `Frames → Review → Player → Critic & EDL → Recommendations → AI Studio → Videos`.
+- **`/menu` reset:** restores this order; the live saved order already matches. Spec §5 lists updated.
+
 ## 0.38.0 · Frames and animated subtitles in the stage deck
 
 - **Frames:** every scene slide now embeds the real 960×540 frame from `public/video/frames/` (JPEG `DCTDecode` XObject), and the review slide shows the end card — 9 images per deck, placed with `serializePdfPages(pages,W,H,images)`.

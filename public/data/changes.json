@@ -2,6 +2,16 @@
   "updatedAt": "2026-12-12",
   "entries": [
     {
+      "version": "0.38.1",
+      "date": "2026-12-12",
+      "title": "Menu defaults match the saved order",
+      "items": [
+        "\ud83d\udcc4 Canva moved to the end of Plan & Script; shotlist, competitor, changes, research, kanban and menu keep their saved order.",
+        "\ud83d\uddbc\ufe0f Video & Review now defaults to Frames \u2192 Review \u2192 Player \u2192 Critic \u2192 Recommendations \u2192 AI Studio \u2192 Videos.",
+        "\ud83e\udded Resetting /menu restores this order; the live saved order already matches it."
+      ]
+    },
+    {
       "version": "0.38.0",
       "date": "2026-12-12",
       "title": "Frames and subtitles in the stage deck",
