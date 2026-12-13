@@ -47,6 +47,39 @@ const MIME = {
 const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban', 'canva', 'feedback', 'animatic-render', 'render']);
 
 
+// ---------- Auto-favorite: a render starting pins /render in ⭐ Favorites (spec §6) ----------
+async function autoFavorite(key, reason) {
+  const store = await readStore();
+  const prev = store.menu || defaultMenu();
+  const favorites = Array.isArray(prev.favorites) ? prev.favorites : ['frames'];
+  if (favorites.includes(key)) return { added: false, favorites };
+  const at = new Date().toISOString();
+  store.menu = { ...prev, order: prev.order || {}, favorites: [...favorites, key], updatedAt: at };
+  store.activity.push({ id: randomUUID(), at, action: 'menu', detail: `⭐ ${key} auto-favorited: ${reason}` });
+  store.activity = store.activity.slice(-300);
+  await writeStore(store);
+  return { added: true, favorites: store.menu.favorites };
+}
+// Any server that serves this repo notices a render that has just started (a fresh *.progress.json from
+// initial-format-render.py or capture-animatic.mjs) and favorites /render once per run. No-op on Fly.
+const seenRenderRuns = new Set();
+async function watchRenderStarts() {
+  const dir = join(PUBLIC, 'video/renders');
+  let names = [];
+  try { names = (await readdir(dir)).filter((n) => n.endsWith('.progress.json')); } catch { return; }
+  for (const n of names) {
+    try {
+      const p = JSON.parse(await readFile(join(dir, n), 'utf8'));
+      const run = `${n}@${p.startedAt}`;
+      if (seenRenderRuns.has(run)) continue;
+      seenRenderRuns.add(run);
+      const live = ['rendering', 'capturing', 'encoding'].includes(p.state) && Date.now() - Date.parse(p.updatedAt) < 120000;
+      if (live) await autoFavorite('render', `${p.state === 'rendering' ? 'draft render' : 'capture'} of ${p.render} started`);
+    } catch { /* half-written status file: next tick */ }
+  }
+}
+setInterval(() => { watchRenderStarts().catch(() => {}); }, 5000).unref();
+
 // ---------- Render status (/render) ----------
 // Every render in public/video/renders grouped by id: draft MP4, animated MP4, script/scene report, captions,
 // storyboard frames + plates, and a live capture (<id>-animated.progress.json written by capture-animatic.mjs).
@@ -56,8 +89,8 @@ async function rendersStatus() {
   const info = async (f) => { try { const s = await stat(f); return { url: '/' + f.slice(PUBLIC.length + 1).split(sep).join('/'), bytes: s.size, at: s.mtime.toISOString() }; } catch { return null; } };
   let names = [];
   try { names = await readdir(dir); } catch { /* no renders yet */ }
-  const ids = [...new Set(names.filter((n) => /\.(mp4|json|ass)$/.test(n) && !n.endsWith('.progress.json'))
-    .map((n) => n.replace(/(-animated)?(\.captions)?\.(mp4|json|ass)$/, '')))].filter((id) => /^[\w.-]+$/.test(id));
+  const ids = [...new Set(names.filter((n) => /\.(mp4|json|ass)$/.test(n))
+    .map((n) => n.replace(/(-animated)?(\.captions|\.progress)?\.(mp4|json|ass)$/, '')))].filter((id) => /^[\w.-]+$/.test(id));
   const plan = await readJson(join(PUBLIC, 'data/animation-plan.json'));
   const critique = await readJson(join(PUBLIC, 'data/critique.json'));
   let current = null;
@@ -71,8 +104,10 @@ async function rendersStatus() {
     let plates = 0;
     try { plates = (await readdir(join(PUBLIC, 'video/frames', id))).filter((n) => /-plate\.jpg$/.test(n)).length; } catch { /* none */ }
     let progress = await readJson(join(dir, `${id}-animated.progress.json`));
-    if (progress && ['capturing', 'encoding'].includes(progress.state) && Date.now() - Date.parse(progress.updatedAt) > 120000) progress = { ...progress, state: 'stalled' };
-    const capturing = progress && ['capturing', 'encoding'].includes(progress.state);
+    const draftRun = await readJson(join(dir, `${id}.progress.json`));
+    if (draftRun && (!progress || draftRun.state === 'rendering' || Date.parse(draftRun.updatedAt) > Date.parse(progress.updatedAt))) progress = draftRun;
+    if (progress && ['rendering', 'capturing', 'encoding'].includes(progress.state) && Date.now() - Date.parse(progress.updatedAt) > 120000) progress = { ...progress, state: 'stalled' };
+    const capturing = progress && ['rendering', 'capturing', 'encoding'].includes(progress.state);
     const state = capturing ? progress.state : animated && anim && anim.frames ? 'animated' : draft ? 'draft' : progress?.state === 'failed' ? 'failed' : 'partial';
     renders.push({
       id, state, current: id === current, progress: progress || null,
@@ -1361,6 +1396,15 @@ const server = createServer(async (req, res) => {
     if (path === '/api/menu' && req.method === 'GET') {
       const store = await readStore();
       return send(res, 200, store.menu || defaultMenu());
+    }
+
+    // ⭐ add one page to the menu favorites (idempotent): render tools call it when a render starts
+    if (path === '/api/menu/favorite' && req.method === 'POST') {
+      let body;
+      try { body = JSON.parse(await readBody(req, 4 * 1024)); } catch { return send(res, 400, { error: 'bad json' }); }
+      const key = String((body && body.key) || '').replace(/[^\w-]/g, '').slice(0, 40);
+      if (!CLEAN_PAGES.has(key)) return send(res, 400, { error: 'unknown page key' });
+      return send(res, 200, await autoFavorite(key, String((body && body.reason) || 'requested').slice(0, 120)));
     }
 
     if (path === '/api/menu' && req.method === 'POST') {

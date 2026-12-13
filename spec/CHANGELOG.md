@@ -2,6 +2,12 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.54.0 · Starting a render pins /render to ⭐ Favorites
+
+- **Auto-favorite on render start:** when a render process starts, `/render` is added to the menu's ⭐ Favorites (once; nothing changes if it is already there, and it comes back on the next render if you unstar it). The activity feed logs “⭐ render auto-favorited: … started”.
+- **Three ways in, all fail-soft:** `capture-animatic.mjs` calls the new `POST /api/menu/favorite {key, reason}` on the server it captures from and on the synced site (`SYNC_URL`, default Fly; `SYNC_URL=off` for tests); `initial-format-render.py` calls the synced site; and every local server watches `public/video/renders/*.progress.json` every 5 s and favorites `/render` when a fresh run appears. The endpoint only accepts real page keys (`CLEAN_PAGES`) and is idempotent.
+- **Draft renders report progress too:** `initial-format-render.py` writes `<id>.progress.json` (state `rendering`, scene n of 8 → `done`), so `/render` shows a 🎬 rendering bar for the draft as well as the capture, and lists a new render id before its MP4 exists.
+
 ## 0.53.0 · Render v6 from the v5 review: centred hook, Duet hub, cloud computer, connected lines; /changes shows time and age
 
 - **Script v12:** S2 opens on “Every few months …”: “The core message:” is gone (S2 voice-over regenerated, 30.1 s).

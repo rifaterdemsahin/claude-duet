@@ -1,6 +1,17 @@
 {
-  "updatedAt": "2026-12-13T09:46:18.189Z",
+  "updatedAt": "2026-12-13T09:50:43.667Z",
   "entries": [
+    {
+      "version": "0.54.0",
+      "date": "2026-12-13",
+      "at": "2026-12-13T09:50:43.643Z",
+      "title": "Starting a render pins /render to ⭐ Favorites",
+      "items": [
+        "Auto-favorite on render start: when a render process starts, /render is added to the menu's ⭐ Favorites (once; nothing changes if it is already there, and it comes back on the next render if you unstar it).",
+        "Three ways in, all fail-soft: capture-animatic.mjs calls the new POST /api/menu/favorite {key, reason} on the server it captures from and on the synced site (SYNC_URL, default Fly; SYNC_URL=off for tests); initial-for…",
+        "Draft renders report progress too: initial-format-render.py writes <id>.progress.json (state rendering, scene n of 8 → done), so /render shows a 🎬 rendering bar for the draft as well as the capture, and lists a new r…"
+      ]
+    },
     {
       "version": "0.53.0",
       "date": "2026-12-13",

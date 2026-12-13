@@ -89,11 +89,33 @@ def frame_html(s, layout, img_abs):
       {'' if layout=='F' else f'<div class="meta">layout {layout} · 1920×1080 · 30 fps</div>'}
     </div></body>'''
 
+RUN_ID = re.sub(r'\.mp4$','',os.environ.get('OUT_NAME','initial-format-v1.mp4'))
+STARTED = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+def progress(state, done, of):
+    '''<id>.progress.json: live status for /render (git-ignored); a local server seeing it start favorites /render.'''
+    try:
+        json.dump({'render':RUN_ID,'state':state,'frame':done,'of':of,'unit':'scenes','fps':None,'etaSeconds':None,'startedAt':STARTED,
+                   'updatedAt':time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),'pid':os.getpid()}, open(os.path.join(OUT,f'{RUN_ID}.progress.json'),'w'))
+    except OSError: pass
+def favorite_render():
+    '''⭐ A render started: pin /render in the menu favorites on the synced site (SYNC_URL, default
+    https://claude-duet.fly.dev; SYNC_URL=off for tests). Local servers pick it up from the progress file. Fail-soft.'''
+    sync = os.environ.get('SYNC_URL','https://claude-duet.fly.dev').rstrip('/')
+    if not sync or sync == 'off': return
+    try:
+        req = urllib.request.Request(f'{sync}/api/menu/favorite', data=json.dumps({'key':'render','reason':f'draft render of {RUN_ID} started'}).encode(),
+                                     headers={'content-type':'application/json'}, method='POST')
+        added = json.load(urllib.request.urlopen(req, timeout=3)).get('added')
+        print(f"⭐ /render favorite on {sync}: {'added' if added else 'already there'}")
+    except Exception: print(f'⭐ /render favorite: {sync} not reachable (skipped)')
+
 def main():
     latest = get_script(); scenes = latest['scenes']
     print('script:', latest['label'], len(scenes), 'scenes')
+    progress('rendering', 0, len(scenes)); favorite_render()
     parts=[]; report=[]
-    for s in scenes:
+    for i,s in enumerate(scenes):
+        progress('rendering', i, len(scenes))
         sid=s['id']; layout=LAYOUT.get(sid,'A')
         img=os.path.join(ROOT,'public','storyboard','refs',f'{sid}.jpg')
         clean=os.path.join(os.path.dirname(FRAMES),'clean',f'{sid}.png')
@@ -132,6 +154,7 @@ def main():
     subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',lst,'-c','copy',out], check=True)
     total=dur(out)
     json.dump({'script':latest['label'],'total':total,'scenes':report}, open(os.path.join(OUT, os.environ.get('OUT_JSON','initial-format-v1.json')),'w'), indent=2)
+    progress('done', len(scenes), len(scenes))
     print('rendered', out, 'total', total, 's')
 
 if __name__=='__main__': main()

@@ -31,7 +31,7 @@
   <div id="nav"></div>
   <main>
     <h1>🎬 Render</h1>
-    <p class="lead">Where every render stands: the draft and animated MP4s, a live progress bar while <code>capture-animatic.mjs</code> runs, captions, storyboard frames, plates, and whether the animation plan and the critic point at it. Search finds renders, scenes, storyboard lines and pipeline commands.</p>
+    <p class="lead">⭐ Starting a render pins this page to your Favorites. Where every render stands: the draft and animated MP4s, a live progress bar while <code>capture-animatic.mjs</code> runs, captions, storyboard frames, plates, and whether the animation plan and the critic point at it. Search finds renders, scenes, storyboard lines and pipeline commands.</p>
 
     <div class="toolbar" style="flex-wrap:wrap;gap:10px">
       <input id="q" class="rs-search" type="search" placeholder="Search renders, scenes, storyboard lines, commands…  ( / )" autocomplete="off" data-feedback-ignore>
@@ -79,7 +79,7 @@
       return `${n} ${u}${u === 'day' && n !== 1 ? 's' : ''} ago`;
     };
     const when = (iso) => (iso ? `${new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })} · ${ago(iso)}` : '–');
-    const STATE = { animated: ['green', '✅ animated'], draft: ['gold', '🎞️ draft only'], capturing: ['gold', '⏺ capturing'], encoding: ['gold', '⚙️ encoding'], stalled: ['', '⏸ stalled'], failed: ['', '❌ failed'], partial: ['', '… partial'] };
+    const STATE = { animated: ['green', '✅ animated'], draft: ['gold', '🎞️ draft only'], rendering: ['gold', '🎬 rendering draft'], capturing: ['gold', '⏺ capturing'], encoding: ['gold', '⚙️ encoding'], stalled: ['', '⏸ stalled'], failed: ['', '❌ failed'], partial: ['', '… partial'] };
 
     const STEPS = [
       { t: '1 · Script → voice-over timings', d: 'After a script change: regenerate changed scene MP3s and the per-word timings every build-in is anchored to.', c: "node tools/kokoro/word-timings.mjs --script 'https://claude-duet.fly.dev/api/scripts?doc=ours' --write-audio" },
@@ -102,7 +102,7 @@
 
     function cards() {
       const cur = data.renders.find((r) => r.current) || data.renders[0];
-      const live = data.renders.find((r) => ['capturing', 'encoding'].includes(r.state)) || data.renders.find((r) => r.progress && r.progress.state !== 'done');
+      const live = data.renders.find((r) => ['rendering', 'capturing', 'encoding'].includes(r.state)) || data.renders.find((r) => r.progress && r.progress.state !== 'done');
       const p = live?.progress;
       const pct = p ? Math.round((p.frame / Math.max(1, p.of)) * 100) : 100;
       const latestAnim = data.renders.filter((r) => r.animated).sort((a, b) => b.animated.at.localeCompare(a.animated.at))[0];
@@ -112,7 +112,7 @@
         <div class="card"><div class="stat">${live ? 'Live capture' : 'Last capture'}</div>
           <b style="font-size:20px">${esc(live?.id || latestAnim?.id || 'none')}</b>
           ${p ? `<div class="rs-bar"><i style="width:${pct}%"></i></div>
-            <div class="stat">${esc(STATE[live.state]?.[1] || p.state)} · frame ${p.frame.toLocaleString()} / ${p.of.toLocaleString()} (${pct}%) · ${p.fps} fps${p.etaSeconds != null && live.state === 'capturing' ? ` · ~${mmss(p.etaSeconds)} left` : ''}</div>
+            <div class="stat">${esc(STATE[live.state]?.[1] || p.state)} · ${p.unit === 'scenes' ? 'scene' : 'frame'} ${p.frame.toLocaleString()} / ${p.of.toLocaleString()} (${pct}%)${p.fps ? ` · ${p.fps} fps` : ''}${p.etaSeconds != null && live.state === 'capturing' ? ` · ~${mmss(p.etaSeconds)} left` : ''}</div>
             <div class="stat">updated ${ago(p.updatedAt)}</div>`
           : latestAnim ? `<div class="rs-bar"><i style="width:100%"></i></div><div class="stat">done ${when(latestAnim.animated.at)}${latestAnim.animatedInfo ? ` · ${latestAnim.animatedInfo.frames.toLocaleString()} frames in ${mmss(latestAnim.animatedInfo.seconds)}` : ''}</div>` : '<div class="stat">No animated render yet.</div>'}
         </div>
@@ -130,7 +130,7 @@
         const [cls, label] = STATE[r.state] || ['', r.state];
         return `<tr data-id="${esc(r.id)}" class="${r.id === sel ? 'sel' : ''}">
           <td><b>${hl(r.id, ts)}</b>${r.current ? ' <span class="pill green">current</span>' : ''}</td>
-          <td><span class="pill ${cls}">${esc(label)}</span>${r.progress && ['capturing', 'encoding'].includes(r.state) ? ` <span class="stat">${Math.round((r.progress.frame / r.progress.of) * 100)}%</span>` : ''}</td>
+          <td><span class="pill ${cls}">${esc(label)}</span>${r.progress && ['rendering', 'capturing', 'encoding'].includes(r.state) ? ` <span class="stat">${Math.round((r.progress.frame / r.progress.of) * 100)}%</span>` : ''}</td>
           <td>${hl(r.script || '–', ts)}</td>
           <td>${mmss(r.duration)}</td>
           <td class="stat">${r.animated ? `animated ${mb(r.animated.bytes)}` : ''}${r.animated && r.draft ? '<br>' : ''}${r.draft ? `draft ${mb(r.draft.bytes)}` : ''}</td>
@@ -193,7 +193,7 @@
         $('status').textContent = `updated ${new Date().toLocaleTimeString()}`;
       } catch (e) { $('status').textContent = `Could not load: ${e.message}`; }
       clearTimeout(timer);
-      const live = data?.renders.some((r) => ['capturing', 'encoding'].includes(r.state));
+      const live = data?.renders.some((r) => ['rendering', 'capturing', 'encoding'].includes(r.state));
       timer = setTimeout(load, live ? 5000 : 60000);
     }
 
