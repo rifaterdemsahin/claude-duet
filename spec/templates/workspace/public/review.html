@@ -46,6 +46,27 @@
     <h1>📝 Video Review Tool</h1>
     <p class="lead">Watch the current draft (<code>initial-format-v1.mp4</code>, 3:04, layouts A/B/C), jump by scene, and leave timecoded feedback notes. Notes are stored per render version. Attach screenshots or reference images to a note — pick, drop or paste them — to show the fix you want.</p>
 
+    <section class="card" style="margin:0 0 14px;padding:14px 16px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="pill gold">🎬 YouTube Thumbnail · 1280×720</span>
+          <span class="muted" style="font-size:13px">Curiosity hook matched to Frame 1 (<code>s1-1</code> rising skills bars + {{VIDEO_TITLE}})</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <a class="btn" href="/video/assets/cards/youtube-thumbnail.png?v={{APP_VERSION}}" download="{{APP_NAME}}-youtube-thumbnail.png">⬇ Download PNG</a>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:minmax(260px,460px) minmax(200px,320px);gap:12px;align-items:center">
+        <a href="/video/assets/cards/youtube-thumbnail.png?v={{APP_VERSION}}" target="_blank" style="display:block;border-radius:12px;overflow:hidden;border:2px solid var(--brand)">
+          <img src="/video/assets/cards/youtube-thumbnail.png?v={{APP_VERSION}}" alt="YouTube thumbnail: The Bar Just Moved Again — {{VIDEO_TITLE}}" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover">
+        </a>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Connects directly to Frame 1</div>
+          <img src="/video/frames/initial-format-v10/s1-1.jpg?v={{APP_VERSION}}" alt="Frame 1: AI just raised the bar again" style="width:100%;border-radius:10px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover">
+        </div>
+      </div>
+    </section>
+
     <div class="toolbar" style="margin:0 0 12px">
       <label class="stat">Render version
         <select id="vsel" style="width:auto;min-width:220px">

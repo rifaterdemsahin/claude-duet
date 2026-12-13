@@ -2,6 +2,10 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.59.1 · YouTube thumbnail on top of /review
+
+- **YouTube Thumbnail (`youtube-thumbnail.png`):** Generated a 1280×720 high-curiosity YouTube thumbnail in `make-cards.py` (*"THE BAR JUST MOVED AGAIN"*, presenter + rising skills bars matching Frame 1 `s1-1`) and added it to the top of `/review` with a download button and side-by-side Frame 1 preview.
+
 ## 0.59.0 · Render v10: all 13 format-v9 review notes implemented
 
 - **S1:** Added curiosity thumbnail hook (`hook-thumb.png`) at top of `s1-1`, animated **bot race** (`race` FX) in `s1-2`, **9GAG** comedy meme (`meme-sharper.png`, documented 9GAG rule in `MASTER_SPEC.md`) in `s1-4`, and original alternating Claude Duet UI text in `duet-routines.jpg` (`s1-5`).

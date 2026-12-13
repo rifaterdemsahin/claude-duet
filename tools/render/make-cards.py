@@ -181,7 +181,30 @@ shot('send-edit-card.png', 560, 200, '''<div class="panel" style="position:absol
   </div>
 </div>''')
 
-# ---- S7-3: simplified AI harness diagram ----
+# ---- YouTube Thumbnail (1280x720): relates directly to Frame 1 (rising skills bars + Claude Duet) & triggers curiosity ----
+shot('youtube-thumbnail.png', 1280, 720, f'''<div style="position:absolute;inset:0;background:radial-gradient(circle at 75% 40%,#1e3a6e 0%,#0b1020 58%,#060914 100%)"></div>
+  <div style="position:absolute;left:56px;top:44px;display:flex;align-items:center;gap:14px">
+    <span style="background:#ef4444;color:#fff;font-weight:900;font-size:28px;padding:8px 20px;border-radius:12px;letter-spacing:.04em;box-shadow:0 8px 24px rgba(239,68,68,.45)">🔥 WAIT… WHAT?!</span>
+    <span style="background:rgba(15,23,42,.85);border:2px solid #38bdf8;color:#38bdf8;font-weight:800;font-size:24px;padding:7px 18px;border-radius:12px">⏱️ 3-MIN EXPLAINER</span>
+  </div>
+  <div style="position:absolute;left:56px;top:128px;max-width:740px">
+    <div style="font-size:84px;font-weight:900;line-height:.98;letter-spacing:-.025em;text-shadow:0 8px 28px rgba(0,0,0,.75)">THE BAR JUST<br><span class="amb">MOVED AGAIN</span></div>
+    <div style="margin-top:16px;font-size:32px;font-weight:800;color:#cbd5e1">👀 Why your bots are already behind</div>
+  </div>
+  <div style="position:absolute;left:56px;bottom:44px;width:720px;height:255px;background:rgba(10,16,32,.86);border:2px solid #263559;border-radius:24px;padding:22px 28px;display:flex;align-items:flex-end;gap:18px;box-shadow:0 18px 40px rgba(0,0,0,.5)">
+    <div style="flex:1;height:24%;background:linear-gradient(180deg,#38bdf8,#1e3a8a);border-radius:10px 10px 4px 4px;position:relative"><span style="position:absolute;top:-32px;left:50%;transform:translateX(-50%);font-size:19px;font-weight:800;white-space:nowrap">💬 Chat</span></div>
+    <div style="flex:1;height:40%;background:linear-gradient(180deg,#38bdf8,#1e3a8a);border-radius:10px 10px 4px 4px;position:relative"><span style="position:absolute;top:-32px;left:50%;transform:translateX(-50%);font-size:19px;font-weight:800;white-space:nowrap">🧑‍✈️ Copilot</span></div>
+    <div style="flex:1;height:60%;background:linear-gradient(180deg,#38bdf8,#1e3a8a);border-radius:10px 10px 4px 4px;position:relative"><span style="position:absolute;top:-32px;left:50%;transform:translateX(-50%);font-size:19px;font-weight:800;white-space:nowrap">🤖 Agents</span></div>
+    <div style="flex:1;height:96%;background:linear-gradient(180deg,#f59e0b,#b45309);border:3px solid #fde68a;border-radius:12px 12px 4px 4px;box-shadow:0 0 36px rgba(245,158,11,.55);position:relative"><span style="position:absolute;top:-36px;left:50%;transform:translateX(-50%);font-size:21px;font-weight:900;color:#f59e0b;white-space:nowrap">✨ CLAUDE DUET</span></div>
+    <svg viewBox="0 0 660 210" style="position:absolute;inset:20px 24px;width:calc(100% - 48px);height:calc(100% - 40px);pointer-events:none;overflow:visible">
+      <path d="M 30 185 Q 340 165 595 14" fill="none" stroke="#ef4444" stroke-width="8" stroke-linecap="round"/>
+      <polygon points="602,6 572,14 592,36" fill="#ef4444"/>
+    </svg>
+  </div>
+  <div style="position:absolute;right:48px;top:96px;width:410px;height:520px;border-radius:36px;overflow:hidden;border:6px solid #f59e0b;box-shadow:0 0 70px rgba(245,158,11,.35);background:#0f172a">
+    <img src="{PHOTO_URI}" style="width:100%;height:100%;object-fit:cover;object-position:50% 18%">
+    <div style="position:absolute;left:18px;right:18px;bottom:18px;background:rgba(6,9,18,.88);border:2px solid #f59e0b;border-radius:16px;padding:10px 14px;text-align:center;font-size:24px;font-weight:900;color:#f59e0b">❓ WHAT CHANGED?</div>
+  </div>''', transparent=False)
 shot('ai-harness.png', 920, 520, '''<div class="panel" style="position:absolute;inset:8px;padding:28px 32px;display:flex;flex-direction:column;gap:20px">
   <div style="display:flex;align-items:center;justify-content:space-between">
     <div style="font-size:40px;font-weight:900">⚙️ SIMPLIFIED <span class="amb">AI HARNESS</span></div>
@@ -214,3 +237,5 @@ shot('ai-harness.png', 920, 520, '''<div class="panel" style="position:absolute;
   </div>
   <div style="font-size:22px;text-align:center" class="mut">🔧 Your own harness = full control · ✨ Duet = ready out of the box</div>
 </div>''')
+
+# ---- S7-3: simplified AI harness diagram ----

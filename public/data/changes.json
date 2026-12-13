@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-13T13:05:12.232Z",
+  "updatedAt": "2026-12-13T13:41:52.468Z",
   "entries": [
+    {
+      "version": "0.59.1",
+      "date": "2026-12-13",
+      "at": "2026-12-13T13:41:52.442Z",
+      "title": "YouTube thumbnail on top of /review",
+      "items": [
+        "YouTube Thumbnail (youtube-thumbnail.png): Generated a 1280×720 high-curiosity YouTube thumbnail in make-cards.py (*\"THE BAR JUST MOVED AGAIN\"*, presenter + rising skills bars matching Frame 1 s1-1) and added it to th…"
+      ]
+    },
     {
       "version": "0.59.0",
       "date": "2026-12-13",
