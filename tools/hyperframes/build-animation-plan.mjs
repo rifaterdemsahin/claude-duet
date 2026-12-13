@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { cellPlan } from '../../public/assets/xsheet-plan.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)));
-const FX = new Set(['reveal', 'pop', 'highlight', 'dim', 'arrow', 'label', 'fadeout', 'bars', 'curve', 'chips', 'inset', 'counter', 'fill', 'flywheel', 'bubble', 'link', 'clip']);
+const FX = new Set(['reveal', 'pop', 'highlight', 'dim', 'arrow', 'label', 'fadeout', 'bars', 'curve', 'chips', 'inset', 'counter', 'fill', 'flywheel', 'bubble', 'link', 'clip', 'race', 'burn']);
 const r3 = (n) => Number(Number(n).toFixed(3));
 const clamp = (n, a, b) => Math.min(b, Math.max(a, Number(n) || 0));
 const norm = (w) => String(w).toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');

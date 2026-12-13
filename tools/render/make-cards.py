@@ -87,10 +87,130 @@ print('card duet-welcome.jpg (names blurred)')
 shot('title-cost.png', 1163, 212, '''<div style="position:absolute;inset:0;background:#070b16;border:1px solid #223055;border-radius:22px;display:flex;align-items:center;padding:0 32px">
   <div style="font-size:66px;font-weight:900;line-height:1.04;letter-spacing:-.01em">💳 THE REAL COST:<br><span class="amb">AUTO-CHARGED USAGE</span></div></div>''')
 
-# ---- S1-5: shot list C2-05 (Duet routines: Morning brief, Check-ins) instead of the empty-chat still; name blurred ----
-src = os.path.join(ROOT, 'public', 'shotlist', 'competitor2', 'v2', 'c2_05-20.jpg')
-im = Image.open(src).convert('RGB')
-for box in [(6, 550, 110, 578)]:                                 # "Nate · Ultra" at bottom left
-    im.paste(im.crop(box).filter(ImageFilter.GaussianBlur(9)), box)
-im.save(os.path.join(OUT, 'duet-routines.jpg'), quality=92)
-print('card duet-routines.jpg (name blurred)')
+# ---- S1-5: clean Claude Duet UI with original alternating text (replaces competitor screenshot) ----
+shot('duet-routines.jpg', 1460, 920, '''<div style="position:absolute;inset:0;background:#111318;display:flex;font-size:20px;color:#e7ecf7">
+  <div style="width:310px;background:#181b22;border-right:1px solid #262b36;padding:24px 18px;display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:24px;font-weight:900;display:flex;align-items:center;gap:10px">✨ Claude Duet</div>
+    <div style="background:#232834;border-radius:10px;padding:10px 14px;font-weight:700">📋 Everything</div>
+    <div style="padding:8px 14px;color:#9aa4b8">✅ Tasks</div>
+    <div style="padding:8px 14px;color:#9aa4b8">⚡ Make</div>
+    <div style="margin-top:10px;font-size:14px;letter-spacing:.08em;color:#6d778c;text-transform:uppercase">Channels</div>
+    <div style="padding:8px 14px;color:#cbd5e1">📁 Delivery Pilot</div>
+    <div style="margin-top:10px;font-size:14px;letter-spacing:.08em;color:#6d778c;text-transform:uppercase">Sessions</div>
+    <div style="background:#1f293d;border:1px solid #38bdf8;border-radius:10px;padding:10px 14px"><b>🚀 Delivery Pilot</b><div style="font-size:14px;color:#f59e0b;margin-top:2px">Needs input · Cloud</div></div>
+    <div style="padding:8px 14px;color:#cbd5e1"><b>🐙 Repo Context</b><div style="font-size:14px;color:#6d778c">Synced · GitHub</div></div>
+    <div style="padding:8px 14px;color:#cbd5e1"><b>📥 Inbox Triage</b><div style="font-size:14px;color:#6d778c">Daily 8 AM · Active</div></div>
+  </div>
+  <div style="flex:1;padding:34px 48px;display:flex;flex-direction:column;gap:22px;justify-content:center">
+    <div style="align-self:flex-end;background:#3a1f18;border:1px solid #6b3526;border-radius:18px;padding:14px 22px;max-width:74%">How do I keep my routines running automatically?</div>
+    <div style="background:#1d212b;border:1px solid #2d3342;border-radius:18px;padding:20px 24px;max-width:86%;line-height:1.55">
+      <div style="font-weight:800;margin-bottom:8px">Three routines are active for you right now:</div>
+      <div>• <b>☀️ Morning brief:</b> every day at 8 AM</div>
+      <div>• <b>🔍 Check-ins:</b> every 3 hours (asks before sending)</div>
+      <div>• <b>📥 Inbox triage:</b> reply today · can wait · ignore</div>
+    </div>
+    <div style="align-self:flex-end;background:#3a1f18;border:1px solid #6b3526;border-radius:18px;padding:14px 22px">Link my GitHub repo as context</div>
+    <div style="background:#1d212b;border:1px solid #2d3342;border-radius:18px;padding:16px 24px;max-width:78%">✅ Done — <b>Delivery Pilot</b> repo linked as your context holder.</div>
+    <div style="margin-top:8px;background:#1a1e27;border:1px solid #303747;border-radius:16px;padding:14px 20px;color:#7e889b">+ Message Claude Duet…</div>
+  </div>
+</div>''', transparent=False)
+
+# ---- S1-1: curiosity thumbnail & top hook ----
+shot('hook-thumb.png', 1520, 196, '''<div class="panel" style="position:absolute;inset:6px;padding:18px 28px;display:flex;align-items:center;gap:26px">
+  <div style="width:240px;height:136px;border-radius:18px;background:linear-gradient(135deg,#1e293b,#0f172a);border:3px solid #f59e0b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;flex-shrink:0;position:relative;overflow:hidden">
+    <div style="font-size:15px;font-weight:900;background:#ef4444;color:#fff;padding:2px 10px;border-radius:6px;letter-spacing:.06em">👀 THUMBNAIL</div>
+    <div style="font-size:34px;line-height:1">📊🤖🔥</div>
+    <div style="font-size:18px;font-weight:900;color:#f59e0b">WAIT… WHAT?!</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="font-size:44px;font-weight:900;letter-spacing:-.01em">🔥 CLAUDE DUET JUST RAISED THE BAR</div>
+    <div style="font-size:26px;font-weight:700" class="mut">👀 Why your current bots are already falling behind — and what changed</div>
+  </div>
+</div>''')
+
+# ---- S1-4: 9GAG comedy reaction meme for "I need to get sharper" ----
+shot('meme-sharper.png', 760, 560, '''<div style="position:absolute;inset:0;background:#141414;border:3px solid #f59e0b;border-radius:26px;padding:22px 26px;display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;align-items:center;justify-content:space-between">
+    <span style="font-size:22px;font-weight:900;color:#fff">ME TRYING TO GET SHARPER</span>
+    <span style="background:#fff;color:#111;font-weight:900;font-size:20px;padding:4px 12px;border-radius:8px;letter-spacing:.05em">9GAG</span>
+  </div>
+  <div style="flex:1;background:#1f2430;border-radius:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px;align-items:center;text-align:center">
+    <div style="background:#111622;border-radius:14px;padding:18px;height:100%;display:flex;flex-direction:column;justify-content:center;gap:10px">
+      <div style="font-size:84px;line-height:1">✏️☕</div>
+      <div style="font-size:24px;font-weight:900;color:#93c5fd">MY BRAIN AT 8 AM</div>
+      <div style="font-size:19px;color:#8fa3c4">"just one more coffee"</div>
+    </div>
+    <div style="background:#111622;border:2px solid #f59e0b;border-radius:14px;padding:18px;height:100%;display:flex;flex-direction:column;justify-content:center;gap:10px">
+      <div style="font-size:84px;line-height:1">🤖🧠⚡</div>
+      <div style="font-size:24px;font-weight:900;color:#f59e0b">14 AI BOTS RUNNING</div>
+      <div style="font-size:19px;color:#8fa3c4">"we already replied"</div>
+    </div>
+  </div>
+  <div style="font-size:22px;font-weight:800;text-align:center;color:#f59e0b">😂 Either get sharper… or outsource your memory</div>
+</div>''', transparent=False)
+
+# ---- S3-6: phone on the table with Snapchat messages coming in ----
+shot('snapchat-phone.png', 480, 660, '''<div style="position:absolute;inset:12px;display:flex;flex-direction:column;align-items:center;justify-content:center">
+  <div style="width:390px;background:#0b0f19;border:6px solid #334155;border-radius:42px;padding:22px 18px 26px;box-shadow:0 24px 60px rgba(0,0,0,.65);transform:rotate(-4deg);display:flex;flex-direction:column;gap:12px">
+    <div style="width:90px;height:10px;background:#1e293b;border-radius:99px;align-self:center;margin-bottom:4px"></div>
+    <div style="text-align:center;font-size:18px;color:#94a3b8;font-weight:700">📱 Phone on desk · 9:41</div>
+    <div style="background:#fffc00;color:#111;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 6px 18px rgba(255,252,0,.22)">
+      <span style="font-size:34px">👻</span>
+      <div><div style="font-weight:900;font-size:20px">Snapchat · now</div><div style="font-size:18px;font-weight:700">New Snap from Maya 📸</div></div>
+    </div>
+    <div style="background:#fffc00;color:#111;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px">
+      <span style="font-size:34px">👻</span>
+      <div><div style="font-weight:900;font-size:20px">Snapchat · 1m</div><div style="font-size:18px;font-weight:700">Alex is typing… 💬</div></div>
+    </div>
+    <div style="background:rgba(255,252,0,.88);color:#111;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px">
+      <span style="font-size:34px">👻</span>
+      <div><div style="font-weight:900;font-size:20px">Snapchat · 2m</div><div style="font-size:18px;font-weight:700">2 unread Snaps 🔥</div></div>
+    </div>
+  </div>
+</div>''')
+
+# ---- S5-3: graphic next to Send / Edit text box ----
+shot('send-edit-card.png', 560, 200, '''<div class="panel" style="position:absolute;inset:6px;padding:18px 24px;display:flex;align-items:center;gap:18px">
+  <div style="width:92px;height:92px;border-radius:20px;background:rgba(56,189,248,.16);border:2px solid #38bdf8;display:flex;align-items:center;justify-content:center;font-size:50px;flex-shrink:0">📧</div>
+  <div style="display:flex;flex-direction:column;gap:10px;flex:1">
+    <div style="font-size:24px;font-weight:900">✉️ Drafted Email Ready</div>
+    <div style="display:flex;gap:12px">
+      <span style="background:#22c55e;color:#08120c;font-weight:900;font-size:22px;padding:7px 18px;border-radius:12px">📤 Send</span>
+      <span style="background:#f59e0b;color:#111;font-weight:900;font-size:22px;padding:7px 18px;border-radius:12px">✏️ Edit</span>
+    </div>
+  </div>
+</div>''')
+
+# ---- S7-3: simplified AI harness diagram ----
+shot('ai-harness.png', 920, 520, '''<div class="panel" style="position:absolute;inset:8px;padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+  <div style="display:flex;align-items:center;justify-content:space-between">
+    <div style="font-size:40px;font-weight:900">⚙️ SIMPLIFIED <span class="amb">AI HARNESS</span></div>
+    <div style="font-size:20px;font-weight:800;background:rgba(56,189,248,.15);border:1px solid #38bdf8;color:#38bdf8;padding:6px 14px;border-radius:99px">DIY Setup</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;flex:1">
+    <div style="flex:1;background:rgba(255,255,255,.04);border:2px solid #38bdf8;border-radius:18px;padding:18px 12px;text-align:center">
+      <div style="font-size:56px">📥</div>
+      <div style="font-size:24px;font-weight:900;margin-top:8px">Context</div>
+      <div style="font-size:17px" class="mut">Mail · Repo · Docs</div>
+    </div>
+    <div style="font-size:34px;color:#f59e0b;font-weight:900">→</div>
+    <div style="flex:1;background:rgba(255,255,255,.04);border:2px solid #a78bfa;border-radius:18px;padding:18px 12px;text-align:center">
+      <div style="font-size:56px">🧠</div>
+      <div style="font-size:24px;font-weight:900;margin-top:8px">LLM + Tools</div>
+      <div style="font-size:17px" class="mut">Prompts · Memory</div>
+    </div>
+    <div style="font-size:34px;color:#f59e0b;font-weight:900">→</div>
+    <div style="flex:1;background:rgba(255,255,255,.04);border:2px solid #f59e0b;border-radius:18px;padding:18px 12px;text-align:center">
+      <div style="font-size:56px">🛡️</div>
+      <div style="font-size:24px;font-weight:900;margin-top:8px">Guardrails</div>
+      <div style="font-size:17px" class="mut">Rules · Approval</div>
+    </div>
+    <div style="font-size:34px;color:#f59e0b;font-weight:900">→</div>
+    <div style="flex:1;background:rgba(255,255,255,.04);border:2px solid #22c55e;border-radius:18px;padding:18px 12px;text-align:center">
+      <div style="font-size:56px">📤</div>
+      <div style="font-size:24px;font-weight:900;margin-top:8px">Action</div>
+      <div style="font-size:17px" class="mut">Draft · Commit</div>
+    </div>
+  </div>
+  <div style="font-size:22px;text-align:center" class="mut">🔧 Your own harness = full control · ✨ Duet = ready out of the box</div>
+</div>''')

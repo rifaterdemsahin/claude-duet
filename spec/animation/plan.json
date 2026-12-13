@@ -492,19 +492,32 @@
   "s1-1": {
    "layer": "Graphics",
    "tween": "Push in",
-   "description": "Cold open, centre stage: the skills-expectation chart fills the frame. Bars grow one after another — chat, copilot, agents, bots — and the tallest lands in amber as Claude Duet on “again”, while the exponential curve draws over them. Nothing else on screen.",
+   "description": "Cold open, centre stage: a curiosity thumbnail hook drops in at the top (🔥 CLAUDE DUET JUST RAISED THE BAR) while the skills-expectation chart fills below — chat, copilot, agents, bots, and ✨ Claude Duet in amber, with the exponential curve drawing over them.",
    "camera": [
     "wide",
     "wide"
    ],
    "fx": [
     {
+     "type": "inset",
+     "box": [
+      0.06,
+      0.04,
+      0.88,
+      0.16
+     ],
+     "src": "/video/assets/cards/hook-thumb.png",
+     "bare": true,
+     "at": 0.0,
+     "dur": 0.35
+    },
+    {
      "type": "bars",
      "box": [
       0.13,
-      0.18,
+      0.24,
       0.74,
-      0.62
+      0.54
      ],
      "values": [
       0.12,
@@ -527,9 +540,9 @@
      "type": "curve",
      "box": [
       0.16,
-      0.22,
+      0.27,
       0.68,
-      0.54
+      0.48
      ],
      "text": "📈 skills expected",
      "at": 0.15,
@@ -540,55 +553,28 @@
   "s1-2": {
    "layer": "Graphics",
    "tween": "Push in",
-   "description": "The bots arrive with the words: 🤖 Grok bot, 💬 ChatGPT Dots, 🎨 Muse, ➕ new bot pop in big across the centre from the first beat; the Duet card pops on “Claude”, and ⬇️ installing assistants… lands on “installing”.",
+   "description": "Bot race: 🤖 Grok bot, 💬 ChatGPT Dots, 🎨 Muse and ✨ Claude Duet sprint across four race lanes toward the finish flag, Claude Duet surging ahead; the Duet card pops on “Claude”, and ⬇️ installing assistants… lands on “installing”.",
    "camera": [
     "wide",
     "wide"
    ],
    "fx": [
     {
-     "type": "label",
-     "pos": [
-      0.06,
-      0.4
-     ],
-     "text": "🤖 Grok bot",
-     "size": "lg",
-     "at": 0.02,
-     "dur": 0.3
-    },
-    {
-     "type": "label",
-     "pos": [
+     "type": "race",
+     "box": [
+      0.08,
       0.26,
-      0.54
+      0.84,
+      0.46
      ],
-     "text": "💬 ChatGPT Dots",
-     "size": "lg",
-     "at": 0.06,
-     "dur": 0.3
-    },
-    {
-     "type": "label",
-     "pos": [
-      0.52,
-      0.4
+     "items": [
+      "🤖 Grok bot",
+      "💬 ChatGPT Dots",
+      "🎨 Muse",
+      "✨ Claude Duet"
      ],
-     "text": "🎨 Muse",
-     "size": "lg",
-     "at": 0.1,
-     "dur": 0.3
-    },
-    {
-     "type": "label",
-     "pos": [
-      0.68,
-      0.54
-     ],
-     "text": "➕ new bot",
-     "size": "lg",
-     "at": 0.14,
-     "dur": 0.3
+     "at": 0.02,
+     "dur": 2.2
     },
     {
      "type": "pop",
@@ -669,6 +655,20 @@
      "at": "word:lead",
      "dur": 0.5,
      "until": "word:either",
+     "mat": true
+    },
+    {
+     "type": "inset",
+     "box": [
+      0.54,
+      0.14,
+      0.4,
+      0.52
+     ],
+     "src": "/video/assets/cards/meme-sharper.png",
+     "at": "word:sharper,",
+     "dur": 0.45,
+     "until": "word:outsourced.",
      "mat": true
     },
     {
@@ -855,7 +855,7 @@
       "3 🔧 fix",
       "4 🔁 repeat"
      ],
-     "text": "🤝 Duet + you",
+     "text": "🤝 Duet\n+ you",
      "at": 0.0,
      "dur": 0.05
     },
@@ -1102,6 +1102,19 @@
      "at": 0.3,
      "dur": 0.7,
      "dir": "right"
+    },
+    {
+     "type": "inset",
+     "box": [
+      0.7,
+      0.28,
+      0.25,
+      0.48
+     ],
+     "src": "/video/assets/cards/snapchat-phone.png",
+     "bare": true,
+     "at": 0.25,
+     "dur": 0.4
     }
    ]
   },
@@ -1182,7 +1195,7 @@
     {
      "type": "highlight",
      "box": "billing",
-     "at": "word:headline;",
+     "at": "word:useful",
      "dur": 0.8
     },
     {
@@ -1283,6 +1296,19 @@
       0.36,
       0.42,
       0.432
+     ]
+    },
+    {
+     "type": "inset",
+     "src": "/video/assets/cards/send-edit-card.png",
+     "bare": true,
+     "at": "word:send",
+     "dur": 0.35,
+     "box": [
+      0.05,
+      0.46,
+      0.34,
+      0.18
      ]
     },
     {
@@ -1654,6 +1680,19 @@
      "text": "🛠️ own harness",
      "at": "word:harness",
      "dur": 0.3
+    },
+    {
+     "type": "inset",
+     "box": [
+      0.44,
+      0.22,
+      0.5,
+      0.52
+     ],
+     "src": "/video/assets/cards/ai-harness.png",
+     "bare": true,
+     "at": "word:harness",
+     "dur": 0.45
     }
    ]
   },
@@ -1748,6 +1787,19 @@
      "at": "word:point",
      "until": "word:like",
      "dur": 0.6
+    },
+    {
+     "type": "burn",
+     "box": [
+      0.51,
+      0.45,
+      0.15,
+      0.28
+     ],
+     "text": "🔥 auto-charge",
+     "at": "word:auto-charge",
+     "until": "word:like",
+     "dur": 0.5
     },
     {
      "type": "label",

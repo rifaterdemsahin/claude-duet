@@ -1,8 +1,17 @@
 #!/usr/bin/env python3
 """Original 1920x1080 graphics for the draft render: Rifat, unique examples, data sources, 4-bot value chart."""
 from PIL import Image, ImageDraw, ImageFont
-import os
+import os, subprocess, tempfile, html
 W,H=1920,1080
+CHROME='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+def paste_chip(im, box, radius, fill, border, col, label, fsize=26):
+    x0,y0,x1,y1=int(box[0]),int(box[1]),int(box[2]),int(box[3])
+    w,h=x1-x0,y1-y0
+    fc=f'rgb({fill[0]},{fill[1]},{fill[2]})'; bc=f'rgb({border[0]},{border[1]},{border[2]})'; tc=f'rgb({col[0]},{col[1]},{col[2]})'
+    pg=os.path.join(tempfile.mkdtemp(),'chip.html'); png=pg+'.png'
+    open(pg,'w').write(f'''<!doctype html><meta charset="utf-8"><style>*{{box-sizing:border-box;margin:0}}html,body{{width:{w}px;height:{h}px;background:transparent;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}}</style><body><div style="width:{w}px;height:{h}px;border-radius:{radius}px;background:{fc};border:2px solid {bc};display:flex;align-items:center;justify-content:center;gap:10px;font-size:{fsize}px;font-weight:800;color:{tc}">{html.escape(label)}</div></body>''')
+    subprocess.run([CHROME,'--headless=new','--disable-gpu',f'--screenshot={png}',f'--window-size={w},{h}','--hide-scrollbars','--default-background-color=00000000',f'file://{pg}'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True)
+    chip=Image.open(png).convert('RGBA'); im.paste(chip,(x0,y0),chip)
 OUT=os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),'public','video','renders','initial','clean')
 os.makedirs(OUT,exist_ok=True)
 FB='/System/Library/Fonts/Supplemental/Arial Bold.ttf'; F='/System/Library/Fonts/Helvetica.ttc'
@@ -72,11 +81,11 @@ d.ellipse((cx-150,cy-62,cx-70,cy+18),outline=AMB,width=8); d.ellipse((cx-112,cy-
 d.text((cx-10,cy-70),'Claude',font=font(44,True),fill=INK); d.text((cx-10,cy-20),'Duet',font=font(44,True),fill=AMB)
 ct(d,(hub[0],cy+40,hub[2],cy+100),'runs on your tokens · proactively',font(22,True),MUT)
 comp(hub); reg('s3','tokens',hub,'A')
-items=[('Channels',CY,'channels'),('Tasks',GR,'tasks'),('Invites',PU,'invites'),('Triage',RED,'triage')]
+items=[('💬 Channels',CY,'channels'),('📋 Tasks',GR,'tasks'),('✉️ Invites',PU,'invites'),('📥 Triage',RED,'triage')]
 pos=[(300,440),(300,840),(1620,440),(1620,840)]
 for (label,col,key),(x,y) in zip(items,pos):
     b=(x-160,y-60,x+160,y+60)
-    rr(d,b,18,(23,32,54),col,2); ct(d,b,label,font(26,True),col); comp(b); reg('s3',key,b,'A')
+    paste_chip(im,b,18,(23,32,54),col,col,label,26); comp(b); reg('s3',key,b,'A')
     left=x<cx
     link('s3',key,(x+(160 if left else -160),y),(hub[0] if left else hub[2],cy+(-60 if y<cy else 60)),'A')
 # its own computer in the cloud: a cloud with a monitor inside, top centre, linked down to the hub
@@ -135,10 +144,11 @@ im,d=grad((10,15,30),(16,24,44))
 cx,cy=960,640
 rr(d,(cx-220,cy-90,cx+220,cy+90),24,(30,41,66),AMB,3); ct(d,(cx-220,cy-90,cx+220,cy+90),'Claude Duet',font(34,True),AMB)
 reg('s5','duet',(cx-220,cy-90,cx+220,cy+90))
-chips=[('Email',CY,'email'),('Calendar',CY,'calendar'),('Drive',CY,'drive'),('Slack',CY,'slack'),('GitHub repo',GR,'github'),('Skool repo',GR,'skool'),('Second brain',PU,'brain')]
+chips=[('📧 Email',CY,'email'),('📅 Calendar',CY,'calendar'),('📁 Drive',CY,'drive'),('💬 Slack',CY,'slack'),('🐙 GitHub repo',GR,'github'),('🎓 Skool repo',GR,'skool'),('🧠 Second brain',PU,'brain')]
 pos=[(330,350),(700,300),(1150,300),(1540,350),(560,900),(980,960),(1420,900)]
 for (label,col,key),(x,y) in zip(chips,pos):
-    rr(d,(x-150,y-50,x+150,y+50),16,(24,33,54),col,2); ct(d,(x-150,y-50,x+150,y+50),label,font(22,True),col)
+    b=(x-150,y-50,x+150,y+50)
+    paste_chip(im,b,16,(24,33,54),col,col,label,23)
     link('s5',key,(x, y+(50 if y<cy else -50)),(cx+max(-200,min(200,(x-cx)*0.35)), cy+(-90 if y<cy else 90)))
     reg('s5',key,(x-150,y-50,x+150,y+50)); comp((x-150,y-50,x+150,y+50))
 reg('s5','sources',(170,240,1700,410)); reg('s5','chips',(72,150,1000,212)); reg('s5','heading',(72,150,1000,212)); reg('s5','avatar',(52,830,250,1028))

@@ -162,10 +162,10 @@ if (isDraft) {
   // A static slide per scene plus the end card; sentence entries reuse the scene image.
   for (const s of scenes) {
     const file = `${s.id}.jpg`;
-    execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(r2(Math.min(s.start + 0.6, s.end - 0.1))), '-i', renderPath, '-frames:v', '1', '-vf', 'scale=960:-1', '-q:v', '4', join(outDir, file)]);
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(r2(Math.min(s.start + 0.6, s.end - 0.1))), '-i', renderPath, '-frames:v', '1', '-vf', 'scale=960:-1', '-pix_fmt', 'yuvj420p', '-threads', '1', '-q:v', '4', join(outDir, file)]);
     draftImages[s.id] = `/video/frames/${version}/${file}`;
   }
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(r2(Math.max(0, totalDuration - 0.1))), '-i', renderPath, '-frames:v', '1', '-vf', 'scale=960:-1', '-q:v', '4', join(outDir, 'end.jpg')]);
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(r2(Math.max(0, totalDuration - 0.5))), '-i', renderPath, '-frames:v', '1', '-vf', 'scale=960:-1', '-pix_fmt', 'yuvj420p', '-threads', '1', '-q:v', '4', join(outDir, 'end.jpg')]);
   draftImages.end = `/video/frames/${version}/end.jpg`;
 }
 

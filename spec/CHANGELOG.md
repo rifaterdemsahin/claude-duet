@@ -2,6 +2,15 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.59.0 · Render v10: all 13 format-v9 review notes implemented
+
+- **S1:** Added curiosity thumbnail hook (`hook-thumb.png`) at top of `s1-1`, animated **bot race** (`race` FX) in `s1-2`, **9GAG** comedy meme (`meme-sharper.png`, documented 9GAG rule in `MASTER_SPEC.md`) in `s1-4`, and original alternating Claude Duet UI text in `duet-routines.jpg` (`s1-5`).
+- **S2 & S8 transitions:** Fixed `inset`, `label`, `flywheel`, and `cover` in `animatic.js` so carried-over elements (`dur <= 0.05`) never vanish/flicker at cell cuts (`00:41.1` and `03:01.1`). Split `s2-5` flywheel center text `🤝 Duet\n+ you` onto 2 lines.
+- **S3:** Added full-color emojis to the S3 task boxes (`💬 Channels`, `📋 Tasks`, `✉️ Invites`, `📥 Triage`) and a desk phone with incoming Snapchat notifications (`snapchat-phone.png`) in `s3-6`.
+- **S4:** Removed `"That is the headline; the details can wait —"` from `S4.mp3`, `S4.words.json`, and `s4-3` anchor.
+- **S5:** Added emoji graphics to all S5 data-source boxes and `send-edit-card.png` next to the `📤 Send / ✏️ Edit` text box in `s5-3`.
+- **S7 & S8:** Added simplified AI harness diagram (`ai-harness.png`) in `s7-3` and animated `burn` FX (money burning 💵💸🔥) over the `auto-charge` box in `s8-1`. Mixed to `-14.4 LUFS` and set `format-v10` as current on `/review`.
+
 ## 0.58.1 · /review Clear all confirmation
 
 - **Review (`/review`):** clicking **🗑️ Clear all** now asks for confirmation (`confirm(...)`) before clearing the active feedback notes for the current version.

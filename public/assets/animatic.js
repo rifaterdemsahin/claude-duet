@@ -53,6 +53,14 @@
   .anx-fx .bub i { flex: 0 0 auto; width: 3.2cqw; height: 3.2cqw; border-radius: 50%; background: var(--brand); color: #111; font: 900 1.5cqw/3.2cqw Arial, sans-serif; text-align: center; font-style: normal; }
   .anx-fx .bub div { background: #f4f6fb; color: #111; border-radius: 1.2cqw 1.2cqw 1.2cqw .2cqw; padding: .9cqw 1.2cqw; font: 700 1.35cqw/1.35 Arial, sans-serif; box-shadow: 0 .6cqw 1.6cqw rgba(0,0,0,.5); }
   .anx-fx .bub div em { font-style: normal; display: block; font-size: 1cqw; color: #64748b; margin-bottom: .2cqw; }
+  .anx-fx .race { position: absolute; display: flex; flex-direction: column; justify-content: space-between; gap: .7cqw; padding: 1.1cqw 1.4cqw; border-radius: 1.1cqw; background: rgba(11,16,32,.86); border: .2cqw solid var(--line); box-shadow: 0 1.4cqw 3.4cqw rgba(0,0,0,.55); overflow: hidden; }
+  .anx-fx .race-lane { position: relative; flex: 1; display: flex; align-items: center; border-radius: .7cqw; background: rgba(255,255,255,.04); border: 1px dashed rgba(143,163,196,.25); padding: 0 .8cqw; }
+  .anx-fx .race-fin { position: absolute; right: 2.2cqw; top: 0; bottom: 0; width: .5cqw; background: repeating-linear-gradient(180deg,#fff 0 .5cqw,#111 .5cqw 1cqw); opacity: .75; }
+  .anx-fx .race-flag { position: absolute; right: .5cqw; top: 50%; transform: translateY(-50%); font-size: 1.3cqw; }
+  .anx-fx .race-racer { position: absolute; left: 2%; display: inline-flex; align-items: center; gap: .5cqw; background: #17223d; border: .16cqw solid var(--accent); color: var(--text); font: 800 1.35cqw/1 Arial, sans-serif; padding: .48cqw 1cqw; border-radius: 999px; white-space: nowrap; box-shadow: 0 .4cqw 1cqw rgba(0,0,0,.45); }
+  .anx-fx .race-racer.win { background: var(--brand); border-color: #fff; color: #111; font-weight: 900; }
+  .anx-fx .burn { position: absolute; overflow: hidden; border-radius: 1cqw; pointer-events: none; background: radial-gradient(circle at 50% 85%, rgba(249,115,22,.36), rgba(239,68,68,.18) 48%, transparent 78%); border: .22cqw solid #f97316; box-shadow: 0 0 2.2cqw rgba(249,115,22,.55), inset 0 0 1.6cqw rgba(239,68,68,.4); }
+  .anx-fx .burn-item { position: absolute; font-size: 2.3cqw; line-height: 1; will-change: transform, opacity; }
   .anx-fx svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .anx-hud { position: absolute; top: 1.6cqw; right: 1.6cqw; display: flex; gap: .6cqw; font: 700 max(10px, 1.05cqw) ui-monospace, monospace; }
   .anx-hud span { background: rgba(7,11,22,.78); border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: .3cqw .9cqw; }
@@ -249,9 +257,26 @@
         svg.innerHTML = `<circle cx="100" cy="100" r="74" fill="none" stroke="rgba(56,189,248,.35)" stroke-width="10"/>
           <g class="spin"><circle cx="100" cy="100" r="74" fill="none" stroke="var(--brand)" stroke-width="10" stroke-dasharray="70 395" stroke-linecap="round"/></g>
           ${pts.map((p) => { const w = Math.max(40, [...p.t].length * 5.4 + 14); return `<g class="lab" opacity=".3"><rect x="${(p.x - w / 2).toFixed(1)}" y="${(p.y - 12).toFixed(1)}" width="${w.toFixed(1)}" height="24" rx="12" fill="#131a30" stroke="var(--brand)" stroke-width="2"/><text x="${p.x.toFixed(1)}" y="${(p.y + 3.5).toFixed(1)}" text-anchor="middle" fill="var(--text)" font-size="9.5" font-weight="800" font-family="Arial,sans-serif">${esc(p.t)}</text></g>`; }).join('')}
-          ${f.text ? `<text class="ctr" x="100" y="104" text-anchor="middle" fill="var(--brand)" font-size="13" font-weight="900" font-family="Arial,sans-serif" opacity="0">${esc(f.text)}</text>` : ''}`;
+          ${(() => {
+            if (!f.text) return '';
+            const lines = String(f.text).split('\n');
+            const y0 = 104 - (lines.length - 1) * 7.5;
+            return `<text class="ctr" x="100" y="${y0}" text-anchor="middle" fill="var(--brand)" font-size="13" font-weight="900" font-family="Arial,sans-serif" opacity="0">${lines.map((ln, li) => `<tspan x="100" dy="${li === 0 ? 0 : 15}">${esc(ln)}</tspan>`).join('')}</text>`;
+          })()}`;
         svg.style.overflow = 'visible';
         v.fx.appendChild(svg); n.svg = svg; n.spin = svg.querySelector('.spin'); n.labs = [...svg.querySelectorAll('.lab')]; n.ctr = svg.querySelector('.ctr');
+      } else if (f.type === 'race' && f.box) {
+        const el = Object.assign(document.createElement('div'), { className: 'race' });
+        el.style.left = pct(f.box[0]); el.style.top = pct(f.box[1]); el.style.width = pct(f.box[2]); el.style.height = pct(f.box[3]);
+        const racers = f.items && f.items.length ? f.items : ['🤖 Grok bot', '💬 ChatGPT Dots', '🎨 Muse', '✨ Claude Duet'];
+        el.innerHTML = racers.map((r, i) => `<div class="race-lane"><div class="race-fin"></div><span class="race-flag">🏁</span><span class="race-racer${i === racers.length - 1 ? ' win' : ''}">${esc(r)}</span></div>`).join('');
+        v.fx.appendChild(el); n.el = el; n.racers = [...el.querySelectorAll('.race-racer')];
+      } else if (f.type === 'burn' && f.box) {
+        const el = Object.assign(document.createElement('div'), { className: 'burn' });
+        el.style.left = pct(f.box[0]); el.style.top = pct(f.box[1]); el.style.width = pct(f.box[2]); el.style.height = pct(f.box[3]);
+        const icons = ['💵', '🔥', '💸', '🔥', '💵', '🔥'];
+        el.innerHTML = icons.map((ic, i) => `<span class="burn-item" style="left:${10 + i * 14}%;bottom:6%">${ic}</span>`).join('');
+        v.fx.appendChild(el); n.el = el; n.items = [...el.querySelectorAll('.burn-item')];
       } else if (f.type === 'bubble' && f.pos) {
         const b = Object.assign(document.createElement('div'), { className: 'bub' });
         b.style.left = pct(f.pos[0]); b.style.top = pct(f.pos[1]);
@@ -273,9 +298,10 @@
           break;
         }
         case 'cover': {
-          const k = ease(q) * 100;
+          const qc = (f.dur || 0) <= 0.05 && tl >= t0 ? 1 : q;
+          const k = ease(qc) * 100;
           n.el.style.clipPath = { up: `inset(0 0 ${k}% 0)`, down: `inset(${k}% 0 0 0)`, left: `inset(0 ${k}% 0 0)` }[f.dir] || `inset(0 0 0 ${k}%)`;
-          n.el.style.display = q >= 1 ? 'none' : '';
+          n.el.style.display = qc >= 1 ? 'none' : '';
           break;
         }
         case 'pop': {
@@ -297,8 +323,9 @@
         case 'dim': n.el.style.opacity = ease(q); break;
         case 'label': {
           const on = tl >= t0;
-          n.el.style.opacity = on ? Math.min(1, q * 3) : 0;
-          n.el.style.transform = `translateY(-50%) scale(${on ? 0.7 + 0.3 * backOut(q) : 0.7})`;
+          const qc = (f.dur || 0) <= 0.05 && on ? 1 : q;
+          n.el.style.opacity = on ? Math.min(1, qc * 3) : 0;
+          n.el.style.transform = `translateY(-50%) scale(${on ? 0.7 + 0.3 * backOut(qc) : 0.7})`;
           break;
         }
         case 'arrow': {
@@ -350,9 +377,10 @@
         }
         case 'inset': {
           const on = tl >= t0;
+          const qc = (f.dur || 0) <= 0.05 && on ? 1 : q;
           const off = f.until != null && f.until < 1 ? clamp01((tl - f.until * dur) / 0.35) : 0; // leaves on its cue
-          n.el.style.opacity = on ? Math.min(1, q * 2) * (1 - off) : 0;
-          n.el.style.transform = `translateY(${(1 - ease(q)) * 6}cqw) scale(${0.92 + 0.08 * ease(q)})`;
+          n.el.style.opacity = on ? Math.min(1, qc * 2) * (1 - off) : 0;
+          n.el.style.transform = `translateY(${(1 - ease(qc)) * 6}cqw) scale(${0.92 + 0.08 * ease(qc)})`;
           break;
         }
         case 'counter': {
@@ -370,10 +398,41 @@
         }
         case 'flywheel': {
           const k = n.labs.length;
-          n.svg.style.opacity = tl >= t0 ? String(Math.min(1, q * 4)) : '0'; // nothing before its cue
-          n.spin.setAttribute('transform', `rotate(${(Math.max(0, tl - t0) * 140 + ease(q) * 360).toFixed(1)} 100 100)`);
-          n.labs.forEach((g, i) => g.setAttribute('opacity', q >= (i + 0.5) / (k + 1) ? '1' : '.3'));
-          if (n.ctr) n.ctr.setAttribute('opacity', String(clamp01((q - k / (k + 1)) * (k + 1))));
+          const qc = (f.dur || 0) <= 0.05 && tl >= t0 ? 1 : q;
+          n.svg.style.opacity = tl >= t0 ? String(Math.min(1, qc * 4)) : '0'; // nothing before its cue
+          n.spin.setAttribute('transform', `rotate(${(Math.max(0, tl - t0) * 140 + ease(qc) * 360).toFixed(1)} 100 100)`);
+          n.labs.forEach((g, i) => g.setAttribute('opacity', qc >= (i + 0.5) / (k + 1) ? '1' : '.3'));
+          if (n.ctr) n.ctr.setAttribute('opacity', String(clamp01((qc - k / (k + 1)) * (k + 1))));
+          break;
+        }
+        case 'race': {
+          const on = tl >= t0;
+          n.el.style.opacity = on ? Math.min(1, q * 3) : 0;
+          const k = n.racers.length;
+          n.racers.forEach((r, i) => {
+            const win = i === k - 1;
+            const target = win ? 68 : 36 + ((i * 11) % 20);
+            const qi = clamp01((q - i * 0.06) / Math.max(0.2, 1 - i * 0.06));
+            r.style.left = `${(2 + target * (win ? backOut(qi) : ease(qi))).toFixed(1)}%`;
+          });
+          break;
+        }
+        case 'burn': {
+          const on = tl >= t0;
+          const off = f.until != null && f.until < 1 ? clamp01((tl - f.until * dur) / 0.35) : 0;
+          const op = on ? Math.min(1, q * 3) * (1 - off) : 0;
+          n.el.style.opacity = op;
+          if (on) {
+            const elapsed = Math.max(0, tl - t0);
+            n.items.forEach((it, i) => {
+              const cyc = (elapsed * 1.15 + i * 0.19) % 1;
+              const y = -cyc * 5.2;
+              const sway = Math.sin(elapsed * 9 + i * 2) * 0.6;
+              const sc = 0.85 + 0.35 * Math.sin(cyc * Math.PI);
+              it.style.transform = `translate(${sway.toFixed(2)}cqw, ${y.toFixed(2)}cqw) scale(${sc.toFixed(2)})`;
+              it.style.opacity = String((1 - cyc * 0.85).toFixed(2));
+            });
+          }
           break;
         }
         case 'bubble': {
@@ -431,8 +490,8 @@
         const [x, y, w, h] = f.box;
         const col = f.type === 'dim' ? '#e7ecf7' : f.type === 'cover' ? '#34d399' : '#f59e0b';
         const dash = f.type === 'reveal' || f.type === 'cover' ? 'stroke-dasharray="8 6"' : f.type === 'dim' ? 'stroke-dasharray="3 5"' : '';
-        if (f.type !== 'fadeout') parts.push(`<rect x="${X(x)}" y="${Y(y)}" width="${X(w)}" height="${Y(h)}" fill="${f.type === 'highlight' ? 'rgba(245,158,11,.10)' : ['bars', 'curve', 'chips', 'inset', 'fill', 'flywheel'].includes(f.type) ? 'rgba(11,16,32,.55)' : 'none'}" stroke="${col}" stroke-width="2.5" ${dash} rx="5"/>`);
-        const hint = { bars: `▮▮▮ ${(f.labels || []).join(' · ')}`, curve: `⤴ ${f.text || 'exponential'}`, chips: `${(f.items || []).join(' → ')}`, inset: `▣ ${f.text || 'inset'}`, fill: `⛁ ${f.text || 'fills up'}`, flywheel: `⟳ ${(f.labels || []).join(' → ')}${f.text ? ` ⇒ ${f.text}` : ''}` }[f.type];
+        if (f.type !== 'fadeout') parts.push(`<rect x="${X(x)}" y="${Y(y)}" width="${X(w)}" height="${Y(h)}" fill="${f.type === 'highlight' ? 'rgba(245,158,11,.10)' : ['bars', 'curve', 'chips', 'inset', 'fill', 'flywheel', 'race', 'burn'].includes(f.type) ? 'rgba(11,16,32,.55)' : 'none'}" stroke="${col}" stroke-width="2.5" ${dash} rx="5"/>`);
+        const hint = { bars: `▮▮▮ ${(f.labels || []).join(' · ')}`, curve: `⤴ ${f.text || 'exponential'}`, chips: `${(f.items || []).join(' → ')}`, inset: `▣ ${f.text || 'inset'}`, fill: `⛁ ${f.text || 'fills up'}`, flywheel: `⟳ ${(f.labels || []).join(' → ')}${f.text ? ` ⇒ ${f.text}` : ''}`, race: `🏁 ${(f.items || []).join(' · ')}`, burn: `🔥 ${f.text || 'money burning'}` }[f.type];
         if (hint) parts.push(`<text x="${(+X(x) + 24).toFixed(1)}" y="${(+Y(y + h / 2) + 5).toFixed(1)}" fill="#e7ecf7" font-size="14" font-weight="800" font-family="Arial,sans-serif">${esc(hint.slice(0, 70))}</text>`);
         if (f.type === 'reveal') {
           const cx = x + w / 2, cy = y + h / 2, dx = { left: -1, right: 1 }[f.dir || 'right'] || 0, dy = { up: -1, down: 1 }[f.dir] || 0;
@@ -462,7 +521,7 @@
   /** Moves worth showing: covers that stay shut for the whole cell (component not spoken yet) are left out. */
   // hidden covers (at ≥ 1) and links already drawn by an earlier cell (instant at 0) are not moves of this cell
   function shownFx(cell) { return (cell.fx || []).filter((f) => !(f.type === 'cover' && (f.at || 0) >= 1) && !(f.type === 'link' && (f.dur || 0) <= 0.05)); }
-  const FX_WORD = { cover: 'builds in', reveal: 'wipe in', pop: 'pop in', highlight: 'glow', dim: 'spotlight', arrow: 'arrow draws', link: 'connects', clip: 'footage plays', label: 'chip', fadeout: 'fade to black', bars: 'bars grow', curve: 'curve draws', chips: 'chips arrive', inset: 'inset slides in', counter: 'counter ticks', fill: 'fills up', flywheel: 'flywheel spins', bubble: 'assistant asks' };
+  const FX_WORD = { cover: 'builds in', reveal: 'wipe in', pop: 'pop in', highlight: 'glow', dim: 'spotlight', arrow: 'arrow draws', link: 'connects', clip: 'footage plays', label: 'chip', fadeout: 'fade to black', bars: 'bars grow', curve: 'curve draws', chips: 'chips arrive', inset: 'inset slides in', counter: 'counter ticks', fill: 'fills up', flywheel: 'flywheel spins', bubble: 'assistant asks', race: 'bot race', burn: 'money burning' };
   /** Numbered move list for the still's legend. */
   function moveList(cell) {
     const dur = Math.max(1 / FPS, cell.end - cell.start);
