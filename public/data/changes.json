@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-13T15:21:54.832Z",
+  "updatedAt": "2026-12-13T15:26:53.114Z",
   "entries": [
+    {
+      "version": "0.62.1",
+      "date": "2026-12-13",
+      "at": "2026-12-13T15:26:53.083Z",
+      "title": "YouTube Publish link in Video & Review menu",
+      "items": [
+        "Navigation & Review (nav.js, /review): Renamed /videos to 📺 YouTube Publish in the ▶️ Video & Review menu and added a 📺 YouTube Publish quick-link button to /review's top toolbar."
+      ]
+    },
     {
       "version": "0.62.0",
       "date": "2026-12-13",

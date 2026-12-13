@@ -44,7 +44,7 @@
         { href: '/critic', label: '🎭 Critic & EDL', key: 'critic' },
         { href: '/recommendations', label: '💡 Recommendations', key: 'recommendations' },
         { href: '/ai-studio-feedback', label: '🤖 AI Studio', key: 'ai-studio-feedback' },
-        { href: '/videos', label: '🎬 Videos', key: 'videos' },
+        { href: '/videos', label: '📺 YouTube Publish', key: 'videos' },
       ],
     },
     {

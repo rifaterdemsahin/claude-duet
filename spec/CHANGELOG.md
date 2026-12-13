@@ -2,6 +2,10 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.62.1 · YouTube Publish link in Video & Review menu
+
+- **Navigation & Review (`nav.js`, `/review`):** Renamed `/videos` to `📺 YouTube Publish` in the `▶️ Video & Review` menu and added a `📺 YouTube Publish` quick-link button to `/review`'s top toolbar.
+
 ## 0.62.0 · Render v13: fal.ai British documentary voice & layout polish
 
 - **Voiceover (`fal-ai/elevenlabs/tts/turbo-v2.5` · `George`):** Re-generated S1–S8 narration with a charismatic British male documentary voice and full multi-chunk word timings.
