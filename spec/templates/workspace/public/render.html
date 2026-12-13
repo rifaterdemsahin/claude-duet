@@ -14,7 +14,7 @@
     .rs-table th, .rs-table td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
     .rs-table tr.sel td { background: rgba(245,158,11,.07); }
     .rs-table tr { cursor: pointer; }
-    .rs-video { width: 100%; border-radius: 12px; background: #000; aspect-ratio: 16/9; }
+    .rs-video { width: 100%; max-width: none; border-radius: 12px; background: #000; aspect-ratio: 16/9; }
     .rs-scenes { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
     .rs-stills { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
     .rs-still { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; cursor: pointer; background: rgba(255,255,255,.02); }
@@ -24,6 +24,8 @@
     .rs-step pre { white-space: pre-wrap; word-break: break-word; font-size: 12.5px; background: rgba(0,0,0,.3); padding: 10px; border-radius: 8px; margin: 8px 0 0; }
     mark { background: rgba(245,158,11,.45); color: inherit; border-radius: 3px; padding: 0 1px; }
     .rs-hidden { display: none !important; }
+    .rs-dl { display: flex; gap: 6px; flex-wrap: wrap; }
+    .rs-dl a { font-size: 12.5px; padding: 4px 9px; text-decoration: none; white-space: nowrap; }
     .rs-count { font-size: 12px; opacity: .7; }
   </style>
 </head>
@@ -45,7 +47,7 @@
     <h2 data-sec="renders">📦 Renders <span class="rs-count" id="cRenders"></span></h2>
     <div class="card" style="overflow-x:auto">
       <table class="rs-table">
-        <thead><tr><th>Render</th><th>State</th><th>Script</th><th>Length</th><th>Video</th><th>Storyboard</th><th>Updated</th><th></th></tr></thead>
+        <thead><tr><th>Render</th><th>State</th><th>Script</th><th>Length</th><th>Storyboard</th><th>Updated</th><th>⬇ Downloads</th><th></th></tr></thead>
         <tbody id="rows"><tr><td colspan="8" class="stat">Loading…</td></tr></tbody>
       </table>
     </div>
@@ -53,6 +55,7 @@
     <h2>▶️ <span id="playTitle">Player</span></h2>
     <div class="card">
       <video id="vid" class="rs-video" controls preload="metadata" playsinline></video>
+      <div class="rs-dl" id="dl" style="margin-top:10px"></div>
       <div class="rs-scenes" id="scenes"></div>
     </div>
 
@@ -122,6 +125,19 @@
           <div class="stat" style="margin-top:6px">${cur && data.planRender === cur.id && data.critiqueRender === cur.id ? '✅ all point at the current render' : '⚠️ not all on the current render'}</div></div>`;
     }
 
+    // ⬇ download links: the file is saved as <render>-<kind>.<ext>; only files that exist are listed
+    function downloads(r, primary = false) {
+      const f = r.files || {};
+      const items = [
+        [r.animated, `🎞️ Animated MP4 · ${mb(r.animated?.bytes)}`, `${r.id}-animated.mp4`, true],
+        [r.draft, `🎬 Draft MP4 · ${mb(r.draft?.bytes)}`, `${r.id}-draft.mp4`, !r.animated],
+        [f.ass, '💬 Subtitles (.ass)', `${r.id}.ass`],
+        [f.captions, '🔤 Captions JSON', `${r.id}.captions.json`],
+        [f.report, '📄 Scene report', `${r.id}.json`],
+      ].filter(([x]) => x && x.url);
+      return items.map(([x, label, name, main]) => `<a class="btn${main && primary ? ' primary' : ''}" href="${esc(x.url)}" download="${esc(name)}" title="Download ${esc(name)}">⬇ ${esc(label)}</a>`).join('') || '<span class="stat">no files yet</span>';
+    }
+
     function rows() {
       const ts = terms();
       const shown = data.renders.filter((r) => hit([r.id, r.state, r.script, STATE[r.state]?.[1], ...(r.scenes || []).map((s) => `${s.scene} ${s.onscreen} layout ${s.layout}`)].join(' '), ts));
@@ -133,9 +149,9 @@
           <td><span class="pill ${cls}">${esc(label)}</span>${r.progress && ['rendering', 'capturing', 'encoding'].includes(r.state) ? ` <span class="stat">${Math.round((r.progress.frame / r.progress.of) * 100)}%</span>` : ''}</td>
           <td>${hl(r.script || '–', ts)}</td>
           <td>${mmss(r.duration)}</td>
-          <td class="stat">${r.animated ? `animated ${mb(r.animated.bytes)}` : ''}${r.animated && r.draft ? '<br>' : ''}${r.draft ? `draft ${mb(r.draft.bytes)}` : ''}</td>
           <td class="stat">${r.frames} frames · ${r.plates} plates<br>${r.captions ?? '–'} caption cues${r.plan ? ' · 🎞️ plan' : ''}${r.critique ? ' · 🎭 critic' : ''}</td>
           <td class="stat">${when(r.updatedAt)}</td>
+          <td><div class="rs-dl">${downloads(r)}</div></td>
           <td style="white-space:nowrap"><a class="btn" href="/review">📝</a> <a class="btn" href="/frames?render=${encodeURIComponent(r.id)}">🖼️</a></td></tr>`;
       }).join('') || `<tr><td colspan="8" class="stat">No render matches “${esc($('q').value)}”.</td></tr>`;
       document.querySelectorAll('#rows tr[data-id]').forEach((tr) => { tr.onclick = (e) => { if (!e.target.closest('a')) select(tr.dataset.id); }; });
@@ -146,6 +162,7 @@
       const r = data.renders.find((x) => x.id === id);
       const src = (r.animated || r.draft)?.url;
       $('playTitle').textContent = `${r.id} · ${r.animated ? 'animated' : 'draft'} · ${mmss(r.duration)}`;
+      $('dl').innerHTML = downloads(r, true);
       if (src && !$('vid').src.endsWith(src + `?v=${r.updatedAt}`)) $('vid').src = `${src}?v=${encodeURIComponent(r.updatedAt || '')}`;
       let t = 0;
       $('scenes').innerHTML = (r.scenes || []).map((s) => { const b = `<button class="btn" data-t="${t}" title="${esc(s.onscreen)}">${esc(s.scene)} · ${mmss(t)} · ${esc(s.layout)}</button>`; t += s.seconds || 0; return b; }).join('');

@@ -2,6 +2,11 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.55.0 · Download links on /render
+
+- **⬇ Downloads on `/render`:** every render row and the player list the files that exist for it, each a real `download` link with a clear file name: 🎞️ animated MP4 (`<id>-animated.mp4`), 🎬 draft MP4 (`<id>-draft.mp4`), 💬 subtitles (`.ass`), 🔤 captions JSON and 📄 scene report, with MP4 sizes. The main download under the player is highlighted. `GET /api/renders` now returns `files: {ass, captions, report}` beside `draft` and `animated`.
+- The `/render` player is full width (site.css caps videos at 360 px elsewhere).
+
 ## 0.54.0 · Starting a render pins /render to ⭐ Favorites
 
 - **Auto-favorite on render start:** when a render process starts, `/render` is added to the menu's ⭐ Favorites (once; nothing changes if it is already there, and it comes back on the next render if you unstar it). The activity feed logs “⭐ render auto-favorited: … started”.

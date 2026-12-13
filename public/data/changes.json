@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-13T09:50:43.667Z",
+  "updatedAt": "2026-12-13T09:52:38.787Z",
   "entries": [
+    {
+      "version": "0.55.0",
+      "date": "2026-12-13",
+      "at": "2026-12-13T09:52:38.766Z",
+      "title": "Download links on /render",
+      "items": [
+        "⬇ Downloads on /render: every render row and the player list the files that exist for it, each a real download link with a clear file name: 🎞️ animated MP4 (<id>-animated.mp4), 🎬 draft MP4 (<id>-draft.mp4), 💬 subti…",
+        "The /render player is full width (site.css caps videos at 360 px elsewhere)."
+      ]
+    },
     {
       "version": "0.54.0",
       "date": "2026-12-13",
