@@ -15,7 +15,8 @@ FRAMES = os.path.join(OUT, 'initial', 'frames')
 AUDIO = os.path.join(ROOT, 'public', 'video', 'assets', 'audio')
 os.makedirs(FRAMES, exist_ok=True); os.makedirs(AUDIO, exist_ok=True); os.makedirs(OUT, exist_ok=True)
 
-LAYOUT = {'S1':'A','S2':'C','S3':'A','S4':'C','S5':'B','S6':'A','S7':'C','S8':'C'}
+# F = focus: the slide alone, full frame, no top bar, title or face panel (S1 opens on the centre)
+LAYOUT = {'S1':'F','S2':'C','S3':'A','S4':'C','S5':'B','S6':'A','S7':'C','S8':'C'}
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 
 def get_script():
@@ -49,6 +50,8 @@ def frame_html(s, layout, img_abs):
           {face}
           <div class="proof"><img src="file://{img_abs}"><div class="onscreen">{onscreen}</div></div>
         </div>'''
+    elif layout == 'F':
+        body = f'''<div class="full"><img src="file://{img_abs}"></div>'''
     elif layout == 'B':
         body = f'''<div class="full"><img src="file://{img_abs}"><div class="onyx">{onscreen}</div><div class="circle">R</div></div>'''
     else:
@@ -79,11 +82,11 @@ def frame_html(s, layout, img_abs):
     .cap{{position:absolute;left:72px;right:72px;bottom:44px;background:#060a14;border-left:6px solid #38bdf8;border-radius:10px;padding:14px 22px;font-size:24px;color:#dbe6f6}}
     .meta{{position:absolute;right:72px;bottom:44px;color:#5b6788;font-size:18px}}
     </style><body><div class="wrap">
-      <div class="top"><span class="chip">{s['id']} · {stage}</span><span style="color:#8fa3c4;font-size:20px">{s.get('time','')}</span><span class="brand">Claude Duet · 3-minute explainer</span></div>
+      {'' if layout=='F' else f'''<div class="top"><span class="chip">{s['id']} · {stage}</span><span style="color:#8fa3c4;font-size:20px">{s.get('time','')}</span><span class="brand">Claude Duet · 3-minute explainer</span></div>'''}
       {f'<div class="title">{title}</div>' if layout=='A' else ''}
       {body}
       {'' if os.environ.get('HIDE_CAP') else f'<div class="cap">{html.escape(caption)}</div>'}
-      <div class="meta">layout {layout} · 1920×1080 · 30 fps</div>
+      {'' if layout=='F' else f'<div class="meta">layout {layout} · 1920×1080 · 30 fps</div>'}
     </div></body>'''
 
 def main():

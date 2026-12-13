@@ -2,6 +2,17 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.53.0 · Render v6 from the v5 review: centred hook, Duet hub, cloud computer, connected lines; /changes shows time and age
+
+- **Script v12:** S2 opens on “Every few months …”: “The core message:” is gone (S2 voice-over regenerated, 30.1 s).
+- **S1 focuses on the centre:** new layout **F** (`initial-format-render.py`) shows the slide alone, full frame — no top bar, title or face panel. The chart, the workspace card and its three rows sit in the middle; the case-chip row and the face arrow that covered the rows are gone.
+- **S1 ends on the real Claude Duet shot:** the shot list's C2-01 workspace screenshot (`/shotlist/competitor2/v2/c2_00-15.jpg`) slides in as an `inset` on “Claude Duet” in S1-5.
+- **S3:** the centre hub is a Claude Duet graphic (two rings, “Claude Duet”, “runs on your tokens · proactively”) instead of “TOKENS”, and “its own computer in the cloud” — a cloud with a monitor — builds in above it on “computer” and connects down.
+- **No lines to nowhere (S3, S5):** connector lines are no longer painted on the slides. `make-clean-assets.py` → `link()` writes each connector to `regions.json` `_links`; a build may carry `link: [x1, y1, x2, y2]`, and the builder emits a new **`link`** move that draws the line on the same word as its node and keeps it for the rest of the scene (`animatic.js`, `sanitizeMotion`, `build-animation-plan.mjs`).
+- **Render `initial-format-v6`** (3:28, 112 moves, 34 build-ins): `initial-format-v6-animated.mp4` is the default on `/review`; `/critic` reviews it.
+- **New `/render` page** (▶️ Video & Review), inspired by the render page of the jimmy-vs-joe explainer: the status of every render from `GET /api/renders` (draft and animated MP4 sizes, script version, length, frames, plates, caption cues, whether the animation plan and the critic point at it, the render `/review` calls current), a **live capture bar** (`capture-animatic.mjs` now writes `<id>-animated.progress.json`: frame, fps, ETA, capturing → encoding → done | failed; git-ignored; the page polls every 5 s while it runs), a player with scene jumps, the storyboard stills (click to seek) and the six pipeline steps with copy buttons. **Search** (`/` to focus, `?q=` in the URL) filters renders, scenes, storyboard lines and commands together and highlights the matches.
+- **`/changes` shows date · time · how long ago** for every curated entry, script version and activity row (refreshed each minute). `node tools/changes/sync-changes.mjs` adds new CHANGELOG releases to `public/data/changes.json` with their release time (`at`, from git) — the curated log had stopped at 0.44.0.
+
 ## 0.52.0 · The animated video: build-ins on the spoken word, and a keynote critic
 
 - **The whole video is animated now:** `initial-format-v5-animated.mp4` is the 🎞️ animatic rendered to the real file. `tools/render/capture-animatic.mjs` drives headless Chrome over the DevTools protocol (Node built-ins only), draws every frame of `/animatic-render?v=<render>` (camera, moves, build-ins and the 8–12-word karaoke captions as a pure function of time) and pipes them to ffmpeg with the draft's Kokoro voice-over. `/review` opens it by default.

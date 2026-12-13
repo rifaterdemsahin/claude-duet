@@ -39,6 +39,7 @@
       items: [
         { href: '/frames', label: '🖼️ Frames', key: 'frames' },
         { href: '/review', label: '📝 Review', key: 'review' },
+        { href: '/render', label: '🎬 Render', key: 'render' },
         { href: '/player', label: '▶️ Player', key: 'player' },
         { href: '/critic', label: '🎭 Critic & EDL', key: 'critic' },
         { href: '/recommendations', label: '💡 Recommendations', key: 'recommendations' },

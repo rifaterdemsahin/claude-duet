@@ -1,6 +1,6 @@
 {
  "scene": "S8",
- "script": "v11 (frames feedback: 13 voice-over edits)",
+ "script": "v12 (S2 opens on “Every few months”)",
  "text": "The point is not another app — it is how AI companies will auto-charge for your work, Jevons paradox at work: like the heater that now runs in the background because we got used to it, instead of putting on clothes to keep warm. Expectations keep rising, and the people who adapt keep building, fixing and learning with the tools. One warning: bots also increase usage, so be aware, set limits, and learn to manage your budget. So we are creating the AI courses inside Delivery Pilot, as a community. Join the membership — free for students — get a mentor to help you get your value recognised, and attend the live sessions or watch them online.",
  "voice": "bm_daniel",
  "audioDuration": 35.4,
@@ -247,22 +247,22 @@
   },
   {
    "w": "Expectations",
-   "start": 12.179,
-   "end": 12.979
+   "start": 12.18,
+   "end": 12.98
   },
   {
    "w": "keep",
-   "start": 12.979,
-   "end": 13.204
+   "start": 12.98,
+   "end": 13.205
   },
   {
    "w": "rising",
-   "start": 13.204,
-   "end": 13.704
+   "start": 13.205,
+   "end": 13.705
   },
   {
    "w": ",",
-   "start": 13.704,
+   "start": 13.705,
    "end": 13.767
   },
   {
@@ -273,11 +273,11 @@
   {
    "w": "the",
    "start": 13.867,
-   "end": 13.954
+   "end": 13.955
   },
   {
    "w": "people",
-   "start": 13.954,
+   "start": 13.955,
    "end": 14.292
   },
   {
@@ -293,31 +293,31 @@
   {
    "w": "keep",
    "start": 14.805,
-   "end": 15.029
+   "end": 15.03
   },
   {
    "w": "building",
-   "start": 15.029,
+   "start": 15.03,
    "end": 15.43
   },
   {
    "w": ",",
    "start": 15.43,
-   "end": 15.479
+   "end": 15.48
   },
   {
    "w": "fixing",
-   "start": 15.479,
-   "end": 15.904
+   "start": 15.48,
+   "end": 15.905
   },
   {
    "w": "and",
-   "start": 15.904,
-   "end": 16.029
+   "start": 15.905,
+   "end": 16.03
   },
   {
    "w": "learning",
-   "start": 16.029,
+   "start": 16.03,
    "end": 16.317
   },
   {
@@ -333,56 +333,56 @@
   {
    "w": "tools",
    "start": 16.542,
-   "end": 17.429
+   "end": 17.43
   },
   {
    "w": ".",
-   "start": 17.429,
+   "start": 17.43,
    "end": 17.542
   },
   {
    "w": "One",
    "start": 17.542,
-   "end": 17.779
+   "end": 17.78
   },
   {
    "w": "warning",
-   "start": 17.779,
+   "start": 17.78,
    "end": 18.355
   },
   {
    "w": ":",
    "start": 18.355,
-   "end": 18.454
+   "end": 18.455
   },
   {
    "w": "bots",
-   "start": 18.454,
+   "start": 18.455,
    "end": 18.755
   },
   {
    "w": "also",
    "start": 18.755,
-   "end": 19.154
+   "end": 19.155
   },
   {
    "w": "increase",
-   "start": 19.154,
-   "end": 19.579
+   "start": 19.155,
+   "end": 19.58
   },
   {
    "w": "usage",
-   "start": 19.579,
+   "start": 19.58,
    "end": 20.005
   },
   {
    "w": ",",
    "start": 20.005,
-   "end": 20.054
+   "end": 20.055
   },
   {
    "w": "so",
-   "start": 20.054,
+   "start": 20.055,
    "end": 20.23
   },
   {
@@ -398,21 +398,21 @@
   {
    "w": ",",
    "start": 20.755,
-   "end": 20.829
+   "end": 20.83
   },
   {
    "w": "set",
-   "start": 20.829,
-   "end": 21.054
+   "start": 20.83,
+   "end": 21.055
   },
   {
    "w": "limits",
-   "start": 21.054,
-   "end": 21.454
+   "start": 21.055,
+   "end": 21.455
   },
   {
    "w": ",",
-   "start": 21.454,
+   "start": 21.455,
    "end": 21.505
   },
   {
@@ -423,16 +423,16 @@
   {
    "w": "learn",
    "start": 21.63,
-   "end": 21.904
+   "end": 21.905
   },
   {
    "w": "to",
-   "start": 21.904,
-   "end": 22.029
+   "start": 21.905,
+   "end": 22.03
   },
   {
    "w": "manage",
-   "start": 22.029,
+   "start": 22.03,
    "end": 22.38
   },
   {
@@ -443,232 +443,232 @@
   {
    "w": "budget",
    "start": 22.505,
-   "end": 23.204
+   "end": 23.205
   },
   {
    "w": ".",
-   "start": 23.204,
+   "start": 23.205,
    "end": 23.38
   },
   {
    "w": "So",
-   "start": 23.356,
-   "end": 23.531
+   "start": 23.351,
+   "end": 23.526
   },
   {
    "w": "we",
-   "start": 23.531,
-   "end": 23.643
+   "start": 23.526,
+   "end": 23.639
   },
   {
    "w": "are",
-   "start": 23.643,
-   "end": 23.731
+   "start": 23.639,
+   "end": 23.726
   },
   {
    "w": "creating",
-   "start": 23.731,
-   "end": 24.193
+   "start": 23.726,
+   "end": 24.189
   },
   {
    "w": "the",
-   "start": 24.193,
-   "end": 24.343
+   "start": 24.189,
+   "end": 24.339
   },
   {
    "w": "AI",
-   "start": 24.343,
-   "end": 24.731
+   "start": 24.339,
+   "end": 24.726
   },
   {
    "w": "courses",
-   "start": 24.731,
-   "end": 25.206
+   "start": 24.726,
+   "end": 25.201
   },
   {
    "w": "inside",
-   "start": 25.206,
-   "end": 25.656
+   "start": 25.201,
+   "end": 25.651
   },
   {
    "w": "Delivery",
-   "start": 25.656,
-   "end": 26.031
+   "start": 25.651,
+   "end": 26.026
   },
   {
    "w": "Pilot",
-   "start": 26.031,
-   "end": 26.581
+   "start": 26.026,
+   "end": 26.576
   },
   {
    "w": ",",
-   "start": 26.581,
-   "end": 26.681
+   "start": 26.576,
+   "end": 26.676
   },
   {
    "w": "as",
-   "start": 26.681,
-   "end": 26.793
+   "start": 26.676,
+   "end": 26.789
   },
   {
    "w": "a",
-   "start": 26.793,
-   "end": 26.856
+   "start": 26.789,
+   "end": 26.851
   },
   {
    "w": "community",
-   "start": 26.856,
-   "end": 27.806
+   "start": 26.851,
+   "end": 27.801
   },
   {
    "w": ".",
-   "start": 27.806,
-   "end": 27.943
+   "start": 27.801,
+   "end": 27.939
   },
   {
    "w": "Join",
-   "start": 27.943,
-   "end": 28.218
+   "start": 27.939,
+   "end": 28.214
   },
   {
    "w": "the",
-   "start": 28.218,
-   "end": 28.306
+   "start": 28.214,
+   "end": 28.301
   },
   {
    "w": "membership",
-   "start": 28.306,
-   "end": 28.843
+   "start": 28.301,
+   "end": 28.839
   },
   {
    "w": "—",
-   "start": 28.843,
-   "end": 28.906
+   "start": 28.839,
+   "end": 28.901
   },
   {
    "w": "free",
-   "start": 28.906,
-   "end": 29.131
+   "start": 28.901,
+   "end": 29.126
   },
   {
    "w": "for",
-   "start": 29.131,
-   "end": 29.256
+   "start": 29.126,
+   "end": 29.251
   },
   {
    "w": "students",
-   "start": 29.256,
-   "end": 29.931
+   "start": 29.251,
+   "end": 29.926
   },
   {
    "w": "—",
-   "start": 29.931,
-   "end": 30.006
+   "start": 29.926,
+   "end": 30.001
   },
   {
    "w": "get",
-   "start": 30.006,
-   "end": 30.143
+   "start": 30.001,
+   "end": 30.139
   },
   {
    "w": "a",
-   "start": 30.143,
-   "end": 30.206
+   "start": 30.139,
+   "end": 30.201
   },
   {
    "w": "mentor",
-   "start": 30.206,
-   "end": 30.656
+   "start": 30.201,
+   "end": 30.651
   },
   {
    "w": "to",
-   "start": 30.656,
-   "end": 30.756
+   "start": 30.651,
+   "end": 30.751
   },
   {
    "w": "help",
-   "start": 30.756,
-   "end": 30.943
+   "start": 30.751,
+   "end": 30.939
   },
   {
    "w": "you",
-   "start": 30.943,
-   "end": 31.056
+   "start": 30.939,
+   "end": 31.051
   },
   {
    "w": "get",
-   "start": 31.056,
-   "end": 31.231
+   "start": 31.051,
+   "end": 31.226
   },
   {
    "w": "your",
-   "start": 31.231,
-   "end": 31.356
+   "start": 31.226,
+   "end": 31.351
   },
   {
    "w": "value",
-   "start": 31.356,
-   "end": 31.706
+   "start": 31.351,
+   "end": 31.701
   },
   {
    "w": "recognised",
-   "start": 31.706,
-   "end": 32.456
+   "start": 31.701,
+   "end": 32.451
   },
   {
    "w": ",",
-   "start": 32.456,
-   "end": 32.531
+   "start": 32.451,
+   "end": 32.526
   },
   {
    "w": "and",
-   "start": 32.531,
-   "end": 32.643
+   "start": 32.526,
+   "end": 32.639
   },
   {
    "w": "attend",
-   "start": 32.643,
-   "end": 32.943
+   "start": 32.639,
+   "end": 32.939
   },
   {
    "w": "the",
-   "start": 32.943,
-   "end": 33.031
+   "start": 32.939,
+   "end": 33.026
   },
   {
    "w": "live",
-   "start": 33.031,
-   "end": 33.356
+   "start": 33.026,
+   "end": 33.351
   },
   {
    "w": "sessions",
-   "start": 33.356,
-   "end": 33.868
+   "start": 33.351,
+   "end": 33.864
   },
   {
    "w": "or",
-   "start": 33.868,
-   "end": 34.031
+   "start": 33.864,
+   "end": 34.026
   },
   {
    "w": "watch",
-   "start": 34.031,
-   "end": 34.268
+   "start": 34.026,
+   "end": 34.264
   },
   {
    "w": "them",
-   "start": 34.268,
-   "end": 34.431
+   "start": 34.264,
+   "end": 34.426
   },
   {
    "w": "online",
-   "start": 34.431,
-   "end": 35.256
+   "start": 34.426,
+   "end": 35.251
   },
   {
    "w": ".",
-   "start": 35.256,
-   "end": 35.431
+   "start": 35.251,
+   "end": 35.426
   }
  ]
 }

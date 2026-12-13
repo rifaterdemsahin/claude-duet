@@ -1,0 +1,5073 @@
+{
+  "version": "initial-format-v6",
+  "render": "/video/renders/initial-format-v6.mp4",
+  "createdAt": "2026-12-13T09:37:00.014Z",
+  "totalDuration": 207.6,
+  "scenes": [
+    {
+      "id": "s1",
+      "label": "S1 · Hook: the bar went up again",
+      "title": "CLAUDE DUET · 3-MINUTE EXPLAINER",
+      "start": 0,
+      "end": 24.06,
+      "vo": "AI just raised the bar again. Anthropic released Claude Duet to everyone, as I am installing every bot that is available — the ones that actually make my life easier. Welcome, Claude. It found a lead I had forgotten; the number of cases I handle with bots keeps increasing, so either I need to get sharper, or my attention has to be outsourced. Here is a simplified video of Claude Duet in less than three minutes.",
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Curious, a little provocative. First line straight to lens; half-smile on \"expensive mistake\".",
+        "visual": "Phone in hand, app opening, then the found-lead card.",
+        "feel": "curiosity + proof: \"it already found something\"",
+        "motion": "notification slides in, then cut to the lead card",
+        "broll": [
+          {
+            "id": "b-desk",
+            "title": "Machine on the desk",
+            "desc": "5–8 s slow push-in on your local-AI machine on the desk, warm light; optional unboxing hands."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "label": "S2 · The core message: build, fix, adapt",
+      "title": "EXPECTATIONS ↑ · BUILD → FIX → ADAPT",
+      "start": 24.06,
+      "end": 55.2,
+      "vo": "Every few months AI gets better, and the expectations on us go up — I have worked at IBM and Microsoft, and these are the most complex times I have seen, with information and capabilities compounding. Claude Duet is Anthropic's bet that you would rather have an agent that comes to you. You cannot out-memorise the change. The sustainable move is to self-learn: build with AI, force it to its limits for value, fix it, and repeat until you can adapt to your meaningful purpose. Duet shortens that loop: it does the first pass, I do the judgement.",
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Matter-of-fact about the FDE work; slow down and pause on \"I paused before pressing send\".",
+        "visual": "A rising step chart labelled 'expectations', then a looping build → fix → adapt ring with a small Duet icon in the middle.",
+        "feel": "the thesis lands: expectations rise, so learn the loop",
+        "motion": "steps climb, then the ring draws and spins",
+        "broll": [
+          {
+            "id": "b-send",
+            "title": "Cursor over send (screen recording)",
+            "desc": "A real API chat or code call about to send a (redacted) client document; cursor hovers, stops."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "label": "S3 · What it is",
+      "title": "IT MESSAGES YOU FIRST · OWN CLOUD COMPUTER · ASKS FIRST",
+      "start": 55.2,
+      "end": 78.26,
+      "vo": "So what is it? Normal Claude waits for a question. Duet messages you first: every morning, a short brief of what needs you and what can wait. It watches email, calendar and Slack, and uses your own data sources — a second brain, a GitHub repo — as context. It has its own computer in the cloud, so bigger jobs keep running, and it asks before anything sensitive. A junior colleague with better manners.",
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Plain and simple. Count the three plan items on fingers.",
+        "visual": "Inversion panels: 'you ask' vs 'Duet asks you'. Morning card, cloud computer, permission dialog, model badge OPUS 5.5.",
+        "feel": "inversion: it comes to you",
+        "motion": "split panels draw, bubble arrives on its own",
+        "broll": []
+      }
+    },
+    {
+      "id": "s4",
+      "label": "S4 · What changed this week",
+      "title": "150+ COUNTRIES · WAITLIST POSSIBLE · BILLING COUNTRY",
+      "start": 78.26,
+      "end": 91.38,
+      "vo": "What changed? It is live in 150-plus countries, but there can still be a waitlist, and your billing country can decide access. That is the headline; the details can wait — the useful part is what it does next.",
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Calm, protective. Tap the desk on \"my own desk\".",
+        "visual": "World map, then a waitlist card and a billing-country check.",
+        "feel": "trust through control",
+        "motion": "laptop closes, cloud ring spins, dialog appears",
+        "broll": []
+      }
+    },
+    {
+      "id": "s5",
+      "label": "S5 · One short demo",
+      "title": "HISTORY · CHANNELS · SEND/EDIT · VOICE · TASKS · MAKE",
+      "start": 91.38,
+      "end": 115.8,
+      "vo": "On my phone it already knew my Claude history, even chats from my laptop — slightly terrifying, very useful. Channels feel like Slack inside Duet. It drafts an email and lets you send or edit, which is my whole IT career in one button. It talks to you, gives updates, builds your projects, and repeats them the next day. I set it to triage my inbox. My apps are more active now, because the tools are getting their AI brains.",
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Wry on \"a line on the bill\"; relaxed on \"loop as much as I want\".",
+        "visual": "Phone capture with callouts popping on each surface. Blur personal data.",
+        "feel": "this is genuinely available now",
+        "motion": "cards drop, map dots light up",
+        "broll": []
+      }
+    },
+    {
+      "id": "s6",
+      "label": "S6 · Three jobs, one loop",
+      "title": "REPO AS DATA · INVITES + FAST REPLIES · INBOX TRIAGE",
+      "start": 115.8,
+      "end": 143.37,
+      "vo": "I gave it three jobs: use my Skool community, which is cloned to a repo, as a data source; draft and send member invitations or fast replies proactively; and sort my inbox every morning into reply today, can wait, ignore. It read the repo, drafted the replies, checked who needed an invite, and asked before sending. At my volume I do not read everything, so it takes the admin and I keep the judgement. Useful if you already have Claude and proactive work to hand it.",
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Honest admission. Mime the light switch on \"I press it, it works\".",
+        "visual": "Three prompt cards (repo, invites/replies, triage), then the drafted reply and invite.",
+        "feel": "hands-on, \"I can see it\"",
+        "motion": "callout circles pop one by one over the capture",
+        "broll": []
+      }
+    },
+    {
+      "id": "s7",
+      "label": "S7 · Fast comparison",
+      "title": "VALUE, NOT JUST COST",
+      "start": 143.37,
+      "end": 171.08,
+      "vo": "Compared with the other agents: Duet starts at 20 dollars a month, Grok bot at 30, ChatGPT Dots at 20. The cost rises with your use cases, and the real question is the value. If you build your own harness like me, Duet might not add much at this stage. For most people it is a great start — if you already have the account. On setup, Duet wins on the same login and memory; Dots wins if you live in ChatGPT; Grok bot gives each bot its own empty computer.",
+      "shot": {
+        "framing": "Insert + medium",
+        "direction": "Hands on the machine, then face. Read the real specs and price from your notes.",
+        "visual": "Three price bars, then three setup cards. Prices verified 2026-12-11 from /strategy; re-check on publish day.",
+        "feel": "effortless, one minute",
+        "motion": "timer counts 0:00 to 1:00",
+        "broll": [
+          {
+            "id": "b-specs",
+            "title": "About-this-machine screen + ports close-up",
+            "desc": "System info showing memory, then a macro shot of the machine. Values must match the [CONFIRM] card."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s8",
+      "label": "S8 · The point, one warning, CTA",
+      "title": "DELIVERY PILOT · FREE FOR STUDENTS",
+      "start": 171.08,
+      "end": 207.48,
+      "vo": "The point is not another app — it is how AI companies will auto-charge for your work, Jevons paradox at work: like the heater that now runs in the background because we got used to it, instead of putting on clothes to keep warm. Expectations keep rising, and the people who adapt keep building, fixing and learning with the tools. One warning: bots also increase usage, so be aware, set limits, and learn to manage your budget. So we are creating the AI courses inside Delivery Pilot, as a community. Join the membership — free for students — get a mentor to help you get your value recognised, and attend the live sessions or watch them online.",
+      "shot": {
+        "framing": "Screen + medium",
+        "direction": "Teacher energy. Point left then right for the two paths.",
+        "visual": "Loop ring closes, limit meter fills, then the Delivery Pilot end card with “Free for students” and room for the community link.",
+        "feel": "honest surprise: it saved me",
+        "motion": "cards flip, the lead card scales up",
+        "broll": [
+          {
+            "id": "b-paths",
+            "title": "LM Studio model browser and Ollama terminal",
+            "desc": "Browse and download a model in LM Studio; run `ollama run <model>`; show the base_url swap in your code."
+          }
+        ]
+      }
+    }
+  ],
+  "frames": [
+    {
+      "key": "s1-1",
+      "t": 1.29,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s1-1.jpg",
+      "first": true,
+      "sceneId": "s1",
+      "sceneLabel": "S1 · Hook: the bar went up again",
+      "sceneTitle": "CLAUDE DUET · 3-MINUTE EXPLAINER",
+      "sceneStart": 0,
+      "sceneEnd": 24.06,
+      "line": "AI just raised the bar again.",
+      "lineStart": 0.33,
+      "lineEnd": 2.26,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Curious, a little provocative. First line straight to lens; half-smile on \"expensive mistake\".",
+        "visual": "Phone in hand, app opening, then the found-lead card.",
+        "feel": "curiosity + proof: \"it already found something\"",
+        "motion": "notification slides in, then cut to the lead card",
+        "broll": [
+          {
+            "id": "b-desk",
+            "title": "Machine on the desk",
+            "desc": "5–8 s slow push-in on your local-AI machine on the desk, warm light; optional unboxing hands."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s1-2",
+      "t": 5.84,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s1-2.jpg",
+      "sceneId": "s1",
+      "sceneLabel": "S1 · Hook: the bar went up again",
+      "sceneTitle": "CLAUDE DUET · 3-MINUTE EXPLAINER",
+      "sceneStart": 0,
+      "sceneEnd": 24.06,
+      "line": "Anthropic released Claude Duet to everyone, as I am installing every bot that is available — the ones that actually make my life easier.",
+      "lineStart": 2.26,
+      "lineEnd": 9.41,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Curious, a little provocative. First line straight to lens; half-smile on \"expensive mistake\".",
+        "visual": "Phone in hand, app opening, then the found-lead card.",
+        "feel": "curiosity + proof: \"it already found something\"",
+        "motion": "notification slides in, then cut to the lead card",
+        "broll": [
+          {
+            "id": "b-desk",
+            "title": "Machine on the desk",
+            "desc": "5–8 s slow push-in on your local-AI machine on the desk, warm light; optional unboxing hands."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s1-3",
+      "t": 9.92,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s1-3.jpg",
+      "sceneId": "s1",
+      "sceneLabel": "S1 · Hook: the bar went up again",
+      "sceneTitle": "CLAUDE DUET · 3-MINUTE EXPLAINER",
+      "sceneStart": 0,
+      "sceneEnd": 24.06,
+      "line": "Welcome, Claude.",
+      "lineStart": 9.41,
+      "lineEnd": 10.43,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Curious, a little provocative. First line straight to lens; half-smile on \"expensive mistake\".",
+        "visual": "Phone in hand, app opening, then the found-lead card.",
+        "feel": "curiosity + proof: \"it already found something\"",
+        "motion": "notification slides in, then cut to the lead card",
+        "broll": [
+          {
+            "id": "b-desk",
+            "title": "Machine on the desk",
+            "desc": "5–8 s slow push-in on your local-AI machine on the desk, warm light; optional unboxing hands."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s1-4",
+      "t": 14.88,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s1-4.jpg",
+      "sceneId": "s1",
+      "sceneLabel": "S1 · Hook: the bar went up again",
+      "sceneTitle": "CLAUDE DUET · 3-MINUTE EXPLAINER",
+      "sceneStart": 0,
+      "sceneEnd": 24.06,
+      "line": "It found a lead I had forgotten; the number of cases I handle with bots keeps increasing, so either I need to get sharper, or my attention has to be outsourced.",
+      "lineStart": 10.43,
+      "lineEnd": 19.34,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Curious, a little provocative. First line straight to lens; half-smile on \"expensive mistake\".",
+        "visual": "Phone in hand, app opening, then the found-lead card.",
+        "feel": "curiosity + proof: \"it already found something\"",
+        "motion": "notification slides in, then cut to the lead card",
+        "broll": [
+          {
+            "id": "b-desk",
+            "title": "Machine on the desk",
+            "desc": "5–8 s slow push-in on your local-AI machine on the desk, warm light; optional unboxing hands."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s1-5",
+      "t": 21.37,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s1-5.jpg",
+      "sceneId": "s1",
+      "sceneLabel": "S1 · Hook: the bar went up again",
+      "sceneTitle": "CLAUDE DUET · 3-MINUTE EXPLAINER",
+      "sceneStart": 0,
+      "sceneEnd": 24.06,
+      "line": "Here is a simplified video of Claude Duet in less than three minutes.",
+      "lineStart": 19.34,
+      "lineEnd": 23.39,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Curious, a little provocative. First line straight to lens; half-smile on \"expensive mistake\".",
+        "visual": "Phone in hand, app opening, then the found-lead card.",
+        "feel": "curiosity + proof: \"it already found something\"",
+        "motion": "notification slides in, then cut to the lead card",
+        "broll": [
+          {
+            "id": "b-desk",
+            "title": "Machine on the desk",
+            "desc": "5–8 s slow push-in on your local-AI machine on the desk, warm light; optional unboxing hands."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s2-1",
+      "t": 30.03,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s2-1.jpg",
+      "first": true,
+      "sceneId": "s2",
+      "sceneLabel": "S2 · The core message: build, fix, adapt",
+      "sceneTitle": "EXPECTATIONS ↑ · BUILD → FIX → ADAPT",
+      "sceneStart": 24.06,
+      "sceneEnd": 55.2,
+      "line": "Every few months AI gets better, and the expectations on us go up — I have worked at IBM and Microsoft, and these are the most complex times I have seen, with information and capabilities compounding.",
+      "lineStart": 24.37,
+      "lineEnd": 35.7,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Matter-of-fact about the FDE work; slow down and pause on \"I paused before pressing send\".",
+        "visual": "A rising step chart labelled 'expectations', then a looping build → fix → adapt ring with a small Duet icon in the middle.",
+        "feel": "the thesis lands: expectations rise, so learn the loop",
+        "motion": "steps climb, then the ring draws and spins",
+        "broll": [
+          {
+            "id": "b-send",
+            "title": "Cursor over send (screen recording)",
+            "desc": "A real API chat or code call about to send a (redacted) client document; cursor hovers, stops."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s2-2",
+      "t": 37.59,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s2-2.jpg",
+      "sceneId": "s2",
+      "sceneLabel": "S2 · The core message: build, fix, adapt",
+      "sceneTitle": "EXPECTATIONS ↑ · BUILD → FIX → ADAPT",
+      "sceneStart": 24.06,
+      "sceneEnd": 55.2,
+      "line": "Claude Duet is Anthropic's bet that you would rather have an agent that comes to you.",
+      "lineStart": 35.6,
+      "lineEnd": 39.58,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Matter-of-fact about the FDE work; slow down and pause on \"I paused before pressing send\".",
+        "visual": "A rising step chart labelled 'expectations', then a looping build → fix → adapt ring with a small Duet icon in the middle.",
+        "feel": "the thesis lands: expectations rise, so learn the loop",
+        "motion": "steps climb, then the ring draws and spins",
+        "broll": [
+          {
+            "id": "b-send",
+            "title": "Cursor over send (screen recording)",
+            "desc": "A real API chat or code call about to send a (redacted) client document; cursor hovers, stops."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s2-3",
+      "t": 40.75,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s2-3.jpg",
+      "sceneId": "s2",
+      "sceneLabel": "S2 · The core message: build, fix, adapt",
+      "sceneTitle": "EXPECTATIONS ↑ · BUILD → FIX → ADAPT",
+      "sceneStart": 24.06,
+      "sceneEnd": 55.2,
+      "line": "You cannot out-memorise the change.",
+      "lineStart": 39.58,
+      "lineEnd": 41.92,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Matter-of-fact about the FDE work; slow down and pause on \"I paused before pressing send\".",
+        "visual": "A rising step chart labelled 'expectations', then a looping build → fix → adapt ring with a small Duet icon in the middle.",
+        "feel": "the thesis lands: expectations rise, so learn the loop",
+        "motion": "steps climb, then the ring draws and spins",
+        "broll": [
+          {
+            "id": "b-send",
+            "title": "Cursor over send (screen recording)",
+            "desc": "A real API chat or code call about to send a (redacted) client document; cursor hovers, stops."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s2-4",
+      "t": 46.17,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s2-4.jpg",
+      "sceneId": "s2",
+      "sceneLabel": "S2 · The core message: build, fix, adapt",
+      "sceneTitle": "EXPECTATIONS ↑ · BUILD → FIX → ADAPT",
+      "sceneStart": 24.06,
+      "sceneEnd": 55.2,
+      "line": "The sustainable move is to self-learn: build with AI, force it to its limits for value, fix it, and repeat until you can adapt to your meaningful purpose.",
+      "lineStart": 41.92,
+      "lineEnd": 50.42,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Matter-of-fact about the FDE work; slow down and pause on \"I paused before pressing send\".",
+        "visual": "A rising step chart labelled 'expectations', then a looping build → fix → adapt ring with a small Duet icon in the middle.",
+        "feel": "the thesis lands: expectations rise, so learn the loop",
+        "motion": "steps climb, then the ring draws and spins",
+        "broll": [
+          {
+            "id": "b-send",
+            "title": "Cursor over send (screen recording)",
+            "desc": "A real API chat or code call about to send a (redacted) client document; cursor hovers, stops."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s2-5",
+      "t": 52.44,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s2-5.jpg",
+      "sceneId": "s2",
+      "sceneLabel": "S2 · The core message: build, fix, adapt",
+      "sceneTitle": "EXPECTATIONS ↑ · BUILD → FIX → ADAPT",
+      "sceneStart": 24.06,
+      "sceneEnd": 55.2,
+      "line": "Duet shortens that loop: it does the first pass, I do the judgement.",
+      "lineStart": 50.37,
+      "lineEnd": 54.5,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Matter-of-fact about the FDE work; slow down and pause on \"I paused before pressing send\".",
+        "visual": "A rising step chart labelled 'expectations', then a looping build → fix → adapt ring with a small Duet icon in the middle.",
+        "feel": "the thesis lands: expectations rise, so learn the loop",
+        "motion": "steps climb, then the ring draws and spins",
+        "broll": [
+          {
+            "id": "b-send",
+            "title": "Cursor over send (screen recording)",
+            "desc": "A real API chat or code call about to send a (redacted) client document; cursor hovers, stops."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s3-1",
+      "t": 55.89,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s3-1.jpg",
+      "first": true,
+      "sceneId": "s3",
+      "sceneLabel": "S3 · What it is",
+      "sceneTitle": "IT MESSAGES YOU FIRST · OWN CLOUD COMPUTER · ASKS FIRST",
+      "sceneStart": 55.2,
+      "sceneEnd": 78.26,
+      "line": "So what is it?",
+      "lineStart": 55.54,
+      "lineEnd": 56.24,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Plain and simple. Count the three plan items on fingers.",
+        "visual": "Inversion panels: 'you ask' vs 'Duet asks you'. Morning card, cloud computer, permission dialog, model badge OPUS 5.5.",
+        "feel": "inversion: it comes to you",
+        "motion": "split panels draw, bubble arrives on its own",
+        "broll": []
+      }
+    },
+    {
+      "key": "s3-2",
+      "t": 57.19,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s3-2.jpg",
+      "sceneId": "s3",
+      "sceneLabel": "S3 · What it is",
+      "sceneTitle": "IT MESSAGES YOU FIRST · OWN CLOUD COMPUTER · ASKS FIRST",
+      "sceneStart": 55.2,
+      "sceneEnd": 78.26,
+      "line": "Normal Claude waits for a question.",
+      "lineStart": 56.24,
+      "lineEnd": 58.14,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Plain and simple. Count the three plan items on fingers.",
+        "visual": "Inversion panels: 'you ask' vs 'Duet asks you'. Morning card, cloud computer, permission dialog, model badge OPUS 5.5.",
+        "feel": "inversion: it comes to you",
+        "motion": "split panels draw, bubble arrives on its own",
+        "broll": []
+      }
+    },
+    {
+      "key": "s3-3",
+      "t": 60.41,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s3-3.jpg",
+      "sceneId": "s3",
+      "sceneLabel": "S3 · What it is",
+      "sceneTitle": "IT MESSAGES YOU FIRST · OWN CLOUD COMPUTER · ASKS FIRST",
+      "sceneStart": 55.2,
+      "sceneEnd": 78.26,
+      "line": "Duet messages you first: every morning, a short brief of what needs you and what can wait.",
+      "lineStart": 58.14,
+      "lineEnd": 62.69,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Plain and simple. Count the three plan items on fingers.",
+        "visual": "Inversion panels: 'you ask' vs 'Duet asks you'. Morning card, cloud computer, permission dialog, model badge OPUS 5.5.",
+        "feel": "inversion: it comes to you",
+        "motion": "split panels draw, bubble arrives on its own",
+        "broll": []
+      }
+    },
+    {
+      "key": "s3-4",
+      "t": 66.03,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s3-4.jpg",
+      "sceneId": "s3",
+      "sceneLabel": "S3 · What it is",
+      "sceneTitle": "IT MESSAGES YOU FIRST · OWN CLOUD COMPUTER · ASKS FIRST",
+      "sceneStart": 55.2,
+      "sceneEnd": 78.26,
+      "line": "It watches email, calendar and Slack, and uses your own data sources — a second brain, a GitHub repo — as context.",
+      "lineStart": 62.69,
+      "lineEnd": 69.36,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Plain and simple. Count the three plan items on fingers.",
+        "visual": "Inversion panels: 'you ask' vs 'Duet asks you'. Morning card, cloud computer, permission dialog, model badge OPUS 5.5.",
+        "feel": "inversion: it comes to you",
+        "motion": "split panels draw, bubble arrives on its own",
+        "broll": []
+      }
+    },
+    {
+      "key": "s3-5",
+      "t": 72.27,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s3-5.jpg",
+      "sceneId": "s3",
+      "sceneLabel": "S3 · What it is",
+      "sceneTitle": "IT MESSAGES YOU FIRST · OWN CLOUD COMPUTER · ASKS FIRST",
+      "sceneStart": 55.2,
+      "sceneEnd": 78.26,
+      "line": "It has its own computer in the cloud, so bigger jobs keep running, and it asks before anything sensitive.",
+      "lineStart": 69.27,
+      "lineEnd": 75.26,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Plain and simple. Count the three plan items on fingers.",
+        "visual": "Inversion panels: 'you ask' vs 'Duet asks you'. Morning card, cloud computer, permission dialog, model badge OPUS 5.5.",
+        "feel": "inversion: it comes to you",
+        "motion": "split panels draw, bubble arrives on its own",
+        "broll": []
+      }
+    },
+    {
+      "key": "s3-6",
+      "t": 76.42,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s3-6.jpg",
+      "sceneId": "s3",
+      "sceneLabel": "S3 · What it is",
+      "sceneTitle": "IT MESSAGES YOU FIRST · OWN CLOUD COMPUTER · ASKS FIRST",
+      "sceneStart": 55.2,
+      "sceneEnd": 78.26,
+      "line": "A junior colleague with better manners.",
+      "lineStart": 75.26,
+      "lineEnd": 77.57,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Plain and simple. Count the three plan items on fingers.",
+        "visual": "Inversion panels: 'you ask' vs 'Duet asks you'. Morning card, cloud computer, permission dialog, model badge OPUS 5.5.",
+        "feel": "inversion: it comes to you",
+        "motion": "split panels draw, bubble arrives on its own",
+        "broll": []
+      }
+    },
+    {
+      "key": "s4-1",
+      "t": 78.94,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s4-1.jpg",
+      "first": true,
+      "sceneId": "s4",
+      "sceneLabel": "S4 · What changed this week",
+      "sceneTitle": "150+ COUNTRIES · WAITLIST POSSIBLE · BILLING COUNTRY",
+      "sceneStart": 78.26,
+      "sceneEnd": 91.38,
+      "line": "What changed?",
+      "lineStart": 78.56,
+      "lineEnd": 79.32,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Calm, protective. Tap the desk on \"my own desk\".",
+        "visual": "World map, then a waitlist card and a billing-country check.",
+        "feel": "trust through control",
+        "motion": "laptop closes, cloud ring spins, dialog appears",
+        "broll": []
+      }
+    },
+    {
+      "key": "s4-2",
+      "t": 82.78,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s4-2.jpg",
+      "sceneId": "s4",
+      "sceneLabel": "S4 · What changed this week",
+      "sceneTitle": "150+ COUNTRIES · WAITLIST POSSIBLE · BILLING COUNTRY",
+      "sceneStart": 78.26,
+      "sceneEnd": 91.38,
+      "line": "It is live in 150-plus countries, but there can still be a waitlist, and your billing country can decide access.",
+      "lineStart": 79.32,
+      "lineEnd": 86.23,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Calm, protective. Tap the desk on \"my own desk\".",
+        "visual": "World map, then a waitlist card and a billing-country check.",
+        "feel": "trust through control",
+        "motion": "laptop closes, cloud ring spins, dialog appears",
+        "broll": []
+      }
+    },
+    {
+      "key": "s4-3",
+      "t": 88.47,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s4-3.jpg",
+      "sceneId": "s4",
+      "sceneLabel": "S4 · What changed this week",
+      "sceneTitle": "150+ COUNTRIES · WAITLIST POSSIBLE · BILLING COUNTRY",
+      "sceneStart": 78.26,
+      "sceneEnd": 91.38,
+      "line": "That is the headline; the details can wait — the useful part is what it does next.",
+      "lineStart": 86.23,
+      "lineEnd": 90.71,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Calm, protective. Tap the desk on \"my own desk\".",
+        "visual": "World map, then a waitlist card and a billing-country check.",
+        "feel": "trust through control",
+        "motion": "laptop closes, cloud ring spins, dialog appears",
+        "broll": []
+      }
+    },
+    {
+      "key": "s5-1",
+      "t": 94.57,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s5-1.jpg",
+      "first": true,
+      "sceneId": "s5",
+      "sceneLabel": "S5 · One short demo",
+      "sceneTitle": "HISTORY · CHANNELS · SEND/EDIT · VOICE · TASKS · MAKE",
+      "sceneStart": 91.38,
+      "sceneEnd": 115.8,
+      "line": "On my phone it already knew my Claude history, even chats from my laptop — slightly terrifying, very useful.",
+      "lineStart": 91.68,
+      "lineEnd": 97.46,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Wry on \"a line on the bill\"; relaxed on \"loop as much as I want\".",
+        "visual": "Phone capture with callouts popping on each surface. Blur personal data.",
+        "feel": "this is genuinely available now",
+        "motion": "cards drop, map dots light up",
+        "broll": []
+      }
+    },
+    {
+      "key": "s5-2",
+      "t": 98.63,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s5-2.jpg",
+      "sceneId": "s5",
+      "sceneLabel": "S5 · One short demo",
+      "sceneTitle": "HISTORY · CHANNELS · SEND/EDIT · VOICE · TASKS · MAKE",
+      "sceneStart": 91.38,
+      "sceneEnd": 115.8,
+      "line": "Channels feel like Slack inside Duet.",
+      "lineStart": 97.46,
+      "lineEnd": 99.8,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Wry on \"a line on the bill\"; relaxed on \"loop as much as I want\".",
+        "visual": "Phone capture with callouts popping on each surface. Blur personal data.",
+        "feel": "this is genuinely available now",
+        "motion": "cards drop, map dots light up",
+        "broll": []
+      }
+    },
+    {
+      "key": "s5-3",
+      "t": 102.43,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s5-3.jpg",
+      "sceneId": "s5",
+      "sceneLabel": "S5 · One short demo",
+      "sceneTitle": "HISTORY · CHANNELS · SEND/EDIT · VOICE · TASKS · MAKE",
+      "sceneStart": 91.38,
+      "sceneEnd": 115.8,
+      "line": "It drafts an email and lets you send or edit, which is my whole IT career in one button.",
+      "lineStart": 99.8,
+      "lineEnd": 105.05,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Wry on \"a line on the bill\"; relaxed on \"loop as much as I want\".",
+        "visual": "Phone capture with callouts popping on each surface. Blur personal data.",
+        "feel": "this is genuinely available now",
+        "motion": "cards drop, map dots light up",
+        "broll": []
+      }
+    },
+    {
+      "key": "s5-4",
+      "t": 107,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s5-4.jpg",
+      "sceneId": "s5",
+      "sceneLabel": "S5 · One short demo",
+      "sceneTitle": "HISTORY · CHANNELS · SEND/EDIT · VOICE · TASKS · MAKE",
+      "sceneStart": 91.38,
+      "sceneEnd": 115.8,
+      "line": "It talks to you, gives updates, builds your projects, and repeats them the next day.",
+      "lineStart": 104.94,
+      "lineEnd": 109.06,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Wry on \"a line on the bill\"; relaxed on \"loop as much as I want\".",
+        "visual": "Phone capture with callouts popping on each surface. Blur personal data.",
+        "feel": "this is genuinely available now",
+        "motion": "cards drop, map dots light up",
+        "broll": []
+      }
+    },
+    {
+      "key": "s5-5",
+      "t": 110.06,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s5-5.jpg",
+      "sceneId": "s5",
+      "sceneLabel": "S5 · One short demo",
+      "sceneTitle": "HISTORY · CHANNELS · SEND/EDIT · VOICE · TASKS · MAKE",
+      "sceneStart": 91.38,
+      "sceneEnd": 115.8,
+      "line": "I set it to triage my inbox.",
+      "lineStart": 109.06,
+      "lineEnd": 111.06,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Wry on \"a line on the bill\"; relaxed on \"loop as much as I want\".",
+        "visual": "Phone capture with callouts popping on each surface. Blur personal data.",
+        "feel": "this is genuinely available now",
+        "motion": "cards drop, map dots light up",
+        "broll": []
+      }
+    },
+    {
+      "key": "s5-6",
+      "t": 113.11,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s5-6.jpg",
+      "sceneId": "s5",
+      "sceneLabel": "S5 · One short demo",
+      "sceneTitle": "HISTORY · CHANNELS · SEND/EDIT · VOICE · TASKS · MAKE",
+      "sceneStart": 91.38,
+      "sceneEnd": 115.8,
+      "line": "My apps are more active now, because the tools are getting their AI brains.",
+      "lineStart": 111.06,
+      "lineEnd": 115.16,
+      "shot": {
+        "framing": "Medium close-up",
+        "direction": "Wry on \"a line on the bill\"; relaxed on \"loop as much as I want\".",
+        "visual": "Phone capture with callouts popping on each surface. Blur personal data.",
+        "feel": "this is genuinely available now",
+        "motion": "cards drop, map dots light up",
+        "broll": []
+      }
+    },
+    {
+      "key": "s6-1",
+      "t": 122.67,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s6-1.jpg",
+      "first": true,
+      "sceneId": "s6",
+      "sceneLabel": "S6 · Three jobs, one loop",
+      "sceneTitle": "REPO AS DATA · INVITES + FAST REPLIES · INBOX TRIAGE",
+      "sceneStart": 115.8,
+      "sceneEnd": 143.37,
+      "line": "I gave it three jobs: use my Skool community, which is cloned to a repo, as a data source; draft and send member invitations or fast replies proactively; and sort my inbox every morning into reply today, can wait, ignore.",
+      "lineStart": 116.1,
+      "lineEnd": 129.24,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Honest admission. Mime the light switch on \"I press it, it works\".",
+        "visual": "Three prompt cards (repo, invites/replies, triage), then the drafted reply and invite.",
+        "feel": "hands-on, \"I can see it\"",
+        "motion": "callout circles pop one by one over the capture",
+        "broll": []
+      }
+    },
+    {
+      "key": "s6-2",
+      "t": 131.91,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s6-2.jpg",
+      "sceneId": "s6",
+      "sceneLabel": "S6 · Three jobs, one loop",
+      "sceneTitle": "REPO AS DATA · INVITES + FAST REPLIES · INBOX TRIAGE",
+      "sceneStart": 115.8,
+      "sceneEnd": 143.37,
+      "line": "It read the repo, drafted the replies, checked who needed an invite, and asked before sending.",
+      "lineStart": 129.24,
+      "lineEnd": 134.57,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Honest admission. Mime the light switch on \"I press it, it works\".",
+        "visual": "Three prompt cards (repo, invites/replies, triage), then the drafted reply and invite.",
+        "feel": "hands-on, \"I can see it\"",
+        "motion": "callout circles pop one by one over the capture",
+        "broll": []
+      }
+    },
+    {
+      "key": "s6-3",
+      "t": 136.75,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s6-3.jpg",
+      "sceneId": "s6",
+      "sceneLabel": "S6 · Three jobs, one loop",
+      "sceneTitle": "REPO AS DATA · INVITES + FAST REPLIES · INBOX TRIAGE",
+      "sceneStart": 115.8,
+      "sceneEnd": 143.37,
+      "line": "At my volume I do not read everything, so it takes the admin and I keep the judgement.",
+      "lineStart": 134.46,
+      "lineEnd": 139.05,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Honest admission. Mime the light switch on \"I press it, it works\".",
+        "visual": "Three prompt cards (repo, invites/replies, triage), then the drafted reply and invite.",
+        "feel": "hands-on, \"I can see it\"",
+        "motion": "callout circles pop one by one over the capture",
+        "broll": []
+      }
+    },
+    {
+      "key": "s6-4",
+      "t": 140.87,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s6-4.jpg",
+      "sceneId": "s6",
+      "sceneLabel": "S6 · Three jobs, one loop",
+      "sceneTitle": "REPO AS DATA · INVITES + FAST REPLIES · INBOX TRIAGE",
+      "sceneStart": 115.8,
+      "sceneEnd": 143.37,
+      "line": "Useful if you already have Claude and proactive work to hand it.",
+      "lineStart": 139.05,
+      "lineEnd": 142.68,
+      "shot": {
+        "framing": "Medium shot",
+        "direction": "Honest admission. Mime the light switch on \"I press it, it works\".",
+        "visual": "Three prompt cards (repo, invites/replies, triage), then the drafted reply and invite.",
+        "feel": "hands-on, \"I can see it\"",
+        "motion": "callout circles pop one by one over the capture",
+        "broll": []
+      }
+    },
+    {
+      "key": "s7-1",
+      "t": 147.03,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s7-1.jpg",
+      "first": true,
+      "sceneId": "s7",
+      "sceneLabel": "S7 · Fast comparison",
+      "sceneTitle": "VALUE, NOT JUST COST",
+      "sceneStart": 143.37,
+      "sceneEnd": 171.08,
+      "line": "Compared with the other agents: Duet starts at 20 dollars a month, Grok bot at 30, ChatGPT Dots at 20.",
+      "lineStart": 143.68,
+      "lineEnd": 150.38,
+      "shot": {
+        "framing": "Insert + medium",
+        "direction": "Hands on the machine, then face. Read the real specs and price from your notes.",
+        "visual": "Three price bars, then three setup cards. Prices verified 2026-12-11 from /strategy; re-check on publish day.",
+        "feel": "effortless, one minute",
+        "motion": "timer counts 0:00 to 1:00",
+        "broll": [
+          {
+            "id": "b-specs",
+            "title": "About-this-machine screen + ports close-up",
+            "desc": "System info showing memory, then a macro shot of the machine. Values must match the [CONFIRM] card."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s7-2",
+      "t": 152.45,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s7-2.jpg",
+      "sceneId": "s7",
+      "sceneLabel": "S7 · Fast comparison",
+      "sceneTitle": "VALUE, NOT JUST COST",
+      "sceneStart": 143.37,
+      "sceneEnd": 171.08,
+      "line": "The cost rises with your use cases, and the real question is the value.",
+      "lineStart": 150.38,
+      "lineEnd": 154.53,
+      "shot": {
+        "framing": "Insert + medium",
+        "direction": "Hands on the machine, then face. Read the real specs and price from your notes.",
+        "visual": "Three price bars, then three setup cards. Prices verified 2026-12-11 from /strategy; re-check on publish day.",
+        "feel": "effortless, one minute",
+        "motion": "timer counts 0:00 to 1:00",
+        "broll": [
+          {
+            "id": "b-specs",
+            "title": "About-this-machine screen + ports close-up",
+            "desc": "System info showing memory, then a macro shot of the machine. Values must match the [CONFIRM] card."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s7-3",
+      "t": 156.33,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s7-3.jpg",
+      "sceneId": "s7",
+      "sceneLabel": "S7 · Fast comparison",
+      "sceneTitle": "VALUE, NOT JUST COST",
+      "sceneStart": 143.37,
+      "sceneEnd": 171.08,
+      "line": "If you build your own harness like me, Duet might not add much at this stage.",
+      "lineStart": 154.43,
+      "lineEnd": 158.23,
+      "shot": {
+        "framing": "Insert + medium",
+        "direction": "Hands on the machine, then face. Read the real specs and price from your notes.",
+        "visual": "Three price bars, then three setup cards. Prices verified 2026-12-11 from /strategy; re-check on publish day.",
+        "feel": "effortless, one minute",
+        "motion": "timer counts 0:00 to 1:00",
+        "broll": [
+          {
+            "id": "b-specs",
+            "title": "About-this-machine screen + ports close-up",
+            "desc": "System info showing memory, then a macro shot of the machine. Values must match the [CONFIRM] card."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s7-4",
+      "t": 159.94,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s7-4.jpg",
+      "sceneId": "s7",
+      "sceneLabel": "S7 · Fast comparison",
+      "sceneTitle": "VALUE, NOT JUST COST",
+      "sceneStart": 143.37,
+      "sceneEnd": 171.08,
+      "line": "For most people it is a great start — if you already have the account.",
+      "lineStart": 158.23,
+      "lineEnd": 161.65,
+      "shot": {
+        "framing": "Insert + medium",
+        "direction": "Hands on the machine, then face. Read the real specs and price from your notes.",
+        "visual": "Three price bars, then three setup cards. Prices verified 2026-12-11 from /strategy; re-check on publish day.",
+        "feel": "effortless, one minute",
+        "motion": "timer counts 0:00 to 1:00",
+        "broll": [
+          {
+            "id": "b-specs",
+            "title": "About-this-machine screen + ports close-up",
+            "desc": "System info showing memory, then a macro shot of the machine. Values must match the [CONFIRM] card."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s7-5",
+      "t": 166.02,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s7-5.jpg",
+      "sceneId": "s7",
+      "sceneLabel": "S7 · Fast comparison",
+      "sceneTitle": "VALUE, NOT JUST COST",
+      "sceneStart": 143.37,
+      "sceneEnd": 171.08,
+      "line": "On setup, Duet wins on the same login and memory; Dots wins if you live in ChatGPT; Grok bot gives each bot its own empty computer.",
+      "lineStart": 161.65,
+      "lineEnd": 170.4,
+      "shot": {
+        "framing": "Insert + medium",
+        "direction": "Hands on the machine, then face. Read the real specs and price from your notes.",
+        "visual": "Three price bars, then three setup cards. Prices verified 2026-12-11 from /strategy; re-check on publish day.",
+        "feel": "effortless, one minute",
+        "motion": "timer counts 0:00 to 1:00",
+        "broll": [
+          {
+            "id": "b-specs",
+            "title": "About-this-machine screen + ports close-up",
+            "desc": "System info showing memory, then a macro shot of the machine. Values must match the [CONFIRM] card."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s8-1",
+      "t": 177.52,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s8-1.jpg",
+      "first": true,
+      "sceneId": "s8",
+      "sceneLabel": "S8 · The point, one warning, CTA",
+      "sceneTitle": "DELIVERY PILOT · FREE FOR STUDENTS",
+      "sceneStart": 171.08,
+      "sceneEnd": 207.48,
+      "line": "The point is not another app — it is how AI companies will auto-charge for your work, Jevons paradox at work: like the heater that now runs in the background because we got used to it, instead of putting on clothes to keep warm.",
+      "lineStart": 171.39,
+      "lineEnd": 183.64,
+      "shot": {
+        "framing": "Screen + medium",
+        "direction": "Teacher energy. Point left then right for the two paths.",
+        "visual": "Loop ring closes, limit meter fills, then the Delivery Pilot end card with “Free for students” and room for the community link.",
+        "feel": "honest surprise: it saved me",
+        "motion": "cards flip, the lead card scales up",
+        "broll": [
+          {
+            "id": "b-paths",
+            "title": "LM Studio model browser and Ollama terminal",
+            "desc": "Browse and download a model in LM Studio; run `ollama run <model>`; show the base_url swap in your code."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s8-2",
+      "t": 186.24,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s8-2.jpg",
+      "sceneId": "s8",
+      "sceneLabel": "S8 · The point, one warning, CTA",
+      "sceneTitle": "DELIVERY PILOT · FREE FOR STUDENTS",
+      "sceneStart": 171.08,
+      "sceneEnd": 207.48,
+      "line": "Expectations keep rising, and the people who adapt keep building, fixing and learning with the tools.",
+      "lineStart": 183.56,
+      "lineEnd": 188.92,
+      "shot": {
+        "framing": "Screen + medium",
+        "direction": "Teacher energy. Point left then right for the two paths.",
+        "visual": "Loop ring closes, limit meter fills, then the Delivery Pilot end card with “Free for students” and room for the community link.",
+        "feel": "honest surprise: it saved me",
+        "motion": "cards flip, the lead card scales up",
+        "broll": [
+          {
+            "id": "b-paths",
+            "title": "LM Studio model browser and Ollama terminal",
+            "desc": "Browse and download a model in LM Studio; run `ollama run <model>`; show the base_url swap in your code."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s8-3",
+      "t": 191.84,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s8-3.jpg",
+      "sceneId": "s8",
+      "sceneLabel": "S8 · The point, one warning, CTA",
+      "sceneTitle": "DELIVERY PILOT · FREE FOR STUDENTS",
+      "sceneStart": 171.08,
+      "sceneEnd": 207.48,
+      "line": "One warning: bots also increase usage, so be aware, set limits, and learn to manage your budget.",
+      "lineStart": 188.92,
+      "lineEnd": 194.76,
+      "shot": {
+        "framing": "Screen + medium",
+        "direction": "Teacher energy. Point left then right for the two paths.",
+        "visual": "Loop ring closes, limit meter fills, then the Delivery Pilot end card with “Free for students” and room for the community link.",
+        "feel": "honest surprise: it saved me",
+        "motion": "cards flip, the lead card scales up",
+        "broll": [
+          {
+            "id": "b-paths",
+            "title": "LM Studio model browser and Ollama terminal",
+            "desc": "Browse and download a model in LM Studio; run `ollama run <model>`; show the base_url swap in your code."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s8-4",
+      "t": 197.03,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s8-4.jpg",
+      "sceneId": "s8",
+      "sceneLabel": "S8 · The point, one warning, CTA",
+      "sceneTitle": "DELIVERY PILOT · FREE FOR STUDENTS",
+      "sceneStart": 171.08,
+      "sceneEnd": 207.48,
+      "line": "So we are creating the AI courses inside Delivery Pilot, as a community.",
+      "lineStart": 194.73,
+      "lineEnd": 199.32,
+      "shot": {
+        "framing": "Screen + medium",
+        "direction": "Teacher energy. Point left then right for the two paths.",
+        "visual": "Loop ring closes, limit meter fills, then the Delivery Pilot end card with “Free for students” and room for the community link.",
+        "feel": "honest surprise: it saved me",
+        "motion": "cards flip, the lead card scales up",
+        "broll": [
+          {
+            "id": "b-paths",
+            "title": "LM Studio model browser and Ollama terminal",
+            "desc": "Browse and download a model in LM Studio; run `ollama run <model>`; show the base_url swap in your code."
+          }
+        ]
+      }
+    },
+    {
+      "key": "s8-5",
+      "t": 203.06,
+      "kind": "sentence",
+      "img": "/video/frames/initial-format-v6/s8-5.jpg",
+      "sceneId": "s8",
+      "sceneLabel": "S8 · The point, one warning, CTA",
+      "sceneTitle": "DELIVERY PILOT · FREE FOR STUDENTS",
+      "sceneStart": 171.08,
+      "sceneEnd": 207.48,
+      "line": "Join the membership — free for students — get a mentor to help you get your value recognised, and attend the live sessions or watch them online.",
+      "lineStart": 199.32,
+      "lineEnd": 206.81,
+      "shot": {
+        "framing": "Screen + medium",
+        "direction": "Teacher energy. Point left then right for the two paths.",
+        "visual": "Loop ring closes, limit meter fills, then the Delivery Pilot end card with “Free for students” and room for the community link.",
+        "feel": "honest surprise: it saved me",
+        "motion": "cards flip, the lead card scales up",
+        "broll": [
+          {
+            "id": "b-paths",
+            "title": "LM Studio model browser and Ollama terminal",
+            "desc": "Browse and download a model in LM Studio; run `ollama run <model>`; show the base_url swap in your code."
+          }
+        ]
+      }
+    },
+    {
+      "key": "end",
+      "t": 207.5,
+      "kind": "end",
+      "img": "/video/frames/initial-format-v6/end.jpg",
+      "sceneId": "s8",
+      "sceneLabel": "S8 · The point, one warning, CTA",
+      "sceneTitle": "DELIVERY PILOT · FREE FOR STUDENTS",
+      "sceneStart": 171.08,
+      "sceneEnd": 207.48,
+      "line": "",
+      "lineStart": 207.6,
+      "lineEnd": 207.6,
+      "shot": {
+        "framing": "Screen + medium",
+        "direction": "Teacher energy. Point left then right for the two paths.",
+        "visual": "Loop ring closes, limit meter fills, then the Delivery Pilot end card with “Free for students” and room for the community link.",
+        "feel": "honest surprise: it saved me",
+        "motion": "cards flip, the lead card scales up",
+        "broll": [
+          {
+            "id": "b-paths",
+            "title": "LM Studio model browser and Ollama terminal",
+            "desc": "Browse and download a model in LM Studio; run `ollama run <model>`; show the base_url swap in your code."
+          }
+        ]
+      }
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.325,
+      "end": 2.263,
+      "text": "AI just raised the bar again.",
+      "words": [
+        {
+          "w": "AI",
+          "s": 0.325,
+          "e": 0.7
+        },
+        {
+          "w": "just",
+          "s": 0.7,
+          "e": 0.925
+        },
+        {
+          "w": "raised",
+          "s": 0.925,
+          "e": 1.238
+        },
+        {
+          "w": "the",
+          "s": 1.238,
+          "e": 1.325
+        },
+        {
+          "w": "bar",
+          "s": 1.325,
+          "e": 1.6
+        },
+        {
+          "w": "again.",
+          "s": 1.6,
+          "e": 2.263
+        }
+      ],
+      "scene": "S1"
+    },
+    {
+      "start": 2.263,
+      "end": 4.6,
+      "text": "Anthropic released Claude Duet to everyone,",
+      "words": [
+        {
+          "w": "Anthropic",
+          "s": 2.263,
+          "e": 2.8
+        },
+        {
+          "w": "released",
+          "s": 2.8,
+          "e": 3.2
+        },
+        {
+          "w": "Claude",
+          "s": 3.2,
+          "e": 3.5
+        },
+        {
+          "w": "Duet",
+          "s": 3.5,
+          "e": 3.775
+        },
+        {
+          "w": "to",
+          "s": 3.775,
+          "e": 3.9
+        },
+        {
+          "w": "everyone,",
+          "s": 3.9,
+          "e": 4.6
+        }
+      ],
+      "scene": "S1"
+    },
+    {
+      "start": 4.6,
+      "end": 7.013,
+      "text": "as I am installing every bot that is available —",
+      "words": [
+        {
+          "w": "as",
+          "s": 4.6,
+          "e": 4.725
+        },
+        {
+          "w": "I",
+          "s": 4.725,
+          "e": 4.875
+        },
+        {
+          "w": "am",
+          "s": 4.875,
+          "e": 4.988
+        },
+        {
+          "w": "installing",
+          "s": 4.988,
+          "e": 5.55
+        },
+        {
+          "w": "every",
+          "s": 5.55,
+          "e": 5.85
+        },
+        {
+          "w": "bot",
+          "s": 5.85,
+          "e": 6.125
+        },
+        {
+          "w": "that",
+          "s": 6.125,
+          "e": 6.25
+        },
+        {
+          "w": "is",
+          "s": 6.25,
+          "e": 6.375
+        },
+        {
+          "w": "available —",
+          "s": 6.375,
+          "e": 7.013
+        }
+      ],
+      "scene": "S1"
+    },
+    {
+      "start": 7.013,
+      "end": 9.413,
+      "text": "the ones that actually make my life easier.",
+      "words": [
+        {
+          "w": "the",
+          "s": 7.013,
+          "e": 7.1
+        },
+        {
+          "w": "ones",
+          "s": 7.1,
+          "e": 7.388
+        },
+        {
+          "w": "that",
+          "s": 7.388,
+          "e": 7.513
+        },
+        {
+          "w": "actually",
+          "s": 7.513,
+          "e": 7.95
+        },
+        {
+          "w": "make",
+          "s": 7.95,
+          "e": 8.175
+        },
+        {
+          "w": "my",
+          "s": 8.175,
+          "e": 8.35
+        },
+        {
+          "w": "life",
+          "s": 8.35,
+          "e": 8.638
+        },
+        {
+          "w": "easier.",
+          "s": 8.638,
+          "e": 9.413
+        }
+      ],
+      "scene": "S1"
+    },
+    {
+      "start": 9.413,
+      "end": 10.425,
+      "text": "Welcome, Claude.",
+      "words": [
+        {
+          "w": "Welcome,",
+          "s": 9.413,
+          "e": 9.9
+        },
+        {
+          "w": "Claude.",
+          "s": 9.9,
+          "e": 10.425
+        }
+      ],
+      "scene": "S1"
+    },
+    {
+      "start": 10.425,
+      "end": 12.316,
+      "text": "It found a lead I had forgotten;",
+      "words": [
+        {
+          "w": "It",
+          "s": 10.425,
+          "e": 10.575
+        },
+        {
+          "w": "found",
+          "s": 10.575,
+          "e": 10.838
+        },
+        {
+          "w": "a",
+          "s": 10.838,
+          "e": 10.9
+        },
+        {
+          "w": "lead",
+          "s": 10.9,
+          "e": 11.138
+        },
+        {
+          "w": "I",
+          "s": 11.138,
+          "e": 11.238
+        },
+        {
+          "w": "had",
+          "s": 11.238,
+          "e": 11.375
+        },
+        {
+          "w": "forgotten;",
+          "s": 11.375,
+          "e": 12.375
+        }
+      ],
+      "scene": "S1"
+    },
+    {
+      "start": 12.316,
+      "end": 15.441,
+      "text": "the number of cases I handle with bots keeps increasing,",
+      "words": [
+        {
+          "w": "the",
+          "s": 12.316,
+          "e": 12.391
+        },
+        {
+          "w": "number",
+          "s": 12.391,
+          "e": 12.628
+        },
+        {
+          "w": "of",
+          "s": 12.628,
+          "e": 12.741
+        },
+        {
+          "w": "cases",
+          "s": 12.741,
+          "e": 13.191
+        },
+        {
+          "w": "I",
+          "s": 13.191,
+          "e": 13.341
+        },
+        {
+          "w": "handle",
+          "s": 13.341,
+          "e": 13.741
+        },
+        {
+          "w": "with",
+          "s": 13.741,
+          "e": 13.916
+        },
+        {
+          "w": "bots",
+          "s": 13.916,
+          "e": 14.266
+        },
+        {
+          "w": "keeps",
+          "s": 14.266,
+          "e": 14.566
+        },
+        {
+          "w": "increasing,",
+          "s": 14.566,
+          "e": 15.441
+        }
+      ],
+      "scene": "S1"
+    },
+    {
+      "start": 15.441,
+      "end": 17.091,
+      "text": "so either I need to get sharper,",
+      "words": [
+        {
+          "w": "so",
+          "s": 15.441,
+          "e": 15.616
+        },
+        {
+          "w": "either",
+          "s": 15.616,
+          "e": 15.866
+        },
+        {
+          "w": "I",
+          "s": 15.866,
+          "e": 15.991
+        },
+        {
+          "w": "need",
+          "s": 15.991,
+          "e": 16.153
+        },
+        {
+          "w": "to",
+          "s": 16.153,
+          "e": 16.241
+        },
+        {
+          "w": "get",
+          "s": 16.241,
+          "e": 16.453
+        },
+        {
+          "w": "sharper,",
+          "s": 16.453,
+          "e": 17.091
+        }
+      ],
+      "scene": "S1"
+    },
+    {
+      "start": 17.091,
+      "end": 19.341,
+      "text": "or my attention has to be outsourced.",
+      "words": [
+        {
+          "w": "or",
+          "s": 17.091,
+          "e": 17.216
+        },
+        {
+          "w": "my",
+          "s": 17.216,
+          "e": 17.391
+        },
+        {
+          "w": "attention",
+          "s": 17.391,
+          "e": 17.916
+        },
+        {
+          "w": "has",
+          "s": 17.916,
+          "e": 18.116
+        },
+        {
+          "w": "to",
+          "s": 18.116,
+          "e": 18.203
+        },
+        {
+          "w": "be",
+          "s": 18.203,
+          "e": 18.316
+        },
+        {
+          "w": "outsourced.",
+          "s": 18.316,
+          "e": 19.341
+        }
+      ],
+      "scene": "S1"
+    },
+    {
+      "start": 19.341,
+      "end": 21.291,
+      "text": "Here is a simplified video of Claude",
+      "words": [
+        {
+          "w": "Here",
+          "s": 19.341,
+          "e": 19.591
+        },
+        {
+          "w": "is",
+          "s": 19.591,
+          "e": 19.716
+        },
+        {
+          "w": "a",
+          "s": 19.716,
+          "e": 19.828
+        },
+        {
+          "w": "simplified",
+          "s": 19.828,
+          "e": 20.441
+        },
+        {
+          "w": "video",
+          "s": 20.441,
+          "e": 20.841
+        },
+        {
+          "w": "of",
+          "s": 20.841,
+          "e": 20.966
+        },
+        {
+          "w": "Claude",
+          "s": 20.966,
+          "e": 21.291
+        }
+      ],
+      "scene": "S1"
+    },
+    {
+      "start": 21.291,
+      "end": 23.471,
+      "text": "Duet in less than three minutes.",
+      "words": [
+        {
+          "w": "Duet",
+          "s": 21.291,
+          "e": 21.703
+        },
+        {
+          "w": "in",
+          "s": 21.703,
+          "e": 21.841
+        },
+        {
+          "w": "less",
+          "s": 21.841,
+          "e": 22.066
+        },
+        {
+          "w": "than",
+          "s": 22.066,
+          "e": 22.253
+        },
+        {
+          "w": "three",
+          "s": 22.253,
+          "e": 22.491
+        },
+        {
+          "w": "minutes.",
+          "s": 22.491,
+          "e": 23.391
+        }
+      ],
+      "scene": "S1"
+    },
+    {
+      "start": 24.372,
+      "end": 27.384,
+      "text": "Every few months AI gets better, and the expectations on",
+      "words": [
+        {
+          "w": "Every",
+          "s": 24.372,
+          "e": 24.622
+        },
+        {
+          "w": "few",
+          "s": 24.622,
+          "e": 24.822
+        },
+        {
+          "w": "months",
+          "s": 24.822,
+          "e": 25.122
+        },
+        {
+          "w": "AI",
+          "s": 25.122,
+          "e": 25.422
+        },
+        {
+          "w": "gets",
+          "s": 25.422,
+          "e": 25.672
+        },
+        {
+          "w": "better,",
+          "s": 25.672,
+          "e": 26.297
+        },
+        {
+          "w": "and",
+          "s": 26.297,
+          "e": 26.409
+        },
+        {
+          "w": "the",
+          "s": 26.409,
+          "e": 26.497
+        },
+        {
+          "w": "expectations",
+          "s": 26.497,
+          "e": 27.284
+        },
+        {
+          "w": "on",
+          "s": 27.284,
+          "e": 27.384
+        }
+      ],
+      "scene": "S2"
+    },
+    {
+      "start": 27.384,
+      "end": 30.497,
+      "text": "us go up — I have worked at IBM and Microsoft,",
+      "words": [
+        {
+          "w": "us",
+          "s": 27.384,
+          "e": 27.572
+        },
+        {
+          "w": "go",
+          "s": 27.572,
+          "e": 27.772
+        },
+        {
+          "w": "up —",
+          "s": 27.772,
+          "e": 28.247
+        },
+        {
+          "w": "I",
+          "s": 28.247,
+          "e": 28.359
+        },
+        {
+          "w": "have",
+          "s": 28.359,
+          "e": 28.497
+        },
+        {
+          "w": "worked",
+          "s": 28.497,
+          "e": 28.759
+        },
+        {
+          "w": "at",
+          "s": 28.759,
+          "e": 28.872
+        },
+        {
+          "w": "IBM",
+          "s": 28.872,
+          "e": 29.434
+        },
+        {
+          "w": "and",
+          "s": 29.434,
+          "e": 29.547
+        },
+        {
+          "w": "Microsoft,",
+          "s": 29.547,
+          "e": 30.497
+        }
+      ],
+      "scene": "S2"
+    },
+    {
+      "start": 30.497,
+      "end": 32.897,
+      "text": "and these are the most complex times I have seen,",
+      "words": [
+        {
+          "w": "and",
+          "s": 30.497,
+          "e": 30.622
+        },
+        {
+          "w": "these",
+          "s": 30.622,
+          "e": 30.922
+        },
+        {
+          "w": "are",
+          "s": 30.922,
+          "e": 31.009
+        },
+        {
+          "w": "the",
+          "s": 31.009,
+          "e": 31.097
+        },
+        {
+          "w": "most",
+          "s": 31.097,
+          "e": 31.347
+        },
+        {
+          "w": "complex",
+          "s": 31.347,
+          "e": 31.847
+        },
+        {
+          "w": "times",
+          "s": 31.847,
+          "e": 32.159
+        },
+        {
+          "w": "I",
+          "s": 32.159,
+          "e": 32.259
+        },
+        {
+          "w": "have",
+          "s": 32.259,
+          "e": 32.409
+        },
+        {
+          "w": "seen,",
+          "s": 32.409,
+          "e": 32.897
+        }
+      ],
+      "scene": "S2"
+    },
+    {
+      "start": 32.897,
+      "end": 35.6,
+      "text": "with information and capabilities compounding.",
+      "words": [
+        {
+          "w": "with",
+          "s": 32.897,
+          "e": 33.047
+        },
+        {
+          "w": "information",
+          "s": 33.047,
+          "e": 33.709
+        },
+        {
+          "w": "and",
+          "s": 33.709,
+          "e": 33.822
+        },
+        {
+          "w": "capabilities",
+          "s": 33.822,
+          "e": 34.547
+        },
+        {
+          "w": "compounding.",
+          "s": 34.547,
+          "e": 35.697
+        }
+      ],
+      "scene": "S2"
+    },
+    {
+      "start": 35.6,
+      "end": 37.575,
+      "text": "Claude Duet is Anthropic's bet that you would",
+      "words": [
+        {
+          "w": "Claude",
+          "s": 35.6,
+          "e": 35.875
+        },
+        {
+          "w": "Duet",
+          "s": 35.875,
+          "e": 36.225
+        },
+        {
+          "w": "is",
+          "s": 36.225,
+          "e": 36.363
+        },
+        {
+          "w": "Anthropic's",
+          "s": 36.363,
+          "e": 36.975
+        },
+        {
+          "w": "bet",
+          "s": 36.975,
+          "e": 37.175
+        },
+        {
+          "w": "that",
+          "s": 37.175,
+          "e": 37.3
+        },
+        {
+          "w": "you",
+          "s": 37.3,
+          "e": 37.413
+        },
+        {
+          "w": "would",
+          "s": 37.413,
+          "e": 37.575
+        }
+      ],
+      "scene": "S2"
+    },
+    {
+      "start": 37.575,
+      "end": 39.575,
+      "text": "rather have an agent that comes to you.",
+      "words": [
+        {
+          "w": "rather",
+          "s": 37.575,
+          "e": 37.875
+        },
+        {
+          "w": "have",
+          "s": 37.875,
+          "e": 38.038
+        },
+        {
+          "w": "an",
+          "s": 38.038,
+          "e": 38.163
+        },
+        {
+          "w": "agent",
+          "s": 38.163,
+          "e": 38.513
+        },
+        {
+          "w": "that",
+          "s": 38.513,
+          "e": 38.625
+        },
+        {
+          "w": "comes",
+          "s": 38.625,
+          "e": 38.95
+        },
+        {
+          "w": "to",
+          "s": 38.95,
+          "e": 39.075
+        },
+        {
+          "w": "you.",
+          "s": 39.075,
+          "e": 39.575
+        }
+      ],
+      "scene": "S2"
+    },
+    {
+      "start": 39.575,
+      "end": 41.925,
+      "text": "You cannot out-memorise the change.",
+      "words": [
+        {
+          "w": "You",
+          "s": 39.575,
+          "e": 39.725
+        },
+        {
+          "w": "cannot",
+          "s": 39.725,
+          "e": 40.1
+        },
+        {
+          "w": "out-memorise",
+          "s": 40.1,
+          "e": 40.875
+        },
+        {
+          "w": "the",
+          "s": 40.875,
+          "e": 41.013
+        },
+        {
+          "w": "change.",
+          "s": 41.013,
+          "e": 41.925
+        }
+      ],
+      "scene": "S2"
+    },
+    {
+      "start": 41.925,
+      "end": 45.063,
+      "text": "The sustainable move is to self-learn: build with AI,",
+      "words": [
+        {
+          "w": "The",
+          "s": 41.925,
+          "e": 42.025
+        },
+        {
+          "w": "sustainable",
+          "s": 42.025,
+          "e": 42.675
+        },
+        {
+          "w": "move",
+          "s": 42.675,
+          "e": 42.925
+        },
+        {
+          "w": "is",
+          "s": 42.925,
+          "e": 43.075
+        },
+        {
+          "w": "to",
+          "s": 43.075,
+          "e": 43.2
+        },
+        {
+          "w": "self-learn:",
+          "s": 43.2,
+          "e": 44.125
+        },
+        {
+          "w": "build",
+          "s": 44.125,
+          "e": 44.363
+        },
+        {
+          "w": "with",
+          "s": 44.363,
+          "e": 44.525
+        },
+        {
+          "w": "AI,",
+          "s": 44.525,
+          "e": 45.063
+        }
+      ],
+      "scene": "S2"
+    },
+    {
+      "start": 45.063,
+      "end": 47.325,
+      "text": "force it to its limits for value, fix it,",
+      "words": [
+        {
+          "w": "force",
+          "s": 45.063,
+          "e": 45.313
+        },
+        {
+          "w": "it",
+          "s": 45.313,
+          "e": 45.4
+        },
+        {
+          "w": "to",
+          "s": 45.4,
+          "e": 45.513
+        },
+        {
+          "w": "its",
+          "s": 45.513,
+          "e": 45.7
+        },
+        {
+          "w": "limits",
+          "s": 45.7,
+          "e": 46.05
+        },
+        {
+          "w": "for",
+          "s": 46.05,
+          "e": 46.175
+        },
+        {
+          "w": "value,",
+          "s": 46.175,
+          "e": 46.688
+        },
+        {
+          "w": "fix",
+          "s": 46.688,
+          "e": 46.975
+        },
+        {
+          "w": "it,",
+          "s": 46.975,
+          "e": 47.325
+        }
+      ],
+      "scene": "S2"
+    },
+    {
+      "start": 47.325,
+      "end": 50.374,
+      "text": "and repeat until you can adapt to your meaningful purpose.",
+      "words": [
+        {
+          "w": "and",
+          "s": 47.325,
+          "e": 47.45
+        },
+        {
+          "w": "repeat",
+          "s": 47.45,
+          "e": 47.875
+        },
+        {
+          "w": "until",
+          "s": 47.875,
+          "e": 48.175
+        },
+        {
+          "w": "you",
+          "s": 48.175,
+          "e": 48.3
+        },
+        {
+          "w": "can",
+          "s": 48.3,
+          "e": 48.425
+        },
+        {
+          "w": "adapt",
+          "s": 48.425,
+          "e": 48.8
+        },
+        {
+          "w": "to",
+          "s": 48.8,
+          "e": 48.888
+        },
+        {
+          "w": "your",
+          "s": 48.888,
+          "e": 49
+        },
+        {
+          "w": "meaningful",
+          "s": 49,
+          "e": 49.45
+        },
+        {
+          "w": "purpose.",
+          "s": 49.45,
+          "e": 50.425
+        }
+      ],
+      "scene": "S2"
+    },
+    {
+      "start": 50.374,
+      "end": 53.112,
+      "text": "Duet shortens that loop: it does the first pass,",
+      "words": [
+        {
+          "w": "Duet",
+          "s": 50.374,
+          "e": 50.712
+        },
+        {
+          "w": "shortens",
+          "s": 50.712,
+          "e": 51.199
+        },
+        {
+          "w": "that",
+          "s": 51.199,
+          "e": 51.412
+        },
+        {
+          "w": "loop:",
+          "s": 51.412,
+          "e": 51.974
+        },
+        {
+          "w": "it",
+          "s": 51.974,
+          "e": 52.062
+        },
+        {
+          "w": "does",
+          "s": 52.062,
+          "e": 52.237
+        },
+        {
+          "w": "the",
+          "s": 52.237,
+          "e": 52.362
+        },
+        {
+          "w": "first",
+          "s": 52.362,
+          "e": 52.699
+        },
+        {
+          "w": "pass,",
+          "s": 52.699,
+          "e": 53.112
+        }
+      ],
+      "scene": "S2"
+    },
+    {
+      "start": 53.112,
+      "end": 54.579,
+      "text": "I do the judgement.",
+      "words": [
+        {
+          "w": "I",
+          "s": 53.112,
+          "e": 53.249
+        },
+        {
+          "w": "do",
+          "s": 53.249,
+          "e": 53.387
+        },
+        {
+          "w": "the",
+          "s": 53.387,
+          "e": 53.487
+        },
+        {
+          "w": "judgement.",
+          "s": 53.487,
+          "e": 54.499
+        }
+      ],
+      "scene": "S2"
+    },
+    {
+      "start": 55.539,
+      "end": 58.139,
+      "text": "So what is it? Normal Claude waits for a question.",
+      "words": [
+        {
+          "w": "So",
+          "s": 55.539,
+          "e": 55.689
+        },
+        {
+          "w": "what",
+          "s": 55.689,
+          "e": 55.889
+        },
+        {
+          "w": "is",
+          "s": 55.889,
+          "e": 56.039
+        },
+        {
+          "w": "it?",
+          "s": 56.039,
+          "e": 56.239
+        },
+        {
+          "w": "Normal",
+          "s": 56.239,
+          "e": 56.589
+        },
+        {
+          "w": "Claude",
+          "s": 56.589,
+          "e": 56.914
+        },
+        {
+          "w": "waits",
+          "s": 56.914,
+          "e": 57.164
+        },
+        {
+          "w": "for",
+          "s": 57.164,
+          "e": 57.276
+        },
+        {
+          "w": "a",
+          "s": 57.276,
+          "e": 57.339
+        },
+        {
+          "w": "question.",
+          "s": 57.339,
+          "e": 58.139
+        }
+      ],
+      "scene": "S3"
+    },
+    {
+      "start": 58.139,
+      "end": 60.326,
+      "text": "Duet messages you first: every morning,",
+      "words": [
+        {
+          "w": "Duet",
+          "s": 58.139,
+          "e": 58.464
+        },
+        {
+          "w": "messages",
+          "s": 58.464,
+          "e": 58.914
+        },
+        {
+          "w": "you",
+          "s": 58.914,
+          "e": 59.051
+        },
+        {
+          "w": "first:",
+          "s": 59.051,
+          "e": 59.689
+        },
+        {
+          "w": "every",
+          "s": 59.689,
+          "e": 59.964
+        },
+        {
+          "w": "morning,",
+          "s": 59.964,
+          "e": 60.326
+        }
+      ],
+      "scene": "S3"
+    },
+    {
+      "start": 60.326,
+      "end": 62.689,
+      "text": "a short brief of what needs you and what can wait.",
+      "words": [
+        {
+          "w": "a",
+          "s": 60.326,
+          "e": 60.426
+        },
+        {
+          "w": "short",
+          "s": 60.426,
+          "e": 60.714
+        },
+        {
+          "w": "brief",
+          "s": 60.714,
+          "e": 61.001
+        },
+        {
+          "w": "of",
+          "s": 61.001,
+          "e": 61.076
+        },
+        {
+          "w": "what",
+          "s": 61.076,
+          "e": 61.214
+        },
+        {
+          "w": "needs",
+          "s": 61.214,
+          "e": 61.489
+        },
+        {
+          "w": "you",
+          "s": 61.489,
+          "e": 61.601
+        },
+        {
+          "w": "and",
+          "s": 61.601,
+          "e": 61.714
+        },
+        {
+          "w": "what",
+          "s": 61.714,
+          "e": 61.889
+        },
+        {
+          "w": "can",
+          "s": 61.889,
+          "e": 62.064
+        },
+        {
+          "w": "wait.",
+          "s": 62.064,
+          "e": 62.689
+        }
+      ],
+      "scene": "S3"
+    },
+    {
+      "start": 62.689,
+      "end": 66.276,
+      "text": "It watches email, calendar and Slack, and uses your own data sources —",
+      "words": [
+        {
+          "w": "It",
+          "s": 62.689,
+          "e": 62.814
+        },
+        {
+          "w": "watches",
+          "s": 62.814,
+          "e": 63.201
+        },
+        {
+          "w": "email,",
+          "s": 63.201,
+          "e": 63.564
+        },
+        {
+          "w": "calendar",
+          "s": 63.564,
+          "e": 64.014
+        },
+        {
+          "w": "and",
+          "s": 64.014,
+          "e": 64.151
+        },
+        {
+          "w": "Slack,",
+          "s": 64.151,
+          "e": 64.614
+        },
+        {
+          "w": "and",
+          "s": 64.614,
+          "e": 64.739
+        },
+        {
+          "w": "uses",
+          "s": 64.739,
+          "e": 65.026
+        },
+        {
+          "w": "your",
+          "s": 65.026,
+          "e": 65.139
+        },
+        {
+          "w": "own",
+          "s": 65.139,
+          "e": 65.339
+        },
+        {
+          "w": "data",
+          "s": 65.339,
+          "e": 65.676
+        },
+        {
+          "w": "sources —",
+          "s": 65.676,
+          "e": 66.276
+        }
+      ],
+      "scene": "S3"
+    },
+    {
+      "start": 66.276,
+      "end": 69.272,
+      "text": "a second brain, a GitHub repo — as context.",
+      "words": [
+        {
+          "w": "a",
+          "s": 66.276,
+          "e": 66.364
+        },
+        {
+          "w": "second",
+          "s": 66.364,
+          "e": 66.714
+        },
+        {
+          "w": "brain,",
+          "s": 66.714,
+          "e": 67.151
+        },
+        {
+          "w": "a",
+          "s": 67.151,
+          "e": 67.214
+        },
+        {
+          "w": "GitHub",
+          "s": 67.214,
+          "e": 67.589
+        },
+        {
+          "w": "repo —",
+          "s": 67.589,
+          "e": 68.051
+        },
+        {
+          "w": "as",
+          "s": 68.051,
+          "e": 68.189
+        },
+        {
+          "w": "context.",
+          "s": 68.189,
+          "e": 69.364
+        }
+      ],
+      "scene": "S3"
+    },
+    {
+      "start": 69.272,
+      "end": 71.322,
+      "text": "It has its own computer in the cloud,",
+      "words": [
+        {
+          "w": "It",
+          "s": 69.272,
+          "e": 69.397
+        },
+        {
+          "w": "has",
+          "s": 69.397,
+          "e": 69.572
+        },
+        {
+          "w": "its",
+          "s": 69.572,
+          "e": 69.747
+        },
+        {
+          "w": "own",
+          "s": 69.747,
+          "e": 69.997
+        },
+        {
+          "w": "computer",
+          "s": 69.997,
+          "e": 70.497
+        },
+        {
+          "w": "in",
+          "s": 70.497,
+          "e": 70.584
+        },
+        {
+          "w": "the",
+          "s": 70.584,
+          "e": 70.672
+        },
+        {
+          "w": "cloud,",
+          "s": 70.672,
+          "e": 71.322
+        }
+      ],
+      "scene": "S3"
+    },
+    {
+      "start": 71.322,
+      "end": 75.259,
+      "text": "so bigger jobs keep running, and it asks before anything sensitive.",
+      "words": [
+        {
+          "w": "so",
+          "s": 71.322,
+          "e": 71.509
+        },
+        {
+          "w": "bigger",
+          "s": 71.509,
+          "e": 71.784
+        },
+        {
+          "w": "jobs",
+          "s": 71.784,
+          "e": 72.172
+        },
+        {
+          "w": "keep",
+          "s": 72.172,
+          "e": 72.397
+        },
+        {
+          "w": "running,",
+          "s": 72.397,
+          "e": 72.872
+        },
+        {
+          "w": "and",
+          "s": 72.872,
+          "e": 72.984
+        },
+        {
+          "w": "it",
+          "s": 72.984,
+          "e": 73.072
+        },
+        {
+          "w": "asks",
+          "s": 73.072,
+          "e": 73.447
+        },
+        {
+          "w": "before",
+          "s": 73.447,
+          "e": 73.822
+        },
+        {
+          "w": "anything",
+          "s": 73.822,
+          "e": 74.234
+        },
+        {
+          "w": "sensitive.",
+          "s": 74.234,
+          "e": 75.259
+        }
+      ],
+      "scene": "S3"
+    },
+    {
+      "start": 75.259,
+      "end": 77.652,
+      "text": "A junior colleague with better manners.",
+      "words": [
+        {
+          "w": "A",
+          "s": 75.259,
+          "e": 75.384
+        },
+        {
+          "w": "junior",
+          "s": 75.384,
+          "e": 75.772
+        },
+        {
+          "w": "colleague",
+          "s": 75.772,
+          "e": 76.209
+        },
+        {
+          "w": "with",
+          "s": 76.209,
+          "e": 76.372
+        },
+        {
+          "w": "better",
+          "s": 76.372,
+          "e": 76.647
+        },
+        {
+          "w": "manners.",
+          "s": 76.647,
+          "e": 77.572
+        }
+      ],
+      "scene": "S3"
+    },
+    {
+      "start": 78.56,
+      "end": 79.323,
+      "text": "What changed?",
+      "words": [
+        {
+          "w": "What",
+          "s": 78.56,
+          "e": 78.773
+        },
+        {
+          "w": "changed?",
+          "s": 78.773,
+          "e": 79.323
+        }
+      ],
+      "scene": "S4"
+    },
+    {
+      "start": 79.323,
+      "end": 82.66,
+      "text": "It is live in 150-plus countries, but there can still",
+      "words": [
+        {
+          "w": "It",
+          "s": 79.323,
+          "e": 79.435
+        },
+        {
+          "w": "is",
+          "s": 79.435,
+          "e": 79.585
+        },
+        {
+          "w": "live",
+          "s": 79.585,
+          "e": 79.873
+        },
+        {
+          "w": "in",
+          "s": 79.873,
+          "e": 79.985
+        },
+        {
+          "w": "150-plus",
+          "s": 79.985,
+          "e": 81.285
+        },
+        {
+          "w": "countries,",
+          "s": 81.285,
+          "e": 81.935
+        },
+        {
+          "w": "but",
+          "s": 81.935,
+          "e": 82.073
+        },
+        {
+          "w": "there",
+          "s": 82.073,
+          "e": 82.21
+        },
+        {
+          "w": "can",
+          "s": 82.21,
+          "e": 82.385
+        },
+        {
+          "w": "still",
+          "s": 82.385,
+          "e": 82.66
+        }
+      ],
+      "scene": "S4"
+    },
+    {
+      "start": 82.66,
+      "end": 86.235,
+      "text": "be a waitlist, and your billing country can decide access.",
+      "words": [
+        {
+          "w": "be",
+          "s": 82.66,
+          "e": 82.798
+        },
+        {
+          "w": "a",
+          "s": 82.798,
+          "e": 82.885
+        },
+        {
+          "w": "waitlist,",
+          "s": 82.885,
+          "e": 83.685
+        },
+        {
+          "w": "and",
+          "s": 83.685,
+          "e": 83.798
+        },
+        {
+          "w": "your",
+          "s": 83.798,
+          "e": 83.985
+        },
+        {
+          "w": "billing",
+          "s": 83.985,
+          "e": 84.335
+        },
+        {
+          "w": "country",
+          "s": 84.335,
+          "e": 84.735
+        },
+        {
+          "w": "can",
+          "s": 84.735,
+          "e": 84.885
+        },
+        {
+          "w": "decide",
+          "s": 84.885,
+          "e": 85.31
+        },
+        {
+          "w": "access.",
+          "s": 85.31,
+          "e": 86.235
+        }
+      ],
+      "scene": "S4"
+    },
+    {
+      "start": 86.235,
+      "end": 88.373,
+      "text": "That is the headline; the details can wait —",
+      "words": [
+        {
+          "w": "That",
+          "s": 86.235,
+          "e": 86.435
+        },
+        {
+          "w": "is",
+          "s": 86.435,
+          "e": 86.585
+        },
+        {
+          "w": "the",
+          "s": 86.585,
+          "e": 86.685
+        },
+        {
+          "w": "headline;",
+          "s": 86.685,
+          "e": 87.148
+        },
+        {
+          "w": "the",
+          "s": 87.148,
+          "e": 87.235
+        },
+        {
+          "w": "details",
+          "s": 87.235,
+          "e": 87.685
+        },
+        {
+          "w": "can",
+          "s": 87.685,
+          "e": 87.885
+        },
+        {
+          "w": "wait —",
+          "s": 87.885,
+          "e": 88.373
+        }
+      ],
+      "scene": "S4"
+    },
+    {
+      "start": 88.373,
+      "end": 90.79,
+      "text": "the useful part is what it does next.",
+      "words": [
+        {
+          "w": "the",
+          "s": 88.373,
+          "e": 88.46
+        },
+        {
+          "w": "useful",
+          "s": 88.46,
+          "e": 88.86
+        },
+        {
+          "w": "part",
+          "s": 88.86,
+          "e": 89.21
+        },
+        {
+          "w": "is",
+          "s": 89.21,
+          "e": 89.36
+        },
+        {
+          "w": "what",
+          "s": 89.36,
+          "e": 89.498
+        },
+        {
+          "w": "it",
+          "s": 89.498,
+          "e": 89.585
+        },
+        {
+          "w": "does",
+          "s": 89.585,
+          "e": 89.81
+        },
+        {
+          "w": "next.",
+          "s": 89.81,
+          "e": 90.71
+        }
+      ],
+      "scene": "S4"
+    },
+    {
+      "start": 91.676,
+      "end": 93.901,
+      "text": "On my phone it already knew my Claude history,",
+      "words": [
+        {
+          "w": "On",
+          "s": 91.676,
+          "e": 91.789
+        },
+        {
+          "w": "my",
+          "s": 91.789,
+          "e": 91.964
+        },
+        {
+          "w": "phone",
+          "s": 91.964,
+          "e": 92.264
+        },
+        {
+          "w": "it",
+          "s": 92.264,
+          "e": 92.339
+        },
+        {
+          "w": "already",
+          "s": 92.339,
+          "e": 92.651
+        },
+        {
+          "w": "knew",
+          "s": 92.651,
+          "e": 92.814
+        },
+        {
+          "w": "my",
+          "s": 92.814,
+          "e": 92.976
+        },
+        {
+          "w": "Claude",
+          "s": 92.976,
+          "e": 93.276
+        },
+        {
+          "w": "history,",
+          "s": 93.276,
+          "e": 93.901
+        }
+      ],
+      "scene": "S5"
+    },
+    {
+      "start": 93.901,
+      "end": 97.464,
+      "text": "even chats from my laptop — slightly terrifying, very useful.",
+      "words": [
+        {
+          "w": "even",
+          "s": 93.901,
+          "e": 94.239
+        },
+        {
+          "w": "chats",
+          "s": 94.239,
+          "e": 94.551
+        },
+        {
+          "w": "from",
+          "s": 94.551,
+          "e": 94.689
+        },
+        {
+          "w": "my",
+          "s": 94.689,
+          "e": 94.851
+        },
+        {
+          "w": "laptop —",
+          "s": 94.851,
+          "e": 95.401
+        },
+        {
+          "w": "slightly",
+          "s": 95.401,
+          "e": 95.776
+        },
+        {
+          "w": "terrifying,",
+          "s": 95.776,
+          "e": 96.376
+        },
+        {
+          "w": "very",
+          "s": 96.376,
+          "e": 96.651
+        },
+        {
+          "w": "useful.",
+          "s": 96.651,
+          "e": 97.464
+        }
+      ],
+      "scene": "S5"
+    },
+    {
+      "start": 97.464,
+      "end": 99.801,
+      "text": "Channels feel like Slack inside Duet.",
+      "words": [
+        {
+          "w": "Channels",
+          "s": 97.464,
+          "e": 97.876
+        },
+        {
+          "w": "feel",
+          "s": 97.876,
+          "e": 98.089
+        },
+        {
+          "w": "like",
+          "s": 98.089,
+          "e": 98.301
+        },
+        {
+          "w": "Slack",
+          "s": 98.301,
+          "e": 98.614
+        },
+        {
+          "w": "inside",
+          "s": 98.614,
+          "e": 99.101
+        },
+        {
+          "w": "Duet.",
+          "s": 99.101,
+          "e": 99.801
+        }
+      ],
+      "scene": "S5"
+    },
+    {
+      "start": 99.801,
+      "end": 102.189,
+      "text": "It drafts an email and lets you send or edit,",
+      "words": [
+        {
+          "w": "It",
+          "s": 99.801,
+          "e": 99.951
+        },
+        {
+          "w": "drafts",
+          "s": 99.951,
+          "e": 100.339
+        },
+        {
+          "w": "an",
+          "s": 100.339,
+          "e": 100.464
+        },
+        {
+          "w": "email",
+          "s": 100.464,
+          "e": 100.801
+        },
+        {
+          "w": "and",
+          "s": 100.801,
+          "e": 100.914
+        },
+        {
+          "w": "lets",
+          "s": 100.914,
+          "e": 101.089
+        },
+        {
+          "w": "you",
+          "s": 101.089,
+          "e": 101.214
+        },
+        {
+          "w": "send",
+          "s": 101.214,
+          "e": 101.576
+        },
+        {
+          "w": "or",
+          "s": 101.576,
+          "e": 101.739
+        },
+        {
+          "w": "edit,",
+          "s": 101.739,
+          "e": 102.189
+        }
+      ],
+      "scene": "S5"
+    },
+    {
+      "start": 102.189,
+      "end": 104.939,
+      "text": "which is my whole IT career in one button.",
+      "words": [
+        {
+          "w": "which",
+          "s": 102.189,
+          "e": 102.376
+        },
+        {
+          "w": "is",
+          "s": 102.376,
+          "e": 102.501
+        },
+        {
+          "w": "my",
+          "s": 102.501,
+          "e": 102.676
+        },
+        {
+          "w": "whole",
+          "s": 102.676,
+          "e": 102.939
+        },
+        {
+          "w": "IT",
+          "s": 102.939,
+          "e": 103.376
+        },
+        {
+          "w": "career",
+          "s": 103.376,
+          "e": 103.801
+        },
+        {
+          "w": "in",
+          "s": 103.801,
+          "e": 103.951
+        },
+        {
+          "w": "one",
+          "s": 103.951,
+          "e": 104.176
+        },
+        {
+          "w": "button.",
+          "s": 104.176,
+          "e": 105.051
+        }
+      ],
+      "scene": "S5"
+    },
+    {
+      "start": 104.939,
+      "end": 107.377,
+      "text": "It talks to you, gives updates, builds your projects,",
+      "words": [
+        {
+          "w": "It",
+          "s": 104.939,
+          "e": 105.064
+        },
+        {
+          "w": "talks",
+          "s": 105.064,
+          "e": 105.364
+        },
+        {
+          "w": "to",
+          "s": 105.364,
+          "e": 105.464
+        },
+        {
+          "w": "you,",
+          "s": 105.464,
+          "e": 105.689
+        },
+        {
+          "w": "gives",
+          "s": 105.689,
+          "e": 105.914
+        },
+        {
+          "w": "updates,",
+          "s": 105.914,
+          "e": 106.489
+        },
+        {
+          "w": "builds",
+          "s": 106.489,
+          "e": 106.777
+        },
+        {
+          "w": "your",
+          "s": 106.777,
+          "e": 106.889
+        },
+        {
+          "w": "projects,",
+          "s": 106.889,
+          "e": 107.377
+        }
+      ],
+      "scene": "S5"
+    },
+    {
+      "start": 107.377,
+      "end": 109.064,
+      "text": "and repeats them the next day.",
+      "words": [
+        {
+          "w": "and",
+          "s": 107.377,
+          "e": 107.489
+        },
+        {
+          "w": "repeats",
+          "s": 107.489,
+          "e": 107.927
+        },
+        {
+          "w": "them",
+          "s": 107.927,
+          "e": 108.077
+        },
+        {
+          "w": "the",
+          "s": 108.077,
+          "e": 108.164
+        },
+        {
+          "w": "next",
+          "s": 108.164,
+          "e": 108.439
+        },
+        {
+          "w": "day.",
+          "s": 108.439,
+          "e": 109.064
+        }
+      ],
+      "scene": "S5"
+    },
+    {
+      "start": 109.064,
+      "end": 111.064,
+      "text": "I set it to triage my inbox.",
+      "words": [
+        {
+          "w": "I",
+          "s": 109.064,
+          "e": 109.214
+        },
+        {
+          "w": "set",
+          "s": 109.214,
+          "e": 109.402
+        },
+        {
+          "w": "it",
+          "s": 109.402,
+          "e": 109.489
+        },
+        {
+          "w": "to",
+          "s": 109.489,
+          "e": 109.614
+        },
+        {
+          "w": "triage",
+          "s": 109.614,
+          "e": 110.014
+        },
+        {
+          "w": "my",
+          "s": 110.014,
+          "e": 110.189
+        },
+        {
+          "w": "inbox.",
+          "s": 110.189,
+          "e": 111.064
+        }
+      ],
+      "scene": "S5"
+    },
+    {
+      "start": 111.064,
+      "end": 112.402,
+      "text": "My apps are more active now,",
+      "words": [
+        {
+          "w": "My",
+          "s": 111.064,
+          "e": 111.239
+        },
+        {
+          "w": "apps",
+          "s": 111.239,
+          "e": 111.502
+        },
+        {
+          "w": "are",
+          "s": 111.502,
+          "e": 111.577
+        },
+        {
+          "w": "more",
+          "s": 111.577,
+          "e": 111.739
+        },
+        {
+          "w": "active",
+          "s": 111.739,
+          "e": 112.089
+        },
+        {
+          "w": "now,",
+          "s": 112.089,
+          "e": 112.402
+        }
+      ],
+      "scene": "S5"
+    },
+    {
+      "start": 112.402,
+      "end": 115.244,
+      "text": "because the tools are getting their AI brains.",
+      "words": [
+        {
+          "w": "because",
+          "s": 112.402,
+          "e": 112.664
+        },
+        {
+          "w": "the",
+          "s": 112.664,
+          "e": 112.802
+        },
+        {
+          "w": "tools",
+          "s": 112.802,
+          "e": 113.177
+        },
+        {
+          "w": "are",
+          "s": 113.177,
+          "e": 113.264
+        },
+        {
+          "w": "getting",
+          "s": 113.264,
+          "e": 113.564
+        },
+        {
+          "w": "their",
+          "s": 113.564,
+          "e": 113.777
+        },
+        {
+          "w": "AI",
+          "s": 113.777,
+          "e": 114.139
+        },
+        {
+          "w": "brains.",
+          "s": 114.139,
+          "e": 115.164
+        }
+      ],
+      "scene": "S5"
+    },
+    {
+      "start": 116.104,
+      "end": 118.892,
+      "text": "I gave it three jobs: use my Skool community,",
+      "words": [
+        {
+          "w": "I",
+          "s": 116.104,
+          "e": 116.204
+        },
+        {
+          "w": "gave",
+          "s": 116.204,
+          "e": 116.392
+        },
+        {
+          "w": "it",
+          "s": 116.392,
+          "e": 116.492
+        },
+        {
+          "w": "three",
+          "s": 116.492,
+          "e": 116.767
+        },
+        {
+          "w": "jobs:",
+          "s": 116.767,
+          "e": 117.504
+        },
+        {
+          "w": "use",
+          "s": 117.504,
+          "e": 117.729
+        },
+        {
+          "w": "my",
+          "s": 117.729,
+          "e": 117.904
+        },
+        {
+          "w": "Skool",
+          "s": 117.904,
+          "e": 118.229
+        },
+        {
+          "w": "community,",
+          "s": 118.229,
+          "e": 118.892
+        }
+      ],
+      "scene": "S6"
+    },
+    {
+      "start": 118.892,
+      "end": 121.492,
+      "text": "which is cloned to a repo, as a data source;",
+      "words": [
+        {
+          "w": "which",
+          "s": 118.892,
+          "e": 119.079
+        },
+        {
+          "w": "is",
+          "s": 119.079,
+          "e": 119.229
+        },
+        {
+          "w": "cloned",
+          "s": 119.229,
+          "e": 119.529
+        },
+        {
+          "w": "to",
+          "s": 119.529,
+          "e": 119.629
+        },
+        {
+          "w": "a",
+          "s": 119.629,
+          "e": 119.729
+        },
+        {
+          "w": "repo,",
+          "s": 119.729,
+          "e": 120.229
+        },
+        {
+          "w": "as",
+          "s": 120.229,
+          "e": 120.342
+        },
+        {
+          "w": "a",
+          "s": 120.342,
+          "e": 120.429
+        },
+        {
+          "w": "data",
+          "s": 120.429,
+          "e": 120.792
+        },
+        {
+          "w": "source;",
+          "s": 120.792,
+          "e": 121.492
+        }
+      ],
+      "scene": "S6"
+    },
+    {
+      "start": 121.492,
+      "end": 125.594,
+      "text": "draft and send member invitations or fast replies proactively;",
+      "words": [
+        {
+          "w": "draft",
+          "s": 121.492,
+          "e": 121.892
+        },
+        {
+          "w": "and",
+          "s": 121.892,
+          "e": 122.004
+        },
+        {
+          "w": "send",
+          "s": 122.004,
+          "e": 122.304
+        },
+        {
+          "w": "member",
+          "s": 122.304,
+          "e": 122.617
+        },
+        {
+          "w": "invitations",
+          "s": 122.617,
+          "e": 123.379
+        },
+        {
+          "w": "or",
+          "s": 123.379,
+          "e": 123.542
+        },
+        {
+          "w": "fast",
+          "s": 123.542,
+          "e": 123.979
+        },
+        {
+          "w": "replies",
+          "s": 123.979,
+          "e": 124.479
+        },
+        {
+          "w": "proactively;",
+          "s": 124.479,
+          "e": 125.679
+        }
+      ],
+      "scene": "S6"
+    },
+    {
+      "start": 125.594,
+      "end": 129.244,
+      "text": "and sort my inbox every morning into reply today, can wait, ignore.",
+      "words": [
+        {
+          "w": "and",
+          "s": 125.594,
+          "e": 125.694
+        },
+        {
+          "w": "sort",
+          "s": 125.694,
+          "e": 125.907
+        },
+        {
+          "w": "my",
+          "s": 125.907,
+          "e": 126.069
+        },
+        {
+          "w": "inbox",
+          "s": 126.069,
+          "e": 126.494
+        },
+        {
+          "w": "every",
+          "s": 126.494,
+          "e": 126.794
+        },
+        {
+          "w": "morning",
+          "s": 126.794,
+          "e": 127.082
+        },
+        {
+          "w": "into",
+          "s": 127.082,
+          "e": 127.282
+        },
+        {
+          "w": "reply",
+          "s": 127.282,
+          "e": 127.644
+        },
+        {
+          "w": "today,",
+          "s": 127.644,
+          "e": 127.994
+        },
+        {
+          "w": "can",
+          "s": 127.994,
+          "e": 128.144
+        },
+        {
+          "w": "wait,",
+          "s": 128.144,
+          "e": 128.394
+        },
+        {
+          "w": "ignore.",
+          "s": 128.394,
+          "e": 129.244
+        }
+      ],
+      "scene": "S6"
+    },
+    {
+      "start": 129.244,
+      "end": 131.482,
+      "text": "It read the repo, drafted the replies,",
+      "words": [
+        {
+          "w": "It",
+          "s": 129.244,
+          "e": 129.419
+        },
+        {
+          "w": "read",
+          "s": 129.419,
+          "e": 129.619
+        },
+        {
+          "w": "the",
+          "s": 129.619,
+          "e": 129.719
+        },
+        {
+          "w": "repo,",
+          "s": 129.719,
+          "e": 130.244
+        },
+        {
+          "w": "drafted",
+          "s": 130.244,
+          "e": 130.682
+        },
+        {
+          "w": "the",
+          "s": 130.682,
+          "e": 130.769
+        },
+        {
+          "w": "replies,",
+          "s": 130.769,
+          "e": 131.482
+        }
+      ],
+      "scene": "S6"
+    },
+    {
+      "start": 131.482,
+      "end": 134.459,
+      "text": "checked who needed an invite, and asked before sending.",
+      "words": [
+        {
+          "w": "checked",
+          "s": 131.482,
+          "e": 131.757
+        },
+        {
+          "w": "who",
+          "s": 131.757,
+          "e": 131.894
+        },
+        {
+          "w": "needed",
+          "s": 131.894,
+          "e": 132.182
+        },
+        {
+          "w": "an",
+          "s": 132.182,
+          "e": 132.269
+        },
+        {
+          "w": "invite,",
+          "s": 132.269,
+          "e": 132.744
+        },
+        {
+          "w": "and",
+          "s": 132.744,
+          "e": 132.882
+        },
+        {
+          "w": "asked",
+          "s": 132.882,
+          "e": 133.244
+        },
+        {
+          "w": "before",
+          "s": 133.244,
+          "e": 133.607
+        },
+        {
+          "w": "sending.",
+          "s": 133.607,
+          "e": 134.569
+        }
+      ],
+      "scene": "S6"
+    },
+    {
+      "start": 134.459,
+      "end": 136.434,
+      "text": "At my volume I do not read everything,",
+      "words": [
+        {
+          "w": "At",
+          "s": 134.459,
+          "e": 134.572
+        },
+        {
+          "w": "my",
+          "s": 134.572,
+          "e": 134.734
+        },
+        {
+          "w": "volume",
+          "s": 134.734,
+          "e": 135.097
+        },
+        {
+          "w": "I",
+          "s": 135.097,
+          "e": 135.209
+        },
+        {
+          "w": "do",
+          "s": 135.209,
+          "e": 135.347
+        },
+        {
+          "w": "not",
+          "s": 135.347,
+          "e": 135.534
+        },
+        {
+          "w": "read",
+          "s": 135.534,
+          "e": 135.759
+        },
+        {
+          "w": "everything,",
+          "s": 135.759,
+          "e": 136.434
+        }
+      ],
+      "scene": "S6"
+    },
+    {
+      "start": 136.434,
+      "end": 139.047,
+      "text": "so it takes the admin and I keep the judgement.",
+      "words": [
+        {
+          "w": "so",
+          "s": 136.434,
+          "e": 136.572
+        },
+        {
+          "w": "it",
+          "s": 136.572,
+          "e": 136.659
+        },
+        {
+          "w": "takes",
+          "s": 136.659,
+          "e": 136.922
+        },
+        {
+          "w": "the",
+          "s": 136.922,
+          "e": 137.072
+        },
+        {
+          "w": "admin",
+          "s": 137.072,
+          "e": 137.559
+        },
+        {
+          "w": "and",
+          "s": 137.559,
+          "e": 137.672
+        },
+        {
+          "w": "I",
+          "s": 137.672,
+          "e": 137.809
+        },
+        {
+          "w": "keep",
+          "s": 137.809,
+          "e": 138.047
+        },
+        {
+          "w": "the",
+          "s": 138.047,
+          "e": 138.147
+        },
+        {
+          "w": "judgement.",
+          "s": 138.147,
+          "e": 139.047
+        }
+      ],
+      "scene": "S6"
+    },
+    {
+      "start": 139.047,
+      "end": 142.764,
+      "text": "Useful if you already have Claude and proactive work to hand it.",
+      "words": [
+        {
+          "w": "Useful",
+          "s": 139.047,
+          "e": 139.484
+        },
+        {
+          "w": "if",
+          "s": 139.484,
+          "e": 139.597
+        },
+        {
+          "w": "you",
+          "s": 139.597,
+          "e": 139.709
+        },
+        {
+          "w": "already",
+          "s": 139.709,
+          "e": 140.084
+        },
+        {
+          "w": "have",
+          "s": 140.084,
+          "e": 140.297
+        },
+        {
+          "w": "Claude",
+          "s": 140.297,
+          "e": 140.722
+        },
+        {
+          "w": "and",
+          "s": 140.722,
+          "e": 140.834
+        },
+        {
+          "w": "proactive",
+          "s": 140.834,
+          "e": 141.384
+        },
+        {
+          "w": "work",
+          "s": 141.384,
+          "e": 141.659
+        },
+        {
+          "w": "to",
+          "s": 141.659,
+          "e": 141.784
+        },
+        {
+          "w": "hand",
+          "s": 141.784,
+          "e": 142.059
+        },
+        {
+          "w": "it.",
+          "s": 142.059,
+          "e": 142.684
+        }
+      ],
+      "scene": "S6"
+    },
+    {
+      "start": 143.679,
+      "end": 147.179,
+      "text": "Compared with the other agents: Duet starts at 20 dollars a month,",
+      "words": [
+        {
+          "w": "Compared",
+          "s": 143.679,
+          "e": 144.116
+        },
+        {
+          "w": "with",
+          "s": 144.116,
+          "e": 144.216
+        },
+        {
+          "w": "the",
+          "s": 144.216,
+          "e": 144.329
+        },
+        {
+          "w": "other",
+          "s": 144.329,
+          "e": 144.579
+        },
+        {
+          "w": "agents:",
+          "s": 144.579,
+          "e": 145.304
+        },
+        {
+          "w": "Duet",
+          "s": 145.304,
+          "e": 145.654
+        },
+        {
+          "w": "starts",
+          "s": 145.654,
+          "e": 145.941
+        },
+        {
+          "w": "at",
+          "s": 145.941,
+          "e": 146.029
+        },
+        {
+          "w": "20",
+          "s": 146.029,
+          "e": 146.354
+        },
+        {
+          "w": "dollars",
+          "s": 146.354,
+          "e": 146.679
+        },
+        {
+          "w": "a",
+          "s": 146.679,
+          "e": 146.779
+        },
+        {
+          "w": "month,",
+          "s": 146.779,
+          "e": 147.179
+        }
+      ],
+      "scene": "S7"
+    },
+    {
+      "start": 147.179,
+      "end": 150.379,
+      "text": "Grok bot at 30, ChatGPT Dots at 20.",
+      "words": [
+        {
+          "w": "Grok",
+          "s": 147.179,
+          "e": 147.454
+        },
+        {
+          "w": "bot",
+          "s": 147.454,
+          "e": 147.654
+        },
+        {
+          "w": "at",
+          "s": 147.654,
+          "e": 147.804
+        },
+        {
+          "w": "30,",
+          "s": 147.804,
+          "e": 148.329
+        },
+        {
+          "w": "ChatGPT",
+          "s": 148.329,
+          "e": 149.129
+        },
+        {
+          "w": "Dots",
+          "s": 149.129,
+          "e": 149.404
+        },
+        {
+          "w": "at",
+          "s": 149.404,
+          "e": 149.504
+        },
+        {
+          "w": "20.",
+          "s": 149.504,
+          "e": 150.379
+        }
+      ],
+      "scene": "S7"
+    },
+    {
+      "start": 150.379,
+      "end": 152.379,
+      "text": "The cost rises with your use cases,",
+      "words": [
+        {
+          "w": "The",
+          "s": 150.379,
+          "e": 150.504
+        },
+        {
+          "w": "cost",
+          "s": 150.504,
+          "e": 150.854
+        },
+        {
+          "w": "rises",
+          "s": 150.854,
+          "e": 151.304
+        },
+        {
+          "w": "with",
+          "s": 151.304,
+          "e": 151.454
+        },
+        {
+          "w": "your",
+          "s": 151.454,
+          "e": 151.629
+        },
+        {
+          "w": "use",
+          "s": 151.629,
+          "e": 151.854
+        },
+        {
+          "w": "cases,",
+          "s": 151.854,
+          "e": 152.379
+        }
+      ],
+      "scene": "S7"
+    },
+    {
+      "start": 152.379,
+      "end": 154.425,
+      "text": "and the real question is the value.",
+      "words": [
+        {
+          "w": "and",
+          "s": 152.379,
+          "e": 152.491
+        },
+        {
+          "w": "the",
+          "s": 152.491,
+          "e": 152.579
+        },
+        {
+          "w": "real",
+          "s": 152.579,
+          "e": 152.854
+        },
+        {
+          "w": "question",
+          "s": 152.854,
+          "e": 153.329
+        },
+        {
+          "w": "is",
+          "s": 153.329,
+          "e": 153.479
+        },
+        {
+          "w": "the",
+          "s": 153.479,
+          "e": 153.579
+        },
+        {
+          "w": "value.",
+          "s": 153.579,
+          "e": 154.529
+        }
+      ],
+      "scene": "S7"
+    },
+    {
+      "start": 154.425,
+      "end": 156.15,
+      "text": "If you build your own harness like me,",
+      "words": [
+        {
+          "w": "If",
+          "s": 154.425,
+          "e": 154.563
+        },
+        {
+          "w": "you",
+          "s": 154.563,
+          "e": 154.675
+        },
+        {
+          "w": "build",
+          "s": 154.675,
+          "e": 154.912
+        },
+        {
+          "w": "your",
+          "s": 154.912,
+          "e": 155.025
+        },
+        {
+          "w": "own",
+          "s": 155.025,
+          "e": 155.25
+        },
+        {
+          "w": "harness",
+          "s": 155.25,
+          "e": 155.625
+        },
+        {
+          "w": "like",
+          "s": 155.625,
+          "e": 155.85
+        },
+        {
+          "w": "me,",
+          "s": 155.85,
+          "e": 156.15
+        }
+      ],
+      "scene": "S7"
+    },
+    {
+      "start": 156.15,
+      "end": 158.225,
+      "text": "Duet might not add much at this stage.",
+      "words": [
+        {
+          "w": "Duet",
+          "s": 156.15,
+          "e": 156.375
+        },
+        {
+          "w": "might",
+          "s": 156.375,
+          "e": 156.562
+        },
+        {
+          "w": "not",
+          "s": 156.562,
+          "e": 156.75
+        },
+        {
+          "w": "add",
+          "s": 156.75,
+          "e": 156.975
+        },
+        {
+          "w": "much",
+          "s": 156.975,
+          "e": 157.213
+        },
+        {
+          "w": "at",
+          "s": 157.213,
+          "e": 157.3
+        },
+        {
+          "w": "this",
+          "s": 157.3,
+          "e": 157.475
+        },
+        {
+          "w": "stage.",
+          "s": 157.475,
+          "e": 158.225
+        }
+      ],
+      "scene": "S7"
+    },
+    {
+      "start": 158.225,
+      "end": 159.987,
+      "text": "For most people it is a great start —",
+      "words": [
+        {
+          "w": "For",
+          "s": 158.225,
+          "e": 158.375
+        },
+        {
+          "w": "most",
+          "s": 158.375,
+          "e": 158.65
+        },
+        {
+          "w": "people",
+          "s": 158.65,
+          "e": 158.963
+        },
+        {
+          "w": "it",
+          "s": 158.963,
+          "e": 159.05
+        },
+        {
+          "w": "is",
+          "s": 159.05,
+          "e": 159.162
+        },
+        {
+          "w": "a",
+          "s": 159.162,
+          "e": 159.225
+        },
+        {
+          "w": "great",
+          "s": 159.225,
+          "e": 159.512
+        },
+        {
+          "w": "start —",
+          "s": 159.512,
+          "e": 159.987
+        }
+      ],
+      "scene": "S7"
+    },
+    {
+      "start": 159.987,
+      "end": 161.65,
+      "text": "if you already have the account.",
+      "words": [
+        {
+          "w": "if",
+          "s": 159.987,
+          "e": 160.088
+        },
+        {
+          "w": "you",
+          "s": 160.088,
+          "e": 160.2
+        },
+        {
+          "w": "already",
+          "s": 160.2,
+          "e": 160.55
+        },
+        {
+          "w": "have",
+          "s": 160.55,
+          "e": 160.713
+        },
+        {
+          "w": "the",
+          "s": 160.713,
+          "e": 160.85
+        },
+        {
+          "w": "account.",
+          "s": 160.85,
+          "e": 161.65
+        }
+      ],
+      "scene": "S7"
+    },
+    {
+      "start": 161.65,
+      "end": 164.771,
+      "text": "On setup, Duet wins on the same login and memory;",
+      "words": [
+        {
+          "w": "On",
+          "s": 161.65,
+          "e": 161.862
+        },
+        {
+          "w": "setup,",
+          "s": 161.862,
+          "e": 162.325
+        },
+        {
+          "w": "Duet",
+          "s": 162.325,
+          "e": 162.612
+        },
+        {
+          "w": "wins",
+          "s": 162.612,
+          "e": 162.912
+        },
+        {
+          "w": "on",
+          "s": 162.912,
+          "e": 163.013
+        },
+        {
+          "w": "the",
+          "s": 163.013,
+          "e": 163.112
+        },
+        {
+          "w": "same",
+          "s": 163.112,
+          "e": 163.425
+        },
+        {
+          "w": "login",
+          "s": 163.425,
+          "e": 163.825
+        },
+        {
+          "w": "and",
+          "s": 163.825,
+          "e": 163.95
+        },
+        {
+          "w": "memory;",
+          "s": 163.95,
+          "e": 164.875
+        }
+      ],
+      "scene": "S7"
+    },
+    {
+      "start": 164.771,
+      "end": 167.346,
+      "text": "Dots wins if you live in ChatGPT;",
+      "words": [
+        {
+          "w": "Dots",
+          "s": 164.771,
+          "e": 165.046
+        },
+        {
+          "w": "wins",
+          "s": 165.046,
+          "e": 165.421
+        },
+        {
+          "w": "if",
+          "s": 165.421,
+          "e": 165.546
+        },
+        {
+          "w": "you",
+          "s": 165.546,
+          "e": 165.671
+        },
+        {
+          "w": "live",
+          "s": 165.671,
+          "e": 165.896
+        },
+        {
+          "w": "in",
+          "s": 165.896,
+          "e": 166.058
+        },
+        {
+          "w": "ChatGPT;",
+          "s": 166.058,
+          "e": 167.346
+        }
+      ],
+      "scene": "S7"
+    },
+    {
+      "start": 167.346,
+      "end": 170.476,
+      "text": "Grok bot gives each bot its own empty computer.",
+      "words": [
+        {
+          "w": "Grok",
+          "s": 167.346,
+          "e": 167.621
+        },
+        {
+          "w": "bot",
+          "s": 167.621,
+          "e": 167.871
+        },
+        {
+          "w": "gives",
+          "s": 167.871,
+          "e": 168.133
+        },
+        {
+          "w": "each",
+          "s": 168.133,
+          "e": 168.421
+        },
+        {
+          "w": "bot",
+          "s": 168.421,
+          "e": 168.608
+        },
+        {
+          "w": "its",
+          "s": 168.608,
+          "e": 168.771
+        },
+        {
+          "w": "own",
+          "s": 168.771,
+          "e": 169.021
+        },
+        {
+          "w": "empty",
+          "s": 169.021,
+          "e": 169.346
+        },
+        {
+          "w": "computer.",
+          "s": 169.346,
+          "e": 170.396
+        }
+      ],
+      "scene": "S7"
+    },
+    {
+      "start": 171.393,
+      "end": 173.043,
+      "text": "The point is not another app —",
+      "words": [
+        {
+          "w": "The",
+          "s": 171.393,
+          "e": 171.468
+        },
+        {
+          "w": "point",
+          "s": 171.468,
+          "e": 171.768
+        },
+        {
+          "w": "is",
+          "s": 171.768,
+          "e": 171.918
+        },
+        {
+          "w": "not",
+          "s": 171.918,
+          "e": 172.118
+        },
+        {
+          "w": "another",
+          "s": 172.118,
+          "e": 172.481
+        },
+        {
+          "w": "app —",
+          "s": 172.481,
+          "e": 173.043
+        }
+      ],
+      "scene": "S8"
+    },
+    {
+      "start": 173.043,
+      "end": 175.993,
+      "text": "it is how AI companies will auto-charge for your work,",
+      "words": [
+        {
+          "w": "it",
+          "s": 173.043,
+          "e": 173.168
+        },
+        {
+          "w": "is",
+          "s": 173.168,
+          "e": 173.293
+        },
+        {
+          "w": "how",
+          "s": 173.293,
+          "e": 173.531
+        },
+        {
+          "w": "AI",
+          "s": 173.531,
+          "e": 173.893
+        },
+        {
+          "w": "companies",
+          "s": 173.893,
+          "e": 174.368
+        },
+        {
+          "w": "will",
+          "s": 174.368,
+          "e": 174.543
+        },
+        {
+          "w": "auto-charge",
+          "s": 174.543,
+          "e": 175.143
+        },
+        {
+          "w": "for",
+          "s": 175.143,
+          "e": 175.268
+        },
+        {
+          "w": "your",
+          "s": 175.268,
+          "e": 175.468
+        },
+        {
+          "w": "work,",
+          "s": 175.468,
+          "e": 175.993
+        }
+      ],
+      "scene": "S8"
+    },
+    {
+      "start": 175.993,
+      "end": 179.056,
+      "text": "Jevons paradox at work: like the heater that now runs",
+      "words": [
+        {
+          "w": "Jevons",
+          "s": 175.993,
+          "e": 176.406
+        },
+        {
+          "w": "paradox",
+          "s": 176.406,
+          "e": 176.943
+        },
+        {
+          "w": "at",
+          "s": 176.943,
+          "e": 177.068
+        },
+        {
+          "w": "work:",
+          "s": 177.068,
+          "e": 177.743
+        },
+        {
+          "w": "like",
+          "s": 177.743,
+          "e": 177.931
+        },
+        {
+          "w": "the",
+          "s": 177.931,
+          "e": 178.018
+        },
+        {
+          "w": "heater",
+          "s": 178.018,
+          "e": 178.343
+        },
+        {
+          "w": "that",
+          "s": 178.343,
+          "e": 178.493
+        },
+        {
+          "w": "now",
+          "s": 178.493,
+          "e": 178.718
+        },
+        {
+          "w": "runs",
+          "s": 178.718,
+          "e": 179.056
+        }
+      ],
+      "scene": "S8"
+    },
+    {
+      "start": 179.056,
+      "end": 181.018,
+      "text": "in the background because we got used to it,",
+      "words": [
+        {
+          "w": "in",
+          "s": 179.056,
+          "e": 179.131
+        },
+        {
+          "w": "the",
+          "s": 179.131,
+          "e": 179.218
+        },
+        {
+          "w": "background",
+          "s": 179.218,
+          "e": 179.793
+        },
+        {
+          "w": "because",
+          "s": 179.793,
+          "e": 180.056
+        },
+        {
+          "w": "we",
+          "s": 180.056,
+          "e": 180.168
+        },
+        {
+          "w": "got",
+          "s": 180.168,
+          "e": 180.343
+        },
+        {
+          "w": "used",
+          "s": 180.343,
+          "e": 180.593
+        },
+        {
+          "w": "to",
+          "s": 180.593,
+          "e": 180.743
+        },
+        {
+          "w": "it,",
+          "s": 180.743,
+          "e": 181.018
+        }
+      ],
+      "scene": "S8"
+    },
+    {
+      "start": 181.018,
+      "end": 183.56,
+      "text": "instead of putting on clothes to keep warm.",
+      "words": [
+        {
+          "w": "instead",
+          "s": 181.018,
+          "e": 181.381
+        },
+        {
+          "w": "of",
+          "s": 181.381,
+          "e": 181.468
+        },
+        {
+          "w": "putting",
+          "s": 181.468,
+          "e": 181.731
+        },
+        {
+          "w": "on",
+          "s": 181.731,
+          "e": 181.918
+        },
+        {
+          "w": "clothes",
+          "s": 181.918,
+          "e": 182.393
+        },
+        {
+          "w": "to",
+          "s": 182.393,
+          "e": 182.493
+        },
+        {
+          "w": "keep",
+          "s": 182.493,
+          "e": 182.743
+        },
+        {
+          "w": "warm.",
+          "s": 182.743,
+          "e": 183.643
+        }
+      ],
+      "scene": "S8"
+    },
+    {
+      "start": 183.56,
+      "end": 186.86,
+      "text": "Expectations keep rising, and the people who adapt keep building,",
+      "words": [
+        {
+          "w": "Expectations",
+          "s": 183.56,
+          "e": 184.36
+        },
+        {
+          "w": "keep",
+          "s": 184.36,
+          "e": 184.585
+        },
+        {
+          "w": "rising,",
+          "s": 184.585,
+          "e": 185.147
+        },
+        {
+          "w": "and",
+          "s": 185.147,
+          "e": 185.247
+        },
+        {
+          "w": "the",
+          "s": 185.247,
+          "e": 185.335
+        },
+        {
+          "w": "people",
+          "s": 185.335,
+          "e": 185.672
+        },
+        {
+          "w": "who",
+          "s": 185.672,
+          "e": 185.81
+        },
+        {
+          "w": "adapt",
+          "s": 185.81,
+          "e": 186.185
+        },
+        {
+          "w": "keep",
+          "s": 186.185,
+          "e": 186.41
+        },
+        {
+          "w": "building,",
+          "s": 186.41,
+          "e": 186.86
+        }
+      ],
+      "scene": "S8"
+    },
+    {
+      "start": 186.86,
+      "end": 188.922,
+      "text": "fixing and learning with the tools.",
+      "words": [
+        {
+          "w": "fixing",
+          "s": 186.86,
+          "e": 187.285
+        },
+        {
+          "w": "and",
+          "s": 187.285,
+          "e": 187.41
+        },
+        {
+          "w": "learning",
+          "s": 187.41,
+          "e": 187.697
+        },
+        {
+          "w": "with",
+          "s": 187.697,
+          "e": 187.822
+        },
+        {
+          "w": "the",
+          "s": 187.822,
+          "e": 187.922
+        },
+        {
+          "w": "tools.",
+          "s": 187.922,
+          "e": 188.922
+        }
+      ],
+      "scene": "S8"
+    },
+    {
+      "start": 188.922,
+      "end": 192.21,
+      "text": "One warning: bots also increase usage, so be aware,",
+      "words": [
+        {
+          "w": "One",
+          "s": 188.922,
+          "e": 189.16
+        },
+        {
+          "w": "warning:",
+          "s": 189.16,
+          "e": 189.835
+        },
+        {
+          "w": "bots",
+          "s": 189.835,
+          "e": 190.135
+        },
+        {
+          "w": "also",
+          "s": 190.135,
+          "e": 190.535
+        },
+        {
+          "w": "increase",
+          "s": 190.535,
+          "e": 190.96
+        },
+        {
+          "w": "usage,",
+          "s": 190.96,
+          "e": 191.435
+        },
+        {
+          "w": "so",
+          "s": 191.435,
+          "e": 191.61
+        },
+        {
+          "w": "be",
+          "s": 191.61,
+          "e": 191.76
+        },
+        {
+          "w": "aware,",
+          "s": 191.76,
+          "e": 192.21
+        }
+      ],
+      "scene": "S8"
+    },
+    {
+      "start": 192.21,
+      "end": 194.731,
+      "text": "set limits, and learn to manage your budget.",
+      "words": [
+        {
+          "w": "set",
+          "s": 192.21,
+          "e": 192.435
+        },
+        {
+          "w": "limits,",
+          "s": 192.435,
+          "e": 192.885
+        },
+        {
+          "w": "and",
+          "s": 192.885,
+          "e": 193.01
+        },
+        {
+          "w": "learn",
+          "s": 193.01,
+          "e": 193.285
+        },
+        {
+          "w": "to",
+          "s": 193.285,
+          "e": 193.41
+        },
+        {
+          "w": "manage",
+          "s": 193.41,
+          "e": 193.76
+        },
+        {
+          "w": "your",
+          "s": 193.76,
+          "e": 193.885
+        },
+        {
+          "w": "budget.",
+          "s": 193.885,
+          "e": 194.76
+        }
+      ],
+      "scene": "S8"
+    },
+    {
+      "start": 194.731,
+      "end": 196.581,
+      "text": "So we are creating the AI courses",
+      "words": [
+        {
+          "w": "So",
+          "s": 194.731,
+          "e": 194.906
+        },
+        {
+          "w": "we",
+          "s": 194.906,
+          "e": 195.019
+        },
+        {
+          "w": "are",
+          "s": 195.019,
+          "e": 195.106
+        },
+        {
+          "w": "creating",
+          "s": 195.106,
+          "e": 195.569
+        },
+        {
+          "w": "the",
+          "s": 195.569,
+          "e": 195.719
+        },
+        {
+          "w": "AI",
+          "s": 195.719,
+          "e": 196.106
+        },
+        {
+          "w": "courses",
+          "s": 196.106,
+          "e": 196.581
+        }
+      ],
+      "scene": "S8"
+    },
+    {
+      "start": 196.581,
+      "end": 199.319,
+      "text": "inside Delivery Pilot, as a community.",
+      "words": [
+        {
+          "w": "inside",
+          "s": 196.581,
+          "e": 197.031
+        },
+        {
+          "w": "Delivery",
+          "s": 197.031,
+          "e": 197.406
+        },
+        {
+          "w": "Pilot,",
+          "s": 197.406,
+          "e": 198.056
+        },
+        {
+          "w": "as",
+          "s": 198.056,
+          "e": 198.169
+        },
+        {
+          "w": "a",
+          "s": 198.169,
+          "e": 198.231
+        },
+        {
+          "w": "community.",
+          "s": 198.231,
+          "e": 199.319
+        }
+      ],
+      "scene": "S8"
+    },
+    {
+      "start": 199.319,
+      "end": 201.381,
+      "text": "Join the membership — free for students —",
+      "words": [
+        {
+          "w": "Join",
+          "s": 199.319,
+          "e": 199.594
+        },
+        {
+          "w": "the",
+          "s": 199.594,
+          "e": 199.681
+        },
+        {
+          "w": "membership —",
+          "s": 199.681,
+          "e": 200.281
+        },
+        {
+          "w": "free",
+          "s": 200.281,
+          "e": 200.506
+        },
+        {
+          "w": "for",
+          "s": 200.506,
+          "e": 200.631
+        },
+        {
+          "w": "students —",
+          "s": 200.631,
+          "e": 201.381
+        }
+      ],
+      "scene": "S8"
+    },
+    {
+      "start": 201.381,
+      "end": 203.906,
+      "text": "get a mentor to help you get your value recognised,",
+      "words": [
+        {
+          "w": "get",
+          "s": 201.381,
+          "e": 201.519
+        },
+        {
+          "w": "a",
+          "s": 201.519,
+          "e": 201.581
+        },
+        {
+          "w": "mentor",
+          "s": 201.581,
+          "e": 202.031
+        },
+        {
+          "w": "to",
+          "s": 202.031,
+          "e": 202.131
+        },
+        {
+          "w": "help",
+          "s": 202.131,
+          "e": 202.319
+        },
+        {
+          "w": "you",
+          "s": 202.319,
+          "e": 202.431
+        },
+        {
+          "w": "get",
+          "s": 202.431,
+          "e": 202.606
+        },
+        {
+          "w": "your",
+          "s": 202.606,
+          "e": 202.731
+        },
+        {
+          "w": "value",
+          "s": 202.731,
+          "e": 203.081
+        },
+        {
+          "w": "recognised,",
+          "s": 203.081,
+          "e": 203.906
+        }
+      ],
+      "scene": "S8"
+    },
+    {
+      "start": 203.906,
+      "end": 206.886,
+      "text": "and attend the live sessions or watch them online.",
+      "words": [
+        {
+          "w": "and",
+          "s": 203.906,
+          "e": 204.019
+        },
+        {
+          "w": "attend",
+          "s": 204.019,
+          "e": 204.319
+        },
+        {
+          "w": "the",
+          "s": 204.319,
+          "e": 204.406
+        },
+        {
+          "w": "live",
+          "s": 204.406,
+          "e": 204.731
+        },
+        {
+          "w": "sessions",
+          "s": 204.731,
+          "e": 205.244
+        },
+        {
+          "w": "or",
+          "s": 205.244,
+          "e": 205.406
+        },
+        {
+          "w": "watch",
+          "s": 205.406,
+          "e": 205.644
+        },
+        {
+          "w": "them",
+          "s": 205.644,
+          "e": 205.806
+        },
+        {
+          "w": "online.",
+          "s": 205.806,
+          "e": 206.806
+        }
+      ],
+      "scene": "S8"
+    }
+  ]
+}

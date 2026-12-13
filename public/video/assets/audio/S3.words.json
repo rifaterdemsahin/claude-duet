@@ -1,6 +1,6 @@
 {
  "scene": "S3",
- "script": "v11 (frames feedback: 13 voice-over edits)",
+ "script": "v12 (S2 opens on “Every few months”)",
  "text": "So what is it? Normal Claude waits for a question. Duet messages you first: every morning, a short brief of what needs you and what can wait. It watches email, calendar and Slack, and uses your own data sources — a second brain, a GitHub repo — as context. It has its own computer in the cloud, so bigger jobs keep running, and it asks before anything sensitive. A junior colleague with better manners.",
  "voice": "bm_daniel",
  "audioDuration": 22.056,

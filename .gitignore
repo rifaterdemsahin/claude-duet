@@ -18,3 +18,6 @@ public/video/renders/initial/*
 !public/video/renders/initial/art/
 public/video/renders/initial/art/*-[0-9].jpg
 __pycache__/
+
+# live capture status for /render (local only)
+public/video/renders/*.progress.json

@@ -1,13 +1,13 @@
 {
   "_about": "Keynote-style critique of the latest render, shown on /critic. Words are authored here after watching the render; the motion numbers on the page are computed from /data/animation-plan.json. Rewrite for every new render id.",
-  "render": "initial-format-v5",
-  "video": "/video/renders/initial-format-v5-animated.mp4",
+  "render": "initial-format-v6",
+  "video": "/video/renders/initial-format-v6-animated.mp4",
   "reviewedAt": "2026-12-13",
   "title": [
-    "Render v5.",
-    "Now it moves."
+    "Render v6.",
+    "It holds the centre."
   ],
-  "subtitle": "Every component waits for its word. What works, the three things to fix, and what to cut, scene by scene.",
+  "subtitle": "The hook owns the frame, the hub is Duet, and every line arrives with the thing it connects. What works, what is left, scene by scene.",
   "thresholds": {
     "movesPerTenSeconds": 6,
     "firstMoveSeconds": 2.5
@@ -20,44 +20,43 @@
         "why": "33 build-ins. S4's three facts land on “countries”, “waitlist”, “billing”. S7's bars rise as each agent is named. Your eye arrives where your ear already is."
       },
       {
-        "title": "One drawing, three places.",
-        "why": "The still on /frames, the 🎞️ player and this MP4 are the same renderer. What you approve is exactly what ships."
+        "title": "Lines arrive with what they connect.",
+        "why": "S3 and S5 no longer open on a web of lines to nowhere. Each connector draws on the same word as its node, so the diagram grows the way the sentence does."
       },
       {
-        "title": "The heater makes the idea human.",
-        "why": "Jevons paradox is abstract. A cold person in a sweater, then a warm room with the heater humming in the background, is not. S8 is the most memorable picture in the film."
+        "title": "One drawing, three places.",
+        "why": "The still on /frames, the 🎞️ player and this MP4 are the same renderer. What you approve is exactly what ships."
       }
     ]
   },
   "fixes": {
-    "headline": "Three things. Then it's ready.",
+    "headline": "Three things. Then it’s ready.",
     "items": [
       {
         "title": "Lose the silhouette.",
-        "why": "S1, S3 and S6 give a third of the frame to a grey placeholder for over a minute. Nothing in the film moves less, and it sits next to the best animation.",
-        "do": "Record the face cam, or until then switch S1, S3 and S6 to the full-slide layout so the animation gets the whole frame."
+        "why": "S3 and S6 still give a third of the frame to a grey face-cam placeholder. S1 proves how much better a scene looks when the animation owns the frame.",
+        "do": "Record the face cam, or until then switch S3 and S6 to the full-slide layout (B or F) so the diagram gets the whole frame."
       },
       {
         "title": "One ring, not two.",
-        "why": "In S2-4 the flywheel is drawn on top of the slide's own ring, with two sets of labels (build / fix / adapt and build / push limits / fix / repeat). Two ideas fight for the same place.",
-        "do": "Keep the slide's ring hidden until S2-5 so the flywheel is the only ring while “build, force it to its limits, fix it, repeat” is spoken."
+        "why": "In S2-4 the flywheel still sits on top of the slide’s own ring, with two sets of labels.",
+        "do": "Move the slide ring’s build to S2-5 so the flywheel is the only ring while “build, force it to its limits, fix it, repeat” is spoken."
       },
       {
-        "title": "No lines to nowhere.",
-        "why": "S3 opens with connector lines and nothing at either end for about four seconds; S5 does the same with fewer lines. It reads as a broken diagram, not a build.",
-        "do": "Paint the lines out of the S3 plate and build the hub and its lines in together on “Duet messages you first”."
+        "title": "Keep the art clean.",
+        "why": "In S8-3 the usage meter and its chips sit on top of the person in the heater illustration — the most memorable picture in the film.",
+        "do": "Move the S8-3 meter and chips to the right of the art, above the Delivery Pilot card."
       }
     ]
   },
   "scenes": {
     "S1": {
       "name": "Hook",
-      "verdict": "Simplify",
-      "headline": "Five ideas in 22 seconds. Keep two.",
-      "critique": "The rising bars with Claude Duet landing last is the strongest opening image you have. Then bots arrive, Duet enters, five case chips pile over the row that is building in, and a ‘simplified’ chip closes. The chips in S1-4 hide the very thing that just appeared.",
+      "verdict": "Keep",
+      "headline": "Centre stage.",
+      "critique": "No title bar, no face panel, no chips on top of the rows. The chart rises in the middle, the workspace builds row by row on its words, and the scene ends on the real Claude Duet workspace from the shot list. One idea at a time.",
       "do": [
-        "Drop the case-chip row in S1-4; keep “attention: outsourced” alone",
-        "Give Duet's dramatic entry in S1-3 the whole line: one second is too short to land it"
+        "Swap the C2-01 still for your own Claude Duet screen recording when you have it"
       ]
     },
     "S2": {
@@ -73,11 +72,11 @@
     "S3": {
       "name": "What it is",
       "verdict": "Simplify",
-      "headline": "Start with nothing. Then build.",
-      "critique": "The order is right: hub on “Duet”, then email, calendar, Slack and sources on their words, with the database filling and the HITL label landing on “sensitive”. But the first four seconds show lines leading nowhere.",
+      "headline": "The hub is Duet now.",
+      "critique": "Claude Duet sits at the centre on “Duet”, each channel arrives with its line, and its own computer in the cloud builds in above the hub on “computer” and plugs into it. The diagram finally tells the sentence. What still holds it back is the face panel taking the left third.",
       "do": [
-        "Remove the connector lines from the S3 plate; reveal hub + lines on “Duet messages you first”",
-        "Let the HITL label hold into S3-6 instead of appearing for the last second of S3-5"
+        "Switch S3 to a full-slide layout until the face cam is recorded",
+        "Let the HITL label hold into S3-6"
       ]
     },
     "S4": {
@@ -93,7 +92,7 @@
       "name": "Demo",
       "verdict": "Keep",
       "headline": "The network grows with the sentence.",
-      "critique": "Second brain, Slack, email, GitHub, calendar, then Drive and Skool arrive in the order you mention them. One shot overreaches: S5-4 runs a chip row and an assistant bubble at the same time.",
+      "critique": "Second brain, Slack, email, GitHub, calendar, then Drive and Skool arrive in the order you mention them, each with its own line to Duet — nothing on screen before it is said. One shot overreaches: S5-4 runs a chip row and an assistant bubble at the same time.",
       "do": [
         "In S5-4 keep the assistant bubble; drop the chip row or vice versa"
       ]
@@ -129,6 +128,6 @@
   },
   "oneMore": {
     "headline": "The voice is the timeline.",
-    "body": "Every build-in is anchored to a spoken word, not to a second. Record your own voice-over, run word-timings, rebuild the plan, and every card, bar and node re-times itself to you. The last step between this draft and your film is your voice and your face."
+    "body": "Every build-in and every line is anchored to a spoken word, not to a second. Record your own voice-over, run word-timings, rebuild the plan, and every card, bar, node and connector re-times itself to you. The last step between this draft and your film is your voice and your face."
   }
 }

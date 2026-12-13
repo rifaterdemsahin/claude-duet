@@ -9,7 +9,7 @@
 //   camera: [[x, y, s], [x, y, s]],                 // viewport start → end (0–1, s = scale)
 //   fx: [{ type, at (0–1 of cell), dur (s), box?: [x,y,w,h], from?, to?, pos?, text?, dir? }] }
 // fx types: reveal (wipe in), pop (scale in), highlight (amber glow), dim (spotlight), arrow (draws),
-// label (chip), fadeout. Without camera/fx a cell falls back to its tween (Hold, Push in, Pull out,
+// label (chip), fadeout, link (a connector that draws in with its node, no arrowhead). Without camera/fx a cell falls back to its tween (Hold, Push in, Pull out,
 // Pan left/right, Pop, Fade). Every pose is a pure function of (cell, t), so scrubbing, pausing and the
 // stills show exactly what plays. Sound comes from the render; a silent clock takes over if it can't play.
 (function () {
@@ -155,6 +155,16 @@
         svg.innerHTML = `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="var(--brand)" stroke-width="4" stroke-linecap="round" fill="none" stroke-dasharray="${len}" stroke-dashoffset="${len}" style="filter:drop-shadow(0 0 4px rgba(245,158,11,.7))"/><path d="M${x2 - hx - hy * 0.6} ${y2 - hy + hx * 0.6} L${x2} ${y2} L${x2 - hx + hy * 0.6} ${y2 - hy - hx * 0.6}" stroke="var(--brand)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0"/>`;
         v.fx.appendChild(svg);
         n.line = svg.children[0]; n.head = svg.children[1]; n.len = len;
+      } else if (f.type === 'link' && f.from && f.to) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 1000 562.5');
+        svg.setAttribute('preserveAspectRatio', 'none');
+        const [x1, y1] = [f.from[0] * 1000, f.from[1] * 562.5], [x2, y2] = [f.to[0] * 1000, f.to[1] * 562.5];
+        const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+        svg.innerHTML = `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="rgba(143,163,196,.75)" stroke-width="2.2" stroke-linecap="round" fill="none" stroke-dasharray="${len}" stroke-dashoffset="${len}"/><circle cx="${x2}" cy="${y2}" r="3.2" fill="rgba(143,163,196,.9)" opacity="0"/>`;
+        v.fx.appendChild(svg);
+        n.line = svg.children[0]; n.head = svg.children[1]; n.len = len;
       } else if (f.type === 'fadeout') n.el = Object.assign(v.fx.appendChild(document.createElement('div')), { className: 'f' });
       else if (f.type === 'bars' && f.box) {
         const wrap = place(Object.assign(document.createElement('div'), { className: 'bx' }), f.box);
@@ -272,6 +282,11 @@
           if (n.line) { n.line.setAttribute('stroke-dashoffset', String(n.len * (1 - ease(q)))); n.head.setAttribute('opacity', q > 0.92 ? '1' : '0'); }
           break;
         }
+        case 'link': {
+          const ql = (f.dur || 0) <= 0.05 ? 1 : q; // drawn by an earlier cell: already there, no flicker at the cut
+          if (n.line) { n.line.setAttribute('stroke-dashoffset', String(n.len * (1 - ease(ql)))); n.head.setAttribute('opacity', ql > 0.9 ? '1' : '0'); }
+          break;
+        }
         case 'fadeout': n.el.style.opacity = ease(q); break;
         case 'bars': {
           const k = n.bars.length;
@@ -386,6 +401,9 @@
           parts.push(`<path d="M${X(cx - dx * L)} ${Y(cy - dy * L * 1.6)} L${X(cx + dx * L)} ${Y(cy + dy * L * 1.6)}" stroke="#f59e0b" stroke-width="3" marker-end="url(#mb)"/>`);
         }
         bx = x; by = y;
+      } else if (f.type === 'link' && f.from && f.to) {
+        parts.push(`<path d="M${X(f.from[0])} ${Y(f.from[1])} L${X(f.to[0])} ${Y(f.to[1])}" stroke="#8fa3c4" stroke-width="2.5" stroke-dasharray="5 4"/>`);
+        bx = (f.from[0] + f.to[0]) / 2; by = (f.from[1] + f.to[1]) / 2;
       } else if (f.type === 'arrow' && f.from && f.to) {
         parts.push(`<path d="M${X(f.from[0])} ${Y(f.from[1])} L${X(f.to[0])} ${Y(f.to[1])}" stroke="#f59e0b" stroke-width="3.5" marker-end="url(#mb)"/>`);
         bx = f.from[0]; by = f.from[1];
@@ -403,8 +421,9 @@
     return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><marker id="mh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#38bdf8"/></marker><marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker></defs>${parts.join('')}</svg>`;
   }
   /** Moves worth showing: covers that stay shut for the whole cell (component not spoken yet) are left out. */
-  function shownFx(cell) { return (cell.fx || []).filter((f) => !(f.type === 'cover' && (f.at || 0) >= 1)); }
-  const FX_WORD = { cover: 'builds in', reveal: 'wipe in', pop: 'pop in', highlight: 'glow', dim: 'spotlight', arrow: 'arrow draws', label: 'chip', fadeout: 'fade to black', bars: 'bars grow', curve: 'curve draws', chips: 'chips arrive', inset: 'inset slides in', counter: 'counter ticks', fill: 'fills up', flywheel: 'flywheel spins', bubble: 'assistant asks' };
+  // hidden covers (at ≥ 1) and links already drawn by an earlier cell (instant at 0) are not moves of this cell
+  function shownFx(cell) { return (cell.fx || []).filter((f) => !(f.type === 'cover' && (f.at || 0) >= 1) && !(f.type === 'link' && (f.dur || 0) <= 0.05)); }
+  const FX_WORD = { cover: 'builds in', reveal: 'wipe in', pop: 'pop in', highlight: 'glow', dim: 'spotlight', arrow: 'arrow draws', link: 'connects', label: 'chip', fadeout: 'fade to black', bars: 'bars grow', curve: 'curve draws', chips: 'chips arrive', inset: 'inset slides in', counter: 'counter ticks', fill: 'fills up', flywheel: 'flywheel spins', bubble: 'assistant asks' };
   /** Numbered move list for the still's legend. */
   function moveList(cell) {
     const dur = Math.max(1 / FPS, cell.end - cell.start);

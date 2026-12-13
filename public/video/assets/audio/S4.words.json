@@ -1,249 +1,249 @@
 {
  "scene": "S4",
- "script": "v11 (frames feedback: 13 voice-over edits)",
+ "script": "v12 (S2 opens on “Every few months”)",
  "text": "What changed? It is live in 150-plus countries, but there can still be a waitlist, and your billing country can decide access. That is the headline; the details can wait — the useful part is what it does next.",
  "voice": "bm_daniel",
  "audioDuration": 12.12,
  "words": [
   {
    "w": "What",
-   "start": -0.005,
-   "end": 0.208
+   "start": 0,
+   "end": 0.213
   },
   {
    "w": "changed",
-   "start": 0.208,
-   "end": 0.72
+   "start": 0.213,
+   "end": 0.725
   },
   {
    "w": "?",
-   "start": 0.72,
-   "end": 0.758
+   "start": 0.725,
+   "end": 0.763
   },
   {
    "w": "It",
-   "start": 0.758,
-   "end": 0.87
+   "start": 0.763,
+   "end": 0.875
   },
   {
    "w": "is",
-   "start": 0.87,
-   "end": 1.02
+   "start": 0.875,
+   "end": 1.025
   },
   {
    "w": "live",
-   "start": 1.02,
-   "end": 1.308
+   "start": 1.025,
+   "end": 1.313
   },
   {
    "w": "in",
-   "start": 1.308,
-   "end": 1.42
+   "start": 1.313,
+   "end": 1.425
   },
   {
    "w": "one",
-   "start": 1.42,
-   "end": 1.645
+   "start": 1.425,
+   "end": 1.65
   },
   {
    "w": "hundred",
-   "start": 1.645,
-   "end": 2.033
+   "start": 1.65,
+   "end": 2.038
   },
   {
    "w": "and",
-   "start": 2.033,
-   "end": 2.158
+   "start": 2.038,
+   "end": 2.163
   },
   {
    "w": "fifty-plus",
-   "start": 2.158,
-   "end": 2.72
+   "start": 2.163,
+   "end": 2.725
   },
   {
    "w": "countries",
-   "start": 2.72,
-   "end": 3.295
+   "start": 2.725,
+   "end": 3.3
   },
   {
    "w": ",",
-   "start": 3.295,
-   "end": 3.37
+   "start": 3.3,
+   "end": 3.375
   },
   {
    "w": "but",
-   "start": 3.37,
-   "end": 3.508
+   "start": 3.375,
+   "end": 3.513
   },
   {
    "w": "there",
-   "start": 3.508,
-   "end": 3.645
+   "start": 3.513,
+   "end": 3.65
   },
   {
    "w": "can",
-   "start": 3.645,
-   "end": 3.82
+   "start": 3.65,
+   "end": 3.825
   },
   {
    "w": "still",
-   "start": 3.82,
-   "end": 4.095
+   "start": 3.825,
+   "end": 4.1
   },
   {
    "w": "be",
-   "start": 4.095,
-   "end": 4.233
+   "start": 4.1,
+   "end": 4.238
   },
   {
    "w": "a",
-   "start": 4.233,
-   "end": 4.32
+   "start": 4.238,
+   "end": 4.325
   },
   {
    "w": "waitlist",
-   "start": 4.32,
-   "end": 5.02
+   "start": 4.325,
+   "end": 5.025
   },
   {
    "w": ",",
-   "start": 5.02,
-   "end": 5.12
+   "start": 5.025,
+   "end": 5.125
   },
   {
    "w": "and",
-   "start": 5.12,
-   "end": 5.233
+   "start": 5.125,
+   "end": 5.238
   },
   {
    "w": "your",
-   "start": 5.233,
-   "end": 5.42
+   "start": 5.238,
+   "end": 5.425
   },
   {
    "w": "billing",
-   "start": 5.42,
-   "end": 5.77
+   "start": 5.425,
+   "end": 5.775
   },
   {
    "w": "country",
-   "start": 5.77,
-   "end": 6.17
+   "start": 5.775,
+   "end": 6.175
   },
   {
    "w": "can",
-   "start": 6.17,
-   "end": 6.32
+   "start": 6.175,
+   "end": 6.325
   },
   {
    "w": "decide",
-   "start": 6.32,
-   "end": 6.745
+   "start": 6.325,
+   "end": 6.75
   },
   {
    "w": "access",
-   "start": 6.745,
-   "end": 7.57
+   "start": 6.75,
+   "end": 7.575
   },
   {
    "w": ".",
-   "start": 7.57,
-   "end": 7.67
+   "start": 7.575,
+   "end": 7.675
   },
   {
    "w": "That",
-   "start": 7.67,
-   "end": 7.87
+   "start": 7.675,
+   "end": 7.875
   },
   {
    "w": "is",
-   "start": 7.87,
-   "end": 8.02
+   "start": 7.875,
+   "end": 8.025
   },
   {
    "w": "the",
-   "start": 8.02,
-   "end": 8.12
+   "start": 8.025,
+   "end": 8.125
   },
   {
    "w": "headline",
-   "start": 8.12,
-   "end": 8.545
+   "start": 8.125,
+   "end": 8.55
   },
   {
    "w": ";",
-   "start": 8.545,
-   "end": 8.583
+   "start": 8.55,
+   "end": 8.588
   },
   {
    "w": "the",
-   "start": 8.583,
-   "end": 8.67
+   "start": 8.588,
+   "end": 8.675
   },
   {
    "w": "details",
-   "start": 8.67,
-   "end": 9.12
+   "start": 8.675,
+   "end": 9.125
   },
   {
    "w": "can",
-   "start": 9.12,
-   "end": 9.32
+   "start": 9.125,
+   "end": 9.325
   },
   {
    "w": "wait",
-   "start": 9.32,
-   "end": 9.745
+   "start": 9.325,
+   "end": 9.75
   },
   {
    "w": "—",
-   "start": 9.745,
-   "end": 9.808
+   "start": 9.75,
+   "end": 9.813
   },
   {
    "w": "the",
-   "start": 9.808,
-   "end": 9.895
+   "start": 9.813,
+   "end": 9.9
   },
   {
    "w": "useful",
-   "start": 9.895,
-   "end": 10.295
+   "start": 9.9,
+   "end": 10.3
   },
   {
    "w": "part",
-   "start": 10.295,
-   "end": 10.645
+   "start": 10.3,
+   "end": 10.65
   },
   {
    "w": "is",
-   "start": 10.645,
-   "end": 10.795
+   "start": 10.65,
+   "end": 10.8
   },
   {
    "w": "what",
-   "start": 10.795,
-   "end": 10.933
+   "start": 10.8,
+   "end": 10.938
   },
   {
    "w": "it",
-   "start": 10.933,
-   "end": 11.02
+   "start": 10.938,
+   "end": 11.025
   },
   {
    "w": "does",
-   "start": 11.02,
-   "end": 11.245
+   "start": 11.025,
+   "end": 11.25
   },
   {
    "w": "next",
-   "start": 11.245,
-   "end": 11.945
+   "start": 11.25,
+   "end": 11.95
   },
   {
    "w": ".",
-   "start": 11.945,
-   "end": 12.145
+   "start": 11.95,
+   "end": 12.15
   }
  ]
 }

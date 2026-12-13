@@ -202,7 +202,7 @@
   ],
   "afterEveryChange": [
     "Update spec/MASTER_SPEC.md with the feature as a reusable pattern (reconcile §0, §3.1, §3.2, §5, and §16–§17 when it touches planning or Kokoro)",
-    "Add the user-visible change to public/data/changes.json (/changes) and keep spec/CHANGELOG.md in sync",
+    "Add the user-visible change to spec/CHANGELOG.md, then run node tools/changes/sync-changes.mjs so /changes lists it with its release time",
     "Add a spec/CHANGELOG.md entry and bump package.json",
     "Update AGENTS.md if rules, building blocks or the workflow changed",
     "Capture the templates: npm run templates:update (npm run check fails if they're stale)",

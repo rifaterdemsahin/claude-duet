@@ -1,9 +1,9 @@
 {
  "scene": "S6",
- "script": "v11 (frames feedback: 13 voice-over edits)",
+ "script": "v12 (S2 opens on “Every few months”)",
  "text": "I gave it three jobs: use my Skool community, which is cloned to a repo, as a data source; draft and send member invitations or fast replies proactively; and sort my inbox every morning into reply today, can wait, ignore. It read the repo, drafted the replies, checked who needed an invite, and asked before sending. At my volume I do not read everything, so it takes the admin and I keep the judgement. Useful if you already have Claude and proactive work to hand it.",
  "voice": "bm_daniel",
- "audioDuration": 26.592,
+ "audioDuration": 26.568,
  "words": [
   {
    "w": "I",
@@ -347,168 +347,168 @@
   },
   {
    "w": "At",
-   "start": 18.36,
-   "end": 18.473
+   "start": 18.359,
+   "end": 18.472
   },
   {
    "w": "my",
-   "start": 18.473,
-   "end": 18.635
+   "start": 18.472,
+   "end": 18.634
   },
   {
    "w": "volume",
-   "start": 18.635,
-   "end": 18.998
+   "start": 18.634,
+   "end": 18.997
   },
   {
    "w": "I",
-   "start": 18.998,
-   "end": 19.11
+   "start": 18.997,
+   "end": 19.109
   },
   {
    "w": "do",
-   "start": 19.11,
-   "end": 19.248
+   "start": 19.109,
+   "end": 19.247
   },
   {
    "w": "not",
-   "start": 19.248,
-   "end": 19.435
+   "start": 19.247,
+   "end": 19.434
   },
   {
    "w": "read",
-   "start": 19.435,
-   "end": 19.66
+   "start": 19.434,
+   "end": 19.659
   },
   {
    "w": "everything",
-   "start": 19.66,
-   "end": 20.26
+   "start": 19.659,
+   "end": 20.259
   },
   {
    "w": ",",
-   "start": 20.26,
-   "end": 20.335
+   "start": 20.259,
+   "end": 20.334
   },
   {
    "w": "so",
-   "start": 20.335,
-   "end": 20.473
+   "start": 20.334,
+   "end": 20.472
   },
   {
    "w": "it",
-   "start": 20.473,
-   "end": 20.56
+   "start": 20.472,
+   "end": 20.559
   },
   {
    "w": "takes",
-   "start": 20.56,
-   "end": 20.823
+   "start": 20.559,
+   "end": 20.822
   },
   {
    "w": "the",
-   "start": 20.823,
-   "end": 20.973
+   "start": 20.822,
+   "end": 20.972
   },
   {
    "w": "admin",
-   "start": 20.973,
-   "end": 21.46
+   "start": 20.972,
+   "end": 21.459
   },
   {
    "w": "and",
-   "start": 21.46,
-   "end": 21.573
+   "start": 21.459,
+   "end": 21.572
   },
   {
    "w": "I",
-   "start": 21.573,
-   "end": 21.71
+   "start": 21.572,
+   "end": 21.709
   },
   {
    "w": "keep",
-   "start": 21.71,
-   "end": 21.948
+   "start": 21.709,
+   "end": 21.947
   },
   {
    "w": "the",
-   "start": 21.948,
-   "end": 22.048
+   "start": 21.947,
+   "end": 22.047
   },
   {
    "w": "judgement",
-   "start": 22.048,
-   "end": 22.835
+   "start": 22.047,
+   "end": 22.834
   },
   {
    "w": ".",
-   "start": 22.835,
-   "end": 22.948
+   "start": 22.834,
+   "end": 22.947
   },
   {
    "w": "Useful",
-   "start": 22.948,
-   "end": 23.385
+   "start": 22.947,
+   "end": 23.384
   },
   {
    "w": "if",
-   "start": 23.385,
-   "end": 23.498
+   "start": 23.384,
+   "end": 23.497
   },
   {
    "w": "you",
-   "start": 23.498,
-   "end": 23.61
+   "start": 23.497,
+   "end": 23.609
   },
   {
    "w": "already",
-   "start": 23.61,
-   "end": 23.985
+   "start": 23.609,
+   "end": 23.984
   },
   {
    "w": "have",
-   "start": 23.985,
-   "end": 24.198
+   "start": 23.984,
+   "end": 24.197
   },
   {
    "w": "Claude",
-   "start": 24.198,
-   "end": 24.623
+   "start": 24.197,
+   "end": 24.622
   },
   {
    "w": "and",
-   "start": 24.623,
-   "end": 24.735
+   "start": 24.622,
+   "end": 24.734
   },
   {
    "w": "proactive",
-   "start": 24.735,
-   "end": 25.285
+   "start": 24.734,
+   "end": 25.284
   },
   {
    "w": "work",
-   "start": 25.285,
-   "end": 25.56
+   "start": 25.284,
+   "end": 25.559
   },
   {
    "w": "to",
-   "start": 25.56,
-   "end": 25.685
+   "start": 25.559,
+   "end": 25.684
   },
   {
    "w": "hand",
-   "start": 25.685,
-   "end": 25.96
+   "start": 25.684,
+   "end": 25.959
   },
   {
    "w": "it",
-   "start": 25.96,
-   "end": 26.41
+   "start": 25.959,
+   "end": 26.409
   },
   {
    "w": ".",
-   "start": 26.41,
-   "end": 26.585
+   "start": 26.409,
+   "end": 26.584
   }
  ]
 }

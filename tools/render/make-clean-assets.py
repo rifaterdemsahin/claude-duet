@@ -25,6 +25,19 @@ def save_plate(im,sid):
         for y in range(max(0,int(y0)),min(H,int(y1)+1)):
             t=y/(H-1); dd.line([(x0,y),(x1,y)],fill=tuple(int(top[i]+(bot[i]-top[i])*t) for i in range(3)))
     pl.save(f'{OUT}/{sid}-plate.png'); COMPS.clear()
+# Regions in *frame* coordinates (0-1 of the 1920x1080 render) for spec/animation/plan.json.
+# Layouts B/C/F show the slide full-frame (identity); layout A puts it in the right proof panel.
+REG={}
+A_S,A_X,A_Y=760/1080,532-(1920*760/1080-1316)/2,251   # layout A: object-fit cover of 1920x1080 into 1316x760 at (532,251)
+def fr(sx,sy,layout):
+    return ((sx*A_S+A_X)/W,(sy*A_S+A_Y)/H) if layout=='A' else (sx/W,sy/H)
+def reg(scene,name,box,layout='C'):
+    x0,y0=fr(box[0],box[1],layout); x1,y1=fr(box[2],box[3],layout)
+    REG.setdefault(scene,{})[name]=[round(x0,3),round(y0,3),round(x1-x0,3),round(y1-y0,3)]
+def link(scene,name,p1,p2,layout='C'):
+    '''A connector that draws in with its component (build "link"), never a line to nowhere on the slide.'''
+    a=fr(*p1,layout); b=fr(*p2,layout)
+    REG.setdefault('_links',{}).setdefault(scene,{})[name]=[round(a[0],4),round(a[1],4),round(b[0],4),round(b[1],4)]
 def rr(d,b,r,fill,outline=None,w=1): d.rounded_rectangle(b,radius=r,fill=fill,outline=outline,width=w)
 def ct(d,b,t,f,c):
     bb=d.textbbox((0,0),t,font=f); d.text((b[0]+(b[2]-b[0]-(bb[2]-bb[0]))/2, b[1]+(b[3]-b[1]-(bb[3]-bb[1]))/2-bb[1]),t,font=f,fill=c)
@@ -43,24 +56,48 @@ for i,(t1,t2) in enumerate([('Found: a Skool member waiting for an invite','Rifa
         d.ellipse((1600,y+40,1690,y+130),fill=CY); ct(d,(1600,y+40,1690,y+130),'R',font(42,True),(11,16,32))
     else:
         d.ellipse((1622,y+55,1668,y+101),fill=AMB if i==1 else GR)
+for i,k in enumerate(['row1','row2','row3']): reg('s1',k,(170,300+i*190,1740,450+i*190),'F')
+reg('s1','card',(120,110,1800,950),'F'); reg('s1','avatar',(1600,340,1690,430),'F'); reg('s1','header',(150,140,1760,230),'F')
 im.save(f'{OUT}/S1.png'); save_plate(im,'S1')
 
-# S3 proactive tokens
+# S3 proactive tokens (layout A): Claude Duet hub, four channels, its own computer in the cloud.
+# No connector lines on the slide: each one draws in with its node (plan.json builds "link").
 im,d=grad((13,20,40),(8,13,26))
 d.text((120,120),'A different world is coming',font=font(44,True),fill=INK)
 d.text((120,180),'tokens are being used proactively',font=font(30,True),fill=AMB)
-cx,cy=960,620
-rr(d,(cx-170,cy-100,cx+170,cy+100),24,(30,42,68),AMB,3); ct(d,(cx-170,cy-100,cx+170,cy+100),'TOKENS',font(32,True),AMB); comp((cx-170,cy-100,cx+170,cy+100))
-items=[('Channels',CY),('Tasks',GR),('Invites',PU),('Triage',RED)]
-pos=[(300,420),(300,820),(1620,420),(1620,820)]
-for (label,col),(x,y) in zip(items,pos):
-    rr(d,(x-160,y-60,x+160,y+60),18,(23,32,54),col,2); ct(d,(x-160,y-60,x+160,y+60),label,font(26,True),col); comp((x-160,y-60,x+160,y+60))
-    d.line([(x+(160 if x<cx else -160),y),(cx+(170 if x<cx else -170),cy)],fill=(60,76,106),width=3)
+cx,cy=960,640
+hub=(cx-210,cy-115,cx+210,cy+115)
+rr(d,hub,28,(30,42,68),AMB,4)
+d.ellipse((cx-150,cy-62,cx-70,cy+18),outline=AMB,width=8); d.ellipse((cx-112,cy-62,cx-32,cy+18),outline=CY,width=8)  # two voices, one duet
+d.text((cx-10,cy-70),'Claude',font=font(44,True),fill=INK); d.text((cx-10,cy-20),'Duet',font=font(44,True),fill=AMB)
+ct(d,(hub[0],cy+40,hub[2],cy+100),'runs on your tokens · proactively',font(22,True),MUT)
+comp(hub); reg('s3','tokens',hub,'A')
+items=[('Channels',CY,'channels'),('Tasks',GR,'tasks'),('Invites',PU,'invites'),('Triage',RED,'triage')]
+pos=[(300,440),(300,840),(1620,440),(1620,840)]
+for (label,col,key),(x,y) in zip(items,pos):
+    b=(x-160,y-60,x+160,y+60)
+    rr(d,b,18,(23,32,54),col,2); ct(d,b,label,font(26,True),col); comp(b); reg('s3',key,b,'A')
+    left=x<cx
+    link('s3',key,(x+(160 if left else -160),y),(hub[0] if left else hub[2],cy+(-60 if y<cy else 60)),'A')
+# its own computer in the cloud: a cloud with a monitor inside, top centre, linked down to the hub
+ccx,ccy=960,300
+for bx in [(ccx-190,ccy-40,ccx-50,ccy+90),(ccx-110,ccy-110,ccx+70,ccy+60),(ccx+10,ccy-70,ccx+170,ccy+90),(ccx-170,ccy+10,ccx+190,ccy+100)]:
+    d.ellipse(bx,fill=(28,40,66),outline=None)
+for bx in [(ccx-190,ccy-40,ccx-50,ccy+90),(ccx-110,ccy-110,ccx+70,ccy+60),(ccx+10,ccy-70,ccx+170,ccy+90)]:
+    d.arc(bx,start=180,end=360,fill=CY,width=4)
+d.line([(ccx-170,ccy+100),(ccx+170,ccy+100)],fill=CY,width=4)
+rr(d,(ccx-78,ccy-28,ccx+78,ccy+62),10,(11,16,32),INK,4)            # monitor
+d.rectangle((ccx-64,ccy-14,ccx+64,ccy+48),fill=(20,46,70))
+for i,w in enumerate([80,104,64]): d.line([(ccx-52,ccy-2+i*18),(ccx-52+w,ccy-2+i*18)],fill=GR if i==2 else CY,width=5)
+d.rectangle((ccx-10,ccy+62,ccx+10,ccy+80),fill=INK); d.line([(ccx-36,ccy+82),(ccx+36,ccy+82)],fill=INK,width=5)
+ct(d,(ccx-200,ccy+112,ccx+200,ccy+150),'its own computer in the cloud',font(22,True),CY)
+cloud=(ccx-205,ccy-115,ccx+205,ccy+152)
+comp(cloud); reg('s3','cloud',cloud,'A')
+link('s3','cloud',(ccx,cloud[3]+4),(cx,hub[1]),'A')
+reg('s3','diagram',(110,180,1810,930),'A')
 im.save(f'{OUT}/S3.png'); save_plate(im,'S3')
 
 # S2 thesis: expectation bars + build/fix/adapt ring (content sits below the layout-C headline)
-REG={}
-def reg(scene,name,box): REG.setdefault(scene,{})[name]=[round(box[0]/W,3),round(box[1]/H,3),round((box[2]-box[0])/W,3),round((box[3]-box[1])/H,3)]
 ART=os.path.join(os.path.dirname(OUT),'art')
 def art(name,size):
     p=os.path.join(ART,name)
@@ -106,7 +143,7 @@ chips=[('Email',CY,'email'),('Calendar',CY,'calendar'),('Drive',CY,'drive'),('Sl
 pos=[(330,350),(700,300),(1150,300),(1540,350),(560,900),(980,960),(1420,900)]
 for (label,col,key),(x,y) in zip(chips,pos):
     rr(d,(x-150,y-50,x+150,y+50),16,(24,33,54),col,2); ct(d,(x-150,y-50,x+150,y+50),label,font(22,True),col)
-    d.line([(x, y+(50 if y<cy else -50)),(cx, cy+(-90 if y<cy else 90))],fill=(60,76,106),width=3)
+    link('s5',key,(x, y+(50 if y<cy else -50)),(cx+max(-200,min(200,(x-cx)*0.35)), cy+(-90 if y<cy else 90)))
     reg('s5',key,(x-150,y-50,x+150,y+50)); comp((x-150,y-50,x+150,y+50))
 reg('s5','sources',(170,240,1700,410)); reg('s5','chips',(72,150,1000,212)); reg('s5','heading',(72,150,1000,212)); reg('s5','avatar',(52,830,250,1028))
 im.save(f'{OUT}/S5.png'); save_plate(im,'S5')

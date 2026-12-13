@@ -44,8 +44,50 @@ const MIME = {
   '.ico': 'image/x-icon',
 };
 
-const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban', 'canva', 'feedback', 'animatic-render']);
+const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban', 'canva', 'feedback', 'animatic-render', 'render']);
 
+
+// ---------- Render status (/render) ----------
+// Every render in public/video/renders grouped by id: draft MP4, animated MP4, script/scene report, captions,
+// storyboard frames + plates, and a live capture (<id>-animated.progress.json written by capture-animatic.mjs).
+async function rendersStatus() {
+  const dir = join(PUBLIC, 'video/renders');
+  const readJson = async (f) => { try { return JSON.parse(await readFile(f, 'utf8')); } catch { return null; } };
+  const info = async (f) => { try { const s = await stat(f); return { url: '/' + f.slice(PUBLIC.length + 1).split(sep).join('/'), bytes: s.size, at: s.mtime.toISOString() }; } catch { return null; } };
+  let names = [];
+  try { names = await readdir(dir); } catch { /* no renders yet */ }
+  const ids = [...new Set(names.filter((n) => /\.(mp4|json|ass)$/.test(n) && !n.endsWith('.progress.json'))
+    .map((n) => n.replace(/(-animated)?(\.captions)?\.(mp4|json|ass)$/, '')))].filter((id) => /^[\w.-]+$/.test(id));
+  const plan = await readJson(join(PUBLIC, 'data/animation-plan.json'));
+  const critique = await readJson(join(PUBLIC, 'data/critique.json'));
+  let current = null;
+  try { current = ((await readFile(join(PUBLIC, 'review.html'), 'utf8')).match(/data-src="\/video\/renders\/([\w.-]+?)(?:-animated)?\.mp4"[^>]*>[^<]*\(current\)/) || [])[1] || null; } catch { /* no review page */ }
+  const renders = [];
+  for (const id of ids) {
+    const draft = await info(join(dir, `${id}.mp4`)), animated = await info(join(dir, `${id}-animated.mp4`));
+    const meta = await readJson(join(dir, `${id}.json`)), anim = await readJson(join(dir, `${id}-animated.json`));
+    const caps = await readJson(join(dir, `${id}.captions.json`));
+    const fr = await readJson(join(PUBLIC, 'video/frames', id, 'frames.json'));
+    let plates = 0;
+    try { plates = (await readdir(join(PUBLIC, 'video/frames', id))).filter((n) => /-plate\.jpg$/.test(n)).length; } catch { /* none */ }
+    let progress = await readJson(join(dir, `${id}-animated.progress.json`));
+    if (progress && ['capturing', 'encoding'].includes(progress.state) && Date.now() - Date.parse(progress.updatedAt) > 120000) progress = { ...progress, state: 'stalled' };
+    const capturing = progress && ['capturing', 'encoding'].includes(progress.state);
+    const state = capturing ? progress.state : animated && anim && anim.frames ? 'animated' : draft ? 'draft' : progress?.state === 'failed' ? 'failed' : 'partial';
+    renders.push({
+      id, state, current: id === current, progress: progress || null,
+      script: meta?.script || null, duration: meta?.total ?? fr?.totalDuration ?? null,
+      scenes: (meta?.scenes || []).map((s) => ({ scene: s.scene, layout: s.layout, seconds: s.video_s, onscreen: s.onscreen })),
+      draft, animated, animatedInfo: anim ? { frames: anim.frames, seconds: anim.seconds, builtAt: anim.builtAt } : null,
+      captions: Array.isArray(caps?.cues) ? caps.cues.length : Array.isArray(caps) ? caps.length : null,
+      frames: fr?.frames?.length || 0, plates,
+      plan: plan?.render === id, critique: critique?.render === id,
+      updatedAt: [draft?.at, animated?.at, progress?.updatedAt].filter(Boolean).sort().pop() || null,
+    });
+  }
+  renders.sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+  return { now: new Date().toISOString(), current, planRender: plan?.render || null, critiqueRender: critique?.render || null, renders };
+}
 
 // ---------- Kokoro local controls ----------
 function runCmd(cmd, args, timeout = 120000) {
@@ -457,7 +499,7 @@ function sanitizeMotion(m) {
   const n = (v, a = 0, b = 1) => Math.min(b, Math.max(a, Number(v) || 0));
   const r = (v) => Number(v.toFixed(3));
   const pt = (p) => Array.isArray(p) && p.length >= 2 ? [r(n(p[0])), r(n(p[1]))] : null;
-  const FX = ['reveal', 'pop', 'highlight', 'dim', 'arrow', 'label', 'fadeout', 'bars', 'curve', 'chips', 'inset', 'counter', 'fill', 'flywheel', 'bubble', 'cover'];
+  const FX = ['reveal', 'pop', 'highlight', 'dim', 'arrow', 'label', 'fadeout', 'bars', 'curve', 'chips', 'inset', 'counter', 'fill', 'flywheel', 'bubble', 'cover', 'link'];
   const strs = (a, max = 8) => (Array.isArray(a) ? a.slice(0, max).map((x) => String(x).slice(0, 40)) : undefined);
   const cam = Array.isArray(m.camera) && m.camera.length === 2 && m.camera.every((c) => Array.isArray(c) && c.length === 3)
     ? m.camera.map((c) => { const sc = n(c[2], 0.2, 1); return [r(n(c[0], 0, 1 - sc)), r(n(c[1], 0, 1 - sc)), r(sc)]; }) : null;
@@ -942,6 +984,7 @@ const server = createServer(async (req, res) => {
     // Local prerequisites: Docker daemon, the kokoro container and Kokoro TTS (port 8880).
     // Used by /prerequisites and /kokoro. All checks time out fast and fail soft (they fail on Fly.io by design).
     if (path === '/api/prereq-status' && req.method === 'GET') return send(res, 200, await prereqStatus());
+    if (path === '/api/renders' && req.method === 'GET') return send(res, 200, await rendersStatus());
 
     if (path === '/api/workflow' && req.method === 'GET') return send(res, 200, await workflowView(await readStore()));
 

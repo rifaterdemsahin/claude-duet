@@ -61,12 +61,25 @@ const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate
 const write = (buf) => new Promise((ok) => (ff.stdin.write(buf) ? ok() : ff.stdin.once('drain', ok)));
 
 const t0 = Date.now();
+// <out>.progress.json: live status for /render (git-ignored). state: capturing → encoding → done | failed
+const progressFile = out.replace(/\.mp4$/, '.progress.json');
+const progress = (state, frame, extra = {}) => {
+  const el = (Date.now() - t0) / 1000, done = frame - f0, fps = done > 0 ? done / el : 0;
+  try {
+    writeFileSync(progressFile, JSON.stringify({ render: id, state, frame: done, of: f1 - f0, fps: Math.round(fps * 10) / 10,
+      etaSeconds: fps > 0 ? Math.round((f1 - frame) / fps) : null, startedAt: new Date(t0).toISOString(), updatedAt: new Date().toISOString(), pid: process.pid, ...extra }) + '\n');
+  } catch { /* status only */ }
+};
+process.on('exit', (c) => { if (c !== 0) progress('failed', f0, { exitCode: c }); });
+progress('capturing', f0);
 for (let f = f0; f < f1; f++) {
   await evalJs(`window.__draw(${(f / FPS).toFixed(5)})`);
   const { data } = await S('Page.captureScreenshot', { format: 'jpeg', quality: 92, captureBeyondViewport: false });
   await write(Buffer.from(data, 'base64'));
+  if ((f - f0) % 30 === 0) progress('capturing', f);
   if ((f - f0) % 300 === 0) console.log(`  frame ${f}/${f1} · ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 }
+progress('encoding', f1);
 ff.stdin.end();
 const code = await new Promise((ok) => ff.on('close', ok));
 ws.close(); chrome.kill();
@@ -74,5 +87,6 @@ await new Promise((ok) => (chrome.exitCode !== null ? ok() : chrome.once('exit',
 try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* Chrome may still be flushing its profile; it is in the OS temp dir */ }
 if (code !== 0) { console.error(`ffmpeg exited ${code}`); process.exit(1); }
 writeFileSync(out.replace(/\.mp4$/, '.json'), JSON.stringify({ render: id, source: `/animatic-render?v=${id}`, from, to, frames: f1 - f0, fps: FPS, seconds: Math.round((Date.now() - t0) / 1000), builtAt: new Date().toISOString() }, null, 2) + '\n');
+progress('done', f1);
 console.log(`rendered ${out} (${f1 - f0} frames in ${((Date.now() - t0) / 1000).toFixed(0)} s)`);
 process.exit(0);

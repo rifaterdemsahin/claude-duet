@@ -10,6 +10,8 @@
 // "word:<w>" → the 0–1 point in the cell where that word is spoken (first match inside the cell).
 // builds: { <scene>: [{ box, at: "<frame-key>:word:<w>" }] } → every component stays covered by the scene's
 // plate (<scene>-plate.jpg from extract-frames) until that word, so only what is being said is on screen.
+// A build with link: [x1, y1, x2, y2] also draws its connector on that word (fx "link") and keeps it for the
+// rest of the scene, so a diagram never shows lines to nowhere (make-clean-assets.py writes them to regions.json).
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -17,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { cellPlan } from '../../public/assets/xsheet-plan.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)));
-const FX = new Set(['reveal', 'pop', 'highlight', 'dim', 'arrow', 'label', 'fadeout', 'bars', 'curve', 'chips', 'inset', 'counter', 'fill', 'flywheel', 'bubble']);
+const FX = new Set(['reveal', 'pop', 'highlight', 'dim', 'arrow', 'label', 'fadeout', 'bars', 'curve', 'chips', 'inset', 'counter', 'fill', 'flywheel', 'bubble', 'link']);
 const r3 = (n) => Number(Number(n).toFixed(3));
 const clamp = (n, a, b) => Math.min(b, Math.max(a, Number(n) || 0));
 const norm = (w) => String(w).toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
@@ -79,26 +81,29 @@ async function main() {
     });
     // build-ins: drawn after moves that repaint the frame image (pop), before every overlay,
     // so a popped card still hides its unspoken rows while chips and labels stay on top
-    const covers = [];
+    const covers = [], links = [];
     for (const b of (src.builds || {})[f.sceneId] || []) {
       const [bkey, ...rest] = String(b.at).split(':');
       const bc = plan.get(bkey);
       if (!bc) { warn.push(`${f.key}: build ${JSON.stringify(b.box)} names unknown frame ${bkey}`); continue; }
-      if (bc.order < cell.order) continue; // already on screen
+      // a build may carry link: [x1, y1, x2, y2] (frame 0–1): its connector draws in with it and stays for the scene
+      const ln = Array.isArray(b.link) && b.link.length === 4 && b.link.every(Number.isFinite) ? b.link : null;
+      if (bc.order < cell.order) { if (ln) links.push({ type: 'link', from: [ln[0], ln[1]], to: [ln[2], ln[3]], at: 0, dur: 0.01 }); continue; } // already on screen
       const at = bc.order > cell.order ? 2 : when(rest.length === 1 ? Number(rest[0]) : rest.join(':'), `build ${b.box}`);
+      if (ln && at < 1) links.push({ type: 'link', from: [ln[0], ln[1]], to: [ln[2], ln[3]], at: r3(Math.min(0.99, at + 0.01)), dur: 0.5 });
       const bx = box(b.box, `build ${b.box}`), p = 0.004;
       covers.push({ type: 'cover', at, dur: r3(clamp(b.dur ?? 0.45, 0.05, 3)), dir: b.dir || 'right', src: `/video/frames/${render}/${f.sceneId}-plate.jpg`,
         box: [r3(Math.max(0, bx[0] - p)), r3(Math.max(0, bx[1] - p)), r3(Math.min(1, bx[2] + 2 * p)), r3(Math.min(1, bx[3] + 2 * p))] });
     }
     const pops = fx.filter((x) => x.type === 'pop');
-    fx.splice(0, fx.length, ...pops, ...covers, ...fx.filter((x) => x.type !== 'pop'));
+    fx.splice(0, fx.length, ...pops, ...links, ...covers, ...fx.filter((x) => x.type !== 'pop'));
     const cam = s.camera || ['wide', 'wide'];
     out[f.key] = { description: s.description, layer: s.layer, tween: s.tween, camera: [cameraBox(cam[0], regions), cameraBox(cam[1], regions)], fx };
   }
   await mkdir(join(ROOT, 'public/data'), { recursive: true });
   await writeFile(join(ROOT, 'public/data/animation-plan.json'), JSON.stringify({ render, builtAt: new Date().toISOString(), source: 'spec/animation/plan.json', frames: out }, null, 1));
   warn.forEach((w) => console.warn('⚠', w));
-  const fxCount = Object.values(out).reduce((n, f) => n + f.fx.filter((x) => x.type !== 'cover').length, 0);
+  const fxCount = Object.values(out).reduce((n, f) => n + f.fx.filter((x) => x.type !== 'cover' && !(x.type === 'link' && x.dur <= 0.05)).length, 0);
   const buildCount = Object.values(out).reduce((n, f) => n + f.fx.filter((x) => x.type === 'cover' && x.at < 1).length, 0);
   console.log(`animation plan: ${Object.keys(out).length}/${fd.frames.length} frames, ${fxCount} moves, ${buildCount} build-ins, ${warn.length} warnings → public/data/animation-plan.json`);
 }

@@ -1,123 +1,123 @@
 {
  "scene": "S1",
- "script": "v11 (frames feedback: 13 voice-over edits)",
+ "script": "v12 (S2 opens on “Every few months”)",
  "text": "AI just raised the bar again. Anthropic released Claude Duet to everyone, as I am installing every bot that is available — the ones that actually make my life easier. Welcome, Claude. It found a lead I had forgotten; the number of cases I handle with bots keeps increasing, so either I need to get sharper, or my attention has to be outsourced. Here is a simplified video of Claude Duet in less than three minutes.",
  "voice": "bm_daniel",
  "audioDuration": 23.064,
  "words": [
   {
    "w": "AI",
-   "start": 0.026,
-   "end": 0.401
+   "start": 0.025,
+   "end": 0.4
   },
   {
    "w": "just",
-   "start": 0.401,
-   "end": 0.626
+   "start": 0.4,
+   "end": 0.625
   },
   {
    "w": "raised",
-   "start": 0.626,
+   "start": 0.625,
    "end": 0.938
   },
   {
    "w": "the",
    "start": 0.938,
-   "end": 1.026
+   "end": 1.025
   },
   {
    "w": "bar",
-   "start": 1.026,
-   "end": 1.301
+   "start": 1.025,
+   "end": 1.3
   },
   {
    "w": "again",
-   "start": 1.301,
-   "end": 1.851
+   "start": 1.3,
+   "end": 1.85
   },
   {
    "w": ".",
-   "start": 1.851,
+   "start": 1.85,
    "end": 1.963
   },
   {
    "w": "Anthropic",
    "start": 1.963,
-   "end": 2.501
+   "end": 2.5
   },
   {
    "w": "released",
-   "start": 2.501,
-   "end": 2.901
+   "start": 2.5,
+   "end": 2.9
   },
   {
    "w": "Claude",
-   "start": 2.901,
-   "end": 3.201
+   "start": 2.9,
+   "end": 3.2
   },
   {
    "w": "Duet",
-   "start": 3.201,
-   "end": 3.476
+   "start": 3.2,
+   "end": 3.475
   },
   {
    "w": "to",
-   "start": 3.476,
-   "end": 3.601
+   "start": 3.475,
+   "end": 3.6
   },
   {
    "w": "everyone",
-   "start": 3.601,
-   "end": 4.226
+   "start": 3.6,
+   "end": 4.225
   },
   {
    "w": ",",
-   "start": 4.226,
-   "end": 4.301
+   "start": 4.225,
+   "end": 4.3
   },
   {
    "w": "as",
-   "start": 4.301,
-   "end": 4.426
+   "start": 4.3,
+   "end": 4.425
   },
   {
    "w": "I",
-   "start": 4.426,
-   "end": 4.576
+   "start": 4.425,
+   "end": 4.575
   },
   {
    "w": "am",
-   "start": 4.576,
+   "start": 4.575,
    "end": 4.688
   },
   {
    "w": "installing",
    "start": 4.688,
-   "end": 5.251
+   "end": 5.25
   },
   {
    "w": "every",
-   "start": 5.251,
-   "end": 5.551
+   "start": 5.25,
+   "end": 5.55
   },
   {
    "w": "bot",
-   "start": 5.551,
-   "end": 5.826
+   "start": 5.55,
+   "end": 5.825
   },
   {
    "w": "that",
-   "start": 5.826,
-   "end": 5.951
+   "start": 5.825,
+   "end": 5.95
   },
   {
    "w": "is",
-   "start": 5.951,
-   "end": 6.076
+   "start": 5.95,
+   "end": 6.075
   },
   {
    "w": "available",
-   "start": 6.076,
+   "start": 6.075,
    "end": 6.663
   },
   {
@@ -128,11 +128,11 @@
   {
    "w": "the",
    "start": 6.713,
-   "end": 6.801
+   "end": 6.8
   },
   {
    "w": "ones",
-   "start": 6.801,
+   "start": 6.8,
    "end": 7.088
   },
   {
@@ -143,71 +143,71 @@
   {
    "w": "actually",
    "start": 7.213,
-   "end": 7.651
+   "end": 7.65
   },
   {
    "w": "make",
-   "start": 7.651,
-   "end": 7.876
+   "start": 7.65,
+   "end": 7.875
   },
   {
    "w": "my",
-   "start": 7.876,
-   "end": 8.051
+   "start": 7.875,
+   "end": 8.05
   },
   {
    "w": "life",
-   "start": 8.051,
+   "start": 8.05,
    "end": 8.338
   },
   {
    "w": "easier",
    "start": 8.338,
-   "end": 9.001
+   "end": 9
   },
   {
    "w": ".",
-   "start": 9.001,
+   "start": 9,
    "end": 9.113
   },
   {
    "w": "Welcome",
    "start": 9.113,
-   "end": 9.551
+   "end": 9.55
   },
   {
    "w": ",",
-   "start": 9.551,
-   "end": 9.601
+   "start": 9.55,
+   "end": 9.6
   },
   {
    "w": "Claude",
-   "start": 9.601,
-   "end": 10.026
+   "start": 9.6,
+   "end": 10.025
   },
   {
    "w": ".",
-   "start": 10.026,
-   "end": 10.126
+   "start": 10.025,
+   "end": 10.125
   },
   {
    "w": "It",
-   "start": 10.126,
-   "end": 10.276
+   "start": 10.125,
+   "end": 10.275
   },
   {
    "w": "found",
-   "start": 10.276,
+   "start": 10.275,
    "end": 10.538
   },
   {
    "w": "a",
    "start": 10.538,
-   "end": 10.601
+   "end": 10.6
   },
   {
    "w": "lead",
-   "start": 10.601,
+   "start": 10.6,
    "end": 10.838
   },
   {
@@ -218,17 +218,17 @@
   {
    "w": "had",
    "start": 10.938,
-   "end": 11.076
+   "end": 11.075
   },
   {
    "w": "forgotten",
-   "start": 11.076,
-   "end": 11.901
+   "start": 11.075,
+   "end": 11.9
   },
   {
    "w": ";",
-   "start": 11.901,
-   "end": 12.076
+   "start": 11.9,
+   "end": 12.075
   },
   {
    "w": "the",
@@ -238,11 +238,11 @@
   {
    "w": "number",
    "start": 12.091,
-   "end": 12.329
+   "end": 12.328
   },
   {
    "w": "of",
-   "start": 12.329,
+   "start": 12.328,
    "end": 12.441
   },
   {
@@ -273,21 +273,21 @@
   {
    "w": "keeps",
    "start": 13.966,
-   "end": 14.267
+   "end": 14.266
   },
   {
    "w": "increasing",
-   "start": 14.267,
+   "start": 14.266,
    "end": 15.041
   },
   {
    "w": ",",
    "start": 15.041,
-   "end": 15.142
+   "end": 15.141
   },
   {
    "w": "so",
-   "start": 15.142,
+   "start": 15.141,
    "end": 15.316
   },
   {
@@ -303,21 +303,21 @@
   {
    "w": "need",
    "start": 15.691,
-   "end": 15.854
+   "end": 15.853
   },
   {
    "w": "to",
-   "start": 15.854,
+   "start": 15.853,
    "end": 15.941
   },
   {
    "w": "get",
    "start": 15.941,
-   "end": 16.154
+   "end": 16.153
   },
   {
    "w": "sharper",
-   "start": 16.154,
+   "start": 16.153,
    "end": 16.691
   },
   {
@@ -348,16 +348,16 @@
   {
    "w": "to",
    "start": 17.816,
-   "end": 17.904
+   "end": 17.903
   },
   {
    "w": "be",
-   "start": 17.904,
-   "end": 18.017
+   "start": 17.903,
+   "end": 18.016
   },
   {
    "w": "outsourced",
-   "start": 18.017,
+   "start": 18.016,
    "end": 18.941
   },
   {
@@ -378,16 +378,16 @@
   {
    "w": "a",
    "start": 19.416,
-   "end": 19.529
+   "end": 19.528
   },
   {
    "w": "simplified",
-   "start": 19.529,
-   "end": 20.142
+   "start": 19.528,
+   "end": 20.141
   },
   {
    "w": "video",
-   "start": 20.142,
+   "start": 20.141,
    "end": 20.541
   },
   {
@@ -403,26 +403,26 @@
   {
    "w": "Duet",
    "start": 20.991,
-   "end": 21.404
+   "end": 21.403
   },
   {
    "w": "in",
-   "start": 21.404,
+   "start": 21.403,
    "end": 21.541
   },
   {
    "w": "less",
    "start": 21.541,
-   "end": 21.767
+   "end": 21.766
   },
   {
    "w": "than",
-   "start": 21.767,
-   "end": 21.954
+   "start": 21.766,
+   "end": 21.953
   },
   {
    "w": "three",
-   "start": 21.954,
+   "start": 21.953,
    "end": 22.191
   },
   {

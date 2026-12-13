@@ -7,57 +7,46 @@
   "dim": "everything except the region darkens (spotlight)",
   "arrow": "a line draws from → to",
   "label": "a callout chip pops in at a point",
-  "fadeout": "the picture fades to black"
+  "fadeout": "the picture fades to black",
+  "link": "a connector line draws between two points (from, to) — normally generated from a build’s link so it arrives with its node"
  },
  "regions": {
   "s1": {
-   "title": [
-    0.035,
-    0.14,
-    0.4,
-    0.068
-   ],
-   "face": [
-    0.035,
-    0.228,
-    0.222,
-    0.68
-   ],
    "card": [
-    0.31,
-    0.3,
-    0.62,
-    0.552
+    0.062,
+    0.102,
+    0.875,
+    0.778
    ],
    "row1": [
-    0.329,
-    0.426,
-    0.578,
-    0.104
+    0.089,
+    0.278,
+    0.818,
+    0.139
    ],
    "row2": [
-    0.329,
-    0.549,
-    0.578,
-    0.104
+    0.089,
+    0.454,
+    0.818,
+    0.139
    ],
    "row3": [
-    0.329,
-    0.672,
-    0.578,
-    0.104
+    0.089,
+    0.63,
+    0.818,
+    0.139
    ],
    "avatar": [
-    0.848,
-    0.448,
-    0.043,
-    0.072
+    0.833,
+    0.315,
+    0.047,
+    0.083
    ],
-   "strip": [
-    0.288,
-    0.848,
-    0.662,
-    0.062
+   "header": [
+    0.078,
+    0.13,
+    0.839,
+    0.083
    ]
   },
   "s2": {
@@ -143,45 +132,51 @@
    ],
    "channels": [
     0.319,
-    0.465,
-    0.12,
-    0.083
+    0.48,
+    0.117,
+    0.078
    ],
    "invites": [
-    0.8,
-    0.465,
-    0.12,
-    0.083
+    0.803,
+    0.48,
+    0.117,
+    0.078
    ],
    "tokens": [
-    0.555,
-    0.568,
-    0.128,
-    0.134
+    0.543,
+    0.574,
+    0.154,
+    0.15
    ],
    "tasks": [
     0.319,
-    0.724,
-    0.12,
-    0.083
+    0.741,
+    0.117,
+    0.078
    ],
    "triage": [
-    0.8,
-    0.724,
-    0.12,
-    0.083
+    0.803,
+    0.741,
+    0.117,
+    0.078
    ],
    "diagram": [
-    0.31,
-    0.44,
-    0.62,
-    0.4
+    0.308,
+    0.35,
+    0.623,
+    0.489
    ],
    "strip": [
     0.288,
     0.848,
     0.662,
     0.062
+   ],
+   "cloud": [
+    0.545,
+    0.353,
+    0.15,
+    0.174
    ]
   },
   "s4": {
@@ -495,23 +490,23 @@
   "s1-1": {
    "layer": "Graphics",
    "tween": "Push in",
-   "description": "Cold open: a skills-expectation chart takes over the right panel. Bars grow one after another — chat, copilot, agents, bots — each taller than the last, and an exponential curve draws over them; the final, tallest bar lands in amber as Claude Duet on “again”.",
+   "description": "Cold open, centre stage: the skills-expectation chart fills the frame. Bars grow one after another — chat, copilot, agents, bots — and the tallest lands in amber as Claude Duet on “again”, while the exponential curve draws over them. Nothing else on screen.",
    "camera": [
     "wide",
     [
-     0.02,
-     0.06,
-     0.92
+     0.03,
+     0.03,
+     0.94
     ]
    ],
    "fx": [
     {
      "type": "bars",
      "box": [
-      0.33,
-      0.32,
-      0.56,
-      0.5
+      0.13,
+      0.18,
+      0.74,
+      0.62
      ],
      "values": [
       0.12,
@@ -533,10 +528,10 @@
     {
      "type": "curve",
      "box": [
-      0.36,
-      0.38,
-      0.5,
-      0.42
+      0.16,
+      0.22,
+      0.68,
+      0.54
      ],
      "text": "skills expected",
      "at": 0.15,
@@ -547,7 +542,7 @@
   "s1-2": {
    "layer": "Graphics",
    "tween": "Push in",
-   "description": "Installing the assistants: the camera pushes onto the Duet card while bot chips slide in one by one like new assistants joining the team — Grok bot, ChatGPT Dots, Muse — and a “+ new bot” chip arrives last, because another one is always coming.",
+   "description": "The Claude Duet workspace pops in centre frame on “Claude”; the bots being installed slide in along the bottom of the card, ending on “+ new bot”.",
    "camera": [
     "wide",
     "card"
@@ -562,10 +557,10 @@
     {
      "type": "chips",
      "box": [
-      0.34,
-      0.74,
-      0.56,
-      0.08
+      0.1,
+      0.8,
+      0.8,
+      0.07
      ],
      "items": [
       "Grok bot",
@@ -579,8 +574,8 @@
     {
      "type": "label",
      "pos": [
-      0.34,
-      0.37
+      0.62,
+      0.17
      ],
      "text": "installing assistants…",
      "at": "word:installing",
@@ -591,7 +586,7 @@
   "s1-3": {
    "layer": "FX",
    "tween": "Pop",
-   "description": "Dramatic entry on “Welcome, Claude.”: the bot chips line up — Grok bot, ChatGPT Dots, Muse — and Claude Duet crashes in last, bigger, spinning into place with an amber glow, while the R avatar pops on the first row.",
+   "description": "Duet takes its place in the row of assistants, and Rifat’s avatar pops in on the card.",
    "camera": [
     "card",
     "card"
@@ -600,10 +595,10 @@
     {
      "type": "chips",
      "box": [
-      0.34,
-      0.74,
-      0.56,
-      0.08
+      0.1,
+      0.8,
+      0.8,
+      0.07
      ],
      "items": [
       "Grok bot",
@@ -612,7 +607,7 @@
       "Claude Duet"
      ],
      "at": 0,
-     "dur": 1.2
+     "dur": 1.0
     },
     {
      "type": "pop",
@@ -625,10 +620,10 @@
   "s1-4": {
    "layer": "Graphics",
    "tween": "Push in",
-   "description": "Outsourced attention: the camera pushes into the first row (“Found: a Skool member waiting for an invite”), which glows on “lead”. Case chips — lead, invite, reply, triage — stream across as “the number of cases keeps increasing”, an arrow runs from the face cam into the Duet card, and “attention: outsourced” lands on “outsourced”.",
+   "description": "The three jobs build in on their words — the waiting invite on “lead”, the drafted reply on “cases”, the triaged inbox on “outsourced” — and the first row glows. One idea per row, nothing on top of them.",
    "camera": [
     "card",
-    "row1"
+    "card"
    ],
    "fx": [
     {
@@ -638,41 +633,10 @@
      "dur": 1.2
     },
     {
-     "type": "chips",
-     "box": [
-      0.34,
-      0.59,
-      0.56,
-      0.07
-     ],
-     "items": [
-      "lead",
-      "invite",
-      "reply",
-      "triage",
-      "Duet handles it"
-     ],
-     "at": "word:cases",
-     "dur": 2.6
-    },
-    {
-     "type": "arrow",
-     "from": [
-      0.2,
-      0.55
-     ],
-     "to": [
-      0.34,
-      0.47
-     ],
-     "at": "word:attention",
-     "dur": 0.6
-    },
-    {
      "type": "label",
      "pos": [
-      0.4,
-      0.38
+      0.56,
+      0.17
      ],
      "text": "attention: outsourced",
      "size": "lg",
@@ -684,28 +648,24 @@
   "s1-5": {
    "layer": "Graphics",
    "tween": "Pull out",
-   "description": "Pull back to the full layout for the promise: a big “Claude Duet · simplified” chip pops and the bottom strip glows. [CONFIRM: the draft runs 3:28 — trim to under 3:00 or change the line]",
+   "description": "The promise, shown not said: the real Claude Duet workspace (shot list C2-01) slides up over the card on “Claude Duet” — sidebar with Everything, Tasks, Make, Channels and Sessions.",
    "camera": [
-    "row1",
+    "card",
     "wide"
    ],
    "fx": [
     {
-     "type": "label",
-     "pos": [
-      0.33,
-      0.7
+     "type": "inset",
+     "box": [
+      0.08,
+      0.07,
+      0.84,
+      0.84
      ],
-     "text": "Claude Duet · simplified",
-     "size": "lg",
-     "at": "word:simplified",
-     "dur": 0.35
-    },
-    {
-     "type": "highlight",
-     "box": "strip",
-     "at": "word:minutes.",
-     "dur": 1.0
+     "src": "/shotlist/competitor2/v2/c2_00-15.jpg",
+     "text": "Claude Duet",
+     "at": "word:Claude",
+     "dur": 0.6
     }
    ]
   },
@@ -935,7 +895,7 @@
   "s3-3": {
    "layer": "Graphics",
    "tween": "Push in",
-   "description": "Duet messages you first. The TOKENS hub pops, then an arrow shoots from it to Channels and a “morning brief” chip appears.",
+   "description": "The Claude Duet hub pops in at the centre on “Duet”, then an arrow reaches out to the morning brief: Duet messages you first.",
    "camera": [
     "wide",
     "diagram"
@@ -950,12 +910,12 @@
     {
      "type": "arrow",
      "from": [
-      0.555,
+      0.545,
       0.6
      ],
      "to": [
       0.44,
-      0.51
+      0.47
      ],
      "at": "word:first:",
      "dur": 0.5
@@ -1032,20 +992,26 @@
   "s3-5": {
    "layer": "Graphics",
    "tween": "Pan right",
-   "description": "Own computer in the cloud: the camera pans from Tasks to Triage. Tasks glows on “bigger jobs”; on “asks” an assistant bubble pops — “Duet: Send these invites?” — and a big HITL · human in the loop chip lands.",
+   "description": "Its own computer in the cloud builds in above the hub on “computer” and connects down to it; the Tasks node glows on “jobs”, Duet asks “Send these invites?”, and the HITL label lands on “sensitive”.",
    "camera": [
     [
-     0.25,
-     0.4,
-     0.55
+     0.29,
+     0.3,
+     0.68
     ],
     [
-     0.45,
-     0.4,
-     0.55
+     0.31,
+     0.31,
+     0.66
     ]
    ],
    "fx": [
+    {
+     "type": "highlight",
+     "box": "cloud",
+     "at": "word:cloud,",
+     "dur": 0.8
+    },
     {
      "type": "highlight",
      "box": "tasks",
@@ -1055,8 +1021,8 @@
     {
      "type": "bubble",
      "pos": [
-      0.5,
-      0.47
+      0.712,
+      0.655
      ],
      "who": "Duet",
      "text": "Send these invites?",
@@ -1066,8 +1032,8 @@
     {
      "type": "label",
      "pos": [
-      0.5,
-      0.62
+      0.455,
+      0.795
      ],
      "text": "HITL · human in the loop",
      "size": "lg",
@@ -2007,19 +1973,55 @@
    },
    {
     "box": "channels",
-    "at": "s3-4:word:email"
+    "at": "s3-4:word:email",
+    "link": [
+     0.4365,
+     0.5191,
+     0.5428,
+     0.6103
+    ]
    },
    {
     "box": "invites",
-    "at": "s3-4:word:calendar"
+    "at": "s3-4:word:calendar",
+    "link": [
+     0.803,
+     0.5191,
+     0.6968,
+     0.6103
+    ]
    },
    {
     "box": "tasks",
-    "at": "s3-4:word:Slack"
+    "at": "s3-4:word:Slack",
+    "link": [
+     0.4365,
+     0.7797,
+     0.5428,
+     0.6885
+    ]
    },
    {
     "box": "triage",
-    "at": "s3-4:word:sources"
+    "at": "s3-4:word:sources",
+    "link": [
+     0.803,
+     0.7797,
+     0.6968,
+     0.6885
+    ]
+   },
+   {
+    "box": "cloud",
+    "at": "s3-5:word:computer",
+    "dur": 0.6,
+    "dir": "down",
+    "link": [
+     0.6198,
+     0.5295,
+     0.6198,
+     0.5745
+    ]
    }
   ],
   "s4": [
@@ -2044,31 +2046,73 @@
   "s5": [
    {
     "box": "brain",
-    "at": "s5-1:word:history"
+    "at": "s5-1:word:history",
+    "link": [
+     0.7396,
+     0.787,
+     0.5839,
+     0.6759
+    ]
    },
    {
     "box": "slack",
-    "at": "s5-2:word:Slack"
+    "at": "s5-2:word:Slack",
+    "link": [
+     0.8021,
+     0.3704,
+     0.6042,
+     0.5093
+    ]
    },
    {
     "box": "email",
-    "at": "s5-3:word:email"
+    "at": "s5-3:word:email",
+    "link": [
+     0.1719,
+     0.3704,
+     0.3958,
+     0.5093
+    ]
    },
    {
     "box": "github",
-    "at": "s5-4:word:builds"
+    "at": "s5-4:word:builds",
+    "link": [
+     0.2917,
+     0.787,
+     0.4271,
+     0.6759
+    ]
    },
    {
     "box": "calendar",
-    "at": "s5-5:word:triage"
+    "at": "s5-5:word:triage",
+    "link": [
+     0.3646,
+     0.3241,
+     0.4526,
+     0.5093
+    ]
    },
    {
     "box": "drive",
-    "at": "s5-6:word:apps"
+    "at": "s5-6:word:apps",
+    "link": [
+     0.599,
+     0.3241,
+     0.5346,
+     0.5093
+    ]
    },
    {
     "box": "skool",
-    "at": "s5-6:word:apps"
+    "at": "s5-6:word:apps",
+    "link": [
+     0.5104,
+     0.8426,
+     0.5036,
+     0.6759
+    ]
    }
   ],
   "s6": [
