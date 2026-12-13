@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-13T15:06:34.800Z",
+  "updatedAt": "2026-12-13T15:20:18.680Z",
   "entries": [
+    {
+      "version": "0.61.3",
+      "date": "2026-12-13",
+      "at": "2026-12-13T15:20:18.653Z",
+      "title": "Azure invoice prerequisite on /prerequisites",
+      "items": [
+        "Prerequisites (/prerequisites): Added the Azure subscription invoice check and direct link (portal.azure.com/.../invoices) to both the checklist and tool matrix so dp-kv-deliverypilot Key Vault access for YouTube uplo…"
+      ]
+    },
     {
       "version": "0.61.2",
       "date": "2026-12-13",

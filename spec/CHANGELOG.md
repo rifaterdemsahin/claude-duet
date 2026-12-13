@@ -2,6 +2,10 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.61.3 · Azure invoice prerequisite on /prerequisites
+
+- **Prerequisites (`/prerequisites`):** Added the Azure subscription invoice check and direct link (`portal.azure.com/.../invoices`) to both the checklist and tool matrix so `dp-kv-deliverypilot` Key Vault access for YouTube uploads is tracked.
+
 ## 0.61.2 · Auto-favorite /videos in publish stage
 
 - **Favorites & Workflow (`server.mjs`, `spec/MASTER_SPEC.md` §16):** Moving the workflow into the `publish` stage (`POST /api/workflow {current: "publish"}`) now automatically pins `/videos` (YouTube title, description, thumbnail & embed) to `⭐ Favorites` via `addMenuFavorite`.
