@@ -3,7 +3,7 @@
 > **How to use this file:** This is the comprehensive, reusable master specification for producing **release-breakdown and explainer videos (this workspace: **Claude Duet**). Everything in `spec/` is designed to be copied into any new video repository.
 > **Living spec:** every new feature added to a workspace is written back here as a reusable pattern (see §11), so the next video starts with it.
 > Setup & prerequisites: [`/prerequisites`](/prerequisites) · Kokoro guide & alerts: [`/kokoro`](/kokoro) · Workflow tracker & UML: [`/workflow`](/workflow) · Skill kit: [`spec/README.md`](/spec/README.md) · Agent rules: `AGENTS.md`
-> **Spec version:** matches app `v0.44.0` (see the feature index in §0 and `spec/CHANGELOG.md`).
+> **Spec version:** matches app `v0.63.0` (Claude Duet final; frozen copy in `spec-releases/`) (see the feature index in §0 and `spec/CHANGELOG.md`).
 
 ---
 
@@ -45,6 +45,19 @@
 | Keynote critic of the latest render (verdict per scene + live loops + computed motion numbers) | §6 | `public/critic.html`, `public/data/critique.json` | v0.52 |
 | Version + last deployment in the footer (every page) | §16 | `nav.js` (`mountFootMeta`), `GET /api/version`, store `deploy` stamp | v0.36 |
 | Stage deck PDF for Canva (`/canva`) | §16 | `buildStageDeckPdf` (frames + subtitle script), `GET/POST /api/canva/stage-deck` | v0.37–v0.38 |
+| Render downloads on `/render` (draft, animated, mixed MP4 + JSON) | §6 | `public/render.html`, `GET /api/renders` | v0.55 |
+| Presenter on screen, supporting visuals, B-roll `clip`, critic recommendations prompt box | §6 | `make-cards.py`, `public/video/assets/visuals/`, `/critic` `#recBox` | v0.56–v0.57 |
+| Publish-ready polish: no chrome, locked `wide` camera, caption band clear, music + SFX mix at −14 LUFS | §6 | `tools/render/mix-audio.mjs`, `animatic-render.html` (`SHOW_META`) | v0.58 |
+| Destructive actions confirm first (`/review` 🗑️ Clear all) | §6 | `public/review.html` | v0.58.1 |
+| Review notes → next render loop (every note on `/review` becomes a numbered fix in the next version) | §6 | `/review`, `spec/animation/plan.json`, `critique.json` | v0.59 |
+| YouTube thumbnail card (1280×720) generated with the cards, shown on `/review` and `/videos` | §6 | `make-cards.py` (`youtube-thumbnail.png`), `public/review.html`, `public/videos.html` | v0.59.1 |
+| Native 1080p plates and frames; `dim` with `alpha` | §6 | `extract-frames.mjs`, `animatic.js`, `sanitizeMotion`, `build-animation-plan.mjs` | v0.60 |
+| YouTube publish package on `/videos` (title, chaptered description, thumbnail, embed) | §6 | `public/videos.html` | v0.60.1 |
+| External AI critique: prompt + versioned answers per render on `/critic` | §6 | `critique.json` `externalReviews`, `public/critic.html` | v0.61 |
+| Publish stage pins `/videos` to ⭐ Favorites; `critic-ingest` workflow task | §12, §16 | `server.mjs` (`addMenuFavorite`), `spec/workflow.json` | v0.61.1–v0.61.2 |
+| Paid-account checks on `/prerequisites` (cloud invoice link) | §8 | `public/prerequisites.html` | v0.61.3 |
+| Final voice swap: any TTS that writes the `<ID>.mp3` + `<ID>.words.json` contract (fal.ai ElevenLabs for the final cut) | §6 | `public/video/assets/audio/` | v0.62 |
+| `❓ Why` page: rationale + weighted planned/actual score; final spec snapshot (`npm run spec:snapshot`) | §18 | `public/why.html`, `/api/why`, `tools/spec/snapshot.mjs`, `spec-releases/`, `public/data/spec-releases.json` | v0.63 |
 
 **Portable index:** [`spec/REUSABLE_PATTERNS.md`](REUSABLE_PATTERNS.md) is the consolidated, scanned catalogue of every reusable part (files, API contract, reuse steps); update it when a pattern is added or changed.
 
@@ -131,6 +144,7 @@ Every video workspace follows this layout so `spec/` and `tools/` are 100% porta
 | `/api/canva/file` | GET, DELETE | The imported source PDF (`?download=1` attachment), or remove it | §16 |
 | `/api/canva/direction.pdf` | GET | Generated direction brief PDF (notes + per-scene direction) | §16 |
 | `/api/canva/stage-deck` | GET, POST | 16:9 stage-deck PDF (cover, status, script, per-scene slides, review, fixes, direction); POST also places it as the source PDF (≤12 MB cap applies) | §16 |
+| `/api/why` | GET, POST | Why-page rationale `{question, video, rationale, criteria:[{id,emoji,name,weight,planned,actual,note}]}` + computed `totals {planned, actual}` (0–100); scores clamp to 0–5 in 0.5 steps | §18 |
 | `/api/strategy` | GET, POST | Pre-production items `{id,title,detail,note,status}` + `brief` | §16 |
 | `/api/okr` | GET, POST | `{ hidden: [lineIds] }` for deleted OKR lines (deletes also log feedback) | §16 |
 | `/api/kokoro/start`, `/api/kokoro/restart` | POST | Local-only: start/restart the container (501 on Fly) | §17 |
@@ -170,9 +184,9 @@ Every video workspace follows this layout so `spec/` and `tools/` are 100% porta
 
 The top menu (`public/assets/nav.js`) is organized into **4 logical groups**:
 
-1. **✍️ Plan & Script**: `🏠 About` (`/about`, same page as `/`) · `🎯 OKRs` (`/okr`, delete any line to feedback) · `✳️ Strategy` (`/strategy`, pre-production go-ahead) · `💡 Script inspiration` (`/inspiration`, side-by-side editor with autosave + sync) · `✍️ Script` (`/script`) · `🎞️ Screenplay` (`/script?view=play`, scene notes + 🔊) · `🎨 Design` (`/design`) · `🎥 Shotlist` (`/shotlist`) · `🆚 Competitor` (`/competitor`) · `🔀 Changes` (`/changes`) · `🗨️ Feedback hub` (`/feedback`) · `🔎 Research` (`/research`) · `🗂️ Kanban` (`/kanban`) · `🧭 Menu manager` (`/menu`) · `📄 Canva` (`/canva`, import/export the Canva PDF + direction)
+1. **✍️ Plan & Script**: `🏠 About` (`/about`, same page as `/`) · `❓ Why` (`/why`, rationale + go/no-go score, §18) · `🎯 OKRs` (`/okr`, delete any line to feedback) · `✳️ Strategy` (`/strategy`, pre-production go-ahead) · `💡 Script inspiration` (`/inspiration`, side-by-side editor with autosave + sync) · `✍️ Script` (`/script`) · `🎞️ Screenplay` (`/script?view=play`, scene notes + 🔊) · `🎨 Design` (`/design`) · `🎥 Shotlist` (`/shotlist`) · `🆚 Competitor` (`/competitor`) · `🔀 Changes` (`/changes`) · `🗨️ Feedback hub` (`/feedback`) · `🔎 Research` (`/research`) · `🗂️ Kanban` (`/kanban`) · `🧭 Menu manager` (`/menu`) · `📄 Canva` (`/canva`, import/export the Canva PDF + direction)
 2. **🎬 Previs & B-roll**: `🎞️ Storyboard` (`/storyboard`) · `🖼️ Format` (`/format`) · `🎞️ B-roll` (`/broll`) · `🎬 Previs` (`/previs`) · `🧑‍🎤 Avatar` (`/avatar`)
-3. **▶️ Video & Review**: `🖼️ Frames` (`/frames`) · `📝 Review` (`/review`) · `▶️ Player` (`/player`) · `🎭 Critic & EDL` (`/critic`) · `💡 Recommendations` (`/recommendations`) · `🤖 AI Studio` (`/ai-studio-feedback`) · `🎬 Videos` (`/videos`)
+3. **▶️ Video & Review**: `🖼️ Frames` (`/frames`) · `📝 Review` (`/review`) · `▶️ Player` (`/player`) · `🎭 Critic & EDL` (`/critic`) · `💡 Recommendations` (`/recommendations`) · `🤖 AI Studio` (`/ai-studio-feedback`) · `📺 YouTube Publish` (`/videos`: title, chaptered description, thumbnail, embed)
 4. **📐 Spec & Ops**: `🩺 Sanity` (`/sanity`) · `💸 Cost` (`/cost`) · `🔄 Workflow` (`/workflow`) · `📐 Master spec` (`/spec`) · `✅ Prerequisites` (`/prerequisites`) · `🔊 Kokoro guide & alerts` (`/kokoro`, sub-page of Prerequisites) · `🧰 Tools` (`/tools`) · `🧩 Skills` (`/skills`) · `🐙 GitHub Repo ↗`
 
 The nav bar also carries, on every page: the **⭐ Favorites** group (starred pages, `frames` by default), the **Script vN / App vX** pills, **📍 Here** (the marked page, `/api/current-page`), **📌 Mark current**, the **🔔 workflow bell** (§12), the **Critic slide strip** (§6), and percentage pills from the critic scores (§16). Every menu item has a **☆/⭐ star toggle**; stars save through `POST /api/menu {favorites}` without following the link. On any page, select text for a 💬 annotation and use the **💬 Feedback** dock to collect all open items as one prompt (`/feedback` manages them). `nav.js` also injects `bell.js`, `critic.js`, `feedback.js` and `kokoro.js`, so every page gets reminders, scoring, feedback and TTS without per-page code. Every page **footer** ends with `App vX · deployed <time> · machine N` (local servers say “local server”), read from `/api/version`; the deploy stamp is persisted in the store so an auto stop/start does not look like a deploy. To add a page: create `public/<name>.html`, then register it in `CLEAN_PAGES`, `nav.js` and `critic.js` (§10).
@@ -214,13 +228,20 @@ The nav bar also carries, on every page: the **⭐ Favorites** group (starred pa
   - `/critic` provides a 3-stage Edit Decision List (**Pre-Production**, **Production**, **Post-Production**), a scene-by-scene EDL table, and an interactive **Page Readiness Slideshow** + 20-page scoreboard.
   - `public/assets/critic.js` injects a live **Critic Slide Strip** (score `/100`, readiness status, red gaps, and `◀ Prev / Next ▶` slideshow controls) onto every individual page.
 - **Pre-Render Gate (`hyperframes check --json`):** Must pass with **0 errors** across `lint`, `runtime`, `layout`, `motion`, `contrast`, `craft`, and `audio` before rendering.
+- **Final voice swap (v0.62):** draft with free local Kokoro; for the final cut any TTS may replace the voice (this video: fal.ai `fal-ai/elevenlabs/tts/turbo-v2.5`, voice *George*, British documentary read) **as long as it writes the same contract**: `public/video/assets/audio/<ID>.mp3` + `<ID>.words.json` (`{scene, text, voice, audioDuration, words:[{w,start,end}]}`). Long scenes are synthesised in chunks; offset each chunk's word times by the running audio duration before joining. Then re-run frames → captions → animation plan → capture → mix, because every build-in is anchored to words. Paid voices follow the `--dry-run` + $2 cap rule. *Gap:* this run was ad hoc; wrap it as `tools/fal/voice.mjs` before the next video.
+- **Review → render loop (v0.59–v0.62):** every note on `/review` for render *vN* becomes a numbered fix in *vN+1*; the CHANGELOG entry lists each fix by scene and timecode, and `/review` switches its current render to the new version. Stop when a full watch produces no new notes.
+- **Native 1080p (v0.60):** plates, slides and frames are extracted at 1920×1080 (`-q:v 2`), never upscaled from 960 px. `dim` takes `alpha` (0–1) so a diagram can be spotlit over a darker background; a new fx key goes in the four places listed in AGENTS.md.
+- **External AI critique (v0.61):** `/critic` keeps an **🤖 AI Critique Prompt & Versioned Answers** panel from `critique.json` `externalReviews: [{version, date, prompt, summary, missing, improvements}]` (one entry per render version): upload the render to an external model with the stored prompt, add its answer as a new entry, and turn it into fixes. The workflow task `critic-ingest` makes it a step of every render.
+- **Publish package (v0.59.1–v0.62.1):** `make-cards.py` also renders the 1280×720 **YouTube thumbnail** (high-curiosity headline + presenter + the frame-1 visual) shown at the top of `/review` with a download button. `/videos` (menu: `📺 YouTube Publish`) holds the copyable title, the chaptered description (chapters from scene start times), the thumbnail and the embed of the published video. Entering the `publish` stage pins it to ⭐ Favorites.
+- **Confirm destructive actions (v0.58.1):** any button that clears more than one item (`/review` 🗑️ Clear all) asks `confirm()` first.
 - **Sanity Gate (`/sanity`):** Verifies 100% of scenes have `200 OK` images, `200 OK` Kokoro MP3s, and balanced WPM pacing (`~140–160 wpm`).
 
 ---
 
 ## 7. Reusing `spec/` for a New Video (Quick Checklist)
 
-1. Copy `spec/`, `tools/`, `server.mjs`, and `public/` into your new video repo (or fork `claude-duet-video`).
+0. Open `/why`: write the rationale and score the planned column. Build at 80+ (§18).
+1. Copy `spec/`, `tools/`, `server.mjs`, and `public/` into your new video repo (or fork `claude-duet-video`). To start from the exact kit a finished video used, use its frozen copy in `spec-releases/<app>-v<version>-final/spec/` (§18).
 2. Update `spec/skills/claude-duet-video/example/script-ours.json` with your new scenes.
 3. Update `PROMPTS` and `FEELING` in `spec/skills/claude-duet-video/src/previs.py` and run `--manifest-only`.
 4. Generate missing stills with `mflux-generate-flux2 --model flux2-klein-4b --quantize 4` (or DeepInfra).
@@ -231,6 +252,7 @@ The nav bar also carries, on every page: the **⭐ Favorites** group (starred pa
 > **Faster and safer:** steps 1–7 are automated by `npm run new-video -- <dir> --title "…"` (§15). It fills every token, writes starter data, sets the Fly app and sync target, validates by booting the server, and writes a TODO list of the lines to rewrite.
 8. Inspect on `/player`, `/review`, and `/sanity`.
 9. Finish every change with **commit → push → `fly deploy` → check `/healthz`**, and write the new feature back into this spec (§11).
+10. When the video is final: `npm run spec:snapshot -- --label final`, commit, push, deploy; a week later score the actual column on `/why` (§18).
 
 ---
 
@@ -414,7 +436,29 @@ These pages make the workspace self-managing. They all follow the same shape: st
 
 ---
 
-## 18. Links
+## 18. Why page & final spec snapshot (reusable pattern)
+
+Every video starts by answering **why build it** and ends by **freezing the kit it was made with**.
+
+**`/why` (✍️ Plan & Script menu, `public/why.html`, `/api/why`):**
+- A free-text **rationale** plus a list of **criteria** `{emoji, name, weight, planned, actual, note}`. Weights sum to 100; scores are 0–5 in 0.5 steps.
+- **Score = Σ (score ÷ 5 × weight)**, normalised over the scored criteria, so a total is out of 100. It is computed twice: **planned** (before building, the go/no-go) and **actual** (a week after publishing, did it deliver?).
+- **Bands:** 80+ 🟢 build it · 60–79 🟡 build only if it reuses the kit · below 60 🔴 skip or reshape the angle.
+- Saves through `SaveStatus.run` with read-back verify; each save logs `why score: planned N/100 · actual N/100` to the activity feed. **📋 Copy as markdown** exports the rationale and table.
+- Seeds live in `defaultWhy()` in `server.mjs` (story-specific: rewrite the rationale, notes and `video` link for each video; keep the shape).
+- **This video's rationale (Claude Duet):** *reverse response marketing*: the video does the selling; a useful, honest release breakdown pulls the right people in, and they respond (comment, subscribe, join the Skool community) instead of being pitched. It is a format that performs for a small channel, it advanced the self-learning journey (the product plus the whole AI video pipeline), and it is multi-purpose: the video, thumbnail, frames and this spec become Skool community content and the kit for the next video. Default criteria and weights: 🔁 reverse response marketing 25 · 📈 performs for a small channel 20 · 🧠 self-learning journey 20 · 🏫 content for the Skool community 20 · ♻️ multi-purpose & reusable 15. Planned score: **91/100 🟢**.
+
+**Final spec snapshot (`npm run spec:snapshot -- --label final [--video URL] [--force]`, `tools/spec/snapshot.mjs`):**
+- **Rule:** when a video is final, freeze the spec. The tool copies `spec/` to `spec-releases/<app>-v<version>-<label>/spec/` and writes a `RELEASE.md` (video link, version, date, source commit, file count, how to start the next video from it).
+- Snapshots sit **outside** `spec/`, so `templates:update` and `new-video` never copy old snapshots; the live `spec/` keeps iterating.
+- The index `public/data/spec-releases.json` (`{releases:[{id, version, label, date, commit, video, path, files, bytes, repo}]}`) is served statically, and `/why` lists it with a GitHub link.
+- It refuses to overwrite an existing snapshot unless `--force`; bump the version first.
+- Workflow: the `publish` stage carries `spec-snapshot` and `why-actual` tasks; the `script` stage starts with the `why` task.
+- **To reuse:** nothing to adapt; rewrite `defaultWhy()` for the new story.
+
+---
+
+## 19. Links
 
 - **This workspace (Claude Duet):** https://claude-duet.fly.dev · https://github.com/rifaterdemsahin/claude-duet
 - **Original kit workspace:** https://claude-duet-video.fly.dev

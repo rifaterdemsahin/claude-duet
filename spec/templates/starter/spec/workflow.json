@@ -15,6 +15,11 @@
       ],
       "tasks": [
         {
+          "id": "why",
+          "t": "Write the rationale and score the planned column on /why (go at 80+)",
+          "page": "/why"
+        },
+        {
           "id": "gaps",
           "t": "Resolve every [CONFIRM] / [PROOF] marker",
           "check": "script-gaps",
@@ -180,6 +185,17 @@
           "id": "deploy",
           "t": "Deploy the workspace (fly deploy)",
           "cmd": "fly deploy -a {{APP_NAME}}"
+        },
+        {
+          "id": "spec-snapshot",
+          "t": "Freeze the spec folder for the final video (npm run spec:snapshot -- --label final)",
+          "page": "/why",
+          "cmd": "npm run spec:snapshot -- --label final"
+        },
+        {
+          "id": "why-actual",
+          "t": "Score the actual column on /why a week after publishing",
+          "page": "/why"
         }
       ]
     }
@@ -190,6 +206,7 @@
     "Update AGENTS.md if rules, building blocks or the workflow changed",
     "Capture the templates: npm run templates:update (npm run check fails if they're stale)",
     "Update the workflow (current stage, ticked tasks, note) on /workflow",
+    "If the video is final: npm run spec:snapshot -- --label final (spec §18)",
     "git commit → git push → fly deploy → check /healthz"
   ]
 }

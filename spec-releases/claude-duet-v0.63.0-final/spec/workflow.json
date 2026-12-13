@@ -1,0 +1,236 @@
+{
+  "_about": "Reusable production workflow. /workflow, the nav bell and /api/workflow read this. Runtime progress (current stage, ticked tasks, note) is stored in data/scripts.json under 'workflow', never here. Tasks with a 'check' are verified live by the server; others are ticked by hand. To reuse: edit stages and tasks for the new video, keep the 'check' names that still apply.",
+  "stages": [
+    {
+      "id": "script",
+      "name": "Script",
+      "emoji": "✍️",
+      "page": "/inspiration",
+      "goal": "A script where every claim traces to the transcript, Anthropic docs, or a demo you recorded.",
+      "doneWhen": "0 [CONFIRM]/[PROOF] markers, every price and date re-verified, and the latest version is a named save.",
+      "direction": [
+        "Work beat by beat on /inspiration: borrow the reference video's structure, never its wording.",
+        "Hear each scene with the right-click \"Send to Kokoro TTS\" and cut words that trip you up.",
+        "Keep claims sourced: transcript, Anthropic docs, or your own screen recording."
+      ],
+      "tasks": [
+        {
+          "id": "why",
+          "t": "Write the rationale and score the planned column on /why (go at 80+)",
+          "page": "/why"
+        },
+        {
+          "id": "gaps",
+          "t": "Resolve every [CONFIRM] / [PROOF] marker",
+          "check": "script-gaps",
+          "page": "/inspiration"
+        },
+        {
+          "id": "strategy",
+          "t": "Approve the pre-production go-ahead on /strategy",
+          "page": "/strategy"
+        },
+        {
+          "id": "research",
+          "t": "Reconcile /research claims with the verified script",
+          "page": "/research"
+        },
+        {
+          "id": "consent",
+          "t": "Get permission to show any personal email, sponsor or client screen"
+        },
+        {
+          "id": "listen",
+          "t": "Listen to every scene (🔊 on /script or the screenplay notes view)",
+          "page": "/script"
+        },
+        {
+          "id": "named",
+          "t": "Save a named version (💾 Save, not only autosave)",
+          "check": "script-named",
+          "page": "/inspiration"
+        },
+        {
+          "id": "read",
+          "t": "Read it once in teleprompter view",
+          "page": "/script?view=play"
+        }
+      ]
+    },
+    {
+      "id": "storyboard",
+      "name": "Storyboard & visuals",
+      "emoji": "🎞️",
+      "page": "/storyboard",
+      "goal": "Every scene has a shot, a framing and its visual motif placed.",
+      "doneWhen": "Shot list covers all scenes, and the capture list for phone and desktop is ready.",
+      "direction": [
+        "Decide the visual motif per scene (inversion panels, cards, price bars, podium) before planning shots.",
+        "Mark which scenes need face cam, which need phone capture, and which need desktop capture."
+      ],
+      "tasks": [
+        {
+          "id": "gags",
+          "t": "Place the visual motif per scene",
+          "page": "/storyboard"
+        },
+        {
+          "id": "refs",
+          "t": "Generate reference drafts with fal (cheap model first)",
+          "cmd": "FAL_KEY=... node tools/fal/reference-images.mjs",
+          "page": "/storyboard"
+        },
+        {
+          "id": "shotlist",
+          "t": "Fill the shot list for every scene",
+          "page": "/shotlist"
+        },
+        {
+          "id": "broll",
+          "t": "List phone and desktop captures to record",
+          "page": "/broll"
+        },
+        {
+          "id": "format",
+          "t": "Check the 16:9 layout zones",
+          "page": "/format"
+        }
+      ]
+    },
+    {
+      "id": "previs",
+      "name": "Previs render",
+      "emoji": "🎬",
+      "page": "/previs",
+      "goal": "A timing-accurate draft with Kokoro voice and line-art frames.",
+      "doneWhen": "Every scene has a voiceover MP3, a render exists, and /sanity is green.",
+      "direction": [
+        "Start Kokoro first (/kokoro shows what's missing).",
+        "Run npm run build:video or capture-animatic, watch on /review, and ingest the video on /critic to log versioned AI feedback."
+      ],
+      "tasks": [
+        {
+          "id": "kokoro",
+          "t": "Kokoro ready on :8880",
+          "check": "kokoro",
+          "page": "/kokoro"
+        },
+        {
+          "id": "vo",
+          "t": "Generate voiceover MP3s for every scene",
+          "check": "vo-audio",
+          "cmd": "node tools/kokoro/generate-captioned.mjs"
+        },
+        {
+          "id": "render",
+          "t": "Render the HyperFrames draft",
+          "check": "render",
+          "cmd": "npm run build:video"
+        },
+        {
+          "id": "review",
+          "t": "Watch it and leave notes on /review",
+          "page": "/review"
+        },
+        {
+          "id": "critic-ingest",
+          "t": "Ingest rendered video in /critic (AI critique prompt + versioned answers)",
+          "page": "/critic"
+        },
+        {
+          "id": "sanity",
+          "t": "Pass /sanity",
+          "page": "/sanity"
+        }
+      ]
+    },
+    {
+      "id": "shoot",
+      "name": "Shoot",
+      "emoji": "🎥",
+      "page": "/shotlist",
+      "goal": "Your face and voice, plus clean phone and desktop screen captures.",
+      "doneWhen": "Every face-cam and capture shot on the shot list is recorded.",
+      "direction": [
+        "Shoot the face-cam in one session; bring the teleprompter (/script?view=play).",
+        "Capture the app on your own account and blur any personal email, sponsor or client data."
+      ],
+      "tasks": [
+        {
+          "id": "facecam",
+          "t": "Record face-cam takes",
+          "page": "/script?view=play"
+        },
+        {
+          "id": "apo",
+          "t": "Capture the Claude Duet walkthrough (blur personal data)"
+        },
+        {
+          "id": "captures",
+          "t": "Record screen captures",
+          "page": "/shotlist"
+        },
+        {
+          "id": "brollshot",
+          "t": "Capture the comparison screens and the App Store flow",
+          "page": "/broll"
+        }
+      ]
+    },
+    {
+      "id": "publish",
+      "name": "Final cut & publish",
+      "emoji": "🚀",
+      "page": "/critic",
+      "goal": "The final 1920×1080 30 fps cut, published on YouTube.",
+      "doneWhen": "Final MP4 uploaded to YouTube and the workspace deployed.",
+      "direction": [
+        "Ingest each render in /critic (external AI prompt + versioned answers) and re-render until no gaps are red.",
+        "Re-verify every price, plan name and date on publish day, then publish title, description & thumbnail on /videos.",
+        "When the video is final: score the actual column on /why after a week, and freeze the kit with npm run spec:snapshot -- --label final (spec §18)."
+      ],
+      "tasks": [
+        {
+          "id": "cut",
+          "t": "Ingest final cut in /critic & resolve all gaps",
+          "page": "/critic"
+        },
+        {
+          "id": "apook",
+          "t": "Re-verify every price and date in the final cut"
+        },
+        {
+          "id": "upload",
+          "t": "Upload to YouTube & update /videos metadata",
+          "page": "/videos"
+        },
+        {
+          "id": "spec-snapshot",
+          "t": "Freeze the spec folder for this final video (npm run spec:snapshot -- --label final)",
+          "page": "/why",
+          "cmd": "npm run spec:snapshot -- --label final"
+        },
+        {
+          "id": "why-actual",
+          "t": "Score the actual column on /why a week after publishing",
+          "page": "/why"
+        },
+        {
+          "id": "deploy",
+          "t": "Deploy the workspace (fly deploy)",
+          "cmd": "fly deploy -a claude-duet"
+        }
+      ]
+    }
+  ],
+  "afterEveryChange": [
+    "Update spec/MASTER_SPEC.md with the feature as a reusable pattern (reconcile §0, §3.1, §3.2, §5, and §16–§17 when it touches planning or Kokoro)",
+    "Add the user-visible change to spec/CHANGELOG.md, then run node tools/changes/sync-changes.mjs so /changes lists it with its release time",
+    "Add a spec/CHANGELOG.md entry and bump package.json",
+    "Update AGENTS.md if rules, building blocks or the workflow changed",
+    "Capture the templates: npm run templates:update (npm run check fails if they're stale)",
+    "Update the workflow (current stage, ticked tasks, note) on /workflow",
+    "If the video is final: npm run spec:snapshot -- --label final, so spec-releases/ holds the exact kit it was made with (spec §18)",
+    "git commit → git push → fly deploy → check /healthz"
+  ]
+}

@@ -44,7 +44,7 @@ const MIME = {
   '.ico': 'image/x-icon',
 };
 
-const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban', 'canva', 'feedback', 'animatic-render', 'render']);
+const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban', 'canva', 'feedback', 'animatic-render', 'render', 'why']);
 
 
 // ---------- Auto-favorite: a render starting pins /render in ⭐ Favorites (spec §6) ----------
@@ -174,6 +174,60 @@ function defaultStrategy() {
     brief: '',
     updatedAt: null,
   };
+}
+
+
+// ---------- Why page: the rationale and a weighted go/no-go score (spec §18) ----------
+// Story-specific seed: rewrite the rationale and the criterion notes for each new video. Keep the
+// shape: criteria carry a weight (sums to 100) and two 0–5 scores, planned (before building) and
+// actual (after publishing), so every video is judged on the same scale twice.
+function defaultWhy() {
+  return {
+    question: 'Why build this video?',
+    video: 'https://youtu.be/ZFz_SbOAjIw',
+    rationale: 'Reverse response marketing: the video does the selling. Instead of pitching, I publish a useful, honest breakdown of a fresh release, and the people it helps respond by commenting, subscribing or joining the Skool community. It is a format that performs for a small channel, it pushed my own self-learning journey (the product, an AI video pipeline, voice, mixing, review loops), and every piece is multi-purpose: the video, the thumbnail, the frames and this spec become Skool community content and the kit for the next video.',
+    criteria: [
+      { id: 'reverse-response', emoji: '🔁', name: 'Reverse response marketing', weight: 25, planned: 4, actual: null, note: 'Useful content pulls the right people in; they respond (comment, follow, join) instead of being pitched.' },
+      { id: 'small-channel', emoji: '📈', name: 'Performs for a small channel', weight: 20, planned: 4, actual: null, note: 'A timely release breakdown can compete on search and suggested traffic without a big subscriber base.' },
+      { id: 'self-learning', emoji: '🧠', name: 'Self-learning journey', weight: 20, planned: 5, actual: null, note: 'Building it taught me the product plus the whole AI production pipeline end to end.' },
+      { id: 'community', emoji: '🏫', name: 'Content for the Skool community', weight: 20, planned: 5, actual: null, note: 'Script, frames, renders and lessons learned become posts and lessons for the community.' },
+      { id: 'multi-purpose', emoji: '♻️', name: 'Multi-purpose & reusable', weight: 15, planned: 5, actual: null, note: 'One build yields a video, a thumbnail, community posts and a spec kit the next video starts from.' },
+    ],
+    bands: [
+      { min: 80, label: '🟢 Build it', detail: 'Strong on most reasons. Go.' },
+      { min: 60, label: '🟡 Build only if it reuses the kit', detail: 'Worth it when the spec and tools carry most of the work.' },
+      { min: 0, label: '🔴 Skip or reshape', detail: 'Change the angle until more reasons hold.' },
+    ],
+    updatedAt: null,
+  };
+}
+function sanitizeWhy(body) {
+  const base = defaultWhy();
+  const score = (v) => (v === null || v === '' || v === undefined ? null : Math.max(0, Math.min(5, Math.round(Number(v) * 2) / 2)));
+  const criteria = (Array.isArray(body && body.criteria) ? body.criteria : base.criteria).slice(0, 12).map((c, i) => ({
+    id: String((c && c.id) || `c${i + 1}`).replace(/[^\w-]/g, '').slice(0, 40) || `c${i + 1}`,
+    emoji: String((c && c.emoji) || '⭐').slice(0, 8),
+    name: String((c && c.name) || '').slice(0, 80),
+    weight: Math.max(0, Math.min(100, Math.round(Number(c && c.weight) || 0))),
+    planned: score(c && c.planned),
+    actual: score(c && c.actual),
+    note: String((c && c.note) || '').slice(0, 400),
+  })).filter((c) => c.name.trim());
+  return {
+    question: String((body && body.question) || base.question).slice(0, 160),
+    video: /^https:\/\/[\w.-]+\/\S*$/.test(String(body && body.video)) ? String(body.video).slice(0, 200) : base.video,
+    rationale: String((body && body.rationale) || '').slice(0, 4000),
+    criteria,
+    bands: base.bands,
+    updatedAt: new Date().toISOString(),
+  };
+}
+// Weighted total on a 0–100 scale; null when no criterion has that score yet.
+function whyTotal(criteria, key) {
+  const scored = criteria.filter((c) => c[key] !== null);
+  if (!scored.length) return null;
+  const w = scored.reduce((a, c) => a + c.weight, 0) || 1;
+  return Math.round(scored.reduce((a, c) => a + (c[key] / 5) * c.weight, 0) / w * 100);
 }
 
 
@@ -1337,6 +1391,29 @@ const server = createServer(async (req, res) => {
     }
 
     // ---------- pre-production strategy (/strategy) ----------
+    // ---------- Why page (/why, spec §18) ----------
+    if (path === '/api/why' && req.method === 'GET') {
+      const store = await readStore();
+      const why = store.why || defaultWhy();
+      return send(res, 200, { ...why, totals: { planned: whyTotal(why.criteria, 'planned'), actual: whyTotal(why.criteria, 'actual') } });
+    }
+
+    if (path === '/api/why' && req.method === 'POST') {
+      let body;
+      try {
+        body = JSON.parse(await readBody(req, 32 * 1024));
+      } catch (err) {
+        return send(res, 400, { error: err.message });
+      }
+      const store = await readStore();
+      store.why = sanitizeWhy(body);
+      const totals = { planned: whyTotal(store.why.criteria, 'planned'), actual: whyTotal(store.why.criteria, 'actual') };
+      store.activity.push({ id: randomUUID(), at: store.why.updatedAt, action: 'why', detail: `why score: planned ${totals.planned ?? '–'}/100 · actual ${totals.actual ?? '–'}/100` });
+      store.activity = store.activity.slice(-300);
+      await writeStore(store);
+      return send(res, 200, { ...store.why, totals, label: 'why score' });
+    }
+
     if (path === '/api/strategy' && req.method === 'GET') {
       const store = await readStore();
       return send(res, 200, store.strategy || defaultStrategy());

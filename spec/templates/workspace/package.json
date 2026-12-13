@@ -1,6 +1,6 @@
 {
   "name": "{{APP_NAME}}",
-  "version": "0.62.1",
+  "version": "0.63.0",
   "description": "Workspace for the \"{{VIDEO_TITLE}}\" video. Created from the reusable video kit (kit v1.5.0).",
   "type": "module",
   "main": "server.mjs",
@@ -14,6 +14,7 @@
     "templates:update": "node spec/templates/templates.mjs update",
     "templates:check": "node spec/templates/templates.mjs check",
     "templates:test": "node spec/templates/templates.mjs test",
+    "spec:snapshot": "node tools/spec/snapshot.mjs",
     "new-video": "node spec/templates/templates.mjs new",
     "kokoro:start": "bash tools/kokoro/start.sh",
     "kokoro:stop": "bash tools/kokoro/stop.sh",

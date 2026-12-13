@@ -6,6 +6,7 @@
       label: '✍️ Plan & Script',
       items: [
         { href: '/about', label: '🏠 About', key: 'index' },
+        { href: '/why', label: '❓ Why', key: 'why' },
         { href: '/okr', label: '🎯 OKRs', key: 'okr' },
         { href: '/strategy', label: '✳️ Strategy', key: 'strategy' },
         { href: '/inspiration', label: '💡 Script inspiration', key: 'inspiration' },

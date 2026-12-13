@@ -4,6 +4,7 @@
   const PAGES = [
     { key: 'index', href: '/', title: '🏠 About', score: 95, readiness: 'Ready', strengths: 'Premise (me vs Apo), stages and honesty rules.', gaps: [], next: 'Keep synced with the script.' },
     { key: 'inspiration', href: '/inspiration', title: '💡 Script inspiration', score: 80, readiness: 'In Review', strengths: 'Original vs mine, side by side, editable, versioned.', gaps: ['Script feedback round 1'], next: 'Give feedback, save v2.' },
+    { key: 'why', href: '/why', title: '❓ Why', score: 90, readiness: 'Ready', strengths: 'Rationale + weighted go/no-go score, planned vs actual.', gaps: ['Actual score waits for a week of views'], next: 'Score the actual column a week after publishing.' },
     { key: 'okr', href: '/okr', title: '🎯 OKRs', score: 92, readiness: 'Ready', strengths: '3-minute delivery OKRs; one-click delete logs the line to feedback.', gaps: [], next: 'Tick O1.KR2 as prices are verified.' },
     { key: 'script', href: '/script', title: '✍️ Script', score: 94, readiness: 'In Review', strengths: 'v3: 8 scenes, ~3:07, thesis build → fix → adapt, light comedy.', gaps: ['[CONFIRM] prices/plans/countries', '[PROOF] app screenshots'], next: 'Read v3 on /inspiration and save v4.' },
     { key: 'design', href: '/design', title: '🎨 Design', score: 95, readiness: 'Ready', strengths: 'Dark-cockpit palette, 1920x1080 zones, GSAP motion & subtitle rules documented.', gaps: [], next: 'Keep aligned with final edit.' },

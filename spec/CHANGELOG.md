@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.63.0 · Final video: ❓ Why page with scoring, spec catch-up and a frozen spec snapshot
+
+- **Why (`/why`, ✍️ Plan & Script, MASTER_SPEC §18):** new page and `GET/POST /api/why` for the rationale behind the video (reverse response marketing; a format that performs for a small channel; self-learning journey; content for the Skool community; multi-purpose reuse) and a weighted scoring system: five criteria with weights summing to 100, each scored 0–5 **planned** (before building) and **actual** (after publishing), totals out of 100 with 🟢/🟡/🔴 bands. Planned score: 91/100 🟢. Copy as markdown; saves verified with `SaveStatus`.
+- **Final spec snapshot (`npm run spec:snapshot`, `tools/spec/snapshot.mjs`):** when a video is final, `spec/` is frozen into `spec-releases/<app>-v<version>-<label>/` with a `RELEASE.md`, indexed in `public/data/spec-releases.json` and listed on `/why`. This release takes the first one: `spec-releases/claude-duet-v0.63.0-final/`.
+- **Spec catch-up (v0.55–v0.62.1):** MASTER_SPEC §0 feature index, §3.1 (`/api/why`), §5 navigation (`❓ Why`, `📺 YouTube Publish`), §6 (final voice swap contract, review → render loop, native 1080p + `dim` alpha, external AI critique, publish package, confirm destructive actions), §7 (start with `/why`, end with the snapshot) and new §18; REUSABLE_PATTERNS, spec README and the skill procedure (the "no text-to-speech" rule now matches the fal.ai final voice).
+- **Workflow (`spec/workflow.json` + starter):** `why` task opens the script stage; `spec-snapshot` and `why-actual` tasks close the publish stage; `afterEveryChange` includes the snapshot when a video is final.
+
 ## 0.62.1 · YouTube Publish link in Video & Review menu
 
 - **Navigation & Review (`nav.js`, `/review`):** Renamed `/videos` to `📺 YouTube Publish` in the `▶️ Video & Review` menu and added a `📺 YouTube Publish` quick-link button to `/review`'s top toolbar.

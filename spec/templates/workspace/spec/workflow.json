@@ -15,6 +15,11 @@
       ],
       "tasks": [
         {
+          "id": "why",
+          "t": "Write the rationale and score the planned column on /why (go at 80+)",
+          "page": "/why"
+        },
+        {
           "id": "gaps",
           "t": "Resolve every [CONFIRM] / [PROOF] marker",
           "check": "script-gaps",
@@ -181,7 +186,8 @@
       "doneWhen": "Final MP4 uploaded to YouTube and the workspace deployed.",
       "direction": [
         "Ingest each render in /critic (external AI prompt + versioned answers) and re-render until no gaps are red.",
-        "Re-verify every price, plan name and date on publish day, then publish title, description & thumbnail on /videos."
+        "Re-verify every price, plan name and date on publish day, then publish title, description & thumbnail on /videos.",
+        "When the video is final: score the actual column on /why after a week, and freeze the kit with npm run spec:snapshot -- --label final (spec §18)."
       ],
       "tasks": [
         {
@@ -199,6 +205,17 @@
           "page": "/videos"
         },
         {
+          "id": "spec-snapshot",
+          "t": "Freeze the spec folder for this final video (npm run spec:snapshot -- --label final)",
+          "page": "/why",
+          "cmd": "npm run spec:snapshot -- --label final"
+        },
+        {
+          "id": "why-actual",
+          "t": "Score the actual column on /why a week after publishing",
+          "page": "/why"
+        },
+        {
           "id": "deploy",
           "t": "Deploy the workspace (fly deploy)",
           "cmd": "fly deploy -a {{APP_NAME}}"
@@ -213,6 +230,7 @@
     "Update AGENTS.md if rules, building blocks or the workflow changed",
     "Capture the templates: npm run templates:update (npm run check fails if they're stale)",
     "Update the workflow (current stage, ticked tasks, note) on /workflow",
+    "If the video is final: npm run spec:snapshot -- --label final, so spec-releases/ holds the exact kit it was made with (spec §18)",
     "git commit → git push → fly deploy → check /healthz"
   ]
 }

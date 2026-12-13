@@ -67,7 +67,8 @@ next video. Section references are to [`MASTER_SPEC.md`](MASTER_SPEC.md).
 `/kanban` (drag-and-drop board), `/strategy` (pre-production go-ahead + copyable brief), `/okr`
 (delete a line → feedback), `/menu` (nav order, favorites preserved), `/changes` (curated log +
 live versions/activity), `/feedback` (text-selection annotations + bulk prompt), `/workflow`
-(stepper, do-next, reminders), `/script?view=play` (scene notes + Kokoro listen). All follow the
+(stepper, do-next, reminders), `/script?view=play` (scene notes + Kokoro listen), `/why`
+(rationale + weighted planned/actual go/no-go score via `/api/why`, MASTER_SPEC §18). All follow the
 same shape: static HTML → small JSON API → store state → activity entry. See §16 and §12;
 `critic.js` supplies the scores and `nav.js` the % pills.
 
@@ -90,6 +91,9 @@ same shape: static HTML → small JSON API → store state → activity entry. S
 - **Render status page** — `public/render.html` + `GET /api/renders` (`rendersStatus()` in `server.mjs`) + `<id>-animated.progress.json` from `capture-animatic.mjs`. Reuse: point it at the renders folder; list the pipeline in `STEPS`; search filters every section client-side; `downloads(r)` lists a `download` link per existing file (`files` in the API).
 - **Auto-favorite on an event** — `autoFavorite(key, reason)` + `POST /api/menu/favorite` (idempotent, page keys only, activity entry) and a file watcher (`watchRenderStarts()`) for processes that cannot reach the server. Reuse: any long-running job can pin its status page when it starts.
 - **Change log with release times** — `tools/changes/sync-changes.mjs` (CHANGELOG → `changes.json` with `at` from git) + `stamp()`/`ago()` in `public/changes.html` (date · time · N min/h/days ago).
+- **Publish package** — `make-cards.py` renders `youtube-thumbnail.png` (1280×720) with the other cards; `/review` shows it on top with a download, `/videos` (`📺 YouTube Publish`) holds title, chaptered description, thumbnail and embed. Reuse: change the headline and chapters per video.
+- **External AI critique** — `critique.json` `externalReviews: [{version, date, prompt, summary, missing, improvements}]` rendered on `/critic`; one entry per render. Reuse for any "ask another model, keep its answers versioned" loop.
+- **Voice swap contract** — any TTS can replace Kokoro for the final cut if it writes `audio/<ID>.mp3` + `<ID>.words.json` (chunk word times offset by running duration). Everything downstream (frames, captions, build-ins, mix) re-runs unchanged.
 - **`public/critic.html` + `public/data/critique.json`** — keynote critique of a render: authored verdicts + live scene loops + motion numbers computed from the animation plan; Present mode and copy-fixes prompt.
 - **`tools/setup/doctor.sh` + `spec/evals/prereqs/`** — check-only machine doctor (`npm run doctor`, `--json`, `--no-network`): required vs optional groups, exact per-package-manager fixes, secrets presence-only; exit 0/1/2. `/api/prereq-status` → `tools` feeds the `/prerequisites` Machine check. Evals run it on fake machines (stub binaries on an isolated PATH): `npm run evals`, `DOCTOR_PATH=` for mutation tests. Reuse: add a check + a case.
 - **`tools/fal/scene-art.mjs` + `spec/render/scene-art.json`** — text-free fal.ai illustrations for slides (`--dry-run` cost estimate, $2 cap, key from `FAL_KEY` only). `tools/render/make-clean-assets.py` composites the chosen variant (`renders/initial/art/<id>.jpg`) under locally drawn text and writes `clean/regions.json` so the animation plan's regions follow the slide layout.
@@ -106,6 +110,7 @@ same shape: static HTML → small JSON API → store state → activity entry. S
 - `npm run new-video -- <dir> --title "…"` scaffolds a tokenized workspace from `spec/templates/`.
 - After any workspace change: `npm run templates:update`, then `npm run check` (fails while templates are stale).
 - Every user-visible change: bump `package.json`, add to `spec/CHANGELOG.md` **and** `public/data/changes.json`, update the relevant `MASTER_SPEC` section, update `AGENTS.md` if a rule/building block changed, update `/workflow`, then commit → push → `fly deploy` → `/healthz` (§10, §11).
+- **Final spec snapshot** — `npm run spec:snapshot -- --label final` (`tools/spec/snapshot.mjs`) freezes `spec/` into `spec-releases/<app>-v<version>-<label>/` with `RELEASE.md` and indexes it in `public/data/spec-releases.json` (listed on `/why`). Run it whenever a video is final (MASTER_SPEC §18).
 - When you add a reusable part, add it here and in §0's feature index, then re-run `templates:update` so `spec/templates/workspace/` carries the code.
 
 ---

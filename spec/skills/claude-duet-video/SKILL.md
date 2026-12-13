@@ -20,6 +20,7 @@ Canonical spec: [`spec/MASTER_SPEC.md`](../../MASTER_SPEC.md). This file is the 
 
 ## Pipeline
 
+0. **Why first.** On `/why`, write the rationale and score the planned column (go at 80+). This video: reverse response marketing, a format that performs for a small channel, self-learning, Skool community content, multi-purpose reuse (MASTER_SPEC §18).
 1. **Verify first.** Every price, plan, country count and date in the voiceover must trace to Anthropic's docs on the day of publishing. The transcript's numbers are the source creator's. Write the source next to the claim in the script notes.
 2. **Script.** 6–13 scenes, ~150–170 wpm; this workspace's v5 is 8 scenes, 531 words, ~3:15. Each scene has: id, time, name, voiceover, on-screen text, visual. Iterate in `/inspiration`, save a named version per checkpoint, and keep one thesis you can say in a sentence (here: AI raises expectations, so build with AI, fix it, adapt).
 3. **Visual motif.** Decide one motif per scene — inversion panels (it messages you first), capability cards, price bars, a podium for the ranking, a decision tree for the verdict. No scene without a visual idea unless it is a deliberate face-only beat.
@@ -27,7 +28,7 @@ Canonical spec: [`spec/MASTER_SPEC.md`](../../MASTER_SPEC.md). This file is the 
 5. **References and rights.** Video-derived frames are generation references only; original v2 graphics are cleared. Keep the manifest's `sourceType`, `useCase` and `use` fields current, and note model costs (fal schnell ~$0.003/MP, flux/dev ~$0.025/MP) next to any generation.
 6. **Plates and B-roll.** Generate storyboard reference drafts with `FAL_KEY=... node tools/fal/reference-images.mjs` on the cheapest model (`flux/schnell`), then re-run a scene on `flux/dev` only when the scene stops changing. Keep backgrounds free of readable text and logos; put all words in the layout layer so they can be corrected without regenerating art. Text artifacts in drafts are expected — do not pay for a better model to fix typography that should not be in the art.
 7. **Listen before you shoot.** On `/script`, set a Kokoro voice and speed, then 🔊 each scene or Listen to all. On `/script?view=play` leave a note per scene (they share the editor's notes) and copy the whole set. Start Kokoro on `/kokoro` with 🔧 Fix if the pill is offline; on the hosted site use the extension or the tunnel (§17 in the spec).
-8. **Face cam and voice.** Shoot each scene on your own camera and mic, using the framing in the script. Read from the teleprompter view on `/script`. No text-to-speech.
+8. **Face cam and voice.** Prefer your own camera and mic, using the framing in the script and the teleprompter on `/script`. If the final uses a TTS voice (this video: fal.ai ElevenLabs *George*), it must write the `<ID>.mp3` + `<ID>.words.json` contract, then re-run frames → captions → animation plan → capture → mix; check the platform's AI-content disclosure setting on upload.
 9. **Comparison discipline.** Price, setup, best-at, ranking, verdict: one axis per beat, one sentence per product, and a "verify on publish day" marker on every number.
 10. **QA gate** (all must pass before publishing):
    - Every `[CONFIRM]` / `[PROOF]` is resolved or the claim is cut.
@@ -36,6 +37,9 @@ Canonical spec: [`spec/MASTER_SPEC.md`](../../MASTER_SPEC.md). This file is the 
    - On-screen text is at least 40 px at 1920 wide and inside the safe area.
    - Audio peaks below -1 dBTP, integrated loudness about -14 LUFS.
    - The download link and the next-video promise on the end card are real.
+11. **Review loop.** Every `/review` note on render vN becomes a numbered fix in vN+1; ingest each render on `/critic` (external AI prompt + versioned answer). Stop when a full watch adds no notes.
+12. **Publish.** Move the workflow to `publish` (pins `/videos`), copy title, chaptered description and thumbnail from `/videos`, upload.
+13. **Freeze the kit.** When the video is final: `npm run spec:snapshot -- --label final`, commit, push, deploy. A week later, score the actual column on `/why`.
 
 ## Status
 
@@ -50,7 +54,10 @@ Canonical spec: [`spec/MASTER_SPEC.md`](../../MASTER_SPEC.md). This file is the 
 | Change log and nav order | Built (`/changes`, `/menu`) |
 | Previs manifest + frames | Built (`src/previs.py`) |
 | Edit and render | HyperFrames draft, then manual edit for real captures |
-| Publish | Manual upload to YouTube |
+| Review → render loop, external critique | Built (`/review`, `/critic`, `/render`) |
+| Publish package | Built (`/videos`: title, chapters, thumbnail, embed) |
+| Publish | Manual upload to YouTube — done: final video live |
+| Why + final spec snapshot | Built (`/why`, `npm run spec:snapshot`) |
 
 ## Do not
 

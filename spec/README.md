@@ -20,6 +20,8 @@ This `spec/` folder is the reusable release-breakdown video kit. It was cloned f
 - [`reference/MASTER_SPEC_v2.md`](reference/MASTER_SPEC_v2.md) — Earlier chart-paper explainer spec reference.
 - [`templates/`](templates/README.md) — Template capture and `new-video` generator, with this repo's identity in `tokens.json`.
 - `reviews/` — Editorial and script reviews.
+- **Final snapshots:** when a video is final, `npm run spec:snapshot -- --label final` freezes this folder into `../spec-releases/<app>-v<version>-final/` (MASTER_SPEC §18). Start the next video from the live kit or from a snapshot.
+- **Why page:** `/why` holds the rationale and a weighted planned/actual score for every video (MASTER_SPEC §18).
 
 ## Source material
 
