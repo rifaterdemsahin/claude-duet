@@ -8,10 +8,23 @@ os.makedirs(OUT,exist_ok=True)
 FB='/System/Library/Fonts/Supplemental/Arial Bold.ttf'; F='/System/Library/Fonts/Helvetica.ttc'
 def font(s,b=False): return ImageFont.truetype(FB if b else F,s)
 def grad(top,bot):
+    _grad[0]=(top,bot); COMPS.clear()
     im=Image.new('RGB',(W,H),top); d=ImageDraw.Draw(im)
     for y in range(H):
         t=y/(H-1); d.line([(0,y),(W,y)],fill=tuple(int(top[i]+(bot[i]-top[i])*t) for i in range(3)))
     return im,ImageDraw.Draw(im)
+_grad=[None]; COMPS=[]
+def comp(box,fill=None,pad=8):
+    '''A component that builds in when it is spoken: the plate paints it out.'''
+    COMPS.append(((box[0]-pad,box[1]-pad,box[2]+pad,box[3]+pad),fill))
+def save_plate(im,sid):
+    '''<sid>-plate.png: the same slide with every component painted out (background only).'''
+    pl=im.copy(); dd=ImageDraw.Draw(pl); top,bot=_grad[0]
+    for (x0,y0,x1,y1),fill in COMPS:
+        if fill: dd.rectangle((x0,y0,x1,y1),fill=fill); continue
+        for y in range(max(0,int(y0)),min(H,int(y1)+1)):
+            t=y/(H-1); dd.line([(x0,y),(x1,y)],fill=tuple(int(top[i]+(bot[i]-top[i])*t) for i in range(3)))
+    pl.save(f'{OUT}/{sid}-plate.png'); COMPS.clear()
 def rr(d,b,r,fill,outline=None,w=1): d.rounded_rectangle(b,radius=r,fill=fill,outline=outline,width=w)
 def ct(d,b,t,f,c):
     bb=d.textbbox((0,0),t,font=f); d.text((b[0]+(b[2]-b[0]-(bb[2]-bb[0]))/2, b[1]+(b[3]-b[1]-(bb[3]-bb[1]))/2-bb[1]),t,font=f,fill=c)
@@ -23,27 +36,27 @@ rr(d,(120,110,1800,950),28,(14,21,39),(38,52,80),2)
 d.text((170,150),'Claude Duet',font=font(30,True),fill=INK); d.text((170,192),'Delivery Pilot workspace',font=font(20),fill=MUT)
 for i,(t1,t2) in enumerate([('Found: a Skool member waiting for an invite','Rifat · Pro'),('Draft reply ready · repo context used','Delivery Pilot repo'),('Inbox triage: 3 reply today · 12 can wait','today')]):
     y=300+i*190
-    rr(d,(170,y,1740,y+150),18,(22,31,52),(42,56,86),2)
+    rr(d,(170,y,1740,y+150),18,(22,31,52),(42,56,86),2); comp((170,y,1740,y+150),fill=(14,21,39),pad=6)
     d.text((200,y+24),t1,font=font(26,True),fill=INK)
     d.text((200,y+70),t2,font=font(18),fill=MUT)
     if i==0:
         d.ellipse((1600,y+40,1690,y+130),fill=CY); ct(d,(1600,y+40,1690,y+130),'R',font(42,True),(11,16,32))
     else:
         d.ellipse((1622,y+55,1668,y+101),fill=AMB if i==1 else GR)
-im.save(f'{OUT}/S1.png')
+im.save(f'{OUT}/S1.png'); save_plate(im,'S1')
 
 # S3 proactive tokens
 im,d=grad((13,20,40),(8,13,26))
 d.text((120,120),'A different world is coming',font=font(44,True),fill=INK)
 d.text((120,180),'tokens are being used proactively',font=font(30,True),fill=AMB)
 cx,cy=960,620
-rr(d,(cx-170,cy-100,cx+170,cy+100),24,(30,42,68),AMB,3); ct(d,(cx-170,cy-100,cx+170,cy+100),'TOKENS',font(32,True),AMB)
+rr(d,(cx-170,cy-100,cx+170,cy+100),24,(30,42,68),AMB,3); ct(d,(cx-170,cy-100,cx+170,cy+100),'TOKENS',font(32,True),AMB); comp((cx-170,cy-100,cx+170,cy+100))
 items=[('Channels',CY),('Tasks',GR),('Invites',PU),('Triage',RED)]
 pos=[(300,420),(300,820),(1620,420),(1620,820)]
 for (label,col),(x,y) in zip(items,pos):
-    rr(d,(x-160,y-60,x+160,y+60),18,(23,32,54),col,2); ct(d,(x-160,y-60,x+160,y+60),label,font(26,True),col)
+    rr(d,(x-160,y-60,x+160,y+60),18,(23,32,54),col,2); ct(d,(x-160,y-60,x+160,y+60),label,font(26,True),col); comp((x-160,y-60,x+160,y+60))
     d.line([(x+(160 if x<cx else -160),y),(cx+(170 if x<cx else -170),cy)],fill=(60,76,106),width=3)
-im.save(f'{OUT}/S3.png')
+im.save(f'{OUT}/S3.png'); save_plate(im,'S3')
 
 # S2 thesis: expectation bars + build/fix/adapt ring (content sits below the layout-C headline)
 REG={}
@@ -56,7 +69,7 @@ im,d=grad((13,20,40),(8,12,24))
 d.text((170,428),'expectations',font=font(26,True),fill=MUT)
 cols=[(30,64,100),(32,90,130),(30,120,110),AMB]
 for i,h in enumerate([200,290,390,500]):
-    x=170+i*170; rr(d,(x,980-h,x+120,980),14,cols[i]); reg('s2',f'bar{i+1}',(x,980-h,x+120,980))
+    x=170+i*170; rr(d,(x,980-h,x+120,980),14,cols[i]); reg('s2',f'bar{i+1}',(x,980-h,x+120,980)); comp((x,980-h,x+120,980))
 reg('s2','bars',(150,420,820,990))
 cx,cy,r=1400,690,240
 for (a0,a1,col) in [(-90,30,CY),(30,150,GR),(150,270,AMB)]:
@@ -65,24 +78,24 @@ ct(d,(cx-120,380,cx+120,430),'build',font(30,True),INK)
 d.text((cx+r+30,cy-18),'fix',font=font(30,True),fill=INK)
 ct(d,(cx-120,950,cx+120,1000),'adapt',font(30,True),INK)
 reg('s2','ring',(cx-r-20,cy-r-20,cx+r+20,cy+r+20)); reg('s2','fixLabel',(cx+r+26,cy-24,cx+r+90,cy+20)); reg('s2','adaptLabel',(cx-60,952,cx+60,998))
-reg('s2','title',(64,176,1228,388))
-im.save(f'{OUT}/S2.png')
+reg('s2','title',(64,176,1228,388)); reg('s2','ringAll',(cx-r-30,372,cx+r+110,1008)); comp((cx-r-30,372,cx+r+110,1008),pad=0)
+im.save(f'{OUT}/S2.png'); save_plate(im,'S2')
 
 # S4 what changed: world map (fal.ai art, no text) + countries / waitlist / billing cards
 im,d=grad((14,20,38),(8,12,24))
 m=art('S4-map.jpg',(1000,562)); im.paste(m,(80,440)); d=ImageDraw.Draw(im)
 d.rounded_rectangle((80,440,1080,1002),radius=24,outline=(42,56,86),width=3)
-reg('s4','map',(80,440,1080,1002))
+reg('s4','map',(80,440,1080,1002)); comp((80,440,1080,1002))
 cards=[('150+ countries','live across the map',CY,'countries'),('Waitlist possible','access can still queue',AMB,'waitlist'),('Billing country','can decide access',GR,'billing')]
 for i,(t1,t2,col,key) in enumerate(cards):
     y=440+i*192
     rr(d,(1140,y,1840,y+170),22,(22,31,52),col,3)
     d.ellipse((1172,y+55,1232,y+115),fill=col)
     d.text((1260,y+40),t1,font=font(38,True),fill=INK); d.text((1260,y+98),t2,font=font(24),fill=MUT)
-    reg('s4',key,(1140,y,1840,y+170))
+    reg('s4',key,(1140,y,1840,y+170)); comp((1140,y,1840,y+170))
 reg('s4','panel',(1130,430,1850,1012)); reg('s4','title',(64,176,1228,388))
 reg('s4','line1',(92,203,1110,285)); reg('s4','line2',(92,281,1130,365))
-im.save(f'{OUT}/S4.png')
+im.save(f'{OUT}/S4.png'); save_plate(im,'S4')
 
 # S5 data sources (layout B: the scene's own on-screen bar covers the top, the face circle sits bottom-left)
 im,d=grad((10,15,30),(16,24,44))
@@ -94,19 +107,19 @@ pos=[(330,350),(700,300),(1150,300),(1540,350),(560,900),(980,960),(1420,900)]
 for (label,col,key),(x,y) in zip(chips,pos):
     rr(d,(x-150,y-50,x+150,y+50),16,(24,33,54),col,2); ct(d,(x-150,y-50,x+150,y+50),label,font(22,True),col)
     d.line([(x, y+(50 if y<cy else -50)),(cx, cy+(-90 if y<cy else 90))],fill=(60,76,106),width=3)
-    reg('s5',key,(x-150,y-50,x+150,y+50))
+    reg('s5',key,(x-150,y-50,x+150,y+50)); comp((x-150,y-50,x+150,y+50))
 reg('s5','sources',(170,240,1700,410)); reg('s5','chips',(72,150,1000,212)); reg('s5','heading',(72,150,1000,212)); reg('s5','avatar',(52,830,250,1028))
-im.save(f'{OUT}/S5.png')
+im.save(f'{OUT}/S5.png'); save_plate(im,'S5')
 
 # S6 repo/invites/triage
 im,d=grad((14,22,42),(8,13,26))
 cards=[('Skool repo → data','README + members + posts indexed',CY),('Invites → drafted','3 waiting · ask before sending',AMB),('Inbox → triaged','reply today · can wait · ignore',GR)]
 for i,(t1,t2,col) in enumerate(cards):
     x=140+i*600
-    rr(d,(x,330,x+520,760),26,(23,32,54),col,3)
+    rr(d,(x,330,x+520,760),26,(23,32,54),col,3); comp((x,330,x+520,760))
     d.text((x+34,380),t1,font=font(30,True),fill=col); d.text((x+34,440),t2,font=font(20),fill=MUT)
     for j in range(4): rr(d,(x+34,520+j*46,x+486,556+j*46),10,(32,44,70))
-im.save(f'{OUT}/S6.png')
+im.save(f'{OUT}/S6.png'); save_plate(im,'S6')
 
 # S7 three agents (script order) + value check, below the one-line headline
 im,d=grad((12,18,36),(8,12,24))
@@ -116,6 +129,7 @@ for i,(who,amt,h,col,key) in enumerate(bars):
     tw=d.textbbox((0,0),amt,font=font(44,True))[2]
     d.text((x+150-tw/2, 900-h-72),amt,font=font(44,True),fill=INK)
     ct(d,(x,915,x+300,965),who,font(26,True),MUT)
+    reg('s7',key+'All',(x-12,900-h-84,x+312,972)); comp((x-12,900-h-84,x+312,972),pad=0)
     reg('s7',key,(x,900-h,x+300,900)); reg('s7',key+'Price',(x+150-tw/2-10,900-h-76,x+150+tw/2+10,900-h-20))
 d.text((180,990),'per month · re-check on publish day',font=font(20),fill=MUT)
 reg('s7','chart',(150,320,1300,1000))
@@ -124,14 +138,14 @@ d.text((1414,366),'Value check',font=font(30,True),fill=AMB)
 for i,line in enumerate(['same login','your memory','messages you first','students free']):
     y0=450+i*95; d.line([(1416,y0+18),(1428,y0+32),(1448,y0+6)],fill=GR,width=6); d.text((1462,y0+2),line,font=font(24),fill=INK)
 d.text((1414,840),'more bots → more cost',font=font(22,True),fill=RED)
-reg('s7','value',(1380,330,1800,900)); reg('s7','title',(64,176,938,316))
-im.save(f'{OUT}/S7.png')
+reg('s7','value',(1380,330,1800,900)); comp((1380,330,1800,900)); reg('s7','title',(64,176,938,316))
+im.save(f'{OUT}/S7.png'); save_plate(im,'S7')
 
 # S8 then → now (fal.ai art, no text) + Delivery Pilot card, below the two-line headline
 im,d=grad((24,14,34),(9,14,30))
 m=art('S8-heater.jpg',(900,506)); im.paste(m,(80,440)); d=ImageDraw.Draw(im)
 d.rounded_rectangle((80,440,980,946),radius=24,outline=(60,44,80),width=3)
-reg('s8','list',(80,440,980,946)); reg('s8','art',(80,440,980,946))
+reg('s8','list',(80,440,980,946)); reg('s8','art',(80,440,980,946)); reg('s8','artAll',(72,432,988,1000)); comp((72,432,988,1000),pad=0)
 d.text((96,962),'then: clothes keep us warm',font=font(22,True),fill=CY)
 tw=d.textbbox((0,0),'now: the heater runs in the background',font=font(22,True))[2]
 d.text((964-tw,962),'now: the heater runs in the background',font=font(22,True),fill=AMB)
@@ -143,9 +157,9 @@ reg('s8','free',(1084,596,1420,648))
 d.text((1090,670),'AI courses · mentor · live sessions',font=font(24),fill=MUT)
 d.text((1090,710),'built together, as a community',font=font(24),fill=MUT)
 rr(d,(1090,800,1510,870),34,AMB); ct(d,(1090,800,1510,870),'Join the community',font(24,True),(17,24,39))
-reg('s8','join',(1084,794,1516,876)); reg('s8','card',(1050,440,1690,1000))
+reg('s8','join',(1084,794,1516,876)); reg('s8','card',(1050,440,1690,1000)); comp((1050,440,1690,1000))
 reg('s8','avatar',(1712,872,1860,1020)); reg('s8','title',(64,176,1228,388))
-im.save(f'{OUT}/S8.png')
+im.save(f'{OUT}/S8.png'); save_plate(im,'S8')
 import json
 json.dump(REG,open(f'{OUT}/regions.json','w'),indent=1)
 print('assets written')

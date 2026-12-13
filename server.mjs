@@ -44,7 +44,7 @@ const MIME = {
   '.ico': 'image/x-icon',
 };
 
-const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban', 'canva', 'feedback']);
+const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban', 'canva', 'feedback', 'animatic-render']);
 
 
 // ---------- Kokoro local controls ----------
@@ -457,7 +457,7 @@ function sanitizeMotion(m) {
   const n = (v, a = 0, b = 1) => Math.min(b, Math.max(a, Number(v) || 0));
   const r = (v) => Number(v.toFixed(3));
   const pt = (p) => Array.isArray(p) && p.length >= 2 ? [r(n(p[0])), r(n(p[1]))] : null;
-  const FX = ['reveal', 'pop', 'highlight', 'dim', 'arrow', 'label', 'fadeout', 'bars', 'curve', 'chips', 'inset', 'counter', 'fill', 'flywheel', 'bubble'];
+  const FX = ['reveal', 'pop', 'highlight', 'dim', 'arrow', 'label', 'fadeout', 'bars', 'curve', 'chips', 'inset', 'counter', 'fill', 'flywheel', 'bubble', 'cover'];
   const strs = (a, max = 8) => (Array.isArray(a) ? a.slice(0, max).map((x) => String(x).slice(0, 40)) : undefined);
   const cam = Array.isArray(m.camera) && m.camera.length === 2 && m.camera.every((c) => Array.isArray(c) && c.length === 3)
     ? m.camera.map((c) => { const sc = n(c[2], 0.2, 1); return [r(n(c[0], 0, 1 - sc)), r(n(c[1], 0, 1 - sc)), r(sc)]; }) : null;

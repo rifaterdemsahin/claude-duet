@@ -196,6 +196,17 @@ if (isDraft) {
   const captions = await buildCaptions(JSON.parse(await readFile(renderJsonPath, 'utf8')));
   if (captions) data.captions = captions;
 }
+// Plates (the slide with its components painted out) let the animatic build components in on their words.
+// initial-format-render.py writes them next to its scene frames; copy them at the frame size.
+const plateDir = join(ROOT, 'public', 'video', 'renders', 'initial', 'frames');
+let plates = 0;
+for (let n = 1; n <= 20; n++) {
+  const src = join(plateDir, `S${n}-plate.png`);
+  if (!existsSync(src)) continue;
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', src, '-vf', 'scale=960:-1', '-q:v', '4', join(outDir, `s${n}-plate.jpg`)]);
+  plates += 1;
+}
+if (plates) console.log(`plates: ${plates} scene plate(s) for build-ins`);
 await writeFile(join(outDir, 'frames.json'), JSON.stringify(data, null, 2));
 
 const idxPath = join(VIDEO, 'frames', 'index.json');

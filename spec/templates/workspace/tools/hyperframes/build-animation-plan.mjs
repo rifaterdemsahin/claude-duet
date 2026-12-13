@@ -8,6 +8,8 @@
 //
 // Resolves: region names → [x, y, w, h]; camera regions/"wide" → [x, y, scale] framing that region;
 // "word:<w>" → the 0–1 point in the cell where that word is spoken (first match inside the cell).
+// builds: { <scene>: [{ box, at: "<frame-key>:word:<w>" }] } → every component stays covered by the scene's
+// plate (<scene>-plate.jpg from extract-frames) until that word, so only what is being said is on screen.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -75,14 +77,30 @@ async function main() {
       if (x.type === 'label' && !o.pos) o.pos = [0.5, 0.5];
       return o;
     });
+    // build-ins: drawn after moves that repaint the frame image (pop), before every overlay,
+    // so a popped card still hides its unspoken rows while chips and labels stay on top
+    const covers = [];
+    for (const b of (src.builds || {})[f.sceneId] || []) {
+      const [bkey, ...rest] = String(b.at).split(':');
+      const bc = plan.get(bkey);
+      if (!bc) { warn.push(`${f.key}: build ${JSON.stringify(b.box)} names unknown frame ${bkey}`); continue; }
+      if (bc.order < cell.order) continue; // already on screen
+      const at = bc.order > cell.order ? 2 : when(rest.length === 1 ? Number(rest[0]) : rest.join(':'), `build ${b.box}`);
+      const bx = box(b.box, `build ${b.box}`), p = 0.004;
+      covers.push({ type: 'cover', at, dur: r3(clamp(b.dur ?? 0.45, 0.05, 3)), dir: b.dir || 'right', src: `/video/frames/${render}/${f.sceneId}-plate.jpg`,
+        box: [r3(Math.max(0, bx[0] - p)), r3(Math.max(0, bx[1] - p)), r3(Math.min(1, bx[2] + 2 * p)), r3(Math.min(1, bx[3] + 2 * p))] });
+    }
+    const pops = fx.filter((x) => x.type === 'pop');
+    fx.splice(0, fx.length, ...pops, ...covers, ...fx.filter((x) => x.type !== 'pop'));
     const cam = s.camera || ['wide', 'wide'];
     out[f.key] = { description: s.description, layer: s.layer, tween: s.tween, camera: [cameraBox(cam[0], regions), cameraBox(cam[1], regions)], fx };
   }
   await mkdir(join(ROOT, 'public/data'), { recursive: true });
   await writeFile(join(ROOT, 'public/data/animation-plan.json'), JSON.stringify({ render, builtAt: new Date().toISOString(), source: 'spec/animation/plan.json', frames: out }, null, 1));
   warn.forEach((w) => console.warn('⚠', w));
-  const fxCount = Object.values(out).reduce((n, f) => n + f.fx.length, 0);
-  console.log(`animation plan: ${Object.keys(out).length}/${fd.frames.length} frames, ${fxCount} moves, ${warn.length} warnings → public/data/animation-plan.json`);
+  const fxCount = Object.values(out).reduce((n, f) => n + f.fx.filter((x) => x.type !== 'cover').length, 0);
+  const buildCount = Object.values(out).reduce((n, f) => n + f.fx.filter((x) => x.type === 'cover' && x.at < 1).length, 0);
+  console.log(`animation plan: ${Object.keys(out).length}/${fd.frames.length} frames, ${fxCount} moves, ${buildCount} build-ins, ${warn.length} warnings → public/data/animation-plan.json`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

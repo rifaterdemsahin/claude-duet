@@ -111,6 +111,12 @@ def main():
             time.sleep(1.2)
         if not ok:
             raise SystemExit(f'Chrome screenshot failed for {sid}')
+        # plate frame: the same layout with the slide's components painted out (build-ins in the animatic)
+        plate=os.path.join(os.path.dirname(FRAMES),'clean',f'{sid}-plate.png')
+        if os.path.exists(plate):
+            ppage=os.path.join(FRAMES,f'{sid}-plate.html'); ppng=os.path.join(FRAMES,f'{sid}-plate.png')
+            open(ppage,'w').write(frame_html(s,layout,plate))
+            subprocess.run([CHROME,'--headless=new','--disable-gpu',f'--screenshot={ppng}','--window-size=1920,1080','--hide-scrollbars',f'file://{ppage}'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         seg=os.path.join(FRAMES,f'{sid}.mp4'); vd=ad+1.0
         subprocess.run(['ffmpeg','-y','-v','error','-loop','1','-i',png,'-i',audio,'-filter_complex',
                         f'[1:a]adelay=300|300,apad=pad_dur=0.7,volume=1.0[a]','-map','0:v','-map','[a]','-t',f'{vd:.3f}','-r','30',

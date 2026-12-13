@@ -2,6 +2,12 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.52.0 · The animated video: build-ins on the spoken word, and a keynote critic
+
+- **The whole video is animated now:** `initial-format-v5-animated.mp4` is the 🎞️ animatic rendered to the real file. `tools/render/capture-animatic.mjs` drives headless Chrome over the DevTools protocol (Node built-ins only), draws every frame of `/animatic-render?v=<render>` (camera, moves, build-ins and the 8–12-word karaoke captions as a pure function of time) and pipes them to ffmpeg with the draft's Kokoro voice-over. `/review` opens it by default.
+- **Only what is being said is on screen:** `make-clean-assets.py` writes a **plate** per slide (`S<n>-plate.png`, the slide with every component painted out); the render script turns plates into plate frames and `extract-frames.mjs` copies them (`s<n>-plate.jpg`). `spec/animation/plan.json` → `builds` names each component and the word that brings it in (e.g. S4's three fact cards on “countries”, “waitlist”, “billing”; S7's bars on “Duet”, “Grok”, “Dots”); the builder turns them into `cover` moves (33 build-ins) that hide the box with the plate until that word and wipe it in. Covers draw after `pop` and before overlays, so a popped card still hides its unspoken rows.
+- **`/critic` rebuilt** as a keynote-style critique of the latest render (`/data/critique.json`): black stage, one idea per slide, the animated video, what works, the three fixes that matter, and one slide per scene with a verdict (Keep / Simplify / Cut), the critique, what to do, a live silent loop of that scene's animatic and motion numbers computed from the plan (moves per 10 s, build-ins, overlays, time to the first move). **▶ Present** turns it into full-screen slides; **📋 Copy fixes as prompt** collects the fixes.
+
 ## 0.51.0 · Machine doctor, updated prerequisites and evals
 
 - **`npm run doctor`** (`tools/setup/doctor.sh`): one POSIX script checks Node 20+, git (macOS stub aware), ffmpeg/ffprobe, python3 + Pillow, Google Chrome, Docker/Colima/Kokoro, the Fly.io CLI and whether `FAL_KEY` / `DEEPINFRA_API_KEY` are set (never their values), and prints the exact install command for this machine's package manager. Check-only: it installs nothing. Patterns learned from the `v2.video/install.sh` one-command installer are written up in spec §8.1.

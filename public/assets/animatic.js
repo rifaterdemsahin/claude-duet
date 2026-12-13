@@ -24,6 +24,7 @@
   .anx-cam > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .anx-fx { position: absolute; inset: 0; pointer-events: none; }
   .anx-fx .m { position: absolute; background: rgba(11,16,32,.97); }
+  .anx-fx .cv { position: absolute; background-repeat: no-repeat; }
   .anx-fx .c { position: absolute; background-repeat: no-repeat; transform-origin: 50% 50%; box-shadow: 0 1.2cqw 3cqw rgba(0,0,0,.55); border-radius: .4cqw; }
   .anx-fx .h { position: absolute; border: .28cqw solid var(--brand); border-radius: .7cqw; box-shadow: 0 0 1.6cqw rgba(245,158,11,.75), inset 0 0 1cqw rgba(245,158,11,.35); }
   .anx-fx .d { position: absolute; box-shadow: 0 0 0 300cqw rgba(3,6,14,.62); border-radius: .5cqw; }
@@ -129,6 +130,14 @@
           c.style.backgroundPosition = `${w < 1 ? (x / (1 - w)) * 100 : 0}% ${h < 1 ? (y / (1 - h)) * 100 : 0}%`;
           n.crop = c;
         }
+      } else if (f.type === 'cover' && f.box && f.src) {
+        // build-in: the plate (slide without its components) hides this box until the word is spoken
+        const c = place(Object.assign(document.createElement('div'), { className: 'cv' }), f.box);
+        const [x, y, w, h] = f.box;
+        c.style.backgroundImage = `url("${f.src}")`;
+        c.style.backgroundSize = `${100 / w}% ${100 / h}%`;
+        c.style.backgroundPosition = `${w < 1 ? (x / (1 - w)) * 100 : 0}% ${h < 1 ? (y / (1 - h)) * 100 : 0}%`;
+        n.el = c;
       } else if (f.type === 'highlight' && f.box) n.el = place(Object.assign(document.createElement('div'), { className: 'h' }), f.box);
       else if (f.type === 'dim' && f.box) n.el = place(Object.assign(document.createElement('div'), { className: 'd' }), f.box);
       else if (f.type === 'label') {
@@ -228,6 +237,12 @@
           const k = ease(q) * 100;
           n.mask.style.clipPath = { up: `inset(0 0 ${k}% 0)`, down: `inset(${k}% 0 0 0)`, left: `inset(0 ${k}% 0 0)` }[f.dir] || `inset(0 0 0 ${k}%)`;
           n.mask.style.display = q >= 1 ? 'none' : '';
+          break;
+        }
+        case 'cover': {
+          const k = ease(q) * 100;
+          n.el.style.clipPath = { up: `inset(0 0 ${k}% 0)`, down: `inset(${k}% 0 0 0)`, left: `inset(0 ${k}% 0 0)` }[f.dir] || `inset(0 0 0 ${k}%)`;
+          n.el.style.display = q >= 1 ? 'none' : '';
           break;
         }
         case 'pop': {
@@ -355,13 +370,13 @@
         parts.push(`<text x="${(+X(a[0]) + 8).toFixed(1)}" y="${(+Y(a[1] + a[2]) - 8).toFixed(1)}" fill="#9aa6c4" font-size="15" font-weight="700" font-family="ui-monospace,monospace">CAM START</text>`);
       }
     }
-    (cell.fx || []).forEach((f, i) => {
+    shownFx(cell).forEach((f, i) => {
       const n = i + 1;
       let bx = null, by = null;
       if (f.box) {
         const [x, y, w, h] = f.box;
-        const col = f.type === 'dim' ? '#e7ecf7' : '#f59e0b';
-        const dash = f.type === 'reveal' ? 'stroke-dasharray="8 6"' : f.type === 'dim' ? 'stroke-dasharray="3 5"' : '';
+        const col = f.type === 'dim' ? '#e7ecf7' : f.type === 'cover' ? '#34d399' : '#f59e0b';
+        const dash = f.type === 'reveal' || f.type === 'cover' ? 'stroke-dasharray="8 6"' : f.type === 'dim' ? 'stroke-dasharray="3 5"' : '';
         if (f.type !== 'fadeout') parts.push(`<rect x="${X(x)}" y="${Y(y)}" width="${X(w)}" height="${Y(h)}" fill="${f.type === 'highlight' ? 'rgba(245,158,11,.10)' : ['bars', 'curve', 'chips', 'inset', 'fill', 'flywheel'].includes(f.type) ? 'rgba(11,16,32,.55)' : 'none'}" stroke="${col}" stroke-width="2.5" ${dash} rx="5"/>`);
         const hint = { bars: `▮▮▮ ${(f.labels || []).join(' · ')}`, curve: `⤴ ${f.text || 'exponential'}`, chips: `${(f.items || []).join(' → ')}`, inset: `▣ ${f.text || 'inset'}`, fill: `⛁ ${f.text || 'fills up'}`, flywheel: `⟳ ${(f.labels || []).join(' → ')}${f.text ? ` ⇒ ${f.text}` : ''}` }[f.type];
         if (hint) parts.push(`<text x="${(+X(x) + 24).toFixed(1)}" y="${(+Y(y + h / 2) + 5).toFixed(1)}" fill="#e7ecf7" font-size="14" font-weight="800" font-family="Arial,sans-serif">${esc(hint.slice(0, 70))}</text>`);
@@ -387,14 +402,16 @@
     });
     return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><marker id="mh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#38bdf8"/></marker><marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker></defs>${parts.join('')}</svg>`;
   }
-  const FX_WORD = { reveal: 'wipe in', pop: 'pop in', highlight: 'glow', dim: 'spotlight', arrow: 'arrow draws', label: 'chip', fadeout: 'fade to black', bars: 'bars grow', curve: 'curve draws', chips: 'chips arrive', inset: 'inset slides in', counter: 'counter ticks', fill: 'fills up', flywheel: 'flywheel spins', bubble: 'assistant asks' };
+  /** Moves worth showing: covers that stay shut for the whole cell (component not spoken yet) are left out. */
+  function shownFx(cell) { return (cell.fx || []).filter((f) => !(f.type === 'cover' && (f.at || 0) >= 1)); }
+  const FX_WORD = { cover: 'builds in', reveal: 'wipe in', pop: 'pop in', highlight: 'glow', dim: 'spotlight', arrow: 'arrow draws', label: 'chip', fadeout: 'fade to black', bars: 'bars grow', curve: 'curve draws', chips: 'chips arrive', inset: 'inset slides in', counter: 'counter ticks', fill: 'fills up', flywheel: 'flywheel spins', bubble: 'assistant asks' };
   /** Numbered move list for the still's legend. */
   function moveList(cell) {
     const dur = Math.max(1 / FPS, cell.end - cell.start);
     const out = [];
     const cam = cell.camera;
     if (cam && cam.length === 2 && !cam[0].every((n, i) => Math.abs(n - cam[1][i]) < 0.005)) out.push({ n: '🎥', type: 'camera', time: `0.0–${dur.toFixed(1)} s`, what: cam[1][2] < cam[0][2] - 0.01 ? 'push in' : cam[1][2] > cam[0][2] + 0.01 ? 'pull out' : 'pan' });
-    (cell.fx || []).forEach((f, i) => out.push({ n: i + 1, type: f.type, time: `${((f.at || 0) * dur).toFixed(1)} s`, what: `${FX_WORD[f.type] || f.type}${f.items ? ` ${f.items.join(' → ')}` : ''}${f.text ? ` “${f.text}”` : ''}${f.type === 'reveal' && f.dir ? ` (${f.dir})` : ''}` }));
+    shownFx(cell).forEach((f, i) => out.push({ n: i + 1, type: f.type, time: `${((f.at || 0) * dur).toFixed(1)} s`, what: `${FX_WORD[f.type] || f.type}${f.items ? ` ${f.items.join(' → ')}` : ''}${f.text ? ` “${f.text}”` : ''}${f.type === 'reveal' && f.dir ? ` (${f.dir})` : ''}` }));
     return out;
   }
 

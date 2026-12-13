@@ -114,6 +114,12 @@
     0.881,
     0.062,
     0.043
+   ],
+   "ringAll": [
+    0.589,
+    0.344,
+    0.323,
+    0.589
    ]
   },
   "s3": {
@@ -400,6 +406,24 @@
     0.296,
     0.599,
     0.63
+   ],
+   "duetAll": [
+    0.087,
+    0.459,
+    0.169,
+    0.441
+   ],
+   "grokAll": [
+    0.285,
+    0.32,
+    0.169,
+    0.58
+   ],
+   "dotsAll": [
+    0.483,
+    0.459,
+    0.169,
+    0.441
    ]
   },
   "s8": {
@@ -444,6 +468,12 @@
     0.407,
     0.469,
     0.469
+   ],
+   "artAll": [
+    0.037,
+    0.4,
+    0.477,
+    0.526
    ]
   },
   "end": {
@@ -692,34 +722,6 @@
     ]
    ],
    "fx": [
-    {
-     "type": "reveal",
-     "box": "bar1",
-     "at": "word:every",
-     "dur": 0.5,
-     "dir": "up"
-    },
-    {
-     "type": "reveal",
-     "box": "bar2",
-     "at": "word:months",
-     "dur": 0.5,
-     "dir": "up"
-    },
-    {
-     "type": "reveal",
-     "box": "bar3",
-     "at": "word:better,",
-     "dur": 0.5,
-     "dir": "up"
-    },
-    {
-     "type": "reveal",
-     "box": "bar4",
-     "at": "word:expectations",
-     "dur": 0.5,
-     "dir": "up"
-    },
     {
      "type": "chips",
      "box": [
@@ -1121,13 +1123,6 @@
      "box": "title",
      "at": 0,
      "dur": 0.35
-    },
-    {
-     "type": "reveal",
-     "box": "map",
-     "at": 0.2,
-     "dur": 0.7,
-     "dir": "right"
     }
    ]
   },
@@ -1791,13 +1786,6 @@
      "dur": 0.35
     },
     {
-     "type": "reveal",
-     "box": "art",
-     "at": "word:heater",
-     "dur": 0.8,
-     "dir": "right"
-    },
-    {
      "type": "chips",
      "box": [
       0.05,
@@ -1968,5 +1956,167 @@
     }
    ]
   }
+ },
+ "builds": {
+  "_about": "Each component stays covered by its scene plate until the frame-key:word anchor, so only what the voice-over is talking about is on screen.",
+  "s1": [
+   {
+    "box": "row1",
+    "at": "s1-4:word:lead"
+   },
+   {
+    "box": "row2",
+    "at": "s1-4:word:cases"
+   },
+   {
+    "box": "row3",
+    "at": "s1-4:word:outsourced"
+   }
+  ],
+  "s2": [
+   {
+    "box": "bar1",
+    "at": "s2-1:word:every",
+    "dir": "up"
+   },
+   {
+    "box": "bar2",
+    "at": "s2-1:word:months",
+    "dir": "up"
+   },
+   {
+    "box": "bar3",
+    "at": "s2-1:word:better",
+    "dir": "up"
+   },
+   {
+    "box": "bar4",
+    "at": "s2-1:word:expectations",
+    "dir": "up"
+   },
+   {
+    "box": "ringAll",
+    "at": "s2-4:word:build",
+    "dur": 0.7
+   }
+  ],
+  "s3": [
+   {
+    "box": "tokens",
+    "at": "s3-3:word:Duet"
+   },
+   {
+    "box": "channels",
+    "at": "s3-4:word:email"
+   },
+   {
+    "box": "invites",
+    "at": "s3-4:word:calendar"
+   },
+   {
+    "box": "tasks",
+    "at": "s3-4:word:Slack"
+   },
+   {
+    "box": "triage",
+    "at": "s3-4:word:sources"
+   }
+  ],
+  "s4": [
+   {
+    "box": "map",
+    "at": "s4-1:0.15",
+    "dur": 0.8
+   },
+   {
+    "box": "countries",
+    "at": "s4-2:word:countries"
+   },
+   {
+    "box": "waitlist",
+    "at": "s4-2:word:waitlist"
+   },
+   {
+    "box": "billing",
+    "at": "s4-2:word:billing"
+   }
+  ],
+  "s5": [
+   {
+    "box": "brain",
+    "at": "s5-1:word:history"
+   },
+   {
+    "box": "slack",
+    "at": "s5-2:word:Slack"
+   },
+   {
+    "box": "email",
+    "at": "s5-3:word:email"
+   },
+   {
+    "box": "github",
+    "at": "s5-4:word:builds"
+   },
+   {
+    "box": "calendar",
+    "at": "s5-5:word:triage"
+   },
+   {
+    "box": "drive",
+    "at": "s5-6:word:apps"
+   },
+   {
+    "box": "skool",
+    "at": "s5-6:word:apps"
+   }
+  ],
+  "s6": [
+   {
+    "box": "job1",
+    "at": "s6-1:word:Skool"
+   },
+   {
+    "box": "job2",
+    "at": "s6-1:word:invitations"
+   },
+   {
+    "box": "job3",
+    "at": "s6-1:word:sort"
+   }
+  ],
+  "s7": [
+   {
+    "box": "duetAll",
+    "at": "s7-1:word:Duet",
+    "dir": "up"
+   },
+   {
+    "box": "grokAll",
+    "at": "s7-1:word:Grok",
+    "dir": "up"
+   },
+   {
+    "box": "dotsAll",
+    "at": "s7-1:word:Dots",
+    "dir": "up"
+   },
+   {
+    "box": "value",
+    "at": "s7-2:word:value"
+   }
+  ],
+  "s8": [
+   {
+    "box": "artAll",
+    "at": "s8-1:word:heater",
+    "dur": 0.8
+   },
+   {
+    "box": "card",
+    "at": "s8-4:word:Delivery",
+    "dur": 0.6
+   }
+  ]
  }
 }
