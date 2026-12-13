@@ -3,7 +3,7 @@
 > **How to use this file:** This is the comprehensive, reusable master specification for producing **release-breakdown and explainer videos (this workspace: **Claude Duet**). Everything in `spec/` is designed to be copied into any new video repository.
 > **Living spec:** every new feature added to a workspace is written back here as a reusable pattern (see §11), so the next video starts with it.
 > Setup & prerequisites: [`/prerequisites`](/prerequisites) · Kokoro guide & alerts: [`/kokoro`](/kokoro) · Workflow tracker & UML: [`/workflow`](/workflow) · Skill kit: [`spec/README.md`](/spec/README.md) · Agent rules: `AGENTS.md`
-> **Spec version:** matches app `v0.63.0` (Claude Duet final; frozen copy in `spec-releases/`) (see the feature index in §0 and `spec/CHANGELOG.md`).
+> **Spec version:** matches app `v0.64.0` (Claude Duet final; frozen copy in `spec-releases/`) (see the feature index in §0 and `spec/CHANGELOG.md`).
 
 ---
 
@@ -57,6 +57,7 @@
 | Publish stage pins `/videos` to ⭐ Favorites; `critic-ingest` workflow task | §12, §16 | `server.mjs` (`addMenuFavorite`), `spec/workflow.json` | v0.61.1–v0.61.2 |
 | Paid-account checks on `/prerequisites` (cloud invoice link) | §8 | `public/prerequisites.html` | v0.61.3 |
 | Final voice swap: any TTS that writes the `<ID>.mp3` + `<ID>.words.json` contract (fal.ai ElevenLabs for the final cut) | §6 | `public/video/assets/audio/` | v0.62 |
+| Vertical Short from the final render + `🚀 Publish` menu group (`/videos`, `/short`) | §5, §6.1 | `tools/render/make-short.mjs`, `spec/shorts/<id>.json`, `public/short.html`, `public/video/shorts/` | v0.64 |
 | `❓ Why` page: rationale + weighted planned/actual score; final spec snapshot (`npm run spec:snapshot`) | §18 | `public/why.html`, `/api/why`, `tools/spec/snapshot.mjs`, `spec-releases/`, `public/data/spec-releases.json` | v0.63 |
 
 **Portable index:** [`spec/REUSABLE_PATTERNS.md`](REUSABLE_PATTERNS.md) is the consolidated, scanned catalogue of every reusable part (files, API contract, reuse steps); update it when a pattern is added or changed.
@@ -182,12 +183,13 @@ Every video workspace follows this layout so `spec/` and `tools/` are 100% porta
 
 ## 5. Workspace Pages & Grouped Navigation
 
-The top menu (`public/assets/nav.js`) is organized into **4 logical groups**:
+The top menu (`public/assets/nav.js`) is organized into **5 logical groups**:
 
 1. **✍️ Plan & Script**: `🏠 About` (`/about`, same page as `/`) · `❓ Why` (`/why`, rationale + go/no-go score, §18) · `🎯 OKRs` (`/okr`, delete any line to feedback) · `✳️ Strategy` (`/strategy`, pre-production go-ahead) · `💡 Script inspiration` (`/inspiration`, side-by-side editor with autosave + sync) · `✍️ Script` (`/script`) · `🎞️ Screenplay` (`/script?view=play`, scene notes + 🔊) · `🎨 Design` (`/design`) · `🎥 Shotlist` (`/shotlist`) · `🆚 Competitor` (`/competitor`) · `🔀 Changes` (`/changes`) · `🗨️ Feedback hub` (`/feedback`) · `🔎 Research` (`/research`) · `🗂️ Kanban` (`/kanban`) · `🧭 Menu manager` (`/menu`) · `📄 Canva` (`/canva`, import/export the Canva PDF + direction)
 2. **🎬 Previs & B-roll**: `🎞️ Storyboard` (`/storyboard`) · `🖼️ Format` (`/format`) · `🎞️ B-roll` (`/broll`) · `🎬 Previs` (`/previs`) · `🧑‍🎤 Avatar` (`/avatar`)
-3. **▶️ Video & Review**: `🖼️ Frames` (`/frames`) · `📝 Review` (`/review`) · `▶️ Player` (`/player`) · `🎭 Critic & EDL` (`/critic`) · `💡 Recommendations` (`/recommendations`) · `🤖 AI Studio` (`/ai-studio-feedback`) · `📺 YouTube Publish` (`/videos`: title, chaptered description, thumbnail, embed)
-4. **📐 Spec & Ops**: `🩺 Sanity` (`/sanity`) · `💸 Cost` (`/cost`) · `🔄 Workflow` (`/workflow`) · `📐 Master spec` (`/spec`) · `✅ Prerequisites` (`/prerequisites`) · `🔊 Kokoro guide & alerts` (`/kokoro`, sub-page of Prerequisites) · `🧰 Tools` (`/tools`) · `🧩 Skills` (`/skills`) · `🐙 GitHub Repo ↗`
+3. **▶️ Video & Review**: `🖼️ Frames` (`/frames`) · `📝 Review` (`/review`) · `▶️ Player` (`/player`) · `🎭 Critic & EDL` (`/critic`) · `💡 Recommendations` (`/recommendations`) · `🤖 AI Studio` (`/ai-studio-feedback`)
+4. **🚀 Publish**: `📺 YouTube Publish` (`/videos`: title, chaptered description, thumbnail, embed) · `📱 Short` (`/short`: the vertical Short, its copyable title/description and segments, §6.1). Every page that prepares an upload lives here; entering the `publish` workflow stage pins `/videos` to ⭐ Favorites.
+5. **📐 Spec & Ops**: `🩺 Sanity` (`/sanity`) · `💸 Cost` (`/cost`) · `🔄 Workflow` (`/workflow`) · `📐 Master spec` (`/spec`) · `✅ Prerequisites` (`/prerequisites`) · `🔊 Kokoro guide & alerts` (`/kokoro`, sub-page of Prerequisites) · `🧰 Tools` (`/tools`) · `🧩 Skills` (`/skills`) · `🐙 GitHub Repo ↗`
 
 The nav bar also carries, on every page: the **⭐ Favorites** group (starred pages, `frames` by default), the **Script vN / App vX** pills, **📍 Here** (the marked page, `/api/current-page`), **📌 Mark current**, the **🔔 workflow bell** (§12), the **Critic slide strip** (§6), and percentage pills from the critic scores (§16). Every menu item has a **☆/⭐ star toggle**; stars save through `POST /api/menu {favorites}` without following the link. On any page, select text for a 💬 annotation and use the **💬 Feedback** dock to collect all open items as one prompt (`/feedback` manages them). `nav.js` also injects `bell.js`, `critic.js`, `feedback.js` and `kokoro.js`, so every page gets reminders, scoring, feedback and TTS without per-page code. Every page **footer** ends with `App vX · deployed <time> · machine N` (local servers say “local server”), read from `/api/version`; the deploy stamp is persisted in the store so an auto stop/start does not look like a deploy. To add a page: create `public/<name>.html`, then register it in `CLEAN_PAGES`, `nav.js` and `critic.js` (§10).
 
@@ -236,6 +238,19 @@ The nav bar also carries, on every page: the **⭐ Favorites** group (starred pa
 - **Confirm destructive actions (v0.58.1):** any button that clears more than one item (`/review` 🗑️ Clear all) asks `confirm()` first.
 - **Sanity Gate (`/sanity`):** Verifies 100% of scenes have `200 OK` images, `200 OK` Kokoro MP3s, and balanced WPM pacing (`~140–160 wpm`).
 
+### 6.1 Vertical Short from the final render (reusable pattern, v0.64)
+
+Every finished video also ships a **Short** (1080×1920, 30 fps, ≤60 s) cut from the final render, so one build feeds the Shorts shelf and points back to the full video.
+
+- **Plan (editorial, versioned):** `spec/shorts/<id>.json` → `{id, render, source, tag?, hook, cta, ctaSub?, title, description, fullVideo, segments:[{from, to, why}]}`. Segments are source-render seconds and may be reordered (hook first, payoff last). Pick lines that stand alone without the long video's context; never use a line that says "in the next three minutes".
+- **Build:** `node tools/render/make-short.mjs spec/shorts/<id>.json [--dry-run]`. It snaps each segment to word boundaries from `<render>.captions.json` (start 0.15 s before the first word, end 0.25 s after the last, never into a neighbour word), fails over 60 s, cuts with 60 ms audio fades and stacks the segments in order.
+- **Layout:** blurred, darkened full-bleed background from the same frames; the 16:9 render fit to width (1080×608) in the middle with brand rules, so its burned-in captions and slides stay whole (no side crop); the **hook** (tag pill + 84 px headline) on top and the **CTA** below, drawn as one transparent HTML overlay by headless Chrome (emoji and type match the site). Audio `loudnorm` −14 LUFS / −1 dBTP.
+- **Outputs:** `public/video/shorts/<id>.mp4` + `<id>.jpg` poster + `<id>.json` (segments as built with their spoken text, duration, size, title, description) and `index.json` (newest first).
+- **`/short` (🚀 Publish menu):** plays the Short in a 9:16 frame, downloads it, copies the Shorts title and description (with the full-video link) and lists the segments; a row click seeks the player. `/render` carries the step (5c).
+- **Upload:** as a YouTube Short whose description links the full video; re-verify any price in the segments on the day, as for the long video.
+- *Known gap:* fit-to-width keeps the long video's captions at ~27 px; a later version may re-burn larger vertical captions from `captions.json` (needs an ffmpeg with libass or a caption overlay pass).
+- **To reuse:** write a new `spec/shorts/<id>.json` for the new render; nothing else to adapt.
+
 ---
 
 ## 7. Reusing `spec/` for a New Video (Quick Checklist)
@@ -252,7 +267,7 @@ The nav bar also carries, on every page: the **⭐ Favorites** group (starred pa
 > **Faster and safer:** steps 1–7 are automated by `npm run new-video -- <dir> --title "…"` (§15). It fills every token, writes starter data, sets the Fly app and sync target, validates by booting the server, and writes a TODO list of the lines to rewrite.
 8. Inspect on `/player`, `/review`, and `/sanity`.
 9. Finish every change with **commit → push → `fly deploy` → check `/healthz`**, and write the new feature back into this spec (§11).
-10. When the video is final: `npm run spec:snapshot -- --label final`, commit, push, deploy; a week later score the actual column on `/why` (§18).
+10. When the video is final: cut the Short (§6.1), then `npm run spec:snapshot -- --label final`, commit, push, deploy; a week later score the actual column on `/why` (§18).
 
 ---
 

@@ -1,0 +1,62 @@
+{
+  "id": "claude-duet-short-v1",
+  "render": "initial-format-v13",
+  "plan": "spec/shorts/claude-duet-short-v1.json",
+  "builtAt": "2026-12-13T16:02:48.536Z",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 51,
+  "bytes": 4349472,
+  "video": "/video/shorts/claude-duet-short-v1.mp4",
+  "poster": "/video/shorts/claude-duet-short-v1.jpg",
+  "title": "Claude Duet messages you first 🤖 #shorts",
+  "description": "Anthropic's Claude Duet doesn't wait for your prompt: it messages you first, runs in its own cloud computer and asks before anything sensitive. Full breakdown: https://youtu.be/ZFz_SbOAjIw\n\n#ClaudeDuet #Anthropic #AIAgents #shorts",
+  "fullVideo": "https://youtu.be/ZFz_SbOAjIw",
+  "hook": "🤖 Claude Duet messages YOU first",
+  "cta": "▶️ Full breakdown on the channel",
+  "segments": [
+    {
+      "from": 12.735,
+      "to": 15.595,
+      "why": "News line: it is out for everyone",
+      "text": "Anthropic released Claude Duet to everyone,",
+      "dur": 2.86
+    },
+    {
+      "from": 70.386,
+      "to": 96.48,
+      "why": "What it is: messages you first, watches your tools, own cloud computer, asks before sensitive",
+      "text": "So what is it? Normal Claude waits for a question. Duet messages you first: every morning, a short brief of what needs you and what can wait. It watches email, calendar and Slack, and uses your own data sources as context — I use my second brain and my GitHub repos as context holders. It has its own computer in the cloud, so bigger jobs keep running, and it asks before anything sensitive.",
+      "dur": 26.094
+    },
+    {
+      "from": 121.035,
+      "to": 126.868,
+      "why": "The laugh: send or edit = my whole IT career in one button",
+      "text": "It drafts an email and lets you send or edit, which is my whole IT career in one button.",
+      "dur": 5.833
+    },
+    {
+      "from": 171.111,
+      "to": 179.661,
+      "why": "Price comparison with the other agents",
+      "text": "Compared with the other agents: Duet starts at 20 dollars a month, Grok bot at 30, ChatGPT Dots at 20.",
+      "dur": 8.55
+    },
+    {
+      "from": 52.351,
+      "to": 55.085,
+      "why": "Punchline setup: you cannot out-memorise the change",
+      "text": "You cannot out-memorise the change.",
+      "dur": 2.734
+    },
+    {
+      "from": 65.435,
+      "to": 70.27,
+      "why": "Payoff: it does the first pass, I do the judgement",
+      "text": "Duet shortens that loop: it does the first pass, I do the judgement.",
+      "dur": 4.835
+    }
+  ]
+}

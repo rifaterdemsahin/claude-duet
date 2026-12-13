@@ -2,6 +2,12 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.64.0 · Vertical Short and the 🚀 Publish menu
+
+- **Short (`/short`, `tools/render/make-short.mjs`, MASTER_SPEC §6.1):** a 51 s 1080×1920 Short cut from the final `initial-format-v13` render (`spec/shorts/claude-duet-short-v1.json`): out for everyone → what it is (messages you first, own cloud computer, asks before anything sensitive) → "my whole IT career in one button" → price comparison → "you cannot out-memorise the change" → "it does the first pass, I do the judgement". Segments snap to word boundaries; blurred fill, fit-to-width frame, hook + CTA overlay, −14 LUFS. The page plays and downloads it, copies the Shorts title and description and lists the segments.
+- **🚀 Publish menu group (`nav.js`, MASTER_SPEC §5):** `📺 YouTube Publish` (`/videos`) moved out of `▶️ Video & Review` and joined by `📱 Short`; five menu groups now.
+- **Pipeline (`/render`):** step 5c builds the Short. Workflow `publish` stage gains the `short` task.
+
 ## 0.63.0 · Final video: ❓ Why page with scoring, spec catch-up and a frozen spec snapshot
 
 - **Why (`/why`, ✍️ Plan & Script, MASTER_SPEC §18):** new page and `GET/POST /api/why` for the rationale behind the video (reverse response marketing; a format that performs for a small channel; self-learning journey; content for the Skool community; multi-purpose reuse) and a weighted scoring system: five criteria with weights summing to 100, each scored 0–5 **planned** (before building) and **actual** (after publishing), totals out of 100 with 🟢/🟡/🔴 bands. Planned score: 91/100 🟢. Copy as markdown; saves verified with `SaveStatus`.

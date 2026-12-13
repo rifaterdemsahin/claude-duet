@@ -205,6 +205,11 @@
           "page": "/videos"
         },
         {
+          "id": "short",
+          "t": "Cut the vertical Short (node tools/render/make-short.mjs spec/shorts/<id>.json) and upload it from /short",
+          "page": "/short"
+        },
+        {
           "id": "spec-snapshot",
           "t": "Freeze the spec folder for this final video (npm run spec:snapshot -- --label final)",
           "page": "/why",

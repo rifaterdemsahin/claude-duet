@@ -2,6 +2,18 @@
   "about": "Frozen copies of spec/ taken when a video was final (MASTER_SPEC §18). Written by tools/spec/snapshot.mjs.",
   "releases": [
     {
+      "id": "claude-duet-v0.64.0-final",
+      "version": "0.64.0",
+      "label": "final",
+      "date": "2026-12-13T16:04:22.922Z",
+      "commit": "caf34b5",
+      "video": "https://youtu.be/ZFz_SbOAjIw",
+      "path": "spec-releases/claude-duet-v0.64.0-final",
+      "files": 121,
+      "bytes": 1520885,
+      "repo": "https://github.com/rifaterdemsahin/claude-duet"
+    },
+    {
       "id": "claude-duet-v0.63.0-final",
       "version": "0.63.0",
       "label": "final",

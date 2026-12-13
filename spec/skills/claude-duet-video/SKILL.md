@@ -38,7 +38,7 @@ Canonical spec: [`spec/MASTER_SPEC.md`](../../MASTER_SPEC.md). This file is the 
    - Audio peaks below -1 dBTP, integrated loudness about -14 LUFS.
    - The download link and the next-video promise on the end card are real.
 11. **Review loop.** Every `/review` note on render vN becomes a numbered fix in vN+1; ingest each render on `/critic` (external AI prompt + versioned answer). Stop when a full watch adds no notes.
-12. **Publish.** Move the workflow to `publish` (pins `/videos`), copy title, chaptered description and thumbnail from `/videos`, upload.
+12. **Publish.** Move the workflow to `publish` (pins `/videos`), copy title, chaptered description and thumbnail from `/videos`, upload. Then cut the Short: write `spec/shorts/<id>.json` (hook first, payoff last, ≤60 s), run `node tools/render/make-short.mjs spec/shorts/<id>.json`, and upload it from `/short` (🚀 Publish menu) linking the full video.
 13. **Freeze the kit.** When the video is final: `npm run spec:snapshot -- --label final`, commit, push, deploy. A week later, score the actual column on `/why`.
 
 ## Status
@@ -55,7 +55,7 @@ Canonical spec: [`spec/MASTER_SPEC.md`](../../MASTER_SPEC.md). This file is the 
 | Previs manifest + frames | Built (`src/previs.py`) |
 | Edit and render | HyperFrames draft, then manual edit for real captures |
 | Review → render loop, external critique | Built (`/review`, `/critic`, `/render`) |
-| Publish package | Built (`/videos`: title, chapters, thumbnail, embed) |
+| Publish package | Built (🚀 Publish menu: `/videos` title, chapters, thumbnail, embed; `/short` vertical Short) |
 | Publish | Manual upload to YouTube — done: final video live |
 | Why + final spec snapshot | Built (`/why`, `npm run spec:snapshot`) |
 

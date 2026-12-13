@@ -1,6 +1,17 @@
 {
-  "updatedAt": "2026-12-13T15:56:10.466Z",
+  "updatedAt": "2026-12-13T16:04:18.988Z",
   "entries": [
+    {
+      "version": "0.64.0",
+      "date": "2026-12-13",
+      "at": "2026-12-13T16:04:18.964Z",
+      "title": "Vertical Short and the 🚀 Publish menu",
+      "items": [
+        "Short (/short, tools/render/make-short.mjs, MASTER_SPEC §6.1): a 51 s 1080×1920 Short cut from the final initial-format-v13 render (spec/shorts/claude-duet-short-v1.json): out for everyone → what it is (messages you f…",
+        "🚀 Publish menu group (nav.js, MASTER_SPEC §5): 📺 YouTube Publish (/videos) moved out of ▶️ Video & Review and joined by 📱 Short; five menu groups now.",
+        "Pipeline (/render): step 5c builds the Short."
+      ]
+    },
     {
       "version": "0.63.0",
       "date": "2026-12-13",
