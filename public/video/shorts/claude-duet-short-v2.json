@@ -1,0 +1,217 @@
+{
+  "id": "claude-duet-short-v2",
+  "render": "initial-format-v13",
+  "plan": "spec/shorts/claude-duet-short-v2.json",
+  "builtAt": "2026-12-13T16:33:53.601Z",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 39.53,
+  "bytes": 3016296,
+  "video": "/video/shorts/claude-duet-short-v2.mp4",
+  "poster": "/video/shorts/claude-duet-short-v2.jpg",
+  "layout": "cards",
+  "title": "Normal Claude waits. Claude Duet messages you first 📲 #shorts",
+  "description": "Normal Claude waits for a question. Claude Duet messages you first: a morning brief, email, calendar and Slack, its own cloud computer, and it asks before anything sensitive. Full breakdown: https://youtu.be/ZFz_SbOAjIw\n\n#ClaudeDuet #Anthropic #AIAgents #shorts",
+  "fullVideo": "https://youtu.be/ZFz_SbOAjIw",
+  "hook": "Normal Claude waits for a question. Duet messages you first.",
+  "cta": "Full breakdown on the channel",
+  "segments": [
+    {
+      "why": "Hook: the old way",
+      "from": 71.594,
+      "to": 73.921,
+      "items": [
+        {
+          "at": 71.74,
+          "emoji": "💬",
+          "text": "Normal Claude"
+        },
+        {
+          "at": 72.53,
+          "emoji": "⏳",
+          "text": "waits for a question"
+        }
+      ],
+      "text": "Normal Claude waits for a question.",
+      "dur": 2.327
+    },
+    {
+      "why": "Hook: the flip",
+      "from": 74.125,
+      "to": 79.773,
+      "items": [
+        {
+          "at": 74.28,
+          "emoji": "📲",
+          "text": "Duet messages you first"
+        },
+        {
+          "at": 76.3,
+          "emoji": "☀️",
+          "text": "Every morning: a short brief"
+        },
+        {
+          "at": 78.05,
+          "emoji": "✅",
+          "text": "What needs you"
+        },
+        {
+          "at": 78.69,
+          "emoji": "🕒",
+          "text": "What can wait"
+        }
+      ],
+      "text": "Duet messages you first: every morning, a short brief of what needs you and what can wait.",
+      "dur": 5.648
+    },
+    {
+      "why": "What it watches",
+      "from": 79.976,
+      "to": 82.454,
+      "title": "👀 It watches",
+      "items": [
+        {
+          "at": 80.73,
+          "emoji": "📧",
+          "text": "Email"
+        },
+        {
+          "at": 81.33,
+          "emoji": "📅",
+          "text": "Calendar"
+        },
+        {
+          "at": 82.02,
+          "emoji": "💬",
+          "text": "Slack"
+        }
+      ],
+      "text": "It watches email, calendar and Slack,",
+      "dur": 2.478
+    },
+    {
+      "why": "Its own computer + the safety line",
+      "from": 90.217,
+      "to": 96.48,
+      "items": [
+        {
+          "at": 90.37,
+          "emoji": "☁️",
+          "text": "Its own computer in the cloud"
+        },
+        {
+          "at": 92.55,
+          "emoji": "🏃",
+          "text": "Bigger jobs keep running"
+        },
+        {
+          "at": 94.17,
+          "emoji": "🛡️",
+          "text": "Asks before anything sensitive"
+        }
+      ],
+      "text": "It has its own computer in the cloud, so bigger jobs keep running, and it asks before anything sensitive.",
+      "dur": 6.263
+    },
+    {
+      "why": "The one-liner",
+      "from": 96.683,
+      "to": 99.046,
+      "items": [
+        {
+          "at": 96.83,
+          "emoji": "🧑‍💼",
+          "text": "A junior colleague"
+        },
+        {
+          "at": 97.8,
+          "emoji": "🎩",
+          "text": "with better manners"
+        }
+      ],
+      "text": "A junior colleague with better manners.",
+      "dur": 2.363
+    },
+    {
+      "why": "The laugh",
+      "from": 121.035,
+      "to": 126.868,
+      "items": [
+        {
+          "at": 121.19,
+          "emoji": "✉️",
+          "text": "It drafts an email"
+        },
+        {
+          "at": 122.83,
+          "emoji": "📤",
+          "text": "Send"
+        },
+        {
+          "at": 123.34,
+          "emoji": "✏️",
+          "text": "Edit"
+        },
+        {
+          "at": 123.98,
+          "emoji": "😅",
+          "text": "My whole IT career in one button"
+        }
+      ],
+      "text": "It drafts an email and lets you send or edit, which is my whole IT career in one button.",
+      "dur": 5.833
+    },
+    {
+      "why": "Price comparison",
+      "from": 171.111,
+      "to": 179.661,
+      "kind": "bars",
+      "title": "🆚 Compared with the other agents",
+      "items": [
+        {
+          "at": 172.72,
+          "emoji": "🤝",
+          "text": "Duet",
+          "value": 20,
+          "label": "$20"
+        },
+        {
+          "at": 175.27,
+          "emoji": "🤖",
+          "text": "Grok bot",
+          "value": 30,
+          "label": "$30"
+        },
+        {
+          "at": 177.31,
+          "emoji": "💬",
+          "text": "ChatGPT Dots",
+          "value": 20,
+          "label": "$20"
+        }
+      ],
+      "text": "Compared with the other agents: Duet starts at 20 dollars a month, Grok bot at 30, ChatGPT Dots at 20.",
+      "dur": 8.55
+    },
+    {
+      "why": "Payoff",
+      "from": 67.206,
+      "to": 70.27,
+      "items": [
+        {
+          "at": 67.35,
+          "emoji": "🤖",
+          "text": "It does the first pass"
+        },
+        {
+          "at": 68.93,
+          "emoji": "🧠",
+          "text": "I do the judgement"
+        }
+      ],
+      "text": "it does the first pass, I do the judgement.",
+      "dur": 3.064
+    }
+  ]
+}

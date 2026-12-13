@@ -1,0 +1,108 @@
+{
+  "doc": "competitor2",
+  "title": "Master 97% of Claude Duet in Under 23 Minutes — reference notes",
+  "format": "1280×720 screen-share + face cam, 22:49, eight chapters. Reverse-engineered into beats and screenshots; our video stays a 3-minute explainer.",
+  "source": "https://youtu.be/tDE2FVehUw4 — structure, pacing and UI coverage only. Never copy wording, prices, results or claims. Their “can’t do yet” slide is their claim and must be verified before reuse.",
+  "links": [
+    {
+      "label": "The video",
+      "url": "https://youtu.be/tDE2FVehUw4"
+    },
+    {
+      "label": "Screenshots in the shot list",
+      "url": "/shotlist#competitor2"
+    }
+  ],
+  "ourAngle": {
+    "title": "Reference only: what a long walkthrough covers",
+    "summary": "They spend 23 minutes touring the app, testing work, setup, skills, routines, settings and limits. We use it as a checklist of surfaces and objections, then compress to one demo, three jobs and a verdict in three minutes.",
+    "deltas": [
+      "8 chapters / 22:49 → our 8 scenes / ~3:04.",
+      "They show every surface; we show one demo and three jobs.",
+      "Their limits slide becomes a [CONFIRM] checklist, not a quoted fact.",
+      "Screenshots are cropped to the content pane and stored with the shot list."
+    ]
+  },
+  "scenes": [
+    {
+      "id": "C2.1",
+      "time": "0:00-2:09",
+      "name": "Intro and promise",
+      "path": "Reference",
+      "framing": "Face + app",
+      "vo": "Hook, who the presenter is, what Duet is, and the promise of a full tour.",
+      "onscreen": "—",
+      "visual": "Face cam, quick app glimpses."
+    },
+    {
+      "id": "C2.2",
+      "time": "2:09-7:13",
+      "name": "Tour: the surfaces",
+      "path": "Reference",
+      "framing": "Screen share",
+      "vo": "Sidebar: Everything, Tasks, Make, Channels, Sessions. Explains how channels relate to the main chat.",
+      "onscreen": "Sidebar and chat",
+      "visual": "UI, sidebar, channel explanation."
+    },
+    {
+      "id": "C2.3",
+      "time": "7:13-13:48",
+      "name": "What I tested",
+      "path": "Reference",
+      "framing": "Screen share",
+      "vo": "Real jobs: reports, planning, delegation across sessions, waiting states.",
+      "onscreen": "Tasks",
+      "visual": "Task cards, output, progress."
+    },
+    {
+      "id": "C2.4",
+      "time": "13:48-16:20",
+      "name": "How to set it up",
+      "path": "Reference",
+      "framing": "Screen share",
+      "vo": "Connectors and calendars, first routine, scheduling examples.",
+      "onscreen": "Plugins, Make",
+      "visual": "Connector list, calendar scheduler."
+    },
+    {
+      "id": "C2.5",
+      "time": "16:20-17:37",
+      "name": "Skills = recipes",
+      "path": "Reference",
+      "framing": "Slide",
+      "vo": "A skill is a recipe: raw input → skill/SOP → deliverable, same result every time.",
+      "onscreen": "Raw input → Skill → Deliverable",
+      "visual": "Clean three-box diagram."
+    },
+    {
+      "id": "C2.6",
+      "time": "17:37-19:20",
+      "name": "Routines and rules",
+      "path": "Reference",
+      "framing": "Screen share",
+      "vo": "Recurring buyer checks, discount-code example; rules tell it what not to do and when to ask.",
+      "onscreen": "Rules",
+      "visual": "Routine setup, rules slide."
+    },
+    {
+      "id": "C2.7",
+      "time": "19:20-20:58",
+      "name": "Settings and usage",
+      "path": "Reference",
+      "framing": "Screen share",
+      "vo": "Plan, usage, plugins, rules, notifications; writing-style setting.",
+      "onscreen": "Settings",
+      "visual": "Settings tabs, usage."
+    },
+    {
+      "id": "C2.8",
+      "time": "20:58-22:49",
+      "name": "Limits and verdict",
+      "path": "Reference",
+      "framing": "Slide + face",
+      "vo": "What it cannot do yet, how he splits Claude chat vs Claude Code, and his take.",
+      "onscreen": "What it can’t do yet",
+      "visual": "Limits slide, closing face cam."
+    }
+  ]
+}

@@ -2,6 +2,11 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.65.0 · Short v2: simple cards, only what the voice says
+
+- **Short v2 (`spec/shorts/claude-duet-short-v2.json`, `/short`):** 39.5 s, rebuilt from the v1 review. The header is gone, the presenter's face is gone, and the CTA shows only on a 3 s end card. Every card shows just the phrases the voice-over says, each appearing on its word: hook *"Normal Claude waits for a question → Duet messages you first"*, morning brief, email/calendar/Slack, its own cloud computer, asks before anything sensitive, junior colleague, send/edit, price bars, *"it does the first pass, I do the judgement"*. Big ≤4-word captions, −14.9 LUFS.
+- **`make-short.mjs` cards layout (MASTER_SPEC §6.1):** `layout: "cards"` with `beats` + `endCard`; one Chrome-rendered state per item/caption change with frame-exact timing, `bars` kind, end-card music. v1's `framed` layout still builds. §6.1 now carries the Short rules (hook first, only voice-over items, no header, no face, CTA at the end).
+
 ## 0.64.0 · Vertical Short and the 🚀 Publish menu
 
 - **Short (`/short`, `tools/render/make-short.mjs`, MASTER_SPEC §6.1):** a 51 s 1080×1920 Short cut from the final `initial-format-v13` render (`spec/shorts/claude-duet-short-v1.json`): out for everyone → what it is (messages you first, own cloud computer, asks before anything sensitive) → "my whole IT career in one button" → price comparison → "you cannot out-memorise the change" → "it does the first pass, I do the judgement". Segments snap to word boundaries; blurred fill, fit-to-width frame, hook + CTA overlay, −14 LUFS. The page plays and downloads it, copies the Shorts title and description and lists the segments.

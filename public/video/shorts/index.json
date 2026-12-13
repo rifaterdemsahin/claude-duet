@@ -1,6 +1,13 @@
 {
   "shorts": [
     {
+      "id": "claude-duet-short-v2",
+      "render": "initial-format-v13",
+      "duration": 39.53,
+      "builtAt": "2026-12-13T16:33:53.601Z",
+      "json": "/video/shorts/claude-duet-short-v2.json"
+    },
+    {
       "id": "claude-duet-short-v1",
       "render": "initial-format-v13",
       "duration": 51,

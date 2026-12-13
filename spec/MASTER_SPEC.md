@@ -3,7 +3,7 @@
 > **How to use this file:** This is the comprehensive, reusable master specification for producing **release-breakdown and explainer videos (this workspace: **Claude Duet**). Everything in `spec/` is designed to be copied into any new video repository.
 > **Living spec:** every new feature added to a workspace is written back here as a reusable pattern (see §11), so the next video starts with it.
 > Setup & prerequisites: [`/prerequisites`](/prerequisites) · Kokoro guide & alerts: [`/kokoro`](/kokoro) · Workflow tracker & UML: [`/workflow`](/workflow) · Skill kit: [`spec/README.md`](/spec/README.md) · Agent rules: `AGENTS.md`
-> **Spec version:** matches app `v0.64.0` (Claude Duet final; frozen copy in `spec-releases/`) (see the feature index in §0 and `spec/CHANGELOG.md`).
+> **Spec version:** matches app `v0.65.0` (Claude Duet final; frozen copy in `spec-releases/`) (see the feature index in §0 and `spec/CHANGELOG.md`).
 
 ---
 
@@ -57,7 +57,7 @@
 | Publish stage pins `/videos` to ⭐ Favorites; `critic-ingest` workflow task | §12, §16 | `server.mjs` (`addMenuFavorite`), `spec/workflow.json` | v0.61.1–v0.61.2 |
 | Paid-account checks on `/prerequisites` (cloud invoice link) | §8 | `public/prerequisites.html` | v0.61.3 |
 | Final voice swap: any TTS that writes the `<ID>.mp3` + `<ID>.words.json` contract (fal.ai ElevenLabs for the final cut) | §6 | `public/video/assets/audio/` | v0.62 |
-| Vertical Short from the final render + `🚀 Publish` menu group (`/videos`, `/short`) | §5, §6.1 | `tools/render/make-short.mjs`, `spec/shorts/<id>.json`, `public/short.html`, `public/video/shorts/` | v0.64 |
+| Vertical Short from the final render (v2 `cards`: only voice-over items, hook first, CTA end card) + `🚀 Publish` menu group (`/videos`, `/short`) | §5, §6.1 | `tools/render/make-short.mjs`, `spec/shorts/<id>.json`, `public/short.html`, `public/video/shorts/` | v0.64 |
 | `❓ Why` page: rationale + weighted planned/actual score; final spec snapshot (`npm run spec:snapshot`) | §18 | `public/why.html`, `/api/why`, `tools/spec/snapshot.mjs`, `spec-releases/`, `public/data/spec-releases.json` | v0.63 |
 
 **Portable index:** [`spec/REUSABLE_PATTERNS.md`](REUSABLE_PATTERNS.md) is the consolidated, scanned catalogue of every reusable part (files, API contract, reuse steps); update it when a pattern is added or changed.
@@ -238,18 +238,31 @@ The nav bar also carries, on every page: the **⭐ Favorites** group (starred pa
 - **Confirm destructive actions (v0.58.1):** any button that clears more than one item (`/review` 🗑️ Clear all) asks `confirm()` first.
 - **Sanity Gate (`/sanity`):** Verifies 100% of scenes have `200 OK` images, `200 OK` Kokoro MP3s, and balanced WPM pacing (`~140–160 wpm`).
 
-### 6.1 Vertical Short from the final render (reusable pattern, v0.64)
+### 6.1 Vertical Short from the final render (reusable pattern, v0.64–v0.65)
 
 Every finished video also ships a **Short** (1080×1920, 30 fps, ≤60 s) cut from the final render, so one build feeds the Shorts shelf and points back to the full video.
 
-- **Plan (editorial, versioned):** `spec/shorts/<id>.json` → `{id, render, source, tag?, hook, cta, ctaSub?, title, description, fullVideo, segments:[{from, to, why}]}`. Segments are source-render seconds and may be reordered (hook first, payoff last). Pick lines that stand alone without the long video's context; never use a line that says "in the next three minutes".
-- **Build:** `node tools/render/make-short.mjs spec/shorts/<id>.json [--dry-run]`. It snaps each segment to word boundaries from `<render>.captions.json` (start 0.15 s before the first word, end 0.25 s after the last, never into a neighbour word), fails over 60 s, cuts with 60 ms audio fades and stacks the segments in order.
-- **Layout:** blurred, darkened full-bleed background from the same frames; the 16:9 render fit to width (1080×608) in the middle with brand rules, so its burned-in captions and slides stay whole (no side crop); the **hook** (tag pill + 84 px headline) on top and the **CTA** below, drawn as one transparent HTML overlay by headless Chrome (emoji and type match the site). Audio `loudnorm` −14 LUFS / −1 dBTP.
-- **Outputs:** `public/video/shorts/<id>.mp4` + `<id>.jpg` poster + `<id>.json` (segments as built with their spoken text, duration, size, title, description) and `index.json` (newest first).
-- **`/short` (🚀 Publish menu):** plays the Short in a 9:16 frame, downloads it, copies the Shorts title and description (with the full-video link) and lists the segments; a row click seeks the player. `/render` carries the step (5c).
-- **Upload:** as a YouTube Short whose description links the full video; re-verify any price in the segments on the day, as for the long video.
-- *Known gap:* fit-to-width keeps the long video's captions at ~27 px; a later version may re-burn larger vertical captions from `captions.json` (needs an ffmpeg with libass or a caption overlay pass).
-- **To reuse:** write a new `spec/shorts/<id>.json` for the new render; nothing else to adapt.
+**Short rules (from the v1 review):**
+- **Hook first, in the voice:** the first spoken line is the hook (a contrast works: *"Normal Claude waits for a question. Duet messages you first."*). Never open on a line that needs the long video's context ("in the next three minutes").
+- **Show only what the voice says:** every on-screen item is a phrase from the voice-over, appearing on its word. No leftover slide furniture, diagrams or labels from the long video.
+- **No permanent header** and **no presenter face**: the Short delivers the idea, not the presenter.
+- **The CTA is the end card only** (▶️ full breakdown + 🔔 subscribe), never on screen during the content.
+- One idea per card, big type (72 px items, 104 px emoji), ≤4-word captions; keep the right 130 px and bottom ~300 px clear for the Shorts UI. Aim for 30–45 s.
+
+**Plan (editorial, versioned):** `spec/shorts/<id>.json`.
+- `layout: "cards"` (default for new Shorts): `beats: [{why, from, to, title?, kind: 'stack'|'bars', items: [{at, emoji, text, value?, label?}]}]` + `endCard: {seconds, audioFrom, emoji, cta, button, sub}` + `title`, `description`, `fullVideo`, `hook`. `from`/`to`/`at` are source-render seconds (word starts from `<render>.captions.json`); beats may be reordered (hook first, payoff last).
+- `layout: "framed"` (v1, kept for reference): `segments: [{from, to, why}]`, `hook`, `cta`; the 16:9 render fit to width over a blurred fill with the hook above and the CTA below.
+
+**Build:** `node tools/render/make-short.mjs spec/shorts/<id>.json [--dry-run]`.
+- Snaps each beat to word boundaries (0.15 s before the first word, 0.25 s after the last, never into a neighbour word); fails over 60 s.
+- **cards:** one state per change (an item appears or a caption chunk changes); each state is an HTML card screenshotted by headless Chrome (emoji and type match the site), played with frame-exact durations; the newest item gets the orange highlight; `bars` grow per word. Audio: the final mix cut per beat with 60 ms fades, plus `audioFrom` music under the end card (fade out), `loudnorm` −14 LUFS / −1 dBTP.
+- **Outputs:** `public/video/shorts/<id>.mp4` + `<id>.jpg` poster + `<id>.json` (layout, beats as built with their spoken text, duration, size, title, description) and `index.json` (newest first).
+
+**`/short` (🚀 Publish menu):** plays the newest Short in a 9:16 frame (picker for older versions), downloads it, copies the Shorts title and description (with the full-video link) and lists the beats; a row click seeks. `/render` carries the step (5c).
+
+**Upload** as a YouTube Short whose description links the full video; re-verify any price in the beats on the day.
+
+**To reuse:** copy the newest plan, rewrite the beats from the new render's captions, run the tool.
 
 ---
 
