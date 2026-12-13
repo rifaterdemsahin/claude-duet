@@ -1,23 +1,35 @@
-// Animatic player: plays X-sheet cells as a moving storyboard over the render's sound.
+// Animatic: X-sheet cells played as a moving storyboard, plus the same motion as stills.
 //
-//   window.DuetAnimatic.open({
-//     title, audio: '/video/renders/x.mp4', total: 184,
-//     cells: [{ key, start, end, frame, exposure, img, layer, tween, keyframe, action, scene }],
-//     captions: [{ start, end, text, words: [{ w, s, e }] }],   // optional, from frames.json
-//     from: 0, to: 184,                                          // optional range (one cell, one scene…)
-//   });
+//   DuetAnimatic.open({ title, audio, total, cells, captions, from, to })   → full-screen player
+//   const v = DuetAnimatic.createView(el); DuetAnimatic.drawView(v, cell, t) → one pose, anywhere
+//   DuetAnimatic.motionSvg(cell)                                            → annotated motion still (SVG)
+//   DuetAnimatic.moveList(cell)                                             → [{ n, type, time, what }]
 //
-// Tweens (Hold, Push in, Pull out, Pan left, Pan right, Pop, Fade) are drawn from the cell's
-// progress, so scrubbing and pausing show the exact pose. The sound comes from the render; when it
-// can't play, a silent clock keeps time. Zero dependencies; styles are injected once.
+// A cell: { key, start, end, frame, exposure, img, layer, tween, keyframe, description, scene,
+//   camera: [[x, y, s], [x, y, s]],                 // viewport start → end (0–1, s = scale)
+//   fx: [{ type, at (0–1 of cell), dur (s), box?: [x,y,w,h], from?, to?, pos?, text?, dir? }] }
+// fx types: reveal (wipe in), pop (scale in), highlight (amber glow), dim (spotlight), arrow (draws),
+// label (chip), fadeout. Without camera/fx a cell falls back to its tween (Hold, Push in, Pull out,
+// Pan left/right, Pop, Fade). Every pose is a pure function of (cell, t), so scrubbing, pausing and the
+// stills show exactly what plays. Sound comes from the render; a silent clock takes over if it can't play.
 (function () {
   const CSS = `
   .anx { position: fixed; inset: 0; z-index: 2147483000; background: rgba(3,6,14,.94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 14px; }
   .anx[hidden] { display: none; }
   .anx-head { width: var(--anx-w); display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
   .anx-head b { color: var(--text); font-size: 15px; }
-  .anx-stage { position: relative; width: var(--anx-w); aspect-ratio: 16 / 9; overflow: hidden; background: #000; border-radius: 12px; border: 1px solid var(--line); container-type: inline-size; }
-  .anx-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; will-change: transform, opacity; }
+  .anx-view { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; container-type: inline-size; }
+  .anx-stage { width: var(--anx-w); border-radius: 12px; border: 1px solid var(--line); }
+  .anx-cam { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; }
+  .anx-cam > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .anx-fx { position: absolute; inset: 0; pointer-events: none; }
+  .anx-fx .m { position: absolute; background: rgba(11,16,32,.97); }
+  .anx-fx .c { position: absolute; background-repeat: no-repeat; transform-origin: 50% 50%; box-shadow: 0 1.2cqw 3cqw rgba(0,0,0,.55); border-radius: .4cqw; }
+  .anx-fx .h { position: absolute; border: .28cqw solid var(--brand); border-radius: .7cqw; box-shadow: 0 0 1.6cqw rgba(245,158,11,.75), inset 0 0 1cqw rgba(245,158,11,.35); }
+  .anx-fx .d { position: absolute; box-shadow: 0 0 0 300cqw rgba(3,6,14,.62); border-radius: .5cqw; }
+  .anx-fx .l { position: absolute; transform-origin: 0 50%; white-space: nowrap; font: 800 1.45cqw/1 Arial, Helvetica, sans-serif; color: #111; background: var(--brand); border-radius: 99px; padding: .55cqw 1.1cqw; box-shadow: 0 .4cqw 1.2cqw rgba(0,0,0,.5); }
+  .anx-fx .f { position: absolute; inset: 0; background: #000; }
+  .anx-fx svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .anx-hud { position: absolute; top: 1.6cqw; right: 1.6cqw; display: flex; gap: .6cqw; font: 700 max(10px, 1.05cqw) ui-monospace, monospace; }
   .anx-hud span { background: rgba(7,11,22,.78); border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: .3cqw .9cqw; }
   .anx-hud .tw { color: var(--brand); }
@@ -27,6 +39,8 @@
   .anx-cap span.on { color: var(--brand); }
   .anx-cap.off { display: none; }
   @keyframes anxpop { 0% { transform: scale(.94); opacity: 0; } 55% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); } }
+  .anx-desc { width: var(--anx-w); color: var(--text); font-size: 13.5px; line-height: 1.45; min-height: 2.9em; }
+  .anx-desc b { color: var(--brand); }
   .anx-bar { width: var(--anx-w); position: relative; height: 26px; background: #070b16; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; overflow: hidden; }
   .anx-bar i { position: absolute; top: 0; bottom: 0; border-right: 1px solid #070b16; opacity: .55; }
   .anx-bar i.cur { opacity: 1; }
@@ -34,7 +48,7 @@
   .anx-bar .ph { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--text); pointer-events: none; }
   .anx-ctl { width: var(--anx-w); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; color: var(--muted); font-size: 12.5px; }
   .anx-ctl .tc { font: 700 13px ui-monospace, monospace; color: var(--accent); min-width: 150px; }
-  .anx-ctl .act { flex: 1; min-width: 200px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .anx-ctl .act { flex: 1; min-width: 160px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .anx-leg { display: flex; gap: 8px; }
   .anx-leg em { font-style: normal; display: inline-flex; align-items: center; gap: 4px; }
   .anx-leg em::before { content: ''; width: 9px; height: 9px; border-radius: 3px; background: var(--c); }
@@ -43,10 +57,14 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const FPS = 30;
   const tc = (t) => { t = Math.max(0, t); const m = Math.floor(t / 60), s = Math.floor(t % 60), f = Math.floor((t % 1) * FPS + 1e-6); return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}:${String(f).padStart(2, '0')}`; };
-  const ease = (p) => 0.5 - Math.cos(Math.PI * Math.min(1, Math.max(0, p))) / 2;
-  const backOut = (p) => { const c = 1.9; p = Math.min(1, Math.max(0, p)) - 1; return 1 + (c + 1) * p * p * p + c * p * p; };
+  const clamp01 = (p) => Math.min(1, Math.max(0, p));
+  const ease = (p) => 0.5 - Math.cos(Math.PI * clamp01(p)) / 2;
+  const backOut = (p) => { const c = 1.9; p = clamp01(p) - 1; return 1 + (c + 1) * p * p * p + c * p * p; };
+  const pct = (n) => `${(n * 100).toFixed(3)}%`;
+  let styled = false;
+  function injectCss() { if (styled) return; styled = true; const s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); }
 
-  /** Pose of a cell at time t: { scale, x (%), opacity }. */
+  /** Tween-only pose (cells without a camera): { scale, x (%), opacity }. */
   function pose(cell, t) {
     const dur = Math.max(1 / FPS, cell.end - cell.start), dt = Math.max(0, t - cell.start), p = ease(dt / dur);
     switch (cell.tween) {
@@ -59,24 +77,193 @@
       default: return { scale: 1, x: 0, opacity: 1 };
     }
   }
+  /** Camera transform for the cam layer at t. */
+  function camTransform(cell, t) {
+    const cam = cell.camera;
+    if (!cam || cam.length < 2) {
+      const p = pose(cell, t);
+      return { css: `translateX(${p.x}%) scale(${p.scale})`, origin: '50% 50%', opacity: p.opacity };
+    }
+    const p = ease((t - cell.start) / Math.max(1 / FPS, cell.end - cell.start));
+    const [a, b] = cam;
+    const x = a[0] + (b[0] - a[0]) * p, y = a[1] + (b[1] - a[1]) * p, s = a[2] + (b[2] - a[2]) * p;
+    return { css: `scale(${1 / s}) translate(${-x * 100}%, ${-y * 100}%)`, origin: '0 0', opacity: 1 };
+  }
 
+  // ---------- one view: image + camera + fx, drawn as a pure function of (cell, t) ----------
+  function createView(el) {
+    injectCss();
+    el.classList.add('anx-view');
+    el.innerHTML = '<div class="anx-cam"><img class="anx-b" alt=""><img class="anx-a" alt=""><div class="anx-fx"></div></div>';
+    return { el, cam: el.querySelector('.anx-cam'), a: el.querySelector('.anx-a'), b: el.querySelector('.anx-b'), fx: el.querySelector('.anx-fx'), cell: null, nodes: [] };
+  }
+  function buildFx(v, cell) {
+    v.fx.innerHTML = '';
+    v.nodes = (cell.fx || []).map((f) => {
+      const n = { f };
+      const place = (el, b) => { el.style.left = pct(b[0]); el.style.top = pct(b[1]); el.style.width = pct(b[2]); el.style.height = pct(b[3]); v.fx.appendChild(el); return el; };
+      if ((f.type === 'reveal' || f.type === 'pop') && f.box) {
+        n.mask = place(Object.assign(document.createElement('div'), { className: 'm' }), f.box);
+        if (f.type === 'pop') {
+          const c = place(Object.assign(document.createElement('div'), { className: 'c' }), f.box);
+          const [x, y, w, h] = f.box;
+          c.style.backgroundImage = `url("${cell.img}")`;
+          c.style.backgroundSize = `${100 / w}% ${100 / h}%`;
+          c.style.backgroundPosition = `${w < 1 ? (x / (1 - w)) * 100 : 0}% ${h < 1 ? (y / (1 - h)) * 100 : 0}%`;
+          n.crop = c;
+        }
+      } else if (f.type === 'highlight' && f.box) n.el = place(Object.assign(document.createElement('div'), { className: 'h' }), f.box);
+      else if (f.type === 'dim' && f.box) n.el = place(Object.assign(document.createElement('div'), { className: 'd' }), f.box);
+      else if (f.type === 'label') {
+        const l = Object.assign(document.createElement('div'), { className: 'l', textContent: f.text || '' });
+        l.style.left = pct(f.pos[0]); l.style.top = pct(f.pos[1]);
+        v.fx.appendChild(l); n.el = l;
+      } else if (f.type === 'arrow' && f.from && f.to) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 1000 562.5');
+        svg.setAttribute('preserveAspectRatio', 'none');
+        const [x1, y1] = [f.from[0] * 1000, f.from[1] * 562.5], [x2, y2] = [f.to[0] * 1000, f.to[1] * 562.5];
+        const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+        const ang = Math.atan2(y2 - y1, x2 - x1), hx = 14 * Math.cos(ang), hy = 14 * Math.sin(ang);
+        svg.innerHTML = `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="var(--brand)" stroke-width="4" stroke-linecap="round" fill="none" stroke-dasharray="${len}" stroke-dashoffset="${len}" style="filter:drop-shadow(0 0 4px rgba(245,158,11,.7))"/><path d="M${x2 - hx - hy * 0.6} ${y2 - hy + hx * 0.6} L${x2} ${y2} L${x2 - hx + hy * 0.6} ${y2 - hy - hx * 0.6}" stroke="var(--brand)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0"/>`;
+        v.fx.appendChild(svg);
+        n.line = svg.children[0]; n.head = svg.children[1]; n.len = len;
+      } else if (f.type === 'fadeout') n.el = Object.assign(v.fx.appendChild(document.createElement('div')), { className: 'f' });
+      return n;
+    });
+  }
+  function drawFx(v, cell, t) {
+    const dur = Math.max(1 / FPS, cell.end - cell.start), tl = t - cell.start;
+    for (const n of v.nodes) {
+      const f = n.f, t0 = (f.at || 0) * dur, d = Math.max(0.05, f.dur || 0.5), q = clamp01((tl - t0) / d);
+      switch (f.type) {
+        case 'reveal': {
+          const k = ease(q) * 100;
+          n.mask.style.clipPath = { up: `inset(0 0 ${k}% 0)`, down: `inset(${k}% 0 0 0)`, left: `inset(0 ${k}% 0 0)` }[f.dir] || `inset(0 0 0 ${k}%)`;
+          n.mask.style.display = q >= 1 ? 'none' : '';
+          break;
+        }
+        case 'pop': {
+          const on = tl >= t0;
+          n.mask.style.display = on ? 'none' : '';
+          n.crop.style.display = on ? '' : 'none';
+          const s = 0.8 + 0.2 * backOut(q);
+          n.crop.style.transform = `scale(${s})`;
+          n.crop.style.opacity = Math.min(1, q * 3);
+          n.crop.style.boxShadow = q >= 1 ? 'none' : '';
+          break;
+        }
+        case 'highlight': {
+          const fade = tl < t0 ? 0 : Math.min(1, (tl - t0) / 0.15) * (tl > t0 + d ? Math.max(0.3, 1 - (tl - t0 - d) / 0.4) : 1);
+          n.el.style.opacity = fade;
+          n.el.style.transform = `scale(${1 + 0.025 * Math.sin((tl - t0) * 7) * (tl < t0 + d ? 1 : 0)})`;
+          break;
+        }
+        case 'dim': n.el.style.opacity = ease(q); break;
+        case 'label': {
+          const on = tl >= t0;
+          n.el.style.opacity = on ? Math.min(1, q * 3) : 0;
+          n.el.style.transform = `translateY(-50%) scale(${on ? 0.7 + 0.3 * backOut(q) : 0.7})`;
+          break;
+        }
+        case 'arrow': {
+          if (n.line) { n.line.setAttribute('stroke-dashoffset', String(n.len * (1 - ease(q)))); n.head.setAttribute('opacity', q > 0.92 ? '1' : '0'); }
+          break;
+        }
+        case 'fadeout': n.el.style.opacity = ease(q); break;
+      }
+    }
+  }
+  /** Draw cell at time t into view v. prevCell (player only) keeps the outgoing picture for a dissolve. */
+  function drawView(v, cell, t, prevCell) {
+    if (!cell) return;
+    if (v.cell !== cell) {
+      if (prevCell && prevCell.img !== cell.img) { v.b.src = prevCell.img; v.b.style.opacity = 1; } else v.b.style.opacity = 0;
+      v.a.src = cell.img;
+      buildFx(v, cell);
+      v.cell = cell;
+    }
+    const ct = camTransform(cell, t);
+    v.cam.style.transformOrigin = ct.origin;
+    v.cam.style.transform = ct.css;
+    const dissolve = prevCell && prevCell.img !== cell.img && !(cell.tween === 'Pop' || cell.tween === 'Fade') ? Math.min(1, (t - cell.start) / 0.15) : 1;
+    v.a.style.opacity = ct.opacity * dissolve;
+    if (dissolve >= 1) v.b.style.opacity = 0;
+    drawFx(v, cell, t);
+  }
+
+  /** Annotated motion still: camera start (dashed) → end (solid), numbered moves, arrows, labels. */
+  function motionSvg(cell) {
+    const W = 1000, H = 562.5, X = (n) => (n * W).toFixed(1), Y = (n) => (n * H).toFixed(1);
+    const parts = [];
+    const cam = cell.camera;
+    if (cam && cam.length === 2) {
+      const [a, b] = cam;
+      const box = (c, dash, col) => `<rect x="${X(c[0])}" y="${Y(c[1])}" width="${X(c[2])}" height="${Y(c[2])}" fill="none" stroke="${col}" stroke-width="3" ${dash ? 'stroke-dasharray="10 8"' : ''} rx="6"/>`;
+      const same = a.every((n, i) => Math.abs(n - b[i]) < 0.005);
+      if (!(same && a[2] >= 0.999)) {
+        parts.push(box(a, true, '#9aa6c4'));
+        if (!same) {
+          parts.push(box(b, false, '#38bdf8'));
+          const ca = [a[0] + a[2] / 2, a[1] + a[2] / 2], cb = [b[0] + b[2] / 2, b[1] + b[2] / 2];
+          parts.push(`<path d="M${X(ca[0])} ${Y(ca[1])} L${X(cb[0])} ${Y(cb[1])}" stroke="#38bdf8" stroke-width="3" marker-end="url(#mh)" stroke-dasharray="2 7" stroke-linecap="round"/>`);
+          parts.push(`<text x="${(+X(b[0]) + 8).toFixed(1)}" y="${(+Y(b[1]) + 20).toFixed(1)}" fill="#38bdf8" font-size="15" font-weight="700" font-family="ui-monospace,monospace">CAM END</text>`);
+        }
+        parts.push(`<text x="${(+X(a[0]) + 8).toFixed(1)}" y="${(+Y(a[1] + a[2]) - 8).toFixed(1)}" fill="#9aa6c4" font-size="15" font-weight="700" font-family="ui-monospace,monospace">CAM START</text>`);
+      }
+    }
+    (cell.fx || []).forEach((f, i) => {
+      const n = i + 1;
+      let bx = null, by = null;
+      if (f.box) {
+        const [x, y, w, h] = f.box;
+        const col = f.type === 'dim' ? '#e7ecf7' : '#f59e0b';
+        const dash = f.type === 'reveal' ? 'stroke-dasharray="8 6"' : f.type === 'dim' ? 'stroke-dasharray="3 5"' : '';
+        if (f.type !== 'fadeout') parts.push(`<rect x="${X(x)}" y="${Y(y)}" width="${X(w)}" height="${Y(h)}" fill="${f.type === 'highlight' ? 'rgba(245,158,11,.10)' : 'none'}" stroke="${col}" stroke-width="2.5" ${dash} rx="5"/>`);
+        if (f.type === 'reveal') {
+          const cx = x + w / 2, cy = y + h / 2, dx = { left: -1, right: 1 }[f.dir || 'right'] || 0, dy = { up: -1, down: 1 }[f.dir] || 0;
+          const L = 0.035;
+          parts.push(`<path d="M${X(cx - dx * L)} ${Y(cy - dy * L * 1.6)} L${X(cx + dx * L)} ${Y(cy + dy * L * 1.6)}" stroke="#f59e0b" stroke-width="3" marker-end="url(#mb)"/>`);
+        }
+        bx = x; by = y;
+      } else if (f.type === 'arrow' && f.from && f.to) {
+        parts.push(`<path d="M${X(f.from[0])} ${Y(f.from[1])} L${X(f.to[0])} ${Y(f.to[1])}" stroke="#f59e0b" stroke-width="3.5" marker-end="url(#mb)"/>`);
+        bx = f.from[0]; by = f.from[1];
+      } else if (f.type === 'label' && f.pos) {
+        const tw = Math.max(60, (f.text || '').length * 8.6 + 22);
+        parts.push(`<rect x="${X(f.pos[0])}" y="${(+Y(f.pos[1]) - 13).toFixed(1)}" width="${tw}" height="26" rx="13" fill="#f59e0b"/><text x="${(+X(f.pos[0]) + 11).toFixed(1)}" y="${(+Y(f.pos[1]) + 5).toFixed(1)}" fill="#111" font-size="14" font-weight="800" font-family="Arial,sans-serif">${esc(f.text)}</text>`);
+        bx = f.pos[0]; by = f.pos[1] - 0.025;
+      } else if (f.type === 'fadeout') { bx = 0.94; by = 0.06; }
+      if (bx !== null) parts.push(`<circle cx="${X(bx)}" cy="${Y(by)}" r="13" fill="#111" stroke="#f59e0b" stroke-width="2.5"/><text x="${X(bx)}" y="${(+Y(by) + 5).toFixed(1)}" text-anchor="middle" fill="#f59e0b" font-size="14" font-weight="800" font-family="Arial,sans-serif">${n}</text>`);
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><marker id="mh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#38bdf8"/></marker><marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker></defs>${parts.join('')}</svg>`;
+  }
+  const FX_WORD = { reveal: 'wipe in', pop: 'pop in', highlight: 'glow', dim: 'spotlight', arrow: 'arrow draws', label: 'chip', fadeout: 'fade to black' };
+  /** Numbered move list for the still's legend. */
+  function moveList(cell) {
+    const dur = Math.max(1 / FPS, cell.end - cell.start);
+    const out = [];
+    const cam = cell.camera;
+    if (cam && cam.length === 2 && !cam[0].every((n, i) => Math.abs(n - cam[1][i]) < 0.005)) out.push({ n: '🎥', type: 'camera', time: `0.0–${dur.toFixed(1)} s`, what: cam[1][2] < cam[0][2] - 0.01 ? 'push in' : cam[1][2] > cam[0][2] + 0.01 ? 'pull out' : 'pan' });
+    (cell.fx || []).forEach((f, i) => out.push({ n: i + 1, type: f.type, time: `${((f.at || 0) * dur).toFixed(1)} s`, what: `${FX_WORD[f.type] || f.type}${f.text ? ` “${f.text}”` : ''}${f.type === 'reveal' && f.dir ? ` (${f.dir})` : ''}` }));
+    return out;
+  }
+
+  // ---------- full-screen player ----------
   let root, st = null;
   function build() {
     if (root) return;
-    const style = document.createElement('style');
-    style.textContent = CSS;
-    document.head.appendChild(style);
+    injectCss();
     root = document.createElement('div');
     root.className = 'anx';
     root.hidden = true;
-    root.setAttribute('data-no-feedback', '');
     root.innerHTML = `
       <div class="anx-head"><b class="anx-title">Animatic</b><span class="anx-sub"></span><span style="flex:1"></span>
         <span class="anx-leg">${Object.entries(LAYER_COLOR).map(([l, c]) => `<em style="--c:${c}">${l}</em>`).join('')}</span>
         <button class="btn-sm anx-x" type="button" title="Close (Esc)">✕ Close</button></div>
-      <div class="anx-stage"><img class="anx-b" alt=""><img class="anx-a" alt="">
-        <div class="anx-hud"><span class="sc"></span><span class="ly"></span><span class="tw"></span><span class="fr"></span></div>
-        <div class="anx-cap"><div></div></div></div>
+      <div class="anx-stage"></div>
+      <div class="anx-desc"></div>
       <div class="anx-bar"><div class="ph"></div></div>
       <div class="anx-ctl">
         <button class="btn-sm anx-prev" type="button" title="Previous cell (←)">⏮</button>
@@ -89,7 +276,10 @@
       </div>`;
     document.body.appendChild(root);
     const q = (c) => root.querySelector(c);
-    st = { a: q('.anx-a'), b: q('.anx-b'), cap: q('.anx-cap'), capText: q('.anx-cap div'), bar: q('.anx-bar'), ph: q('.ph'), hud: q('.anx-hud'), tcEl: q('.tc'), act: q('.act'), play: q('.anx-play') };
+    const stage = q('.anx-stage');
+    const view = createView(stage);
+    stage.insertAdjacentHTML('beforeend', '<div class="anx-hud"><span class="sc"></span><span class="ly"></span><span class="tw"></span><span class="fr"></span></div><div class="anx-cap"><div></div></div>');
+    st = { view, cap: q('.anx-cap'), capText: q('.anx-cap div'), bar: q('.anx-bar'), ph: q('.ph'), hud: q('.anx-hud'), tcEl: q('.tc'), act: q('.act'), desc: q('.anx-desc'), play: q('.anx-play') };
     q('.anx-x').onclick = close;
     st.play.onclick = toggle;
     q('.anx-prev').onclick = () => stepCell(-1);
@@ -105,11 +295,10 @@
       else if (e.key === 'ArrowRight') { e.preventDefault(); stepCell(1); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); stepCell(-1); }
     });
-    const size = () => root.style.setProperty('--anx-w', `${Math.floor(Math.min(1280, window.innerWidth - 40, (window.innerHeight - 190) * 16 / 9))}px`);
+    const size = () => root.style.setProperty('--anx-w', `${Math.floor(Math.min(1280, window.innerWidth - 40, (window.innerHeight - 240) * 16 / 9))}px`);
     window.addEventListener('resize', size);
     size();
   }
-
   function drawBar() {
     const T = st.total || 1;
     st.bar.querySelectorAll('i, .range').forEach((x) => x.remove());
@@ -132,7 +321,6 @@
     }
     st.bar.appendChild(frag);
   }
-
   const now = () => (st.useAudio && st.audio.readyState >= 1 ? st.audio.currentTime : st.clockT + (st.playing ? (performance.now() - st.clockAt) / 1000 : 0));
   function cellAt(t) {
     let lo = 0, hi = st.cells.length - 1, best = 0;
@@ -168,42 +356,31 @@
   function toggle() { st.playing ? pause() : play(); }
   function loop() {
     if (!st.playing || root.hidden) return;
-    let t = now();
+    const t = now();
     if (t >= st.range[1]) { pause(); seek(st.range[1] - 0.001); return; }
     draw(t);
     requestAnimationFrame(loop);
   }
-
   function draw(t) {
     const n = cellAt(t), c = st.cells[n];
     if (!c) return;
     if (n !== st.cur) {
-      const prevCell = st.cells[st.cur];
-      if (prevCell && prevCell.img !== c.img) { // keep the outgoing picture underneath for a short dissolve
-        st.b.src = prevCell.img;
-        const pp = pose(prevCell, Math.min(t, prevCell.end));
-        st.b.style.transform = `translateX(${pp.x}%) scale(${pp.scale})`;
-        st.b.style.opacity = 1;
-      }
-      st.a.src = c.img;
+      const prev = st.cells[st.cur];
       st.cur = n;
+      st.prev = prev && Math.abs(prev.end - c.start) < 0.05 ? prev : null;
       st.hud.querySelector('.sc').textContent = c.scene || '';
       st.hud.querySelector('.ly').textContent = c.layer;
       st.hud.querySelector('.tw').textContent = c.tween;
-      st.act.textContent = `${c.keyframe} — ${c.action || ''}`;
+      st.desc.innerHTML = `<b>${esc(c.keyframe)}</b> · ${esc(c.description || c.action || '')}`;
+      st.act.textContent = moveList(c).map((m) => `${m.n} ${m.what} @${m.time}`).join(' · ');
       st.bar.querySelectorAll('i.cur').forEach((x) => x.classList.remove('cur'));
       st.bar.querySelector(`i[data-n="${n}"]`)?.classList.add('cur');
     }
-    const p = pose(c, t);
-    const dissolve = c.tween === 'Pop' || c.tween === 'Fade' ? 1 : Math.min(1, (t - c.start) / 0.15);
-    st.a.style.transform = `translateX(${p.x}%) scale(${p.scale})`;
-    st.a.style.opacity = p.opacity * dissolve;
-    if (p.opacity * dissolve >= 1) st.b.style.opacity = 0;
+    drawView(st.view, c, t, st.prev);
     const fr = Math.floor(t * FPS + 1e-6) + 1;
     st.hud.querySelector('.fr').textContent = `X ${String(fr).padStart(4, '0')} · ${fr - c.frame + 1}/${c.exposure}f`;
     st.tcEl.textContent = `${tc(t)} / ${tc(st.total)}`;
     st.ph.style.left = `${(t / (st.total || 1)) * 100}%`;
-    // captions
     const cue = st.captions.find((x) => t >= x.start && t < x.end);
     if (cue !== st.cue) {
       st.cue = cue;
@@ -213,15 +390,15 @@
     }
     if (cue) st.capText.querySelectorAll('span').forEach((s, i) => s.classList.toggle('on', cue.words[i].s <= t));
   }
-
   function open(opts) {
     build();
     if (st.audio) { st.audio.pause(); st.audio.removeAttribute('src'); }
     const cells = (opts.cells || []).slice().sort((a, b) => a.start - b.start);
     Object.assign(st, {
       cells, captions: opts.captions || [], total: Number(opts.total) || (cells.length ? cells[cells.length - 1].end : 0),
-      cur: -1, cue: undefined, playing: false, clockT: 0, clockAt: performance.now(), useAudio: false,
+      cur: -1, prev: null, cue: undefined, playing: false, clockT: 0, clockAt: performance.now(), useAudio: false,
     });
+    st.view.cell = null;
     st.ownRange = [Math.max(0, opts.from ?? 0), Math.min(st.total, opts.to ?? st.total)];
     st.range = st.ownRange;
     root.querySelector('.anx-all').checked = st.range[0] <= 0 && st.range[1] >= st.total;
@@ -236,7 +413,6 @@
       st.audio.onloadedmetadata = () => { try { st.audio.currentTime = st.clockT; } catch {} };
       st.audio.onerror = () => { const t = now(); st.useAudio = false; st.clockT = t; st.clockAt = performance.now(); };
     }
-    st.b.style.opacity = 0;
     root.hidden = false;
     drawBar();
     seek(st.range[0] + 0.001);
@@ -248,5 +424,5 @@
     root.hidden = true;
   }
 
-  window.DuetAnimatic = { open, close, pose };
+  window.DuetAnimatic = { open, close, pose, createView, drawView, motionSvg, moveList };
 })();

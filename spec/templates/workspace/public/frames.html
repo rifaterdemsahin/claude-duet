@@ -38,7 +38,7 @@
     .frame.P1 { border-left: 5px solid var(--brand); }
     .frame.P2 { border-left: 5px solid var(--accent); }
     .frame.done { opacity: .55; }
-    .frame img { width: 100%; border-radius: 10px; display: block; cursor: zoom-in; border: 1px solid var(--line); }
+    .frame .still > img { width: 100%; border-radius: 10px; display: block; cursor: zoom-in; border: 1px solid var(--line); }
     .fmeta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
     .tcode { font: 800 14px ui-monospace, monospace; color: var(--accent); }
     .kind { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 11px; font-weight: 700; }
@@ -69,6 +69,22 @@
     .xgrid label { font-size: 11px; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
     .xgrid input, .xgrid select, .xgrid textarea { background: #070b16; color: var(--text); border: 1px solid var(--line); border-radius: 7px; padding: 5px 7px; font: inherit; font-size: 12px; }
     .xgrid .wide { grid-column: span 2; }
+    .still { position: relative; }
+    .still .mov { position: absolute; inset: 0; pointer-events: none; }
+    .still .mov svg { width: 100%; height: 100%; display: block; }
+    body.no-mov .still .mov { display: none; }
+    .poses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+    .poses figure { margin: 0; }
+    .poses .pv { border-radius: 6px; border: 1px solid var(--line); }
+    .poses figcaption { font-size: 10.5px; color: var(--muted); text-align: center; margin-top: 2px; letter-spacing: .04em; text-transform: uppercase; }
+    .xdesc { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--muted); margin-top: 8px; }
+    .xdesc textarea, .mjson textarea { background: #070b16; color: var(--text); border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; font: inherit; font-size: 13px; line-height: 1.45; width: 100%; box-sizing: border-box; resize: vertical; }
+    .mjson textarea { font: 11.5px ui-monospace, monospace; }
+    .mjson textarea.bad { border-color: var(--bad); }
+    .mjson summary { cursor: pointer; font-size: 11.5px; color: var(--muted); margin: 4px 0; }
+    .moves { margin: 6px 0 2px; padding-left: 0; list-style: none; font-size: 12px; display: flex; flex-wrap: wrap; gap: 4px 10px; color: var(--text); }
+    .moves b { display: inline-grid; place-items: center; min-width: 17px; height: 17px; border-radius: 9px; border: 1.5px solid var(--brand); color: var(--brand); font-size: 10.5px; margin-right: 3px; }
+    .moves span { color: var(--muted); font: 11px ui-monospace, monospace; }
     .fleft .xgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .fleft .xgrid input, .fleft .xgrid select, .fleft .xgrid textarea { min-width: 0; width: 100%; box-sizing: border-box; }
     .xstat { font-size: 11px; color: var(--muted); }
@@ -110,6 +126,7 @@
       <a class="btn-sm" id="watchLink" href="/player" style="text-decoration:none">▶ Full render</a>
     </div>
     <div class="bar" style="margin-top:0">
+      <label title="Draw the camera move and numbered moves over each frame"><input type="checkbox" id="fMotion" checked> Motion overlay</label>
       <button class="btn-sm" type="button" id="animaticAll" title="Play every X-sheet cell with its tween, the render's sound and 8–12-word captions">🎞️ Play animatic</button>
       <span class="stat">🎬 X-sheet / OpenToonz handoff</span>
       <button class="btn-sm" type="button" id="xsheetCsv">⬇ X-sheet CSV</button>
@@ -184,16 +201,18 @@
     let XS = null;
     async function loadVersion(v) {
       XS = XS || await import('/assets/xsheet-plan.mjs?v={{APP_VERSION}}');
-      const [framesRes, fbRes, manualRes, animRes] = await Promise.all([
+      const [framesRes, fbRes, manualRes, animRes, planRes] = await Promise.all([
         fetch(`/video/frames/${v}/frames.json?ts=${Date.now()}`).then((r) => r.json()),
         fetch(`/api/frame-feedback?render=${v}`).then((x) => x.json()).catch(() => ({ items: {} })),
         fetch(`/api/frames?render=${v}`).then((x) => x.json()).catch(() => ({ items: [] })),
         fetch(`/api/animation?render=${v}`).then((x) => x.json()).catch(() => ({ items: {} })),
+        fetch(`/data/animation-plan.json?ts=${Date.now()}`).then((x) => x.json()).catch(() => ({ frames: {} })),
       ]);
       data = framesRes;
       fb = fbRes.items || {};
       manualItems = manualRes.items || [];
       anim = animRes.items || {};
+      seedPlan = planRes.frames || {};
       data.generatedFrames = data.frames.slice();
       mergeFrames();
       history.replaceState(null, '', '?v=' + v);
@@ -229,17 +248,22 @@
     }
 
     let plan = new Map();
+    let seedPlan = {};
+    const motionOf = (o) => (o && (o.camera || o.fx) ? { camera: o.camera || null, fx: o.fx || [] } : null);
     function animFor(f) {
       const saved = anim[f.key] || {};
+      const seed = seedPlan[f.key] || {};
       const c = plan.get(f.key) || { frame: Math.round(f.t * FPS) + 1, exposure: 1, start: f.t };
       return {
         frame: c.frame,
         start: c.start,
         exposure: saved.exposure || c.exposure,
-        layer: saved.layer || (f.manual ? 'B-roll' : f.kind === 'end' ? 'FX' : 'Graphics'),
+        layer: saved.layer || seed.layer || (f.manual ? 'B-roll' : f.kind === 'end' ? 'FX' : 'Graphics'),
+        description: saved.description ?? seed.description ?? '',
+        motion: saved.motion || motionOf(seed) || { camera: null, fx: [] },
         keyframe: saved.keyframe || (f.manual ? 'Added beat' : f.key),
         action: saved.action ?? (f.line || f.sceneTitle || ''),
-        tween: saved.tween || (f.kind === 'sentence' && f.first ? 'Push in' : 'Hold'),
+        tween: saved.tween || seed.tween || (f.kind === 'sentence' && f.first ? 'Push in' : 'Hold'),
         note: saved.note || '',
       };
     }
@@ -248,6 +272,9 @@
       const TWEENS = ['Hold', 'Push in', 'Pull out', 'Pan left', 'Pan right', 'Pop', 'Fade'];
       return `<details class="xsheet" open data-key="${esc(f.key)}" data-frame="${a.frame}">
         <summary>🎬 Animation keyframe · X-sheet <span class="xsum">${esc(a.layer)} · ${esc(a.tween)} · ${a.exposure}f</span></summary>
+        <label class="xdesc">✍️ Animation description<textarea data-af="description" rows="3" placeholder="What moves in this frame, in time with the line…">${esc(a.description)}</textarea></label>
+        <ol class="moves">${movesHtml(f, a)}</ol>
+        <details class="mjson"><summary>Motion spec (JSON: camera + moves)</summary><textarea data-af="motion" rows="7" spellcheck="false">${esc(JSON.stringify(a.motion, null, 1))}</textarea><div class="stat">camera: [[x,y,scale] start, [x,y,scale] end] · fx: reveal | pop | highlight | dim | arrow | label | fadeout · at = 0–1 of the cell · boxes are 0–1 [x,y,w,h]</div></details>
         <div class="xgrid">
           <label>X-sheet frame<input value="${a.frame} · ${tc(a.start)}" readonly title="Cell starts where the line starts"></label>
           <label>Exposure (frames)<input type="number" min="1" max="900" data-af="exposure" value="${a.exposure}"></label>
@@ -260,6 +287,40 @@
         <div style="display:flex;gap:6px;align-items:center"><button class="btn-sm" type="button" data-anim="${esc(f.key)}" title="Play this cell's tween with sound">▶ Preview animation</button><button class="btn-sm" type="button" data-anim-scene="${esc(f.sceneId)}" data-anim-from="${esc(f.key)}" title="Play the scene from this cell">▶ From here to scene end</button></div>
         <div class="status xstat">Saved with the workspace · OpenToonz reads this via the X-sheet export.</div>
       </details>`;
+    }
+
+    function cellOf(f, a) {
+      return { key: f.key, start: a.start, end: a.start + a.exposure / FPS, frame: a.frame, exposure: a.exposure, img: f.img, layer: a.layer, tween: a.tween, keyframe: a.keyframe, action: a.action, description: a.description, camera: a.motion && a.motion.camera, fx: (a.motion && a.motion.fx) || [], scene: f.sceneLabel };
+    }
+    function movesHtml(f, a) {
+      if (!window.DuetAnimatic) return '';
+      return window.DuetAnimatic.moveList(cellOf(f, a)).map((m) => `<li><b>${m.n}</b> ${esc(m.what)} <span>@ ${m.time}</span></li>`).join('') || '<li class="stat">No moves: the tween alone plays.</li>';
+    }
+    function stillHtml(f, a, i) {
+      const cell = cellOf(f, a);
+      return `<div class="still"><img loading="lazy" src="${f.img}" alt="Frame at ${tc(f.t)}" data-i="${i}"><div class="mov">${window.DuetAnimatic ? window.DuetAnimatic.motionSvg(cell) : ''}</div></div>
+        <div class="poses" data-key="${esc(f.key)}">${['Start', 'Mid', 'End'].map((l) => `<figure><div class="pv"></div><figcaption>${l}</figcaption></figure>`).join('')}</div>`;
+    }
+    const POSE_AT = [0.04, 0.5, 0.97];
+    function drawPoses(f) {
+      const wrap = document.querySelector(`.poses[data-key="${f.key}"]`);
+      if (!wrap || !window.DuetAnimatic) return;
+      const cell = cellOf(f, domAnim(f, animFor(f)));
+      wrap.querySelectorAll('.pv').forEach((el, n) => {
+        if (!el._view) el._view = window.DuetAnimatic.createView(el);
+        el._view.cell = null;
+        window.DuetAnimatic.drawView(el._view, cell, cell.start + POSE_AT[n] * (cell.end - cell.start));
+      });
+    }
+    function refreshMotion(f) {
+      const a = domAnim(f, animFor(f));
+      const card = document.getElementById('f-' + f.key);
+      if (!card) return;
+      const mov = card.querySelector('.mov');
+      if (mov) mov.innerHTML = window.DuetAnimatic.motionSvg(cellOf(f, a));
+      const ol = card.querySelector('.moves');
+      if (ol) ol.innerHTML = movesHtml(f, a);
+      drawPoses(f);
     }
 
     function entryFor(key) { return fb[key] || { text: '', tags: [], severity: '', status: 'open' }; }
@@ -332,7 +393,7 @@
         const next = li >= 0 && li < sceneFrames.length - 1 ? sceneFrames[li + 1].line : '';
         const kindLbl = { 'scene-start': '🎬 Scene start', sentence: '💬 Sentence', line: '💬 Caption line', manual: '🖼️ Added frame', end: '🏁 Final frame' }[f.kind];
         html += `<div class="frame ${hasFb(e) ? 'has-fb ' + (e.severity || '') : ''} ${e && e.status !== 'open' && hasFb(e) ? 'done' : ''}" id="f-${f.key}">
-          <div class="fleft"><img loading="lazy" src="${f.img}" alt="Frame at ${tc(f.t)}" data-i="${i}">
+          <div class="fleft">${stillHtml(f, animFor(f), i)}
             ${xsheetBlock(f, animFor(f))}</div>
           <div>
             <div class="fmeta"><span class="tcode">${tc(f.t)}</span><span>${f.t.toFixed(2)} s · frame ${Math.round(f.t * FPS)}</span><span class="kind">${kindLbl}</span>
@@ -349,7 +410,9 @@
         html += `<div class="insert-row"><button class="btn-sm" type="button" data-add="${addT.toFixed(2)}">＋ Add frame here</button></div>`;
       });
       $('board').innerHTML = html || '<p class="stat">No frames match the filters.</p>';
+      document.body.classList.toggle('no-mov', !$('fMotion').checked);
       wire();
+      visible.forEach(drawPoses);
       stats();
     }
 
@@ -399,8 +462,15 @@
               action: field('action').value,
               tween: field('tween').value,
               note: field('note').value,
+              description: field('description').value,
             };
             const st = box.querySelector('.xstat');
+            try { body.motion = JSON.parse(field('motion').value); field('motion').classList.remove('bad'); }
+            catch { field('motion').classList.add('bad'); st.textContent = '⚠ Motion JSON is not valid: not saved'; return; }
+            // null = keep following the built plan (public/data/animation-plan.json)
+            const seed = seedPlan[key] || {};
+            if (body.description === (seed.description ?? '')) body.description = null;
+            if (JSON.stringify(body.motion) === JSON.stringify(motionOf(seed))) body.motion = null;
             st.textContent = 'Saving…';
             try {
               const r = await fetch('/api/animation', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then((x) => x.json());
@@ -413,9 +483,12 @@
             } catch { st.textContent = '⚠ Not saved'; }
           }, 600);
         };
-        box.querySelectorAll('[data-af]').forEach((el) => { el.addEventListener('input', save); el.addEventListener('change', save); });
+        const f = data.frames.find((x) => x.key === key);
+        let rt;
+        const live = () => { clearTimeout(rt); rt = setTimeout(() => f && refreshMotion(f), 250); };
+        box.querySelectorAll('[data-af]').forEach((el) => { el.addEventListener('input', () => { save(); live(); }); el.addEventListener('change', save); });
       });
-      document.querySelectorAll('.frame img').forEach((img) => img.onclick = () => openLb(Number(img.dataset.i)));
+      document.querySelectorAll('.frame .still > img').forEach((img) => img.onclick = () => openLb(Number(img.dataset.i)));
       document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => playFrame(visible[Number(b.dataset.play)]));
     }
 
@@ -677,13 +750,13 @@
     // ---- animatic: the X-sheet cells played with their tweens, sound and captions ----
     function animaticCells() {
       return data.frames.map((f) => {
-        const a = domAnim(f, animFor(f));
-        return { key: f.key, start: a.start, end: a.start + a.exposure / FPS, frame: a.frame, exposure: a.exposure, img: f.img, layer: a.layer, tween: a.tween, keyframe: a.keyframe, action: a.action, scene: f.sceneLabel };
+        return cellOf(f, domAnim(f, animFor(f)));
       });
     }
     function openAnimatic(from, to, title) {
       window.DuetAnimatic.open({ title, audio: data.render, total: data.totalDuration, cells: animaticCells(), captions: data.captions || [], from, to });
     }
+    $('fMotion').onchange = () => document.body.classList.toggle('no-mov', !$('fMotion').checked);
     $('animaticAll').onclick = () => openAnimatic(0, data.totalDuration, `Animatic · ${data.version}`);
     document.addEventListener('click', (e) => {
       const one = e.target.closest('[data-anim]');
@@ -712,6 +785,8 @@
       if (val('action') !== undefined) out.action = val('action');
       if (val('tween')) out.tween = val('tween');
       if (val('note') !== undefined) out.note = val('note');
+      if (val('description') !== undefined) out.description = val('description');
+      if (val('motion')) { try { const m = JSON.parse(val('motion')); if (m && typeof m === 'object') out.motion = m; } catch {} }
       return out;
     }
     function animationRows() {
@@ -721,7 +796,7 @@
           frame: a.frame, time: Number(a.start.toFixed(2)), timecode: tc(a.start), exposure: a.exposure,
           layer: a.layer, keyframe: a.keyframe, action: a.action, tween: a.tween,
           vectorTween: { type: a.tween, easing: 'easeInOut', durationFrames: a.exposure },
-          note: a.note, scene: f.sceneLabel, key: f.key, render: data.version,
+          note: a.note, description: a.description, motion: a.motion, scene: f.sceneLabel, key: f.key, render: data.version,
         };
       });
     }
@@ -734,8 +809,8 @@
     }
     $('xsheetCsv').onclick = () => {
       const rows = animationRows();
-      const head = ['X-sheet frame', 'Timecode', 'Exposure (frames)', 'Layer', 'Keyframe', 'Action / dialogue', 'Tween', 'Vector tween', 'Note', 'Scene', 'Render'];
-      const body = rows.map((r) => [r.frame, r.timecode, r.exposure, r.layer, r.keyframe, r.action, r.tween, r.vectorTween.type, r.note, r.scene, r.render].map(csvCell).join(','));
+      const head = ['X-sheet frame', 'Timecode', 'Exposure (frames)', 'Layer', 'Keyframe', 'Action / dialogue', 'Tween', 'Vector tween', 'Note', 'Animation description', 'Motion (JSON)', 'Scene', 'Render'];
+      const body = rows.map((r) => [r.frame, r.timecode, r.exposure, r.layer, r.keyframe, r.action, r.tween, r.vectorTween.type, r.note, r.description, r.motion ? JSON.stringify(r.motion) : '', r.scene, r.render].map(csvCell).join(','));
       download(`{{APP_NAME}}-xsheet-${data.version}.csv`, [head.map(csvCell).join(','), ...body].join('\n'), 'text/csv;charset=utf-8');
       $('xsheetMsg').textContent = `${rows.length} X-sheet rows exported.`;
     };
@@ -743,7 +818,7 @@
       const rows = animationRows();
       const payload = {
         render: data.version, fps: FPS, generatedAt: new Date().toISOString(),
-        columns: ['frame', 'timecode', 'exposure', 'layer', 'keyframe', 'action', 'tween', 'note', 'scene'],
+        columns: ['frame', 'timecode', 'exposure', 'layer', 'keyframe', 'action', 'tween', 'note', 'description', 'motion', 'scene'],
         opentoonz: {
           target: 'OpenToonz', vectorTween: true,
           handoff: 'Create one cell per row at its X-sheet frame with the exposure, put it on the named layer, and apply the vector tween for the exposure length.',
@@ -761,7 +836,7 @@
         'One X-sheet row per cell; vector tween runs for the exposure length.',
         '',
         'Frame | Exp | Layer | Keyframe | Action | Tween | Note',
-        ...rows.map((r) => `${r.frame} | ${r.exposure} | ${r.layer} | ${r.keyframe} | ${r.action} | ${r.tween} | ${r.note}`),
+        ...rows.map((r) => `${r.frame} | ${r.exposure} | ${r.layer} | ${r.keyframe} | ${r.action} | ${r.tween} | ${r.note} | ${r.description}`),
       ];
       try { await navigator.clipboard.writeText(lines.join('\n')); $('xsheetMsg').textContent = 'OT brief copied.'; }
       catch { $('xsheetMsg').textContent = 'Clipboard blocked.'; }

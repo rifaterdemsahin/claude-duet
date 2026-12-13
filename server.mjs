@@ -128,7 +128,8 @@ function defaultMenu() {
 }
 
 // Minimal, dependency-free PDF writer for the Canva direction brief (text-only, Helvetica).
-const pdfEscape = (s) => String(s).replace(/[\\()]/g, (m) => '\\' + m).replace(/[\r\n]+/g, ' ').replace(/[^\x20-\x7E]/g, '?');
+const PDF_ASCII = { '“': '"', '”': '"', '‘': "'", '’': "'", '—': '-', '–': '-', '→': '->', '←': '<-', '↑': '^', '↓': 'v', '…': '...', '·': '-', '⚠': '!', '×': 'x', ' ': ' ' };
+const pdfEscape = (s) => String(s).replace(/[“”‘’—–→←↑↓…·⚠× ]/g, (c) => PDF_ASCII[c]).replace(/[\\()]/g, (m) => '\\' + m).replace(/[\r\n]+/g, ' ').replace(/[^\x20-\x7E]/g, '?');
 function pdfWrap(text, size, maxWidth, bold = false) {
   const max = Math.max(8, Math.floor(maxWidth / (size * (bold ? 0.54 : 0.5))));
   const lines = [];
@@ -450,6 +451,33 @@ async function stageDeckData(store) {
 }
 
 
+// Animation motion spec (see public/assets/animatic.js): camera [[x,y,s],[x,y,s]] + up to 16 fx.
+function sanitizeMotion(m) {
+  if (!m || typeof m !== 'object') return null;
+  const n = (v, a = 0, b = 1) => Math.min(b, Math.max(a, Number(v) || 0));
+  const r = (v) => Number(v.toFixed(3));
+  const pt = (p) => Array.isArray(p) && p.length >= 2 ? [r(n(p[0])), r(n(p[1]))] : null;
+  const FX = ['reveal', 'pop', 'highlight', 'dim', 'arrow', 'label', 'fadeout'];
+  const cam = Array.isArray(m.camera) && m.camera.length === 2 && m.camera.every((c) => Array.isArray(c) && c.length === 3)
+    ? m.camera.map((c) => { const sc = n(c[2], 0.2, 1); return [r(n(c[0], 0, 1 - sc)), r(n(c[1], 0, 1 - sc)), r(sc)]; }) : null;
+  const fx = (Array.isArray(m.fx) ? m.fx : []).filter((f) => f && FX.includes(f.type)).slice(0, 16).map((f) => {
+    const o = { type: f.type, at: r(n(f.at)), dur: r(n(f.dur ?? 0.5, 0.05, 10)) };
+    if (Array.isArray(f.box) && f.box.length === 4) o.box = f.box.map((v) => r(n(v)));
+    if (pt(f.from)) o.from = pt(f.from);
+    if (pt(f.to)) o.to = pt(f.to);
+    if (pt(f.pos)) o.pos = pt(f.pos);
+    if (f.text) o.text = String(f.text).slice(0, 60);
+    if (['left', 'right', 'up', 'down'].includes(f.dir)) o.dir = f.dir;
+    return o;
+  });
+  return { camera: cam, fx };
+}
+
+async function readAnimationPlan() {
+  const p = join(PUBLIC, 'data', 'animation-plan.json');
+  try { return existsSync(p) ? JSON.parse(await readFile(p, 'utf8')).frames || {} : {}; } catch { return {}; }
+}
+
 async function xsheetData(render) {
   const fp = join(PUBLIC, 'video', 'frames', render, 'frames.json');
   if (!render || !existsSync(fp)) return null;
@@ -464,9 +492,13 @@ async function xsheetData(render) {
   });
   const all = [...(frameData.frames || []), ...manual].sort((a, b) => a.t - b.t || (a.manual ? 1 : 0) - (b.manual ? 1 : 0));
   const plan = cellPlan(all, frameData.totalDuration);
+  const seedPlan = await readAnimationPlan();
   const rows = all.map((f) => {
     const c = plan.get(f.key);
-    const a = saved[f.key] || {};
+    const seed = seedPlan[f.key] || {};
+    const a = { ...saved[f.key] };
+    if (!a.layer && seed.layer) a.layer = seed.layer;
+    if (!a.tween && seed.tween) a.tween = seed.tween;
     return {
       frame: c.frame,
       time: Number(c.start.toFixed(2)),
@@ -476,6 +508,8 @@ async function xsheetData(render) {
       action: a.action ?? (f.line || f.sceneTitle || ''),
       tween: a.tween || (f.kind === 'sentence' && f.first ? 'Push in' : 'Hold'),
       note: a.note || '',
+      description: a.description ?? seed.description ?? '',
+      motion: a.motion || (seed.camera || seed.fx ? { camera: seed.camera || null, fx: seed.fx || [] } : null),
       scene: f.sceneLabel, key: f.key, line: f.line || '',
     };
   });
@@ -561,8 +595,14 @@ async function buildStoryboardPdf(data) {
     yy = text(`FRAME ${r.frame} · EXPOSURE ${r.exposure}f`, { x: RX, y: yy - 2, size: 9, bold: true });
     yy = text(`LAYER ${r.layer} · TWEEN ${r.tween}`, { x: RX, y: yy - 1, size: 9 });
     yy = text(`KEYFRAME ${r.keyframe}`, { x: RX, y: yy - 1, size: 8.5, color: MUT });
-    yy = text('ACTION', { x: RX, y: yy - 8, size: 7.5, bold: true, color: MUT });
-    yy = text(r.action, { x: RX, y: yy - 1, size: 8.5, maxW: RW, gap: 6 });
+    if (r.description) {
+      yy = text('ANIMATION', { x: RX, y: yy - 8, size: 7.5, bold: true, color: AMBER });
+      yy = text(r.description, { x: RX, y: yy - 1, size: 8.5, maxW: RW, gap: 6 });
+    }
+    if (r.action && r.action !== r.line) { // the default action repeats the spoken line above
+      yy = text('ACTION', { x: RX, y: yy - 8, size: 7.5, bold: true, color: MUT });
+      yy = text(r.action, { x: RX, y: yy - 1, size: 8.5, maxW: RW, gap: 6 });
+    }
     if (r.note) {
       yy = text('NOTE', { x: RX, y: yy - 2, size: 7.5, bold: true, color: MUT });
       text(r.note, { x: RX, y: yy - 1, size: 8, color: MUT, maxW: RW });
@@ -1512,6 +1552,11 @@ const server = createServer(async (req, res) => {
         note: String(body.note ?? prev.note ?? '').slice(0, 300),
         updatedAt: new Date().toISOString(),
       };
+      // description / motion: null = follow the built plan (public/data/animation-plan.json)
+      const desc = body.description === undefined ? prev.description : body.description;
+      if (desc !== null && desc !== undefined) item.description = String(desc).slice(0, 800);
+      const motion = body.motion === undefined ? prev.motion : sanitizeMotion(body.motion);
+      if (motion) item.motion = motion;
       items[key] = item;
       await writeStore(store);
       return send(res, 200, { ok: true, item });
@@ -1524,7 +1569,7 @@ const server = createServer(async (req, res) => {
       if (!data) return send(res, 404, { error: 'no frames for render' });
       return send(res, 200, {
         render, fps: 30, generatedAt: new Date().toISOString(),
-        columns: ['frame', 'time', 'exposure', 'layer', 'keyframe', 'action', 'tween', 'note', 'scene'],
+        columns: ['frame', 'time', 'exposure', 'layer', 'keyframe', 'action', 'tween', 'note', 'description', 'motion', 'scene'],
         opentoonz: { target: 'OpenToonz', vectorTween: true, handoff: 'Create one cell per row at its X-sheet frame with the exposure, on the named layer, and apply the vector tween for the exposure length.', mcp: 'No OpenToonz MCP is configured on this server.' },
         rows: data.rows,
       });

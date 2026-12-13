@@ -1,0 +1,1709 @@
+{
+ "about": "Animation plan source: one animation description + motion spec per storyboard frame (key = <scene>-<sentence>). Boxes are [x, y, w, h] in 0–1 of the 1920×1080 frame; a camera point is a region name, \"wide\", or [x, y, scale]. \"at\" is a 0–1 fraction of the cell or \"word:<word>\" (resolved from the Kokoro word timings). Build with: node tools/hyperframes/build-animation-plan.mjs → public/data/animation-plan.json",
+ "fxTypes": {
+  "reveal": "the region wipes in (dir: right | left | up | down)",
+  "pop": "the region scales in with a small overshoot",
+  "highlight": "amber outline + glow pulses around the region",
+  "dim": "everything except the region darkens (spotlight)",
+  "arrow": "a line draws from → to",
+  "label": "a callout chip pops in at a point",
+  "fadeout": "the picture fades to black"
+ },
+ "regions": {
+  "s1": {
+   "title": [
+    0.035,
+    0.14,
+    0.4,
+    0.068
+   ],
+   "face": [
+    0.035,
+    0.228,
+    0.222,
+    0.68
+   ],
+   "card": [
+    0.31,
+    0.3,
+    0.62,
+    0.552
+   ],
+   "row1": [
+    0.329,
+    0.426,
+    0.578,
+    0.104
+   ],
+   "row2": [
+    0.329,
+    0.549,
+    0.578,
+    0.104
+   ],
+   "row3": [
+    0.329,
+    0.672,
+    0.578,
+    0.104
+   ],
+   "avatar": [
+    0.848,
+    0.448,
+    0.043,
+    0.072
+   ],
+   "strip": [
+    0.288,
+    0.848,
+    0.662,
+    0.062
+   ]
+  },
+  "s2": {
+   "title": [
+    0.033,
+    0.163,
+    0.606,
+    0.196
+   ],
+   "bars": [
+    0.085,
+    0.2,
+    0.282,
+    0.53
+   ],
+   "bar1": [
+    0.087,
+    0.44,
+    0.055,
+    0.285
+   ],
+   "bar2": [
+    0.16,
+    0.367,
+    0.055,
+    0.358
+   ],
+   "bar3": [
+    0.232,
+    0.285,
+    0.055,
+    0.44
+   ],
+   "bar4": [
+    0.305,
+    0.2,
+    0.055,
+    0.525
+   ],
+   "ring": [
+    0.54,
+    0.27,
+    0.285,
+    0.5
+   ],
+   "fixLabel": [
+    0.835,
+    0.455,
+    0.035,
+    0.035
+   ],
+   "adaptLabel": [
+    0.627,
+    0.805,
+    0.05,
+    0.035
+   ]
+  },
+  "s3": {
+   "title": [
+    0.035,
+    0.14,
+    0.14,
+    0.068
+   ],
+   "face": [
+    0.035,
+    0.228,
+    0.222,
+    0.68
+   ],
+   "heading": [
+    0.31,
+    0.3,
+    0.22,
+    0.08
+   ],
+   "channels": [
+    0.319,
+    0.465,
+    0.12,
+    0.083
+   ],
+   "invites": [
+    0.8,
+    0.465,
+    0.12,
+    0.083
+   ],
+   "tokens": [
+    0.555,
+    0.568,
+    0.128,
+    0.134
+   ],
+   "tasks": [
+    0.319,
+    0.724,
+    0.12,
+    0.083
+   ],
+   "triage": [
+    0.8,
+    0.724,
+    0.12,
+    0.083
+   ],
+   "diagram": [
+    0.31,
+    0.44,
+    0.62,
+    0.4
+   ],
+   "strip": [
+    0.288,
+    0.848,
+    0.662,
+    0.062
+   ]
+  },
+  "s4": {
+   "title": [
+    0.033,
+    0.163,
+    0.606,
+    0.196
+   ],
+   "line1": [
+    0.048,
+    0.188,
+    0.53,
+    0.078
+   ],
+   "line2": [
+    0.048,
+    0.26,
+    0.54,
+    0.078
+   ],
+   "panel": [
+    0.12,
+    0.135,
+    0.78,
+    0.73
+   ],
+   "meter": [
+    0.152,
+    0.44,
+    0.632,
+    0.066
+   ],
+   "rows": [
+    0.152,
+    0.56,
+    0.64,
+    0.24
+   ]
+  },
+  "s5": {
+   "chips": [
+    0.038,
+    0.14,
+    0.398,
+    0.052
+   ],
+   "heading": [
+    0.06,
+    0.1,
+    0.32,
+    0.045
+   ],
+   "email": [
+    0.077,
+    0.256,
+    0.158,
+    0.096
+   ],
+   "calendar": [
+    0.244,
+    0.19,
+    0.158,
+    0.096
+   ],
+   "drive": [
+    0.452,
+    0.182,
+    0.158,
+    0.096
+   ],
+   "slack": [
+    0.671,
+    0.247,
+    0.158,
+    0.096
+   ],
+   "duet": [
+    0.383,
+    0.515,
+    0.232,
+    0.172
+   ],
+   "github": [
+    0.119,
+    0.812,
+    0.158,
+    0.096
+   ],
+   "brain": [
+    0.692,
+    0.803,
+    0.158,
+    0.096
+   ],
+   "avatar": [
+    0.027,
+    0.77,
+    0.102,
+    0.18
+   ],
+   "sources": [
+    0.07,
+    0.17,
+    0.77,
+    0.2
+   ]
+  },
+  "s6": {
+   "title": [
+    0.035,
+    0.14,
+    0.29,
+    0.068
+   ],
+   "face": [
+    0.035,
+    0.228,
+    0.222,
+    0.68
+   ],
+   "job1": [
+    0.319,
+    0.444,
+    0.193,
+    0.285
+   ],
+   "job2": [
+    0.538,
+    0.444,
+    0.193,
+    0.285
+   ],
+   "job3": [
+    0.757,
+    0.444,
+    0.193,
+    0.285
+   ],
+   "jobs": [
+    0.31,
+    0.43,
+    0.65,
+    0.31
+   ],
+   "strip": [
+    0.288,
+    0.848,
+    0.662,
+    0.062
+   ]
+  },
+  "s7": {
+   "title": [
+    0.033,
+    0.163,
+    0.455,
+    0.122
+   ],
+   "duet": [
+    0.092,
+    0.41,
+    0.16,
+    0.41
+   ],
+   "dots": [
+    0.3,
+    0.41,
+    0.16,
+    0.41
+   ],
+   "grok": [
+    0.508,
+    0.255,
+    0.16,
+    0.565
+   ],
+   "deepseek": [
+    0.717,
+    0.53,
+    0.16,
+    0.29
+   ],
+   "duetPrice": [
+    0.14,
+    0.355,
+    0.065,
+    0.045
+   ],
+   "dotsPrice": [
+    0.348,
+    0.355,
+    0.065,
+    0.045
+   ],
+   "grokPrice": [
+    0.553,
+    0.2,
+    0.07,
+    0.045
+   ],
+   "value": [
+    0.8,
+    0.245,
+    0.162,
+    0.548
+   ],
+   "chart": [
+    0.08,
+    0.19,
+    0.8,
+    0.66
+   ]
+  },
+  "s8": {
+   "title": [
+    0.033,
+    0.163,
+    0.606,
+    0.196
+   ],
+   "list": [
+    0.08,
+    0.33,
+    0.43,
+    0.5
+   ],
+   "card": [
+    0.56,
+    0.237,
+    0.38,
+    0.58
+   ],
+   "free": [
+    0.581,
+    0.393,
+    0.15,
+    0.045
+   ],
+   "join": [
+    0.581,
+    0.551,
+    0.223,
+    0.072
+   ],
+   "avatar": [
+    0.892,
+    0.81,
+    0.076,
+    0.115
+   ]
+  },
+  "end": {
+   "card": [
+    0.56,
+    0.237,
+    0.38,
+    0.58
+   ],
+   "join": [
+    0.581,
+    0.551,
+    0.223,
+    0.072
+   ]
+  }
+ },
+ "frames": {
+  "s1-1": {
+   "layer": "Graphics",
+   "tween": "Push in",
+   "description": "Cold open. The title “Hook: the bar went up again” wipes in left to right while the camera eases in from a wide shot. The face-cam panel and the Duet card are already on screen, quiet.",
+   "camera": [
+    "wide",
+    [
+     0.02,
+     0.06,
+     0.92
+    ]
+   ],
+   "fx": [
+    {
+     "type": "reveal",
+     "box": "title",
+     "at": 0,
+     "dur": 0.7,
+     "dir": "right"
+    },
+    {
+     "type": "highlight",
+     "box": "title",
+     "at": "word:again.",
+     "dur": 0.8
+    }
+   ]
+  },
+  "s1-2": {
+   "layer": "Graphics",
+   "tween": "Push in",
+   "description": "The camera pushes from the wide shot onto the Claude Duet card. The card pops forward on “Claude Duet”, then its three rows reveal top to bottom as “every bot that is available” is said.",
+   "camera": [
+    "wide",
+    "card"
+   ],
+   "fx": [
+    {
+     "type": "pop",
+     "box": "card",
+     "at": "word:Claude",
+     "dur": 0.45
+    },
+    {
+     "type": "reveal",
+     "box": "row1",
+     "at": "word:installing",
+     "dur": 0.4,
+     "dir": "right"
+    },
+    {
+     "type": "reveal",
+     "box": "row2",
+     "at": "word:available",
+     "dur": 0.4,
+     "dir": "right"
+    },
+    {
+     "type": "reveal",
+     "box": "row3",
+     "at": "word:actually",
+     "dur": 0.4,
+     "dir": "right"
+    }
+   ]
+  },
+  "s1-3": {
+   "layer": "FX",
+   "tween": "Pop",
+   "description": "Beat on “Welcome, Claude.” — the round R avatar on the first row pops in with an overshoot and a small “Welcome, Claude” chip appears beside it.",
+   "camera": [
+    "card",
+    "card"
+   ],
+   "fx": [
+    {
+     "type": "pop",
+     "box": "avatar",
+     "at": 0.05,
+     "dur": 0.35
+    },
+    {
+     "type": "label",
+     "pos": [
+      0.74,
+      0.4
+     ],
+     "text": "Welcome, Claude",
+     "at": 0,
+     "dur": 0.3
+    }
+   ]
+  },
+  "s1-4": {
+   "layer": "Graphics",
+   "tween": "Push in",
+   "description": "The camera pushes into the first row: “Found: a Skool member waiting for an invite”. The row glows amber on “lead”, and the rest of the card dims as the joke lands on “outsourced”.",
+   "camera": [
+    "card",
+    "row1"
+   ],
+   "fx": [
+    {
+     "type": "highlight",
+     "box": "row1",
+     "at": "word:lead",
+     "dur": 1.2
+    },
+    {
+     "type": "dim",
+     "box": "row1",
+     "at": "word:sharper,",
+     "dur": 0.5
+    }
+   ]
+  },
+  "s1-5": {
+   "layer": "Graphics",
+   "tween": "Pull out",
+   "description": "Pull back to the full layout. The bottom strip “CLAUDE DUET · 3-MINUTE EXPLAINER” highlights on “one idea to keep” to set up the thesis.",
+   "camera": [
+    "row1",
+    "wide"
+   ],
+   "fx": [
+    {
+     "type": "highlight",
+     "box": "strip",
+     "at": "word:idea",
+     "dur": 1.0
+    }
+   ]
+  },
+  "s2-1": {
+   "layer": "Graphics",
+   "tween": "Push in",
+   "description": "Thesis card. The four expectation bars grow bottom to top one after another — every few months the bar goes up — and an “expectations ↑” chip pops beside the tallest.",
+   "camera": [
+    "wide",
+    [
+     0.0,
+     0.08,
+     0.9
+    ]
+   ],
+   "fx": [
+    {
+     "type": "reveal",
+     "box": "bar1",
+     "at": "word:every",
+     "dur": 0.5,
+     "dir": "up"
+    },
+    {
+     "type": "reveal",
+     "box": "bar2",
+     "at": "word:months",
+     "dur": 0.5,
+     "dir": "up"
+    },
+    {
+     "type": "reveal",
+     "box": "bar3",
+     "at": "word:better,",
+     "dur": 0.5,
+     "dir": "up"
+    },
+    {
+     "type": "reveal",
+     "box": "bar4",
+     "at": "word:expectations",
+     "dur": 0.5,
+     "dir": "up"
+    },
+    {
+     "type": "label",
+     "pos": [
+      0.37,
+      0.43
+     ],
+     "text": "expectations ↑",
+     "at": "word:up.",
+     "dur": 0.3
+    }
+   ]
+  },
+  "s2-2": {
+   "layer": "Graphics",
+   "tween": "Pan right",
+   "description": "The camera drifts right from the bars to the loop ring. An arrow draws from the tallest bar into the ring on “agent that comes to you”.",
+   "camera": [
+    "bars",
+    "ring"
+   ],
+   "fx": [
+    {
+     "type": "arrow",
+     "from": [
+      0.36,
+      0.3
+     ],
+     "to": [
+      0.55,
+      0.45
+     ],
+     "at": "word:agent",
+     "dur": 0.6
+    },
+    {
+     "type": "highlight",
+     "box": "ring",
+     "at": "word:comes",
+     "dur": 1.0
+    }
+   ]
+  },
+  "s2-3": {
+   "layer": "Graphics",
+   "tween": "Pop",
+   "description": "Short punch line “You cannot out-memorise the change.” The title card pops forward and everything else dims behind it.",
+   "camera": [
+    "wide",
+    "wide"
+   ],
+   "fx": [
+    {
+     "type": "dim",
+     "box": "title",
+     "at": 0,
+     "dur": 0.3
+    },
+    {
+     "type": "pop",
+     "box": "title",
+     "at": 0.02,
+     "dur": 0.35
+    }
+   ]
+  },
+  "s2-4": {
+   "layer": "Graphics",
+   "tween": "Push in",
+   "description": "The loop is drawn on the ring: labels appear in order build → fix → adapt as each word is spoken, with an arrow chasing around the circle.",
+   "camera": [
+    "wide",
+    [
+     0.4,
+     0.1,
+     0.6
+    ]
+   ],
+   "fx": [
+    {
+     "type": "label",
+     "pos": [
+      0.6,
+      0.29
+     ],
+     "text": "build",
+     "at": "word:build",
+     "dur": 0.3
+    },
+    {
+     "type": "arrow",
+     "from": [
+      0.72,
+      0.3
+     ],
+     "to": [
+      0.82,
+      0.48
+     ],
+     "at": "word:break",
+     "dur": 0.5
+    },
+    {
+     "type": "highlight",
+     "box": "fixLabel",
+     "at": "word:fix",
+     "dur": 0.8
+    },
+    {
+     "type": "arrow",
+     "from": [
+      0.8,
+      0.62
+     ],
+     "to": [
+      0.68,
+      0.78
+     ],
+     "at": "word:repeat",
+     "dur": 0.5
+    },
+    {
+     "type": "highlight",
+     "box": "adaptLabel",
+     "at": "word:adapt",
+     "dur": 0.8
+    }
+   ]
+  },
+  "s2-5": {
+   "layer": "Graphics",
+   "tween": "Push in",
+   "description": "Push into the centre of the ring. Two chips split the loop: “Duet: first pass” then “You: judgement”.",
+   "camera": [
+    [
+     0.4,
+     0.1,
+     0.6
+    ],
+    "ring"
+   ],
+   "fx": [
+    {
+     "type": "label",
+     "pos": [
+      0.6,
+      0.47
+     ],
+     "text": "Duet: first pass",
+     "at": "word:first",
+     "dur": 0.3
+    },
+    {
+     "type": "label",
+     "pos": [
+      0.6,
+      0.56
+     ],
+     "text": "You: judgement",
+     "at": "word:judgement.",
+     "dur": 0.3
+    }
+   ]
+  },
+  "s3-1": {
+   "layer": "A-roll",
+   "tween": "Push in",
+   "description": "“So what is it?” — the camera eases toward the face-cam panel, which glows as the question is asked.",
+   "camera": [
+    "wide",
+    [
+     0.0,
+     0.15,
+     0.75
+    ]
+   ],
+   "fx": [
+    {
+     "type": "highlight",
+     "box": "face",
+     "at": 0.1,
+     "dur": 0.8
+    }
+   ]
+  },
+  "s3-2": {
+   "layer": "Graphics",
+   "tween": "Hold",
+   "description": "“Normal Claude waits for a question.” The diagram side dims and holds still — nothing happens until you ask — while the face cam stays lit.",
+   "camera": [
+    [
+     0.0,
+     0.15,
+     0.75
+    ],
+    [
+     0.0,
+     0.15,
+     0.75
+    ]
+   ],
+   "fx": [
+    {
+     "type": "dim",
+     "box": "face",
+     "at": 0,
+     "dur": 0.4
+    },
+    {
+     "type": "label",
+     "pos": [
+      0.32,
+      0.62
+     ],
+     "text": "waiting…",
+     "at": "word:waits",
+     "dur": 0.3
+    }
+   ]
+  },
+  "s3-3": {
+   "layer": "Graphics",
+   "tween": "Push in",
+   "description": "Duet messages you first. The TOKENS hub pops, then an arrow shoots from it to Channels and a “morning brief” chip appears.",
+   "camera": [
+    "wide",
+    "diagram"
+   ],
+   "fx": [
+    {
+     "type": "pop",
+     "box": "tokens",
+     "at": "word:Duet",
+     "dur": 0.4
+    },
+    {
+     "type": "arrow",
+     "from": [
+      0.555,
+      0.6
+     ],
+     "to": [
+      0.44,
+      0.51
+     ],
+     "at": "word:first:",
+     "dur": 0.5
+    },
+    {
+     "type": "label",
+     "pos": [
+      0.33,
+      0.43
+     ],
+     "text": "morning brief",
+     "at": "word:morning,",
+     "dur": 0.3
+    }
+   ]
+  },
+  "s3-4": {
+   "layer": "Graphics",
+   "tween": "Hold",
+   "description": "The sources light up in turn as they are named — Channels (email), Invites (calendar), Tasks (Slack) — then Triage on “data sources”, each with a line back to TOKENS.",
+   "camera": [
+    "diagram",
+    "diagram"
+   ],
+   "fx": [
+    {
+     "type": "highlight",
+     "box": "channels",
+     "at": "word:email,",
+     "dur": 0.6
+    },
+    {
+     "type": "highlight",
+     "box": "invites",
+     "at": "word:calendar",
+     "dur": 0.6
+    },
+    {
+     "type": "highlight",
+     "box": "tasks",
+     "at": "word:Slack,",
+     "dur": 0.6
+    },
+    {
+     "type": "highlight",
+     "box": "triage",
+     "at": "word:sources",
+     "dur": 0.6
+    },
+    {
+     "type": "label",
+     "pos": [
+      0.56,
+      0.82
+     ],
+     "text": "your second brain · GitHub repo",
+     "at": "word:brain,",
+     "dur": 0.3
+    }
+   ]
+  },
+  "s3-5": {
+   "layer": "Graphics",
+   "tween": "Pan right",
+   "description": "Own computer in the cloud: the camera pans from Tasks across to Triage. Tasks glows on “bigger jobs”, Triage on “asks before anything sensitive” with an “asks first” chip.",
+   "camera": [
+    [
+     0.25,
+     0.4,
+     0.55
+    ],
+    [
+     0.45,
+     0.4,
+     0.55
+    ]
+   ],
+   "fx": [
+    {
+     "type": "highlight",
+     "box": "tasks",
+     "at": "word:jobs",
+     "dur": 0.8
+    },
+    {
+     "type": "highlight",
+     "box": "triage",
+     "at": "word:asks",
+     "dur": 1.0
+    },
+    {
+     "type": "label",
+     "pos": [
+      0.79,
+      0.84
+     ],
+     "text": "asks first",
+     "at": "word:sensitive.",
+     "dur": 0.3
+    }
+   ]
+  },
+  "s3-6": {
+   "layer": "Graphics",
+   "tween": "Pull out",
+   "description": "Pull back to the full slide for the button line; the strip “IT MESSAGES YOU FIRST · OWN CLOUD COMPUTER · ASKS FIRST” wipes across.",
+   "camera": [
+    [
+     0.45,
+     0.4,
+     0.55
+    ],
+    "wide"
+   ],
+   "fx": [
+    {
+     "type": "reveal",
+     "box": "strip",
+     "at": 0.1,
+     "dur": 0.7,
+     "dir": "right"
+    }
+   ]
+  },
+  "s4-1": {
+   "layer": "Graphics",
+   "tween": "Pop",
+   "description": "“What changed?” — the headline card pops in over the dimmed usage panel.",
+   "camera": [
+    "wide",
+    "wide"
+   ],
+   "fx": [
+    {
+     "type": "pop",
+     "box": "title",
+     "at": 0,
+     "dur": 0.35
+    }
+   ]
+  },
+  "s4-2": {
+   "layer": "Graphics",
+   "tween": "Hold",
+   "description": "The headline reads out in order: “150+ COUNTRIES · WAITLIST” highlights first, then “POSSIBLE · BILLING COUNTRY” on “billing country”.",
+   "camera": [
+    "wide",
+    [
+     0.0,
+     0.08,
+     0.75
+    ]
+   ],
+   "fx": [
+    {
+     "type": "highlight",
+     "box": "line1",
+     "at": "word:150-plus",
+     "dur": 1.2
+    },
+    {
+     "type": "highlight",
+     "box": "line2",
+     "at": "word:billing",
+     "dur": 1.2
+    }
+   ]
+  },
+  "s4-3": {
+   "layer": "Graphics",
+   "tween": "Push in",
+   "description": "Headline done, details can wait: the card dims away and the camera eases onto the usage panel underneath, ready for “what it does next”. [CONFIRM: the $51.85 / $250 figure is not in the script — replace or blur]",
+   "camera": [
+    "wide",
+    "panel"
+   ],
+   "fx": [
+    {
+     "type": "dim",
+     "box": "panel",
+     "at": "word:details",
+     "dur": 0.6
+    },
+    {
+     "type": "reveal",
+     "box": "meter",
+     "at": "word:useful",
+     "dur": 0.6,
+     "dir": "right"
+    }
+   ]
+  },
+  "s5-1": {
+   "layer": "B-roll",
+   "tween": "Push in",
+   "description": "Phone memory: the R avatar pops bottom-left and an arrow carries “history” up into the Claude Duet hub; the HISTORY chip lights.",
+   "camera": [
+    [
+     0.0,
+     0.3,
+     0.7
+    ],
+    [
+     0.0,
+     0.2,
+     0.8
+    ]
+   ],
+   "fx": [
+    {
+     "type": "pop",
+     "box": "avatar",
+     "at": 0,
+     "dur": 0.35
+    },
+    {
+     "type": "arrow",
+     "from": [
+      0.12,
+      0.8
+     ],
+     "to": [
+      0.39,
+      0.62
+     ],
+     "at": "word:history,",
+     "dur": 0.6
+    },
+    {
+     "type": "highlight",
+     "box": "chips",
+     "at": "word:laptop",
+     "dur": 0.8
+    }
+   ]
+  },
+  "s5-2": {
+   "layer": "Graphics",
+   "tween": "Pan right",
+   "description": "Channels: the camera slides to Slack; it glows and a line draws from Slack into Duet.",
+   "camera": [
+    [
+     0.2,
+     0.05,
+     0.65
+    ],
+    [
+     0.35,
+     0.05,
+     0.65
+    ]
+   ],
+   "fx": [
+    {
+     "type": "highlight",
+     "box": "slack",
+     "at": "word:Slack",
+     "dur": 0.8
+    },
+    {
+     "type": "arrow",
+     "from": [
+      0.72,
+      0.35
+     ],
+     "to": [
+      0.58,
+      0.52
+     ],
+     "at": "word:inside",
+     "dur": 0.5
+    }
+   ]
+  },
+  "s5-3": {
+   "layer": "Graphics",
+   "tween": "Pan left",
+   "description": "Drafting: an arrow runs from Duet out to Email and a “Send / Edit” chip pops beside it on “send or edit”.",
+   "camera": [
+    [
+     0.25,
+     0.05,
+     0.7
+    ],
+    [
+     0.0,
+     0.05,
+     0.7
+    ]
+   ],
+   "fx": [
+    {
+     "type": "arrow",
+     "from": [
+      0.39,
+      0.55
+     ],
+     "to": [
+      0.2,
+      0.36
+     ],
+     "at": "word:drafts",
+     "dur": 0.6
+    },
+    {
+     "type": "highlight",
+     "box": "email",
+     "at": "word:email",
+     "dur": 0.8
+    },
+    {
+     "type": "label",
+     "pos": [
+      0.08,
+      0.38
+     ],
+     "text": "Send / Edit",
+     "at": "word:send",
+     "dur": 0.3
+    }
+   ]
+  },
+  "s5-4": {
+   "layer": "Captions",
+   "tween": "Hold",
+   "description": "Feature list: the chip row “HISTORY · CHANNELS · SEND/EDIT · VOICE · TASKS · MAKE” wipes across left to right in time with “voice mode, live task statuses, and Make”.",
+   "camera": [
+    "wide",
+    "wide"
+   ],
+   "fx": [
+    {
+     "type": "reveal",
+     "box": "chips",
+     "at": 0,
+     "dur": 2.4,
+     "dir": "right"
+    },
+    {
+     "type": "label",
+     "pos": [
+      0.46,
+      0.15
+     ],
+     "text": "Make = repeat daily",
+     "at": "word:repeats",
+     "dur": 0.3
+    }
+   ]
+  },
+  "s5-5": {
+   "layer": "Graphics",
+   "tween": "Push in",
+   "description": "Inbox triage: Email and Calendar pop together and a “triage” chip lands between them.",
+   "camera": [
+    "wide",
+    [
+     0.0,
+     0.05,
+     0.6
+    ]
+   ],
+   "fx": [
+    {
+     "type": "pop",
+     "box": "email",
+     "at": "word:triage",
+     "dur": 0.35
+    },
+    {
+     "type": "pop",
+     "box": "calendar",
+     "at": "word:triage",
+     "dur": 0.35
+    },
+    {
+     "type": "label",
+     "pos": [
+      0.12,
+      0.38
+     ],
+     "text": "triage",
+     "at": "word:inbox.",
+     "dur": 0.3
+    }
+   ]
+  },
+  "s5-6": {
+   "layer": "Graphics",
+   "tween": "Pull out",
+   "description": "Pull out to the whole network: all the source nodes pulse at once — “the tools are getting their AI brains”.",
+   "camera": [
+    [
+     0.0,
+     0.05,
+     0.6
+    ],
+    "wide"
+   ],
+   "fx": [
+    {
+     "type": "highlight",
+     "box": "sources",
+     "at": "word:tools",
+     "dur": 1.2
+    },
+    {
+     "type": "highlight",
+     "box": "duet",
+     "at": "word:brains.",
+     "dur": 0.8
+    }
+   ]
+  },
+  "s6-1": {
+   "layer": "Graphics",
+   "tween": "Push in",
+   "description": "Three jobs, one per clause: the Skool repo card pops on “Skool community”, the Invites card on “invitations”, and the Inbox card on “sort my inbox”.",
+   "camera": [
+    "wide",
+    "jobs"
+   ],
+   "fx": [
+    {
+     "type": "pop",
+     "box": "job1",
+     "at": "word:Skool",
+     "dur": 0.4
+    },
+    {
+     "type": "pop",
+     "box": "job2",
+     "at": "word:invitations",
+     "dur": 0.4
+    },
+    {
+     "type": "pop",
+     "box": "job3",
+     "at": "word:sort",
+     "dur": 0.4
+    }
+   ]
+  },
+  "s6-2": {
+   "layer": "Graphics",
+   "tween": "Hold",
+   "description": "The loop runs: an arrow from the repo card to the Invites card on “drafted the replies”, then Invites glows with an “asks before sending” chip.",
+   "camera": [
+    "jobs",
+    "jobs"
+   ],
+   "fx": [
+    {
+     "type": "arrow",
+     "from": [
+      0.51,
+      0.58
+     ],
+     "to": [
+      0.54,
+      0.58
+     ],
+     "at": "word:drafted",
+     "dur": 0.4
+    },
+    {
+     "type": "highlight",
+     "box": "job2",
+     "at": "word:invite,",
+     "dur": 1.0
+    },
+    {
+     "type": "label",
+     "pos": [
+      0.55,
+      0.76
+     ],
+     "text": "asks before sending",
+     "at": "word:asked",
+     "dur": 0.3
+    }
+   ]
+  },
+  "s6-3": {
+   "layer": "A-roll",
+   "tween": "Pan left",
+   "description": "Back to the person: the camera pans left to the face cam, the job cards dim, and a “judgement stays with me” chip appears.",
+   "camera": [
+    "jobs",
+    [
+     0.0,
+     0.15,
+     0.7
+    ]
+   ],
+   "fx": [
+    {
+     "type": "dim",
+     "box": "face",
+     "at": "word:admin",
+     "dur": 0.5
+    },
+    {
+     "type": "label",
+     "pos": [
+      0.05,
+      0.86
+     ],
+     "text": "judgement stays with me",
+     "at": "word:judgement.",
+     "dur": 0.3
+    }
+   ]
+  },
+  "s6-4": {
+   "layer": "Graphics",
+   "tween": "Pull out",
+   "description": "Pull out to the full layout; the strip “REPO AS DATA · INVITES + FAST REPLIES · INBOX TRIAGE” highlights as the verdict.",
+   "camera": [
+    [
+     0.0,
+     0.15,
+     0.7
+    ],
+    "wide"
+   ],
+   "fx": [
+    {
+     "type": "highlight",
+     "box": "strip",
+     "at": "word:Useful",
+     "dur": 1.2
+    }
+   ]
+  },
+  "s7-1": {
+   "layer": "Graphics",
+   "tween": "Hold",
+   "description": "Price comparison: the bars grow up as each price is said — Duet, then Grok bot, then Dots — and each price label highlights. [CONFIRM: prices on publish day; the DeepSeek bar is not in the script]",
+   "camera": [
+    "wide",
+    "chart"
+   ],
+   "fx": [
+    {
+     "type": "reveal",
+     "box": "duet",
+     "at": "word:Duet",
+     "dur": 0.5,
+     "dir": "up"
+    },
+    {
+     "type": "reveal",
+     "box": "grok",
+     "at": "word:Grok",
+     "dur": 0.5,
+     "dir": "up"
+    },
+    {
+     "type": "reveal",
+     "box": "dots",
+     "at": "word:Dots",
+     "dur": 0.5,
+     "dir": "up"
+    },
+    {
+     "type": "highlight",
+     "box": "duetPrice",
+     "at": "word:20",
+     "dur": 0.6
+    }
+   ]
+  },
+  "s7-2": {
+   "layer": "Graphics",
+   "tween": "Pan right",
+   "description": "Cost vs value: the camera slides right and the “Value check” panel pops; an arrow runs from the bars to it on “value”.",
+   "camera": [
+    "chart",
+    [
+     0.35,
+     0.12,
+     0.65
+    ]
+   ],
+   "fx": [
+    {
+     "type": "pop",
+     "box": "value",
+     "at": "word:real",
+     "dur": 0.4
+    },
+    {
+     "type": "arrow",
+     "from": [
+      0.67,
+      0.5
+     ],
+     "to": [
+      0.8,
+      0.5
+     ],
+     "at": "word:value.",
+     "dur": 0.4
+    }
+   ]
+  },
+  "s7-3": {
+   "layer": "Graphics",
+   "tween": "Hold",
+   "description": "Aside: the spotlight narrows to the Duet bar — everything else dims — while “Duet might not add much” plays, with an “own harness” chip.",
+   "camera": [
+    "chart",
+    "chart"
+   ],
+   "fx": [
+    {
+     "type": "dim",
+     "box": "duet",
+     "at": "word:Duet",
+     "dur": 0.5
+    },
+    {
+     "type": "label",
+     "pos": [
+      0.1,
+      0.36
+     ],
+     "text": "own harness",
+     "at": "word:harness",
+     "dur": 0.3
+    }
+   ]
+  },
+  "s7-4": {
+   "layer": "Graphics",
+   "tween": "Push in",
+   "description": "Great start: the camera pushes onto the Duet bar, which glows with a “great start” chip.",
+   "camera": [
+    "chart",
+    [
+     0.02,
+     0.2,
+     0.55
+    ]
+   ],
+   "fx": [
+    {
+     "type": "highlight",
+     "box": "duet",
+     "at": "word:great",
+     "dur": 1.2
+    },
+    {
+     "type": "label",
+     "pos": [
+      0.1,
+      0.84
+     ],
+     "text": "great start",
+     "at": "word:start",
+     "dur": 0.3
+    }
+   ]
+  },
+  "s7-5": {
+   "layer": "Graphics",
+   "tween": "Pull out",
+   "description": "Setup verdict, one bar at a time: Duet glows on “same login and memory”, Dots on “live in ChatGPT”, Grok bot on “its own empty computer”.",
+   "camera": [
+    [
+     0.02,
+     0.2,
+     0.55
+    ],
+    "chart"
+   ],
+   "fx": [
+    {
+     "type": "highlight",
+     "box": "duet",
+     "at": "word:login",
+     "dur": 1.0
+    },
+    {
+     "type": "highlight",
+     "box": "dots",
+     "at": "word:ChatGPT;",
+     "dur": 1.0
+    },
+    {
+     "type": "highlight",
+     "box": "grok",
+     "at": "word:empty",
+     "dur": 1.0
+    }
+   ]
+  },
+  "s8-1": {
+   "layer": "Graphics",
+   "tween": "Pop",
+   "description": "The point: the headline card pops in on “not another app”.",
+   "camera": [
+    "wide",
+    "wide"
+   ],
+   "fx": [
+    {
+     "type": "pop",
+     "box": "title",
+     "at": 0,
+     "dur": 0.35
+    }
+   ]
+  },
+  "s8-2": {
+   "layer": "Graphics",
+   "tween": "Hold",
+   "description": "The left checklist reveals line by line as “building, fixing and learning” is said.",
+   "camera": [
+    "wide",
+    [
+     0.0,
+     0.15,
+     0.7
+    ]
+   ],
+   "fx": [
+    {
+     "type": "reveal",
+     "box": "list",
+     "at": "word:adapt",
+     "dur": 1.6,
+     "dir": "down"
+    }
+   ]
+  },
+  "s8-3": {
+   "layer": "FX",
+   "tween": "Hold",
+   "description": "One warning: a “⚠ shared weekly limit” chip pops over the list and pulses on “weekly limit”.",
+   "camera": [
+    [
+     0.0,
+     0.15,
+     0.7
+    ],
+    [
+     0.0,
+     0.15,
+     0.7
+    ]
+   ],
+   "fx": [
+    {
+     "type": "label",
+     "pos": [
+      0.1,
+      0.62
+     ],
+     "text": "⚠ shared weekly limit",
+     "at": "word:warning:",
+     "dur": 0.3
+    },
+    {
+     "type": "highlight",
+     "box": "list",
+     "at": "word:weekly",
+     "dur": 1.0
+    }
+   ]
+  },
+  "s8-4": {
+   "layer": "Graphics",
+   "tween": "Push in",
+   "description": "Delivery Pilot: the camera moves onto the membership card, which pops on “Delivery Pilot”.",
+   "camera": [
+    [
+     0.0,
+     0.15,
+     0.7
+    ],
+    "card"
+   ],
+   "fx": [
+    {
+     "type": "pop",
+     "box": "card",
+     "at": "word:Delivery",
+     "dur": 0.4
+    }
+   ]
+  },
+  "s8-5": {
+   "layer": "Graphics",
+   "tween": "Hold",
+   "description": "Call to action: “Free for students” highlights on “free”, the Join button pulses, and the R avatar pops bottom-right on “mentor”. [CONFIRM: student eligibility + mentor details]",
+   "camera": [
+    "card",
+    "card"
+   ],
+   "fx": [
+    {
+     "type": "highlight",
+     "box": "free",
+     "at": "word:free",
+     "dur": 1.0
+    },
+    {
+     "type": "pop",
+     "box": "avatar",
+     "at": "word:mentor",
+     "dur": 0.35
+    },
+    {
+     "type": "highlight",
+     "box": "join",
+     "at": "word:attend",
+     "dur": 1.6
+    }
+   ]
+  },
+  "end": {
+   "layer": "FX",
+   "tween": "Fade",
+   "description": "End card hold: the Join button keeps pulsing, then the picture fades to black.",
+   "camera": [
+    "card",
+    "card"
+   ],
+   "fx": [
+    {
+     "type": "highlight",
+     "box": "join",
+     "at": 0,
+     "dur": 0.5
+    },
+    {
+     "type": "fadeout",
+     "at": 0.3,
+     "dur": 0.4
+    }
+   ]
+  }
+ }
+}

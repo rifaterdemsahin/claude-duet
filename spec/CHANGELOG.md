@@ -2,6 +2,14 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.47.0 · Animation descriptions, motion stills and the motion in the player
+
+- **Every frame has an animation description and a motion spec** (camera start → end + numbered moves: reveal, pop, highlight, spotlight, arrow, chip, fade). All 40 frames are written in `spec/animation/plan.json` against named regions of each layout, with moves timed to spoken words; `tools/hyperframes/build-animation-plan.mjs` builds them (40/40 frames, 94 moves, every word anchor resolved) into `public/data/animation-plan.json`.
+- **See it as a still:** each card's frame carries the annotated motion (CAM START → CAM END, numbered boxes, arrows, chips; **Motion overlay** toggle), a **Start · Mid · End** pose strip, the move list with times, and the editable description + motion JSON. Edits redraw the still at once and autosave.
+- **See it in the player:** the 🎞️ animatic now performs the camera moves and the moves, and shows the description under the picture. Still and player share one renderer, so they always match.
+- **Saved + exported:** `/api/animation` keeps a per-frame description and sanitized motion (only when changed from the plan); X-sheet CSV/JSON and `/api/animation/xsheet` include both; the storyboard PDF adds an ANIMATION block, drops the ACTION block when it only repeats the spoken line, and prints quotes, dashes and arrows instead of “?”.
+- **Spec:** §6 animation-description pattern, §0 index, reusable index, AGENTS.md.
+
 ## 0.46.0 · Animatic preview, real sentence timing, 8–12-word captions
 
 - **🎞️ Animatic on `/frames`:** play the whole video, one scene, or one X-sheet cell as a moving storyboard: each cell's image posed by its tween (Hold, Push in, Pull out, Pan, Pop, Fade), the render's sound, karaoke captions, an X-sheet HUD and a layer-coloured scrub bar (`public/assets/animatic.js`). Unsaved panel edits play straight away.
