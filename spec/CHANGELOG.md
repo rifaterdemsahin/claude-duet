@@ -2,6 +2,12 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.51.0 · Machine doctor, updated prerequisites and evals
+
+- **`npm run doctor`** (`tools/setup/doctor.sh`): one POSIX script checks Node 20+, git (macOS stub aware), ffmpeg/ffprobe, python3 + Pillow, Google Chrome, Docker/Colima/Kokoro, the Fly.io CLI and whether `FAL_KEY` / `DEEPINFRA_API_KEY` are set (never their values), and prints the exact install command for this machine's package manager. Check-only: it installs nothing. Patterns learned from the `v2.video/install.sh` one-command installer are written up in spec §8.1.
+- **`/prerequisites`** gains a live **🧰 Machine check** table (from `/api/prereq-status` → `tools`) with a Copy fixes button; the macOS/Linux commands, checklist and cost table now include Python + Pillow, Chrome, git via `xcode-select`, Fly and the fal.ai slide-art step.
+- **Evals:** `npm run evals` runs 14 fake-machine cases (`spec/evals/prereqs/`): ready Mac, missing ffmpeg, git stub, old Node, apt as user, apk as root, no package manager, optional tools missing, Docker stopped, Pillow missing, keys never leaked (JSON and text), the not-ready report and a bad option. `npm run check` now runs them. A mutated doctor (leaked key, dropped sudo) fails 3 cases, so the evals do catch regressions.
+
 ## 0.50.0 · Render v4: slide fixes + fal.ai illustrations, /review on v4
 
 - **Draft render `initial-format-v4`** (3:28, script v11) is now the default on `/review` (v1 stays in the version menu; the scene list reads the selected render's JSON) and the latest on `/frames`.

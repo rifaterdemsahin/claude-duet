@@ -12,7 +12,9 @@ The source of truth for production rules is [`spec/MASTER_SPEC.md`](spec/MASTER_
 
 ```bash
 npm start                         # serve on :8080 (PORT=8091 npm start to change)
-npm run check                     # must pass before every commit (includes the templates drift check)
+npm run check                     # must pass before every commit (templates drift check + prereq evals)
+npm run doctor                    # machine prerequisites: what is missing and the exact fix (installs nothing)
+npm run evals                     # doctor evals on fake machines (spec/evals/prereqs)
 npm run templates:update          # capture the workspace into spec/templates after any change
 npm run templates:test            # scaffold a throwaway video and validate it (after kit changes)
 npm run new-video -- <dir> --title "…"   # create a new video workspace
@@ -37,6 +39,7 @@ fly deploy -a {{APP_NAME}} # deploy (after every finished change)
 Every feature the user asks for gets written back into [`spec/MASTER_SPEC.md`](spec/MASTER_SPEC.md) as a **reusable** pattern, following §11 (Spec iteration protocol), and logged in `spec/CHANGELOG.md`. Follow §10 (Definition of done) for every change. Reusable building blocks so far:
 
 - `/api/prereq-status` + `/kokoro` stages for local service readiness and notifications (spec §8).
+- **Machine doctor (spec §8.1):** a new tool the pipeline needs gets a check in `tools/setup/doctor.sh` (group, exact fix, never print secrets, never install) and an eval case in `spec/evals/prereqs/cases.json`; `npm run check` runs the evals.
 - **Templates (spec §15):** never hand-edit `spec/templates/workspace/` or `manifest.json`; change the live workspace and run `npm run templates:update`. Generic starter files live in `spec/templates/starter/`. New pages start from `spec/templates/starter/public/_blank.html`. If you add a name, place or other story-specific word, add it to `review` in `spec/templates/tokens.json`.
 - Local ↔ Fly.io sync (`syncDoc`, `mergeVersions`, `/api/sync`, spec §13): never write versions straight into `data/scripts.json`. Go through the API so they sync. When testing, use `SYNC_URL=off` and a temp `DATA_DIR` so test versions don't reach the live site.
 - `/api/workflow` + `public/assets/bell.js` for the stage tracker and reminders on every page (spec §12).

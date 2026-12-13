@@ -800,7 +800,16 @@ async function prereqStatus() {
         voices = list.length ? { ok: true, detail: `${list.length} voices loaded`, list } : { ok: false, detail: 'no voices returned', list };
       } catch { voices = { ok: false, detail: 'voice list unavailable', list: [] }; }
     }
-  return { docker, container, kokoro, voices, checkedAt: new Date().toISOString() };
+  return { docker, container, kokoro, voices, tools: await doctorReport(), checkedAt: new Date().toISOString() };
+}
+
+// Machine prerequisites from tools/setup/doctor.sh (the same report as `npm run doctor`).
+// Runs offline (--no-network; Kokoro is checked above), times out fast and fails soft.
+function doctorReport() {
+  const script = join(ROOT, 'tools', 'setup', 'doctor.sh');
+  return new Promise((done) => execFile('sh', [script, '--json', '--no-network'], { timeout: 5000 }, (err, out) => {
+    try { done(JSON.parse(out)); } catch { done({ ok: false, error: err ? 'doctor unavailable' : 'unreadable report', checks: [] }); }
+  }));
 }
 
 // ---------- workflow (stages from spec/workflow.json, progress in the store) ----------

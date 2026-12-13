@@ -36,6 +36,7 @@
 | Opt-in selection feedback for fields and overlays (`data-feedback`, `data-fb-section`) | §16 | `public/assets/feedback.js`, `/frames`, `animatic.js` | v0.48 |
 | Story moves for the animatic (bars, curve, chips, inset, counter, fill, flywheel, bubble) | §6 | `public/assets/animatic.js`, `spec/animation/plan.json` | v0.49 |
 | Text-free AI art under locally drawn slide text; slide regions feed the animation plan | §6 | `tools/fal/scene-art.mjs`, `tools/render/make-clean-assets.py` | v0.50 |
+| Machine doctor (check-only installer pattern) + fake-machine evals | §8.1 | `tools/setup/doctor.sh`, `spec/evals/prereqs/`, `/prerequisites` | v0.51 |
 | Version + last deployment in the footer (every page) | §16 | `nav.js` (`mountFootMeta`), `GET /api/version`, store `deploy` stamp | v0.36 |
 | Stage deck PDF for Canva (`/canva`) | §16 | `buildStageDeckPdf` (frames + subtitle script), `GET/POST /api/canva/stage-deck` | v0.37–v0.38 |
 
@@ -106,7 +107,7 @@ Every video workspace follows this layout so `spec/` and `tools/` are 100% porta
 | `/api/scripts?doc=` | POST | `{ scenes, notes?, label?, autosave?, replaceId? }` → version + `storage` + `total` + `sync` | §9, §13 |
 | `/api/sync?doc=` | POST | `{ versions[] }`: merge into the shared copy | §13 |
 | `/api/workflow` | GET, POST | Stage tracker state + live checks / `{ current? \| task? \| note? }` | §12 |
-| `/api/prereq-status` | GET | Docker, Kokoro container, API and voices | §8 |
+| `/api/prereq-status` | GET | Docker, Kokoro container, API and voices, plus `tools` (the doctor report) | §8, §8.1 |
 | `/api/kokoro/speak` | POST | `{ text, voice, speed }` → `audio/mpeg` | §8 |
 | `/api/activity` | GET, POST | Activity feed (saves, syncs, workflow changes) | §12 |
 | `/api/current-page` | GET, POST | The 📌 marked page shown in the nav pill | §5 |
@@ -225,6 +226,24 @@ Local-only services (Docker, the Kokoro container, Ollama, mflux) are checked **
   - **Voiceover workflow** checklist (start → test → speak → use extension → fix lines → generate previs VO → captioned VO → `/sanity` → stop). Once Kokoro is ready, the next unticked step becomes the “what to do next” reminder.
   - **Try it:** a text box, a voice picker filled from `/v1/audio/voices`, speed, and playback.
 - **To reuse for another service:** add a check to `/api/prereq-status`, add a stage `{ key, name, fix, cmd }` to `STAGES` in `kokoro.html` (or a copy of it), and add a card on `/prerequisites`.
+
+### 8.1 Machine doctor (`npm run doctor`, v0.51)
+
+`tools/setup/doctor.sh` is one POSIX `sh` script that checks every tool the pipeline uses and says how to fix what is missing. It follows the patterns of a good one-command installer (studied from `https://v2.video/install.sh`), but **checks only and never installs**:
+
+| Installer lesson | How the doctor applies it |
+|---|---|
+| Detect the platform first, refuse clearly on an unsupported one | `uname -s` picks Homebrew hints on macOS and package-manager hints on Linux |
+| Per-package-manager hints (`apt`/`dnf`/`pacman`/`apk`/`zypper`), `sudo` only when not root | `hint <pkg>` prints e.g. `sudo apt install ffmpeg`, or `apk add ffmpeg` as root, or "install ffmpeg with your package manager" |
+| macOS `/usr/bin/git` is a stub until the developer tools are installed | git counts as missing until `xcode-select -p` succeeds → `xcode-select --install` |
+| Prefer `curl`, fall back to `wget` | the Kokoro health probe uses whichever exists, 2 s timeout |
+| Every failure is a sentence that says what to do; nothing half-done | each row has `detail` + an exact `fix`; the run ends with "Ready" or "Not ready: install the FAIL items" |
+| Optional steps never break the install (`setup … \|\| true`) | only **required** tools (Node 20+, git, ffmpeg, ffprobe) set the exit code; render (python3, Pillow, Chrome), voice (Docker, Colima only when no engine runs, Kokoro), deploy (fly) and keys are warnings |
+| Verify before trusting (checksums) | versions are read, not assumed (Node below 20 is "too old"); secrets are presence-only: `FAL_KEY` / `DEEPINFRA_API_KEY` print "set", never a value |
+
+Contract: `sh tools/setup/doctor.sh [--json] [--no-network]`. JSON is `{ os, ok, checks: [{ id, group, required, ok, detail, fix }] }`; exit 0 ready, 1 not ready, 2 bad option. `GET /api/prereq-status` adds it as `tools` (run offline, 5 s timeout, fails soft), and `/prerequisites` shows it as the **🧰 Machine check** table with a "Copy fixes" button. The Fly image copies `tools/setup/` so the page reports the server honestly (only Node is needed there).
+
+**Evals (`npm run evals`, part of `npm run check`):** `spec/evals/prereqs/cases.json` holds 14 cases, each a fake machine — stub binaries on an isolated `PATH`, so results never depend on the real computer — with the expected exit code, per-check `ok`, the exact `fix`, text that must appear and text that must never appear (key values). `spec/evals/prereqs/run.mjs` runs them with zero dependencies; `DOCTOR_PATH=<copy>` runs them against a mutated doctor to prove they catch regressions (a leaked key, a dropped `sudo`). **To reuse:** add a check to the doctor with a group and a fix, add a case that removes it from the fake machine, run `npm run evals`.
 
 ---
 

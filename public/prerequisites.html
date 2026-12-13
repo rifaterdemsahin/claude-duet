@@ -22,6 +22,11 @@
       <div class="card"><b>Kokoro TTS · :8880</b><div id="chkKokoro" class="stat">checking…</div></div>
     </div>
     <div class="card" style="margin-top:12px">
+      <div class="toolbar" style="margin:0 0 6px"><b>🧰 Machine check · <code>npm run doctor</code></b> <span class="stat" id="docSummary">checking…</span> <button class="btn" id="docCopy" title="Copy every fix command">📋 Copy fixes</button></div>
+      <p class="stat">The same report as running <code>npm run doctor</code> in a terminal on the machine that serves this page (on claude-duet.fly.dev that is the Fly.io server, which only needs Node). It never installs anything: each missing tool shows the exact command for your package manager. Required tools decide <b>ready</b>; the rest only matter for the step they name. Keys show “set” or “not set”, never their value.</p>
+      <table class="table" style="width:100%"><thead><tr><th>Group</th><th>Tool</th><th>Status</th><th>Fix</th></tr></thead><tbody id="docRows"><tr><td colspan="4" class="stat">checking…</td></tr></tbody></table>
+    </div>
+    <div class="card" style="margin-top:12px">
       <b>🔊 Docker + Kokoro must be ready</b>
       <p class="stat">The Chrome right-click <b>“Send to Kokoro TTS”</b> extension and the previs voiceovers talk to the local Kokoro container on <code>http://localhost:8880</code>. Docker (via Colima) has to be running and the <code>kokoro</code> container started before you select text and send it. Start both with <code>bash tools/kokoro/start.sh</code> — the two checks above turn ✅ when they are ready.</p>
       <p><a class="btn primary" href="/kokoro" style="text-decoration:none">🔊 Kokoro guide &amp; alerts →</a> <span class="stat">How to use it, stage-by-stage checks, notifications and a what-to-do-next reminder.</span></p>
@@ -47,24 +52,30 @@
       <button class="btn" data-tab="fly" id="tab-fly">Fly.io</button>
     </div>
     <div id="panel-mac" class="card">
-      <h3>1. Install ffmpeg and Node 20</h3>
-      <pre><code>brew install ffmpeg node@20</code></pre>
+      <h3>1. Install the tools</h3>
+      <pre><code>xcode-select --install            # git (the /usr/bin/git stub is not enough)
+brew install ffmpeg node@20 python flyctl
+brew install --cask google-chrome  # headless screenshots for draft renders
+python3 -m pip install --user Pillow   # slide graphics
+brew install colima docker         # Kokoro voice (or Docker Desktop)</code></pre>
       <h3>2. Run the workspace</h3>
       <pre><code>cd claude-duet
 npm start        # http://localhost:8080</code></pre>
       <h3>3. Check the tools</h3>
-      <pre><code>node --version && ffmpeg -version | head -n 1 && curl -s localhost:8080/healthz</code></pre>
+      <pre><code>npm run doctor   # ✓ ready / the exact fix for anything missing
+npm run evals    # the doctor's own evals (fake machines, no installs)</code></pre>
     </div>
     <div id="panel-linux" class="card" style="display:none">
       <h3>1. Install ffmpeg and Node 20</h3>
-      <pre><code>sudo apt update && sudo apt install -y ffmpeg curl
+      <pre><code>sudo apt update && sudo apt install -y ffmpeg curl git python3 python3-pil chromium docker.io
 curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
-sudo apt install -y nodejs</code></pre>
+sudo apt install -y nodejs
+curl -L https://fly.io/install.sh | sh</code></pre>
       <h3>2. Run the workspace</h3>
       <pre><code>cd claude-duet
 npm start        # http://localhost:8080</code></pre>
       <h3>3. Check the tools</h3>
-      <pre><code>node --version && ffmpeg -version | head -n 1 && curl -s localhost:8080/healthz</code></pre>
+      <pre><code>npm run doctor   # names the apt/dnf/pacman/apk/zypper command for anything missing</code></pre>
     </div>
     <div id="panel-kokoro" class="card" style="display:none">
       <h3>1. Install Colima and Docker CLI (macOS)</h3>
@@ -145,6 +156,8 @@ curl -s https://claude-duet.fly.dev/healthz</code></pre>
           <tr><td>Previs voiceover (Kokoro)</td><td>Docker, Colima, Kokoro (port 8880)</td><td>Generates S1–S11 MP3 voiceovers for <code>/previs</code></td><td><span class="pill green">$0 (local)</span></td></tr>
           <tr><td>Local image gen (Ollama / mflux)</td><td>Ollama &le;0.32.5 (<code>x/z-image-turbo</code>) or <code>mflux</code></td><td>Local Flux / Z-Image generation (Ollama 0.40+ disabled image runner)</td><td><span class="pill green">$0 (local)</span></td></tr>
           <tr><td>Previs frames (DeepInfra)</td><td>Python 3, <code>DEEPINFRA_API_KEY</code></td><td>Generates FLUX-1-schnell mood boards in <code>previs.py</code></td><td><span class="pill gold">~$0.01 / image</span></td></tr>
+          <tr><td>Draft render + slides</td><td>Python 3 + Pillow, Google Chrome, ffmpeg</td><td>Slide graphics, headless screenshots, <code>initial-format-*.mp4</code></td><td><span class="pill green">$0 (local)</span></td></tr>
+          <tr><td>Slide illustrations (fal.ai)</td><td><code>FAL_KEY</code> in the shell</td><td>Text-free art via <code>tools/fal/scene-art.mjs</code> (dry-run first, $2 cap)</td><td><span class="pill gold">~$0.015 / image</span></td></tr>
           <tr><td>Hosting</td><td>Fly.io account and CLI</td><td>Public site and script versions</td><td><span class="pill gold">pay-as-you-go</span></td></tr>
           <tr><td>Community</td><td>Skool account</td><td>Where the video is posted</td><td><span class="pill green">$0</span></td></tr>
         </tbody>
@@ -166,12 +179,15 @@ curl -s https://claude-duet.fly.dev/healthz</code></pre>
   <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
   <script>
     const ITEMS = [
+      'Run npm run doctor and fix every FAIL line',
       'Install Node 20 or newer',
       'Install ffmpeg',
+      'Install python3 + Pillow and Google Chrome (draft renders and slides)',
       'Run npm start and open localhost:8080',
       'Install Colima and Docker CLI (for Kokoro TTS)',
       'Start Kokoro container (bash tools/kokoro/start.sh) and test — needed for the “Send to Kokoro TTS” Chrome extension',
       'Set DEEPINFRA_API_KEY and run previs.py --dry-run',
+      'For slide art: export FAL_KEY in the shell only and run node tools/fal/scene-art.mjs --dry-run first',
       'Set up camera, mic and a quiet room for your own takes',
       'Read the script on /script in teleprompter view once',
       'Install and log in to the Fly.io CLI',
@@ -227,7 +243,15 @@ curl -s https://claude-duet.fly.dev/healthz</code></pre>
     fetch('/api/prereq-status').then(r => r.json()).then(d => {
       setChk('chkDocker', d.docker.ok, d.docker.ok ? 'OK · ' + d.docker.detail : d.docker.detail);
       setChk('chkKokoro', d.kokoro.ok, d.kokoro.ok ? 'OK · ' + d.kokoro.detail : d.kokoro.detail);
-    }).catch(() => { setChk('chkDocker', false, 'check unavailable'); setChk('chkKokoro', false, 'check unavailable'); });
+      const t = d.tools || { checks: [] };
+      const esc = (x) => String(x || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const bad = t.checks.filter((c) => !c.ok);
+      document.getElementById('docSummary').textContent = t.error ? `❌ ${t.error}`
+        : `${t.ok ? '✅ ready' : '❌ not ready'} · ${t.checks.length - bad.length}/${t.checks.length} checks ok · ${t.os || ''}`;
+      document.getElementById('docRows').innerHTML = t.checks.map((c) => `<tr><td class="stat">${esc(c.group)}</td><td><code>${esc(c.id)}</code></td>
+        <td>${c.ok ? '✅' : c.required ? '❌' : '⚠️'} ${esc(c.detail)}</td><td>${c.fix ? `<code>${esc(c.fix)}</code>` : ''}</td></tr>`).join('') || '<tr><td colspan="4" class="stat">no report</td></tr>';
+      document.getElementById('docCopy').onclick = () => navigator.clipboard.writeText(bad.filter((c) => c.fix).map((c) => c.fix).join('\n') || '# nothing to fix');
+    }).catch(() => { setChk('chkDocker', false, 'check unavailable'); setChk('chkKokoro', false, 'check unavailable'); document.getElementById('docSummary').textContent = '❌ check unavailable'; });
   </script>
 </body>
 </html>

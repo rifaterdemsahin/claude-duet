@@ -1,13 +1,15 @@
 {
   "name": "{{APP_NAME}}",
-  "version": "0.50.0",
+  "version": "0.51.0",
   "description": "Workspace for the \"{{VIDEO_TITLE}}\" video. Created from the reusable video kit (kit v1.5.0).",
   "type": "module",
   "main": "server.mjs",
   "private": true,
   "scripts": {
     "start": "node server.mjs",
-    "check": "node --check server.mjs && node -e \"for (const f of ['spec/skills/{{SKILL_DIR}}/example/script-ours.json','spec/skills/{{SKILL_DIR}}/example/script-competitor.json']) JSON.parse(require('fs').readFileSync(f,'utf8')); console.log('seed scripts: valid JSON')\" && node spec/templates/templates.mjs check",
+    "check": "node --check server.mjs && node -e \"for (const f of ['spec/skills/{{SKILL_DIR}}/example/script-ours.json','spec/skills/{{SKILL_DIR}}/example/script-competitor.json']) JSON.parse(require('fs').readFileSync(f,'utf8')); console.log('seed scripts: valid JSON')\" && node spec/templates/templates.mjs check && node spec/evals/prereqs/run.mjs",
+    "doctor": "sh tools/setup/doctor.sh",
+    "evals": "node spec/evals/prereqs/run.mjs",
     "build:video": "node tools/kokoro/generate-captioned.mjs && node tools/hyperframes/build-lineart.mjs && node tools/hyperframes/build-audio.mjs",
     "templates:update": "node spec/templates/templates.mjs update",
     "templates:check": "node spec/templates/templates.mjs check",
