@@ -43,9 +43,9 @@
   .duet-fb-item .m button:hover{color:#fff;border-color:#f59e0b}
   .duet-fb-item.done{opacity:.62}
   .duet-fb-hint{padding:8px 14px 12px;color:#7f8ea8;font-size:11.5px;line-height:1.45;border-top:1px solid #1c2a4a}
-  #duetFbPop{position:fixed;z-index:9500;display:none;background:#f59e0b;color:#111;border:0;border-radius:9px;padding:8px 12px;font:800 12.5px system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  #duetFbPop{position:fixed;z-index:2147483100;display:none;background:#f59e0b;color:#111;border:0;border-radius:9px;padding:8px 12px;font:800 12.5px system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45)}
   #duetFbPop:hover{background:#fbbf24}
-  #duetFbOverlay{position:fixed;inset:0;z-index:9600;background:rgba(3,6,14,.82);display:flex;align-items:center;justify-content:center;padding:20px}
+  #duetFbOverlay{position:fixed;inset:0;z-index:2147483200;background:rgba(3,6,14,.82);display:flex;align-items:center;justify-content:center;padding:20px}
   .duet-fb-card{width:min(640px,100%);max-height:88vh;overflow:auto;background:#0f1830;border:1px solid #24345e;border-radius:16px;padding:18px 20px;color:#e5e7eb;box-shadow:0 30px 90px rgba(0,0,0,.65)}
   .duet-fb-card h3{margin:0 0 10px;font-size:17px}
   .duet-fb-quote{background:#0b1427;border-left:3px solid #f59e0b;border-radius:6px;padding:8px 10px;color:#fbbf24;font-style:italic;line-height:1.5;margin:6px 0 8px;overflow-wrap:anywhere}
@@ -59,7 +59,7 @@
   .duet-fb-card .row button:hover{border-color:#fbbf24}
   .duet-fb-card .status{font-size:12px;color:#94a3b8}
   .duet-fb-card .hint{color:#7f8ea8;font-size:11.5px;margin-top:10px;line-height:1.5}
-  #duetFbToast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:9700;background:#064e3b;border:1px solid #065f46;color:#d1fae5;border-radius:10px;padding:9px 14px;font:700 13px system-ui,sans-serif;box-shadow:0 12px 34px rgba(0,0,0,.5)}
+  #duetFbToast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:2147483300;background:#064e3b;border:1px solid #065f46;color:#d1fae5;border-radius:10px;padding:9px 14px;font:700 13px system-ui,sans-serif;box-shadow:0 12px 34px rgba(0,0,0,.5)}
   ::highlight(duet-feedback){background:rgba(245,158,11,.3);text-decoration:underline;text-decoration-color:rgba(245,158,11,.75)}
   `;
   const style = document.createElement('style');
@@ -354,31 +354,58 @@
     pop.style.top = `${Math.round(top)}px`;
     pop.style.display = 'block';
   }
+  // Opt-in fields: a textarea/input with [data-feedback="Label"] (and anything inside a [data-feedback]
+  // container, even outside <main>, e.g. a player overlay) takes selection feedback too.
+  // [data-fb-section] on an ancestor names the note's section (e.g. a storyboard frame).
+  const fieldSelection = () => {
+    const ae = document.activeElement;
+    if (!ae || !ae.matches || !ae.matches('textarea[data-feedback],input[data-feedback]')) return null;
+    if (ae.selectionEnd == null || ae.selectionEnd <= ae.selectionStart) return null;
+    return { el: ae, quote: ae.value.slice(ae.selectionStart, ae.selectionEnd), rect: ae.getBoundingClientRect() };
+  };
+  function sectionFor(el) {
+    const tagged = el.closest('[data-fb-section]');
+    let section = tagged ? tagged.dataset.fbSection : '';
+    if (!section) {
+      const card = el.closest('section,.card,.scene-head,.frame');
+      const h = card && card.querySelector('h1,h2,h3');
+      if (h) section = h.textContent.trim();
+    }
+    if (!section) {
+      const h1 = document.querySelector('main h1');
+      if (h1) section = h1.textContent.trim();
+    }
+    const field = el.closest('[data-feedback]');
+    const label = field && field.dataset.feedback;
+    return (label ? `${section}${section ? ' › ' : ''}${label}` : section).slice(0, 160);
+  }
   function handleSelection() {
     clearTimeout(selTimer);
     selTimer = setTimeout(() => {
       if (document.getElementById('duetFbOverlay')) return;
-      const sel = window.getSelection();
-      if (!sel || sel.isCollapsed || !sel.rangeCount) return clearPop();
-      const quote = sel.toString().replace(/\s+/g, ' ').trim();
-      if (quote.length < 3 || quote.length > 600) return clearPop();
-      const range = sel.getRangeAt(0);
-      const start = range.startContainer;
-      const el = start.nodeType === 1 ? start : start.parentElement;
-      const main = document.querySelector('main');
-      if (!main || !el || !main.contains(el)) return clearPop();
-      if (el.closest('input,textarea,select,button,[contenteditable],#nav,footer,#duetFbDock,#duetFbPanel,#duetFbOverlay,#page-feedback,.ss-wrap,.lightbox,.sl-modal,.anx')) return clearPop();
-      let section = '';
-      const card = el.closest('section,.card,.scene-head,.frame');
-      const h = card && card.querySelector('h1,h2,h3');
-      if (h) section = h.textContent.trim().slice(0, 160);
-      if (!section) {
-        const h1 = document.querySelector('main h1');
-        if (h1) section = h1.textContent.trim().slice(0, 160);
+      const fs = fieldSelection();
+      let quote, el, rect;
+      if (fs) {
+        ({ el, rect } = fs);
+        quote = fs.quote;
+      } else {
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed || !sel.rangeCount) return clearPop();
+        quote = sel.toString();
+        const range = sel.getRangeAt(0);
+        const start = range.startContainer;
+        el = start.nodeType === 1 ? start : start.parentElement;
+        rect = range.getBoundingClientRect();
       }
-      const rect = range.getBoundingClientRect();
-      if (!rect.width && !rect.height) return clearPop();
-      showPop(rect, quote, section);
+      quote = quote.replace(/\s+/g, ' ').trim();
+      if (quote.length < 3 || quote.length > 600) return clearPop();
+      if (!el) return clearPop();
+      const optIn = !!el.closest('[data-feedback]');
+      const main = document.querySelector('main');
+      if (!optIn && (!main || !main.contains(el))) return clearPop();
+      if (!optIn && el.closest('input,textarea,select,button,[contenteditable],#nav,footer,#duetFbDock,#duetFbPanel,#duetFbOverlay,#page-feedback,.ss-wrap,.lightbox,.sl-modal,.anx')) return clearPop();
+      if (!rect || (!rect.width && !rect.height)) return clearPop();
+      showPop(rect, quote, sectionFor(el));
     }, 130);
   }
   document.addEventListener('mouseup', handleSelection);
@@ -386,12 +413,13 @@
   document.addEventListener('keyup', (e) => { if (['Shift', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) handleSelection(); });
   document.addEventListener('selectionchange', () => {
     const sel = window.getSelection();
-    if (!sel || sel.isCollapsed) {
+    if ((!sel || sel.isCollapsed) && !fieldSelection()) {
       clearTimeout(selTimer);
-      setTimeout(() => { const s = window.getSelection(); if (!s || s.isCollapsed) clearPop(); }, 10);
+      setTimeout(() => { const s = window.getSelection(); if ((!s || s.isCollapsed) && !fieldSelection()) clearPop(); }, 10);
     }
   });
   window.addEventListener('scroll', clearPop, { passive: true });
+  document.addEventListener('input', () => { if (!fieldSelection()) clearPop(); }, true);
   document.addEventListener('mousedown', (e) => { if (!e.target.closest || !e.target.closest('#duetFbPop')) clearPop(); });
 
   // ---- bottom-of-page card: whole-page note into the same collection ----

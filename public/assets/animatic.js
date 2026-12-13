@@ -39,7 +39,7 @@
   .anx-cap span.on { color: var(--brand); }
   .anx-cap.off { display: none; }
   @keyframes anxpop { 0% { transform: scale(.94); opacity: 0; } 55% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); } }
-  .anx-desc { width: var(--anx-w); color: var(--text); font-size: 13.5px; line-height: 1.45; min-height: 2.9em; }
+  .anx-desc { width: var(--anx-w); color: var(--text); font-size: 13.5px; line-height: 1.45; min-height: 2.9em; user-select: text; cursor: text; }
   .anx-desc b { color: var(--brand); }
   .anx-bar { width: var(--anx-w); position: relative; height: 26px; background: #070b16; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; overflow: hidden; }
   .anx-bar i { position: absolute; top: 0; bottom: 0; border-right: 1px solid #070b16; opacity: .55; }
@@ -263,7 +263,7 @@
         <span class="anx-leg">${Object.entries(LAYER_COLOR).map(([l, c]) => `<em style="--c:${c}">${l}</em>`).join('')}</span>
         <button class="btn-sm anx-x" type="button" title="Close (Esc)">✕ Close</button></div>
       <div class="anx-stage"></div>
-      <div class="anx-desc"></div>
+      <div class="anx-desc" data-feedback="Animation description (animatic)"></div>
       <div class="anx-bar"><div class="ph"></div></div>
       <div class="anx-ctl">
         <button class="btn-sm anx-prev" type="button" title="Previous cell (←)">⏮</button>
@@ -281,6 +281,7 @@
     stage.insertAdjacentHTML('beforeend', '<div class="anx-hud"><span class="sc"></span><span class="ly"></span><span class="tw"></span><span class="fr"></span></div><div class="anx-cap"><div></div></div>');
     st = { view, cap: q('.anx-cap'), capText: q('.anx-cap div'), bar: q('.anx-bar'), ph: q('.ph'), hud: q('.anx-hud'), tcEl: q('.tc'), act: q('.act'), desc: q('.anx-desc'), play: q('.anx-play') };
     q('.anx-x').onclick = close;
+    st.desc.addEventListener('mousedown', () => { if (st.playing) pause(); }); // selecting text for feedback holds the picture
     st.play.onclick = toggle;
     q('.anx-prev').onclick = () => stepCell(-1);
     q('.anx-next').onclick = () => stepCell(1);
@@ -290,6 +291,8 @@
     st.bar.onclick = (e) => { const r = st.bar.getBoundingClientRect(); seek(((e.clientX - r.left) / r.width) * st.total); };
     window.addEventListener('keydown', (e) => {
       if (root.hidden) return;
+      // leave typing alone: feedback composer, inputs, anything editable
+      if (document.getElementById('duetFbOverlay') || (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]'))) return;
       if (e.key === 'Escape') close();
       else if (e.key === ' ') { e.preventDefault(); toggle(); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); stepCell(1); }
@@ -372,6 +375,7 @@
       st.hud.querySelector('.ly').textContent = c.layer;
       st.hud.querySelector('.tw').textContent = c.tween;
       st.desc.innerHTML = `<b>${esc(c.keyframe)}</b> · ${esc(c.description || c.action || '')}`;
+      st.desc.dataset.fbSection = `${c.key} · ${tc(c.start)} · ${c.scene || ''}`;
       st.act.textContent = moveList(c).map((m) => `${m.n} ${m.what} @${m.time}`).join(' · ');
       st.bar.querySelectorAll('i.cur').forEach((x) => x.classList.remove('cur'));
       st.bar.querySelector(`i[data-n="${n}"]`)?.classList.add('cur');

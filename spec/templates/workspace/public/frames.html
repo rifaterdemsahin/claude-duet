@@ -272,9 +272,9 @@
       const TWEENS = ['Hold', 'Push in', 'Pull out', 'Pan left', 'Pan right', 'Pop', 'Fade'];
       return `<details class="xsheet" open data-key="${esc(f.key)}" data-frame="${a.frame}">
         <summary>🎬 Animation keyframe · X-sheet <span class="xsum">${esc(a.layer)} · ${esc(a.tween)} · ${a.exposure}f</span></summary>
-        <label class="xdesc">✍️ Animation description<textarea data-af="description" rows="3" placeholder="What moves in this frame, in time with the line…">${esc(a.description)}</textarea></label>
-        <ol class="moves">${movesHtml(f, a)}</ol>
-        <details class="mjson"><summary>Motion spec (JSON: camera + moves)</summary><textarea data-af="motion" rows="7" spellcheck="false">${esc(JSON.stringify(a.motion, null, 1))}</textarea><div class="stat">camera: [[x,y,scale] start, [x,y,scale] end] · fx: reveal | pop | highlight | dim | arrow | label | fadeout · at = 0–1 of the cell · boxes are 0–1 [x,y,w,h]</div></details>
+        <label class="xdesc">✍️ Animation description<textarea data-af="description" data-feedback="Animation description" rows="3" placeholder="What moves in this frame, in time with the line…">${esc(a.description)}</textarea></label>
+        <ol class="moves" data-feedback="Animation moves">${movesHtml(f, a)}</ol>
+        <details class="mjson"><summary>Motion spec (JSON: camera + moves)</summary><textarea data-af="motion" data-feedback="Motion spec" rows="7" spellcheck="false">${esc(JSON.stringify(a.motion, null, 1))}</textarea><div class="stat">camera: [[x,y,scale] start, [x,y,scale] end] · fx: reveal | pop | highlight | dim | arrow | label | fadeout · at = 0–1 of the cell · boxes are 0–1 [x,y,w,h]</div></details>
         <div class="xgrid">
           <label>X-sheet frame<input value="${a.frame} · ${tc(a.start)}" readonly title="Cell starts where the line starts"></label>
           <label>Exposure (frames)<input type="number" min="1" max="900" data-af="exposure" value="${a.exposure}"></label>
@@ -392,7 +392,7 @@
         const prev = li > 0 ? sceneFrames[li - 1].line : '';
         const next = li >= 0 && li < sceneFrames.length - 1 ? sceneFrames[li + 1].line : '';
         const kindLbl = { 'scene-start': '🎬 Scene start', sentence: '💬 Sentence', line: '💬 Caption line', manual: '🖼️ Added frame', end: '🏁 Final frame' }[f.kind];
-        html += `<div class="frame ${hasFb(e) ? 'has-fb ' + (e.severity || '') : ''} ${e && e.status !== 'open' && hasFb(e) ? 'done' : ''}" id="f-${f.key}">
+        html += `<div data-fb-section="${esc(`${f.key} · ${tc(f.t)} · ${f.sceneLabel}`)}" class="frame ${hasFb(e) ? 'has-fb ' + (e.severity || '') : ''} ${e && e.status !== 'open' && hasFb(e) ? 'done' : ''}" id="f-${f.key}">
           <div class="fleft">${stillHtml(f, animFor(f), i)}
             ${xsheetBlock(f, animFor(f))}</div>
           <div>

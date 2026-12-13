@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.48.0 · Feedback on animation descriptions
+
+- **Select any words in an animation description and press 💬 Feedback on this**, on the card's description box, the motion spec, the numbered move list, or the description line under the 🎞️ animatic. The note is filed under the frame (`s2-2 · 00:27:03 · S2 … › Animation description`) and lands in the 💬 dock, **Collect prompt** and `/feedback` with the rest.
+- **Reusable opt-in:** `feedback.js` now takes selections inside any `textarea`/`input` marked `data-feedback="Label"` and inside `[data-feedback]` containers outside `main`; `data-fb-section` names the section. The feedback pop, composer and toast sit above full-screen players.
+- **Animatic:** pressing its description pauses playback, and its Space/arrow/Esc shortcuts step aside while you type a note.
+- **Spec:** §16, §0 index, reusable index, AGENTS.md.
+
 ## 0.47.0 · Animation descriptions, motion stills and the motion in the player
 
 - **Every frame has an animation description and a motion spec** (camera start → end + numbered moves: reveal, pop, highlight, spotlight, arrow, chip, fade). All 40 frames are written in `spec/animation/plan.json` against named regions of each layout, with moves timed to spoken words; `tools/hyperframes/build-animation-plan.mjs` builds them (40/40 frames, 94 moves, every word anchor resolved) into `public/data/animation-plan.json`.
