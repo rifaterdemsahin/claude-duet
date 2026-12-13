@@ -2,6 +2,11 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.66.0 · Shorts thumbnail
+
+- **Short v2 cover (`public/video/shorts/claude-duet-short-v2-thumb.png`, 1080×1920):** *"Normal Claude waits. Duet messages YOU first"* with 📲, the 🤖 Claude Duet tag and "⏱️ 40-second breakdown"; no face, text inside the centre 1080×1350 for the 4:5 grid crop.
+- **`make-short.mjs` (MASTER_SPEC §6.1):** builds the cover from the plan's `thumbnail` with every Short, or alone with `--thumb-only`. `/short` shows it with a PNG download.
+
 ## 0.65.0 · Short v2: simple cards, only what the voice says
 
 - **Short v2 (`spec/shorts/claude-duet-short-v2.json`, `/short`):** 39.5 s, rebuilt from the v1 review. The header is gone, the presenter's face is gone, and the CTA shows only on a 3 s end card. Every card shows just the phrases the voice-over says, each appearing on its word: hook *"Normal Claude waits for a question → Duet messages you first"*, morning brief, email/calendar/Slack, its own cloud computer, asks before anything sensitive, junior colleague, send/edit, price bars, *"it does the first pass, I do the judgement"*. Big ≤4-word captions, −14.9 LUFS.

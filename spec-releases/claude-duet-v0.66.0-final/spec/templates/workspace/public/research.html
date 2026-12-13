@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="app-version" content="{{APP_VERSION}}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research · {{VIDEO_TITLE}}</title>
+  <link rel="stylesheet" href="/assets/site.css?v={{APP_VERSION}}">
+</head>
+<body data-page="research">
+  <div id="nav"></div>
+  <main>
+    <h1>🔎 Research · {{VIDEO_TITLE}}</h1>
+    <p class="stat" style="margin-top:-8px">Research page <b>v1.0</b> · app <b data-app-version>…</b> · <a href="/changes">changes</a></p>
+    <p class="lead">Notes behind the script: what Duet is, who can use it, how it works once you are in, and what it costs. Written to be checked, not quoted.</p>
+
+    <div class="card" style="border-left:4px solid var(--accent);margin-bottom:16px">
+      <b>📍 Your status: on the waitlist.</b>
+      <p class="stat" style="margin:8px 0 0">You are on the {{VIDEO_TITLE}} waitlist (noted 2026-12-11). No access yet — watch for the invitation, and until then the scheduled email/calendar brief below covers part of the same job.</p>
+    </div>
+
+    <div class="card" style="border-left:4px solid var(--brand);margin-bottom:16px">
+      <b>⚠️ Sourcing note before publishing</b>
+      <p class="stat" style="margin:8px 0 0">This note matches <b>script v7</b>: there can still be a <b>waitlist</b>, access can depend on the <b>billing country</b>, and plans billed in the <b>UK, Switzerland or the EEA</b> may not be eligible yet. v6 said “no waitlist”; v7 corrects it. Verify supported countries, billing regions and Team-owner behaviour on Anthropic's docs on publish day, and keep <code>[CONFIRM]</code> on anything that cannot be sourced.</p>
+    </div>
+
+    <div class="grid cols-2">
+      <section class="card">
+        <h2 style="margin-top:0">🧠 What Duet is</h2>
+        <p>{{VIDEO_TITLE}} is a separate Anthropic app where Claude works as an agent that contacts you first. In a normal chat you always start the conversation. Duet can send you a morning brief, check your connected accounts, and finish tasks in the background while you're away.</p>
+      </section>
+      <section class="card">
+        <h2 style="margin-top:0">🚧 The main problem for you</h2>
+        <p>Eligibility depends on the country where your paid plan is billed, and it isn't available yet for plans billed in the UK, Switzerland or the EEA, which Anthropic says it is working on. <b>If your Claude plan is billed in the UK, you can't use it yet.</b></p>
+      </section>
+    </div>
+
+    <h2>👥 Who can use it</h2>
+    <div class="card">
+      <ul style="line-height:1.7">
+        <li>You need a <b>Pro, Max, Ultra or Team</b> plan. Free plans aren't eligible.</li>
+        <li>On <b>Team</b> plans, an owner also has to switch Duet on for the organisation.</li>
+        <li>It launched as a <b>waitlist preview</b>. Access needs an invitation, either from the waitlist or from someone who already uses Duet.</li>
+        <li><b>You are on the waitlist</b> — so this is the path you are waiting on, not a hypothetical.</li>
+      </ul>
+    </div>
+
+    <h2>🛠️ How to use it once you have access</h2>
+    <div class="card">
+      <ol style="line-height:1.75">
+        <li><b>Install it or open it on the web.</b> There are iPhone, Android and Mac apps on the {{VIDEO_TITLE}} product page, or you can use <a href="https://claude.ai/duet" target="_blank" rel="noopener">claude.ai/duet</a>. Sign in with your normal Claude account.</li>
+        <li><b>Connect your apps.</b> Apps you've already connected to Claude carry over, so Gmail, Calendar and Drive should already be there. If a site has no connector, Duet uses its own cloud browser.</li>
+        <li><b>Tell it what you need.</b> Some examples: "Clear out anything in my inbox that I don't need to read," or "Pull together a brief on this company before my 2 pm meeting."</li>
+        <li><b>Approve important actions.</b> Before sending email or paying for something, it shows you a card and waits. "Allow once" approves a single action, and you can set standing rules under <i>Settings &gt; Rules</i>. It always asks before paying, even inside a rule.</li>
+      </ol>
+    </div>
+
+    <h2>💸 What it costs</h2>
+    <div class="card">
+      <p>There's no extra charge, but it uses your plan's five-hour and weekly limits. Background work like the morning brief and check-ins counts against the weekly limit. If you're already using a lot of your limits, you can turn off the brief or check-ins in settings.</p>
+      <p class="stat" style="margin-bottom:0">Matches our script's warning: Duet shares usage with Claude and Claude Code, and autonomous check-ins count toward the weekly limit.</p>
+    </div>
+
+    <div class="card" style="border-left:4px solid var(--ok);margin-top:16px">
+      <b>👉 In the meantime</b>
+      <p style="margin:8px 0 0">Scheduled tasks here can handle a lot of the same work, like a daily email and calendar brief. We can set one up on <a href="/strategy">/strategy</a> and track it in the workflow.</p>
+    </div>
+
+    <h2>🧾 Sources to check on publish day</h2>
+    <div class="card">
+      <ul class="stat" style="line-height:1.7">
+        <li>Anthropic: {{VIDEO_TITLE}} product page and supported countries / billing regions.</li>
+        <li>Anthropic: plan eligibility (Pro, Max, Ultra, Team) and Team owner toggle.</li>
+        <li>Anthropic: limits — shared 5-hour and weekly usage, background work counted.</li>
+        <li>Anything still marked <code>[CONFIRM]</code> in <a href="/script">/script</a> stays flagged until it has a source.</li>
+      </ul>
+    </div>
+  </main>
+  <footer>Research notes, 2026-12-11. Not marketing copy: verify every claim before it reaches the script.</footer>
+
+  <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
+</body>
+</html>

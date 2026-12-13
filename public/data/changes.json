@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-13T16:34:27.792Z",
+  "updatedAt": "2026-12-13T16:43:38.054Z",
   "entries": [
+    {
+      "version": "0.66.0",
+      "date": "2026-12-13",
+      "at": "2026-12-13T16:43:38.029Z",
+      "title": "Shorts thumbnail",
+      "items": [
+        "Short v2 cover (public/video/shorts/claude-duet-short-v2-thumb.png, 1080×1920): *\"Normal Claude waits.",
+        "make-short.mjs (MASTER_SPEC §6.1): builds the cover from the plan's thumbnail with every Short, or alone with --thumb-only."
+      ]
+    },
     {
       "version": "0.65.0",
       "date": "2026-12-13",

@@ -2,7 +2,7 @@
 // Cut a vertical Short (1080×1920, 30 fps, ≤60 s) from a finished render (MASTER_SPEC §6.1). Zero dependencies;
 // needs ffmpeg and Google Chrome (for the hook/CTA overlay, so emoji and type match the site).
 //
-//   node tools/render/make-short.mjs spec/shorts/<id>.json [--dry-run]
+//   node tools/render/make-short.mjs spec/shorts/<id>.json [--dry-run] [--thumb-only]
 //
 // Two layouts. 'cards' (default for new Shorts, v2+): plan.beats become simple 9:16 cards that show only what
 // the voice-over says, each item appearing on its word, ≤4-word captions, no header, no presenter face, and the
@@ -68,8 +68,43 @@ const shot = (html, png, transparent = false) => {
 const audioParts = segs.map((s, n) =>
   `[0:a]atrim=${s.from}:${s.to},asetpts=PTS-STARTPTS,afade=t=in:d=${F},afade=t=out:st=${Math.max(0, s.dur - F).toFixed(3)}:d=${F}[a${n}]`).join(';');
 
+// ---- Shorts thumbnail (1080×1920 PNG + 1280×720 is not used: Shorts covers are vertical) ----
+// plan.thumbnail: {tag?, lines: [{text, accent?}], emoji?, foot?}. Same rules as the Short: the hook's words,
+// no face, high contrast, text inside the centre 1080×1350 so the 4:5 grid crop and the Shorts UI keep it.
+const thumbPng = join(outDir, `${plan.id}-thumb.png`);
+async function buildThumb() {
+  const t = plan.thumbnail;
+  if (!t) return false;
+  const lines = t.lines.map((l) => `<div class="l${l.accent ? ' a' : ''}">${esc(l.text)}</div>`).join('');
+  await shot(`<!doctype html><meta charset="utf-8"><style>
+html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden;font-family:-apple-system,'Segoe UI',system-ui,sans-serif;color:#e7ecf7;
+  background:radial-gradient(1100px 1000px at 50% 45%,#22305c 0%,#0b1020 65%)}
+.box{position:absolute;left:70px;right:70px;top:285px;height:1350px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px;text-align:center}
+.tag{background:#f59e0b;color:#0b1020;font-weight:900;font-size:50px;padding:12px 34px;border-radius:999px}
+.emoji{font-size:230px;line-height:1;filter:drop-shadow(0 18px 40px rgba(245,158,11,.35))}
+.l{font-size:124px;line-height:1.0;font-weight:900;letter-spacing:-.03em;text-shadow:0 10px 30px rgba(0,0,0,.6)}
+.l.a{color:#f59e0b}
+.foot{margin-top:18px;font-size:50px;font-weight:800;color:#9aa6c4}
+</style><body><div class="box">${t.tag ? `<div class="tag">${esc(t.tag)}</div>` : ''}${t.emoji ? `<div class="emoji">${esc(t.emoji)}</div>` : ''}${lines}${t.foot ? `<div class="foot">${esc(t.foot)}</div>` : ''}</div></body>`, thumbPng);
+  console.log(`thumbnail: ${thumbPng.replace(ROOT + '/', '')}`);
+  return true;
+}
+
+if (process.argv.includes('--thumb-only')) {
+  await buildThumb();
+  const metaPath = join(outDir, `${plan.id}.json`);
+  if (existsSync(metaPath)) {
+    const m = JSON.parse(await readFile(metaPath, 'utf8'));
+    m.thumbnail = `/video/shorts/${plan.id}-thumb.png`;
+    await writeFile(metaPath, JSON.stringify(m, null, 2) + '\n');
+  }
+  await rm(tmp, { recursive: true, force: true });
+  process.exit(0);
+}
+
 if (CARDS) await buildCards();
 else await buildFramed();
+const hasThumb = await buildThumb();
 
 // ---- cards layout (v2+): simple 9:16 cards that show only what the voice says, built on the word ----
 // Each beat: {from, to, title?, kind: 'stack'|'bars', items:[{at, emoji, text, value?}]}. An item appears at its
@@ -189,7 +224,7 @@ await rm(tmp, { recursive: true, force: true });
 
 // ---- record ----
 const meta = { id: plan.id, render: plan.render, plan: planPath, builtAt: new Date().toISOString(), width: W, height: H, fps: 30,
-  duration: +(+probe.duration).toFixed(2), bytes: +probe.size, video: `/video/shorts/${plan.id}.mp4`, poster: `/video/shorts/${plan.id}.jpg`,
+  duration: +(+probe.duration).toFixed(2), bytes: +probe.size, video: `/video/shorts/${plan.id}.mp4`, poster: `/video/shorts/${plan.id}.jpg`, thumbnail: hasThumb ? `/video/shorts/${plan.id}-thumb.png` : null,
   layout: CARDS ? 'cards' : 'framed', title: plan.title, description: plan.description, fullVideo: plan.fullVideo, hook: plan.hook, cta: plan.cta || (plan.endCard && plan.endCard.cta), segments: segs };
 await writeFile(join(outDir, `${plan.id}.json`), JSON.stringify(meta, null, 2) + '\n');
 const idxPath = join(outDir, 'index.json');

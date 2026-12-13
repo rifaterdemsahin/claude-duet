@@ -33,7 +33,15 @@
     </div>
 
     <div class="short-wrap">
-      <div><video id="vid" class="short-video" controls playsinline preload="metadata"></video></div>
+      <div>
+        <video id="vid" class="short-video" controls playsinline preload="metadata"></video>
+        <div class="card" id="thumbCard" style="margin-top:16px;display:none">
+          <b>🖼️ Shorts thumbnail (1080×1920)</b>
+          <a id="thumbLink" target="_blank"><img id="thumb" alt="Shorts thumbnail" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;border:2px solid var(--brand);margin-top:8px;display:block"></a>
+          <div class="toolbar"><a class="btn primary" id="thumbDl" download>⬇ Download PNG</a></div>
+          <p class="stat">Upload it as the Short's cover. Built from <code>thumbnail</code> in the plan: the hook's words, no face, text inside the centre 1080×1350.</p>
+        </div>
+      </div>
       <div>
         <div class="card">
           <b>🏷️ Shorts title</b>
@@ -65,6 +73,10 @@
       const v = `${m.video}?v=${encodeURIComponent(m.builtAt)}`;
       $('vid').src = v; $('vid').poster = m.poster; $('dl').href = v; $('dl').download = `${m.id}.mp4`;
       $('meta').textContent = `${m.width}×${m.height} · ${m.fps} fps · ${m.duration} s · ${(m.bytes / 1e6).toFixed(1)} MB · from ${m.render} · built ${new Date(m.builtAt).toLocaleString()}`;
+      if (m.thumbnail) {
+        const t = `${m.thumbnail}?v=${encodeURIComponent(m.builtAt)}-${Date.now() % 1e6}`;
+        $('thumb').src = t; $('thumbLink').href = t; $('thumbDl').href = t; $('thumbDl').download = `${m.id}-thumb.png`; $('thumbCard').style.display = '';
+      } else $('thumbCard').style.display = 'none';
       $('title').value = m.title || ''; $('desc').value = m.description || '';
       $('full').href = m.fullVideo || '#'; $('full').textContent = m.fullVideo || '–';
       let at = 0;
