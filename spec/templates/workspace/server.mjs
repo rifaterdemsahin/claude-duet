@@ -562,6 +562,7 @@ function sanitizeMotion(m) {
     if (f.n0 !== undefined) o.n0 = Math.round(n(f.n0, -1e6, 1e6));
     if (f.n1 !== undefined) o.n1 = Math.round(n(f.n1, -1e6, 1e6));
     if (f.who) o.who = String(f.who).slice(0, 30);
+    if (f.alpha !== undefined) o.alpha = r(n(f.alpha));
     if (f.size === 'lg') o.size = 'lg';
     return o;
   });

@@ -2,6 +2,12 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.60.0 · Render v11: native 1080p visual polish & centralized S7 AI Harness
+
+- **1080p visuals:** `extract-frames.mjs` now extracts all scene slides, end card, and build-in plates at native **1920×1080** (`-q:v 2`, previously `960×540`), and `animatic.js` refines 1080p shadows, gradients, and pill borders.
+- **S7 (`02:32.7`) AI Harness:** Upgraded `ai-harness.png` to `1280×620`, centered it at `[0.16, 0.14, 0.68, 0.58]`, and added `dim` `alpha: 0.86` support in `animatic.js` / `server.mjs` / `build-animation-plan.mjs` to fade out the background behind the diagram.
+- **Review (`/review`):** Set `format-v11` as the current render.
+
 ## 0.59.1 · YouTube thumbnail on top of /review
 
 - **YouTube Thumbnail (`youtube-thumbnail.png`):** Generated a 1280×720 high-curiosity YouTube thumbnail in `make-cards.py` (*"THE BAR JUST MOVED AGAIN"*, presenter + rising skills bars matching Frame 1 `s1-1`) and added it to the top of `/review` with a download button and side-by-side Frame 1 preview.

@@ -27,11 +27,11 @@
   .anx-fx .cv { position: absolute; background-repeat: no-repeat; }
   .anx-fx .c { position: absolute; background-repeat: no-repeat; transform-origin: 50% 50%; box-shadow: 0 1.2cqw 3cqw rgba(0,0,0,.55); border-radius: .4cqw; }
   .anx-fx .h { position: absolute; border: .28cqw solid var(--brand); border-radius: .7cqw; box-shadow: 0 0 1.6cqw rgba(245,158,11,.75), inset 0 0 1cqw rgba(245,158,11,.35); }
-  .anx-fx .d { position: absolute; box-shadow: 0 0 0 300cqw rgba(3,6,14,.4); border-radius: .5cqw; }
-  .anx-fx .l { position: absolute; transform-origin: 0 50%; white-space: nowrap; font: 800 1.45cqw/1 Arial, Helvetica, sans-serif; color: #111; background: var(--brand); border-radius: 99px; padding: .55cqw 1.1cqw; box-shadow: 0 .4cqw 1.2cqw rgba(0,0,0,.5); }
+  .anx-fx .d { position: absolute; box-shadow: 0 0 0 300cqw rgba(3,6,14,.4); border-radius: 1cqw; }
+  .anx-fx .l { position: absolute; transform-origin: 0 50%; white-space: nowrap; font: 800 1.45cqw/1 Arial, Helvetica, sans-serif; color: #111; background: linear-gradient(135deg,#fbbf24,#f59e0b); border: .12cqw solid rgba(255,255,255,.35); border-radius: 99px; padding: .55cqw 1.15cqw; box-shadow: 0 .6cqw 1.8cqw rgba(0,0,0,.55); }
   .anx-fx .f { position: absolute; inset: 0; background: #000; }
   .anx-fx .l.lg { font-size: 3.2cqw; padding: .9cqw 2cqw; letter-spacing: .02em; }
-  .anx-fx .bx { position: absolute; display: flex; align-items: flex-end; gap: 1.2%; box-sizing: border-box; padding: 3cqw 1.6cqw 0; background: rgba(11,16,32,.95); border: .12cqw solid var(--line); border-radius: .8cqw; }
+  .anx-fx .bx { position: absolute; display: flex; align-items: flex-end; gap: 1.2%; box-sizing: border-box; padding: 3cqw 1.8cqw 0; background: linear-gradient(180deg,rgba(15,23,42,.92),rgba(9,13,26,.96)); border: .14cqw solid rgba(143,163,196,.24); border-radius: 1cqw; box-shadow: 0 1.6cqw 4cqw rgba(0,0,0,.55); }
   .anx-fx .bx > div { position: relative; flex: 1; height: 0; border-radius: .5cqw .5cqw 0 0; background: linear-gradient(var(--accent), rgba(56,189,248,.45)); transform-origin: 50% 100%; }
   .anx-fx .bx > div.last { background: linear-gradient(var(--brand), rgba(245,158,11,.55)); box-shadow: 0 0 2.4cqw rgba(245,158,11,.75); }
   .anx-fx .bx > div span { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -.5cqw); white-space: nowrap; font: 800 1.15cqw Arial, sans-serif; color: var(--text); text-shadow: 0 .2cqw .5cqw #000; }
@@ -39,7 +39,7 @@
   .anx-fx .chipsx { position: absolute; display: flex; align-items: center; gap: 1cqw; }
   .anx-fx .chipsx > div { flex: 0 0 auto; font: 800 1.35cqw/1 Arial, sans-serif; color: var(--text); background: rgba(19,26,48,.96); border: .15cqw solid var(--line); border-radius: 99px; padding: .8cqw 1.3cqw; box-shadow: 0 .5cqw 1.4cqw rgba(0,0,0,.5); }
   .anx-fx .chipsx > div.last { color: #111; background: var(--brand); border-color: var(--brand); font-size: 1.7cqw; box-shadow: 0 0 0 .4cqw rgba(245,158,11,.25), 0 0 3cqw rgba(245,158,11,.9); }
-  .anx-fx .ins { position: absolute; border-radius: .8cqw; border: .2cqw solid var(--accent); background-repeat: no-repeat; box-shadow: 0 1.6cqw 4cqw rgba(0,0,0,.7); overflow: hidden; }
+  .anx-fx .ins { position: absolute; border-radius: 1cqw; border: .2cqw solid var(--accent); background-repeat: no-repeat; box-shadow: 0 2cqw 5cqw rgba(0,0,0,.78), 0 0 0 1px rgba(255,255,255,.08); overflow: hidden; }
   .anx-fx .ins.bare { border: 0; border-radius: 0; box-shadow: none; overflow: visible; background-size: contain !important; background-position: center !important; }
   .anx-fx .ins.flat { border: 0; border-radius: 0; box-shadow: none; }
   .anx-fx .ins.mat { padding: .7cqw; background-color: #0b1226; background-origin: content-box; background-clip: content-box; border-color: var(--brand); }
@@ -153,7 +153,7 @@
         c.style.backgroundPosition = `${w < 1 ? (x / (1 - w)) * 100 : 0}% ${h < 1 ? (y / (1 - h)) * 100 : 0}%`;
         n.el = c;
       } else if (f.type === 'highlight' && f.box) n.el = place(Object.assign(document.createElement('div'), { className: 'h' }), f.box);
-      else if (f.type === 'dim' && f.box) n.el = place(Object.assign(document.createElement('div'), { className: 'd' }), f.box);
+      else if (f.type === 'dim' && f.box) { const d = Object.assign(document.createElement('div'), { className: 'd' }); if (f.alpha != null) d.style.boxShadow = `0 0 0 300cqw rgba(3,6,14,${f.alpha})`; n.el = place(d, f.box); }
       else if (f.type === 'label') {
         const l = Object.assign(document.createElement('div'), { className: f.size === 'lg' ? 'l lg' : 'l', textContent: f.text || '' });
         l.style.left = pct(f.pos[0]); l.style.top = pct(f.pos[1]);

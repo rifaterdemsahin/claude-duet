@@ -1,6 +1,6 @@
 {
- "render": "initial-format-v10",
- "builtAt": "2026-12-13T12:55:56.549Z",
+ "render": "initial-format-v11",
+ "builtAt": "2026-12-13T13:58:36.658Z",
  "source": "spec/animation/plan.json",
  "frames": {
   "s1-1": {
@@ -25,7 +25,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
      "box": [
       0.085,
       0.274,
@@ -38,7 +38,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
      "box": [
       0.085,
       0.45,
@@ -51,7 +51,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
      "box": [
       0.085,
       0.626,
@@ -144,7 +144,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
      "box": [
       0.085,
       0.274,
@@ -157,7 +157,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
      "box": [
       0.085,
       0.45,
@@ -170,7 +170,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
      "box": [
       0.085,
       0.626,
@@ -240,7 +240,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
      "box": [
       0.085,
       0.274,
@@ -253,7 +253,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
      "box": [
       0.085,
       0.45,
@@ -266,7 +266,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
      "box": [
       0.085,
       0.626,
@@ -315,7 +315,7 @@
      "at": 0.052,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
      "box": [
       0.085,
       0.274,
@@ -328,7 +328,7 @@
      "at": 0.259,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
      "box": [
       0.085,
       0.45,
@@ -341,7 +341,7 @@
      "at": 0.886,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
      "box": [
       0.085,
       0.626,
@@ -455,7 +455,7 @@
      "at": 0.026,
      "dur": 0.45,
      "dir": "up",
-     "src": "/video/frames/initial-format-v10/s2-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s2-plate.jpg",
      "box": [
       0.085,
       0.718,
@@ -468,7 +468,7 @@
      "at": 0.065,
      "dur": 0.45,
      "dir": "up",
-     "src": "/video/frames/initial-format-v10/s2-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s2-plate.jpg",
      "box": [
       0.173,
       0.635,
@@ -481,7 +481,7 @@
      "at": 0.139,
      "dur": 0.45,
      "dir": "up",
-     "src": "/video/frames/initial-format-v10/s2-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s2-plate.jpg",
      "box": [
       0.262,
       0.542,
@@ -494,7 +494,7 @@
      "at": 0.211,
      "dur": 0.45,
      "dir": "up",
-     "src": "/video/frames/initial-format-v10/s2-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s2-plate.jpg",
      "box": [
       0.35,
       0.44,
@@ -728,7 +728,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.539,
       0.57,
@@ -741,7 +741,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.315,
       0.476,
@@ -754,7 +754,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.799,
       0.476,
@@ -767,7 +767,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.315,
       0.737,
@@ -780,7 +780,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.799,
       0.737,
@@ -793,7 +793,7 @@
      "at": 2,
      "dur": 0.6,
      "dir": "down",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.541,
       0.349,
@@ -836,7 +836,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.539,
       0.57,
@@ -849,7 +849,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.315,
       0.476,
@@ -862,7 +862,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.799,
       0.476,
@@ -875,7 +875,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.315,
       0.737,
@@ -888,7 +888,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.799,
       0.737,
@@ -901,7 +901,7 @@
      "at": 2,
      "dur": 0.6,
      "dir": "down",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.541,
       0.349,
@@ -957,7 +957,7 @@
      "at": 0,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.539,
       0.57,
@@ -970,7 +970,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.315,
       0.476,
@@ -983,7 +983,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.799,
       0.476,
@@ -996,7 +996,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.315,
       0.737,
@@ -1009,7 +1009,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.799,
       0.737,
@@ -1022,7 +1022,7 @@
      "at": 2,
      "dur": 0.6,
      "dir": "down",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.541,
       0.349,
@@ -1143,7 +1143,7 @@
      "at": 0.061,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.315,
       0.476,
@@ -1156,7 +1156,7 @@
      "at": 0.104,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.799,
       0.476,
@@ -1169,7 +1169,7 @@
      "at": 0.175,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.315,
       0.737,
@@ -1182,7 +1182,7 @@
      "at": 0.362,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.799,
       0.737,
@@ -1195,7 +1195,7 @@
      "at": 2,
      "dur": 0.6,
      "dir": "down",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.541,
       0.349,
@@ -1358,7 +1358,7 @@
      "at": 0.119,
      "dur": 0.6,
      "dir": "down",
-     "src": "/video/frames/initial-format-v10/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
      "box": [
       0.541,
       0.349,
@@ -1570,7 +1570,7 @@
      "at": 0.15,
      "dur": 0.8,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s4-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s4-plate.jpg",
      "box": [
       0.038,
       0.403,
@@ -1583,7 +1583,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s4-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s4-plate.jpg",
      "box": [
       0.59,
       0.403,
@@ -1596,7 +1596,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s4-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s4-plate.jpg",
      "box": [
       0.59,
       0.581,
@@ -1609,7 +1609,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s4-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s4-plate.jpg",
      "box": [
       0.59,
       0.759,
@@ -1641,7 +1641,7 @@
      "at": 0.285,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s4-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s4-plate.jpg",
      "box": [
       0.59,
       0.403,
@@ -1654,7 +1654,7 @@
      "at": 0.518,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s4-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s4-plate.jpg",
      "box": [
       0.59,
       0.581,
@@ -1667,7 +1667,7 @@
      "at": 0.679,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s4-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s4-plate.jpg",
      "box": [
       0.59,
       0.759,
@@ -1820,7 +1820,7 @@
      "at": 0.311,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.657,
       0.783,
@@ -1833,7 +1833,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.72,
       0.274,
@@ -1846,7 +1846,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.09,
       0.274,
@@ -1859,7 +1859,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.21,
       0.783,
@@ -1872,7 +1872,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.282,
       0.227,
@@ -1885,7 +1885,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.517,
       0.227,
@@ -1898,7 +1898,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.428,
       0.839,
@@ -1969,7 +1969,7 @@
      "at": 0.353,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.72,
       0.274,
@@ -1982,7 +1982,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.09,
       0.274,
@@ -1995,7 +1995,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.21,
       0.783,
@@ -2008,7 +2008,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.282,
       0.227,
@@ -2021,7 +2021,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.517,
       0.227,
@@ -2034,7 +2034,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.428,
       0.839,
@@ -2129,7 +2129,7 @@
      "at": 0.127,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.09,
       0.274,
@@ -2142,7 +2142,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.21,
       0.783,
@@ -2155,7 +2155,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.282,
       0.227,
@@ -2168,7 +2168,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.517,
       0.227,
@@ -2181,7 +2181,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.428,
       0.839,
@@ -2312,7 +2312,7 @@
      "at": 0.374,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.21,
       0.783,
@@ -2325,7 +2325,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.282,
       0.227,
@@ -2338,7 +2338,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.517,
       0.227,
@@ -2351,7 +2351,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.428,
       0.839,
@@ -2498,7 +2498,7 @@
      "at": 0.269,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.282,
       0.227,
@@ -2511,7 +2511,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.517,
       0.227,
@@ -2524,7 +2524,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.428,
       0.839,
@@ -2668,7 +2668,7 @@
      "at": 0.042,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.517,
       0.227,
@@ -2681,7 +2681,7 @@
      "at": 0.042,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
      "box": [
       0.428,
       0.839,
@@ -2778,7 +2778,7 @@
      "at": 0.156,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s6-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s6-plate.jpg",
      "box": [
       0.315,
       0.44,
@@ -2791,7 +2791,7 @@
      "at": 0.507,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s6-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s6-plate.jpg",
      "box": [
       0.534,
       0.44,
@@ -2804,7 +2804,7 @@
      "at": 0.736,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s6-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s6-plate.jpg",
      "box": [
       0.753,
       0.44,
@@ -3000,7 +3000,7 @@
      "at": 0.03,
      "dur": 0.45,
      "dir": "up",
-     "src": "/video/frames/initial-format-v10/s7-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s7-plate.jpg",
      "box": [
       0.083,
       0.455,
@@ -3013,7 +3013,7 @@
      "at": 0.544,
      "dur": 0.45,
      "dir": "up",
-     "src": "/video/frames/initial-format-v10/s7-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s7-plate.jpg",
      "box": [
       0.281,
       0.316,
@@ -3026,7 +3026,7 @@
      "at": 0.823,
      "dur": 0.45,
      "dir": "up",
-     "src": "/video/frames/initial-format-v10/s7-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s7-plate.jpg",
      "box": [
       0.479,
       0.455,
@@ -3039,7 +3039,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s7-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s7-plate.jpg",
      "box": [
       0.715,
       0.302,
@@ -3129,7 +3129,7 @@
      "at": 0.789,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s7-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s7-plate.jpg",
      "box": [
       0.715,
       0.302,
@@ -3153,7 +3153,7 @@
    ]
   },
   "s7-3": {
-   "description": "Aside: the spotlight narrows to the Duet bar — everything else dims — while “Duet might not add much” plays, with an “own harness” chip.",
+   "description": "Aside: the background fades out (dim alpha 0.86) and the simplified AI harness diagram lands dead centre while “own harness” plays, with 🛠️ own harness above it.",
    "layer": "Graphics",
    "tween": "Hold",
    "camera": [
@@ -3171,37 +3171,38 @@
    "fx": [
     {
      "type": "dim",
-     "at": 0.451,
-     "dur": 0.5,
-     "box": [
-      0.094,
-      0.537,
-      0.156,
-      0.296
-     ]
-    },
-    {
-     "type": "label",
      "at": 0.214,
-     "dur": 0.3,
-     "pos": [
-      0.1,
-      0.36
+     "dur": 0.45,
+     "box": [
+      0.16,
+      0.14,
+      0.68,
+      0.58
      ],
-     "text": "🛠️ own harness"
+     "alpha": 0.86
     },
     {
      "type": "inset",
      "at": 0.214,
      "dur": 0.45,
      "box": [
-      0.44,
-      0.22,
-      0.5,
-      0.52
+      0.16,
+      0.14,
+      0.68,
+      0.58
      ],
      "bare": true,
      "src": "/video/assets/cards/ai-harness.png"
+    },
+    {
+     "type": "label",
+     "at": 0.214,
+     "dur": 0.3,
+     "pos": [
+      0.43,
+      0.08
+     ],
+     "text": "🛠️ own harness"
     }
    ]
   },
@@ -3319,7 +3320,7 @@
      "at": 0.555,
      "dur": 0.8,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s8-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s8-plate.jpg",
      "box": [
       0.033,
       0.396,
@@ -3332,7 +3333,7 @@
      "at": 2,
      "dur": 0.6,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s8-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s8-plate.jpg",
      "box": [
       0.543,
       0.403,
@@ -3426,7 +3427,7 @@
      "at": 2,
      "dur": 0.6,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s8-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s8-plate.jpg",
      "box": [
       0.543,
       0.403,
@@ -3514,7 +3515,7 @@
      "at": 2,
      "dur": 0.6,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s8-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s8-plate.jpg",
      "box": [
       0.543,
       0.403,
@@ -3593,7 +3594,7 @@
      "at": 0.502,
      "dur": 0.6,
      "dir": "right",
-     "src": "/video/frames/initial-format-v10/s8-plate.jpg",
+     "src": "/video/frames/initial-format-v11/s8-plate.jpg",
      "box": [
       0.543,
       0.403,
@@ -3637,7 +3638,7 @@
       0.519
      ],
      "flat": true,
-     "src": "/video/frames/initial-format-v10/s8-plate.jpg"
+     "src": "/video/frames/initial-format-v11/s8-plate.jpg"
     },
     {
      "type": "inset",

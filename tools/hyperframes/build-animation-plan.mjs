@@ -74,7 +74,7 @@ async function main() {
       if (x.pos) o.pos = x.pos.map(r3);
       if (x.text) o.text = String(x.text).slice(0, 60);
       if (x.dir) o.dir = x.dir;
-      for (const k of ['labels', 'items', 'values', 'crop', 'n0', 'n1', 'who', 'size', 'bare', 'rate', 'flat', 'mat']) if (x[k] !== undefined) o[k] = x[k];
+      for (const k of ['labels', 'items', 'values', 'crop', 'n0', 'n1', 'who', 'size', 'bare', 'rate', 'flat', 'mat', 'alpha']) if (x[k] !== undefined) o[k] = x[k];
       if (x.until !== undefined) o.until = when(x.until, `fx ${i + 1} until`); // inset/clip leave on this cue
       if (x.from !== undefined && !Array.isArray(x.from)) o.from = Number(x.from) || 0; // clip: seconds into the footage
       if (x.src) o.src = String(x.src).replace(/^frame:([\w-]+)$/, (m, key) => `/video/frames/${render}/${key}.jpg`)

@@ -1659,7 +1659,7 @@
   "s7-3": {
    "layer": "Graphics",
    "tween": "Hold",
-   "description": "Aside: the spotlight narrows to the Duet bar — everything else dims — while “Duet might not add much” plays, with an “own harness” chip.",
+   "description": "Aside: the background fades out (dim alpha 0.86) and the simplified AI harness diagram lands dead centre while “own harness” plays, with 🛠️ own harness above it.",
    "camera": [
     "wide",
     "wide"
@@ -1667,32 +1667,38 @@
    "fx": [
     {
      "type": "dim",
-     "box": "duet",
-     "at": "word:Duet",
-     "dur": 0.5
-    },
-    {
-     "type": "label",
-     "pos": [
-      0.1,
-      0.36
+     "box": [
+      0.16,
+      0.14,
+      0.68,
+      0.58
      ],
-     "text": "🛠️ own harness",
+     "alpha": 0.86,
      "at": "word:harness",
-     "dur": 0.3
+     "dur": 0.45
     },
     {
      "type": "inset",
      "box": [
-      0.44,
-      0.22,
-      0.5,
-      0.52
+      0.16,
+      0.14,
+      0.68,
+      0.58
      ],
      "src": "/video/assets/cards/ai-harness.png",
      "bare": true,
      "at": "word:harness",
      "dur": 0.45
+    },
+    {
+     "type": "label",
+     "pos": [
+      0.43,
+      0.08
+     ],
+     "text": "🛠️ own harness",
+     "at": "word:harness",
+     "dur": 0.3
     }
    ]
   },

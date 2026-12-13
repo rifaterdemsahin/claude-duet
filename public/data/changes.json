@@ -1,6 +1,17 @@
 {
-  "updatedAt": "2026-12-13T13:41:52.468Z",
+  "updatedAt": "2026-12-13T14:07:38.852Z",
   "entries": [
+    {
+      "version": "0.60.0",
+      "date": "2026-12-13",
+      "at": "2026-12-13T14:07:38.826Z",
+      "title": "Render v11: native 1080p visual polish & centralized S7 AI Harness",
+      "items": [
+        "1080p visuals: extract-frames.mjs now extracts all scene slides, end card, and build-in plates at native 1920×1080 (-q:v 2, previously 960×540), and animatic.js refines 1080p shadows, gradients, and pill borders.",
+        "S7 (02:32.7) AI Harness: Upgraded ai-harness.png to 1280×620, centered it at [0.16, 0.14, 0.68, 0.58], and added dim alpha: 0.86 support in animatic.js / server.mjs / build-animation-plan.mjs to fade out the backgroun…",
+        "Review (/review): Set format-v11 as the current render."
+      ]
+    },
     {
       "version": "0.59.1",
       "date": "2026-12-13",

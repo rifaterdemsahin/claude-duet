@@ -1,13 +1,13 @@
 {
   "_about": "Keynote-style critique of the latest render, shown on /critic. Words are authored here after watching the render; the motion numbers on the page are computed from /data/animation-plan.json. Rewrite for every new render id.",
-  "render": "initial-format-v10",
-  "video": "/video/renders/initial-format-v10-animated.mp4",
+  "render": "initial-format-v11",
+  "video": "/video/renders/initial-format-v11-animated.mp4",
   "reviewedAt": "2026-12-13",
   "title": [
-    "Render v10.",
-    "Review notes landed."
+    "Render v11.",
+    "True 1080p polish."
   ],
-  "subtitle": "All 13 v9 review notes applied: curiosity thumbnail hook, bot race, 9GAG meme, original Duet UI text, seamless cuts, 2-line Duet + you, emoji tasks, Snapchat phone, trimmed S4 VO, Send/Edit graphics, simplified AI harness, money-burning auto-charge, −14.4 LUFS.",
+  "subtitle": "Native 1920×1080 background frames & plates, refined 1080p shadows/pills, and centralized S7 AI Harness over a dimmed background.",
   "thresholds": {
     "movesPerTenSeconds": 6,
     "firstMoveSeconds": 2.5

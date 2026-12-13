@@ -205,37 +205,37 @@ shot('youtube-thumbnail.png', 1280, 720, f'''<div style="position:absolute;inset
     <img src="{PHOTO_URI}" style="width:100%;height:100%;object-fit:cover;object-position:50% 18%">
     <div style="position:absolute;left:18px;right:18px;bottom:18px;background:rgba(6,9,18,.88);border:2px solid #f59e0b;border-radius:16px;padding:10px 14px;text-align:center;font-size:24px;font-weight:900;color:#f59e0b">❓ WHAT CHANGED?</div>
   </div>''', transparent=False)
-shot('ai-harness.png', 920, 520, '''<div class="panel" style="position:absolute;inset:8px;padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+# ---- S7-3: simplified AI harness diagram (1280x620 for crisp centralized 1080p display) ----
+shot('ai-harness.png', 1280, 620, '''<div class="panel" style="position:absolute;inset:10px;padding:36px 44px;display:flex;flex-direction:column;gap:26px">
   <div style="display:flex;align-items:center;justify-content:space-between">
-    <div style="font-size:40px;font-weight:900">⚙️ SIMPLIFIED <span class="amb">AI HARNESS</span></div>
-    <div style="font-size:20px;font-weight:800;background:rgba(56,189,248,.15);border:1px solid #38bdf8;color:#38bdf8;padding:6px 14px;border-radius:99px">DIY Setup</div>
+    <div style="font-size:48px;font-weight:900;letter-spacing:-.01em">⚙️ SIMPLIFIED <span class="amb">AI HARNESS</span></div>
+    <div style="font-size:24px;font-weight:800;background:rgba(56,189,248,.16);border:2px solid #38bdf8;color:#38bdf8;padding:8px 18px;border-radius:99px">DIY Setup</div>
   </div>
-  <div style="display:flex;align-items:center;gap:12px;flex:1">
-    <div style="flex:1;background:rgba(255,255,255,.04);border:2px solid #38bdf8;border-radius:18px;padding:18px 12px;text-align:center">
-      <div style="font-size:56px">📥</div>
-      <div style="font-size:24px;font-weight:900;margin-top:8px">Context</div>
-      <div style="font-size:17px" class="mut">Mail · Repo · Docs</div>
+  <div style="display:flex;align-items:center;gap:16px;flex:1">
+    <div style="flex:1;background:rgba(255,255,255,.05);border:2px solid #38bdf8;border-radius:22px;padding:24px 16px;text-align:center">
+      <div style="font-size:68px;line-height:1">📥</div>
+      <div style="font-size:28px;font-weight:900;margin-top:12px">Context</div>
+      <div style="font-size:20px;margin-top:4px" class="mut">Mail · Repo · Docs</div>
     </div>
-    <div style="font-size:34px;color:#f59e0b;font-weight:900">→</div>
-    <div style="flex:1;background:rgba(255,255,255,.04);border:2px solid #a78bfa;border-radius:18px;padding:18px 12px;text-align:center">
-      <div style="font-size:56px">🧠</div>
-      <div style="font-size:24px;font-weight:900;margin-top:8px">LLM + Tools</div>
-      <div style="font-size:17px" class="mut">Prompts · Memory</div>
+    <div style="font-size:40px;color:#f59e0b;font-weight:900">→</div>
+    <div style="flex:1;background:rgba(255,255,255,.05);border:2px solid #a78bfa;border-radius:22px;padding:24px 16px;text-align:center">
+      <div style="font-size:68px;line-height:1">🧠</div>
+      <div style="font-size:28px;font-weight:900;margin-top:12px">LLM + Tools</div>
+      <div style="font-size:20px;margin-top:4px" class="mut">Prompts · Memory</div>
     </div>
-    <div style="font-size:34px;color:#f59e0b;font-weight:900">→</div>
-    <div style="flex:1;background:rgba(255,255,255,.04);border:2px solid #f59e0b;border-radius:18px;padding:18px 12px;text-align:center">
-      <div style="font-size:56px">🛡️</div>
-      <div style="font-size:24px;font-weight:900;margin-top:8px">Guardrails</div>
-      <div style="font-size:17px" class="mut">Rules · Approval</div>
+    <div style="font-size:40px;color:#f59e0b;font-weight:900">→</div>
+    <div style="flex:1;background:rgba(255,255,255,.05);border:2px solid #f59e0b;border-radius:22px;padding:24px 16px;text-align:center">
+      <div style="font-size:68px;line-height:1">🛡️</div>
+      <div style="font-size:28px;font-weight:900;margin-top:12px">Guardrails</div>
+      <div style="font-size:20px;margin-top:4px" class="mut">Rules · Approval</div>
     </div>
-    <div style="font-size:34px;color:#f59e0b;font-weight:900">→</div>
-    <div style="flex:1;background:rgba(255,255,255,.04);border:2px solid #22c55e;border-radius:18px;padding:18px 12px;text-align:center">
-      <div style="font-size:56px">📤</div>
-      <div style="font-size:24px;font-weight:900;margin-top:8px">Action</div>
-      <div style="font-size:17px" class="mut">Draft · Commit</div>
+    <div style="font-size:40px;color:#f59e0b;font-weight:900">→</div>
+    <div style="flex:1;background:rgba(255,255,255,.05);border:2px solid #22c55e;border-radius:22px;padding:24px 16px;text-align:center">
+      <div style="font-size:68px;line-height:1">📤</div>
+      <div style="font-size:28px;font-weight:900;margin-top:12px">Action</div>
+      <div style="font-size:20px;margin-top:4px" class="mut">Draft · Commit</div>
     </div>
   </div>
-  <div style="font-size:22px;text-align:center" class="mut">🔧 Your own harness = full control · ✨ Duet = ready out of the box</div>
+  <div style="font-size:25px;text-align:center" class="mut">🔧 Your own harness = full control · ✨ Duet = ready out of the box</div>
 </div>''')
 
-# ---- S7-3: simplified AI harness diagram ----

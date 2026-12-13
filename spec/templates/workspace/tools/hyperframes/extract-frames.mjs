@@ -162,10 +162,10 @@ if (isDraft) {
   // A static slide per scene plus the end card; sentence entries reuse the scene image.
   for (const s of scenes) {
     const file = `${s.id}.jpg`;
-    execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(r2(Math.min(s.start + 0.6, s.end - 0.1))), '-i', renderPath, '-frames:v', '1', '-vf', 'scale=960:-1', '-pix_fmt', 'yuvj420p', '-threads', '1', '-q:v', '4', join(outDir, file)]);
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(r2(Math.min(s.start + 0.6, s.end - 0.1))), '-i', renderPath, '-frames:v', '1', '-vf', 'scale=1920:-1', '-pix_fmt', 'yuvj420p', '-threads', '1', '-q:v', '2', join(outDir, file)]);
     draftImages[s.id] = `/video/frames/${version}/${file}`;
   }
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(r2(Math.max(0, totalDuration - 0.5))), '-i', renderPath, '-frames:v', '1', '-vf', 'scale=960:-1', '-pix_fmt', 'yuvj420p', '-threads', '1', '-q:v', '4', join(outDir, 'end.jpg')]);
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(r2(Math.max(0, totalDuration - 0.5))), '-i', renderPath, '-frames:v', '1', '-vf', 'scale=1920:-1', '-pix_fmt', 'yuvj420p', '-threads', '1', '-q:v', '2', join(outDir, 'end.jpg')]);
   draftImages.end = `/video/frames/${version}/end.jpg`;
 }
 
@@ -177,7 +177,7 @@ for (const f of frames) {
     img = draftImages[f.imgKey || s.id];
   } else {
     const file = `${key}.jpg`;
-    execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(f.t), '-i', renderPath, '-frames:v', '1', '-vf', 'scale=960:-1', '-q:v', '4', join(outDir, file)]);
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(f.t), '-i', renderPath, '-frames:v', '1', '-vf', 'scale=1920:-1', '-pix_fmt', 'yuvj420p', '-threads', '1', '-q:v', '2', join(outDir, file)]);
     img = `/video/frames/${version}/${file}`;
   }
   out.push({
@@ -205,7 +205,7 @@ let plates = 0;
 for (let n = 1; n <= 20; n++) {
   const src = join(plateDir, `S${n}-plate.png`);
   if (!existsSync(src)) continue;
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', src, '-vf', 'scale=960:-1', '-q:v', '4', join(outDir, `s${n}-plate.jpg`)]);
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', src, '-vf', 'scale=1920:-1', '-pix_fmt', 'yuvj420p', '-threads', '1', '-q:v', '2', join(outDir, `s${n}-plate.jpg`)]);
   plates += 1;
 }
 if (plates) console.log(`plates: ${plates} scene plate(s) for build-ins`);
