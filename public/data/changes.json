@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-13T14:32:23.251Z",
+  "updatedAt": "2026-12-13T14:36:28.933Z",
   "entries": [
+    {
+      "version": "0.61.1",
+      "date": "2026-12-13",
+      "at": "2026-12-13T14:36:28.897Z",
+      "title": "Workflow updated for /critic video ingestion",
+      "items": [
+        "Workflow (spec/workflow.json & /workflow): Added the critic-ingest task (*\"Ingest rendered video in /critic (AI critique prompt + versioned answers)\"*) to previs and updated publish directions for /critic ingestion an…"
+      ]
+    },
     {
       "version": "0.61.0",
       "date": "2026-12-13",

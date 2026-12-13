@@ -101,7 +101,7 @@
       "doneWhen": "Every scene has a voiceover MP3, a render exists, and /sanity is green.",
       "direction": [
         "Start Kokoro first (/kokoro shows what's missing).",
-        "Run npm run build:video, then watch on /player and note timing problems on /review."
+        "Run npm run build:video or capture-animatic, watch on /review, and ingest the video on /critic to log versioned AI feedback."
       ],
       "tasks": [
         {
@@ -126,6 +126,11 @@
           "id": "review",
           "t": "Watch it and leave notes on /review",
           "page": "/review"
+        },
+        {
+          "id": "critic-ingest",
+          "t": "Ingest rendered video in /critic (AI critique prompt + versioned answers)",
+          "page": "/critic"
         },
         {
           "id": "sanity",
@@ -175,13 +180,13 @@
       "goal": "The final 1920×1080 30 fps cut, published on YouTube.",
       "doneWhen": "Final MP4 uploaded to YouTube and the workspace deployed.",
       "direction": [
-        "Swap previs frames for real footage, then work through /critic until no gaps are red.",
-        "Re-verify every price, plan name and date on publish day."
+        "Ingest each render in /critic (external AI prompt + versioned answers) and re-render until no gaps are red.",
+        "Re-verify every price, plan name and date on publish day, then publish title, description & thumbnail on /videos."
       ],
       "tasks": [
         {
           "id": "cut",
-          "t": "Edit the final cut",
+          "t": "Ingest final cut in /critic & resolve all gaps",
           "page": "/critic"
         },
         {
@@ -190,7 +195,8 @@
         },
         {
           "id": "upload",
-          "t": "Upload to YouTube"
+          "t": "Upload to YouTube & update /videos metadata",
+          "page": "/videos"
         },
         {
           "id": "deploy",

@@ -2,6 +2,10 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.61.1 · Workflow updated for /critic video ingestion
+
+- **Workflow (`spec/workflow.json` & `/workflow`):** Added the `critic-ingest` task (*"Ingest rendered video in /critic (AI critique prompt + versioned answers)"*) to `previs` and updated `publish` directions for `/critic` ingestion and `/videos` YouTube metadata.
+
 ## 0.61.0 · Render v12 & /critic versioned AI review
 
 - **Critic (`/critic`):** Added the `🤖 AI Critique Prompt & Versioned Answers` panel (`externalReviews` in `critique.json`) storing the prompt and versioned analysis for `initial-format-v11`.
