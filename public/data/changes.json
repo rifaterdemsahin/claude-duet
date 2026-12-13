@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-13T10:56:34.818Z",
+  "updatedAt": "2026-12-13T12:39:17.761Z",
   "entries": [
+    {
+      "version": "0.58.1",
+      "date": "2026-12-13",
+      "at": "2026-12-13T12:39:17.735Z",
+      "title": "/review Clear all confirmation",
+      "items": [
+        "Review (/review): clicking 🗑️ Clear all now asks for confirmation (confirm(...)) before clearing the active feedback notes for the current version."
+      ]
+    },
     {
       "version": "0.58.0",
       "date": "2026-12-13",

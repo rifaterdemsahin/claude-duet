@@ -509,6 +509,7 @@
     };
     document.getElementById('clearAllBtn').onclick = () => {
       if (!notes.length) return;
+      if (!confirm(`Are you sure you want to clear all ${notes.length} feedback note${notes.length === 1 ? '' : 's'} for ${VERSION}?`)) return;
       notes = [];
       localStorage.removeItem('dp-review-notes-v1');
       save();

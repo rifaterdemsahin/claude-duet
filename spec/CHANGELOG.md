@@ -2,6 +2,10 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.58.1 · /review Clear all confirmation
+
+- **Review (`/review`):** clicking **🗑️ Clear all** now asks for confirmation (`confirm(...)`) before clearing the active feedback notes for the current version.
+
 ## 0.58.0 · Render v9: publish-ready polish — locked camera, one style, music + sound effects, −14 LUFS
 
 From the v8 recommendations, the external review and the final-cut brief.
