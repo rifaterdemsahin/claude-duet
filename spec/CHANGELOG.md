@@ -2,6 +2,15 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.61.0 · Render v12 & /critic versioned AI review
+
+- **Critic (`/critic`):** Added the `🤖 AI Critique Prompt & Versioned Answers` panel (`externalReviews` in `critique.json`) storing the prompt and versioned analysis for `initial-format-v11`.
+- **S1 (`00:00`):** Removed the placeholder thumbnail badge from `hook-thumb.png` and sized it cleanly over the top header (`[0.06, 0.05, 0.88, 0.175]`).
+- **S3 (`00:54–01:16`):** Replaced mockups with the uploaded `claude.ai/duet` UI (`duet-ui-updates.jpg`), added `duet-ui-hitl.png` (Approve & Send / Edit), and added `🛡️ Sandboxed VM · Injection Guardrails` next to the cloud computer.
+- **S4 (`01:18–01:26`):** Dimmed UK/EEA/CH on the S4 launch map and replaced `billing-country.jpg` with `billing-card.png` (`Excludes UK, EEA & Switzerland at launch • Access via claude.ai/duet`).
+- **S6 (`01:52–02:14`):** Added `repo-memory-callout.png` (*Why GitHub?*) and the copy-pasteable `standing-instruction.png` prompt card.
+- **S7 & S8 (`02:18–03:20`):** Updated Dots to `$20+ (Plus/Pro)`, added `🖥️ Shared cloud VM across bots` on Grok, fixed the `02:44` header overlap (`title-cost.png` `1220×236`), added cloud workflow pills, hid the living-room heater in `s8-4`/`s8-5`, and added `delivery-pilot-template.png` on the left.
+
 ## 0.60.1 · YouTube title, description & embed on /videos
 
 - **Videos (`/videos`):** Added copyable YouTube title (*"Claude Duet Explained in 3 Minutes — The Bar Just Moved Again"*), chaptered description for `https://youtu.be/ZFz_SbOAjIw`, thumbnail preview, and YouTube embed alongside `format-v11`.

@@ -1,6 +1,6 @@
 {
- "render": "initial-format-v11",
- "builtAt": "2026-12-13T13:58:36.658Z",
+ "render": "initial-format-v12",
+ "builtAt": "2026-12-13T14:23:24.128Z",
  "source": "spec/animation/plan.json",
  "frames": {
   "s1-1": {
@@ -25,7 +25,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s1-plate.jpg",
      "box": [
       0.085,
       0.274,
@@ -38,7 +38,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s1-plate.jpg",
      "box": [
       0.085,
       0.45,
@@ -51,7 +51,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s1-plate.jpg",
      "box": [
       0.085,
       0.626,
@@ -65,9 +65,9 @@
      "dur": 0.35,
      "box": [
       0.06,
-      0.04,
+      0.05,
       0.88,
-      0.16
+      0.175
      ],
      "bare": true,
      "src": "/video/assets/cards/hook-thumb.png"
@@ -144,7 +144,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s1-plate.jpg",
      "box": [
       0.085,
       0.274,
@@ -157,7 +157,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s1-plate.jpg",
      "box": [
       0.085,
       0.45,
@@ -170,7 +170,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s1-plate.jpg",
      "box": [
       0.085,
       0.626,
@@ -240,7 +240,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s1-plate.jpg",
      "box": [
       0.085,
       0.274,
@@ -253,7 +253,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s1-plate.jpg",
      "box": [
       0.085,
       0.45,
@@ -266,7 +266,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s1-plate.jpg",
      "box": [
       0.085,
       0.626,
@@ -315,7 +315,7 @@
      "at": 0.052,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s1-plate.jpg",
      "box": [
       0.085,
       0.274,
@@ -328,7 +328,7 @@
      "at": 0.259,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s1-plate.jpg",
      "box": [
       0.085,
       0.45,
@@ -341,7 +341,7 @@
      "at": 0.886,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s1-plate.jpg",
      "box": [
       0.085,
       0.626,
@@ -455,7 +455,7 @@
      "at": 0.026,
      "dur": 0.45,
      "dir": "up",
-     "src": "/video/frames/initial-format-v11/s2-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s2-plate.jpg",
      "box": [
       0.085,
       0.718,
@@ -468,7 +468,7 @@
      "at": 0.065,
      "dur": 0.45,
      "dir": "up",
-     "src": "/video/frames/initial-format-v11/s2-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s2-plate.jpg",
      "box": [
       0.173,
       0.635,
@@ -481,7 +481,7 @@
      "at": 0.139,
      "dur": 0.45,
      "dir": "up",
-     "src": "/video/frames/initial-format-v11/s2-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s2-plate.jpg",
      "box": [
       0.262,
       0.542,
@@ -494,7 +494,7 @@
      "at": 0.211,
      "dur": 0.45,
      "dir": "up",
-     "src": "/video/frames/initial-format-v11/s2-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s2-plate.jpg",
      "box": [
       0.35,
       0.44,
@@ -545,6 +545,19 @@
     ]
    ],
    "fx": [
+    {
+     "type": "inset",
+     "at": 0.08,
+     "dur": 0.4,
+     "box": [
+      0.3,
+      0.13,
+      0.64,
+      0.25
+     ],
+     "bare": true,
+     "src": "/video/assets/cards/standing-instruction.png"
+    },
     {
      "type": "arrow",
      "at": 0.645,
@@ -728,7 +741,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.539,
       0.57,
@@ -741,7 +754,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.315,
       0.476,
@@ -754,7 +767,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.799,
       0.476,
@@ -767,7 +780,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.315,
       0.737,
@@ -780,7 +793,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.799,
       0.737,
@@ -793,7 +806,7 @@
      "at": 2,
      "dur": 0.6,
      "dir": "down",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.541,
       0.349,
@@ -836,7 +849,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.539,
       0.57,
@@ -849,7 +862,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.315,
       0.476,
@@ -862,7 +875,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.799,
       0.476,
@@ -875,7 +888,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.315,
       0.737,
@@ -888,7 +901,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.799,
       0.737,
@@ -901,7 +914,7 @@
      "at": 2,
      "dur": 0.6,
      "dir": "down",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.541,
       0.349,
@@ -912,20 +925,20 @@
     {
      "type": "inset",
      "at": 0,
-     "dur": 0.4,
+     "dur": 0.35,
      "box": [
+      0.46,
+      0.12,
       0.36,
-      0.13,
-      0.56,
-      0.585
+      0.64
      ],
      "mat": true,
-     "src": "/video/assets/visuals/you-ask-duet-asks.jpg"
+     "src": "/video/assets/cards/duet-ui-updates.jpg"
     }
    ]
   },
   "s3-3": {
-   "description": "The YOU ASK | DUET ASKS YOU picture holds on “Duet messages you first” and leaves on “every”; then the Claude Duet hub pops in at the centre on “Duet”, then an arrow reaches out to the morning brief: Duet messages you first.",
+   "description": "The real Claude Duet updates card holds on “Duet messages you first” and leaves on “every”; then the Claude Duet hub pops in at the centre on “Duet”, then an arrow reaches out to the morning brief: Duet messages you first.",
    "layer": "Graphics",
    "tween": "Push in",
    "camera": [
@@ -957,7 +970,7 @@
      "at": 0,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.539,
       0.57,
@@ -970,7 +983,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.315,
       0.476,
@@ -983,7 +996,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.799,
       0.476,
@@ -996,7 +1009,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.315,
       0.737,
@@ -1009,7 +1022,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.799,
       0.737,
@@ -1022,7 +1035,7 @@
      "at": 2,
      "dur": 0.6,
      "dir": "down",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.541,
       0.349,
@@ -1035,14 +1048,14 @@
      "at": 0,
      "dur": 0.05,
      "box": [
+      0.46,
+      0.12,
       0.36,
-      0.13,
-      0.56,
-      0.585
+      0.64
      ],
      "mat": true,
      "until": 0.335,
-     "src": "/video/assets/visuals/you-ask-duet-asks.jpg"
+     "src": "/video/assets/cards/duet-ui-updates.jpg"
     },
     {
      "type": "arrow",
@@ -1143,7 +1156,7 @@
      "at": 0.061,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.315,
       0.476,
@@ -1156,7 +1169,7 @@
      "at": 0.104,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.799,
       0.476,
@@ -1169,7 +1182,7 @@
      "at": 0.175,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.315,
       0.737,
@@ -1182,7 +1195,7 @@
      "at": 0.362,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.799,
       0.737,
@@ -1195,7 +1208,7 @@
      "at": 2,
      "dur": 0.6,
      "dir": "down",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.541,
       0.349,
@@ -1358,7 +1371,7 @@
      "at": 0.119,
      "dur": 0.6,
      "dir": "down",
-     "src": "/video/frames/initial-format-v11/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s3-plate.jpg",
      "box": [
       0.541,
       0.349,
@@ -1389,17 +1402,27 @@
      ]
     },
     {
+     "type": "label",
+     "at": 0.232,
+     "dur": 0.35,
+     "pos": [
+      0.28,
+      0.17
+     ],
+     "text": "🛡️ Sandboxed VM · Injection Guardrails"
+    },
+    {
      "type": "inset",
      "at": 0.635,
-     "dur": 0.5,
+     "dur": 0.45,
      "box": [
-      0.47,
-      0.1,
-      0.45,
-      0.463
+      0.48,
+      0.11,
+      0.43,
+      0.44
      ],
-     "mat": true,
-     "src": "/video/assets/visuals/hitl-send-edit.jpg"
+     "bare": true,
+     "src": "/video/assets/cards/duet-ui-hitl.png"
     },
     {
      "type": "label",
@@ -1570,7 +1593,7 @@
      "at": 0.15,
      "dur": 0.8,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s4-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s4-plate.jpg",
      "box": [
       0.038,
       0.403,
@@ -1583,7 +1606,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s4-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s4-plate.jpg",
      "box": [
       0.59,
       0.403,
@@ -1596,7 +1619,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s4-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s4-plate.jpg",
      "box": [
       0.59,
       0.581,
@@ -1609,7 +1632,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s4-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s4-plate.jpg",
      "box": [
       0.59,
       0.759,
@@ -1641,7 +1664,7 @@
      "at": 0.285,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s4-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s4-plate.jpg",
      "box": [
       0.59,
       0.403,
@@ -1654,7 +1677,7 @@
      "at": 0.518,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s4-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s4-plate.jpg",
      "box": [
       0.59,
       0.581,
@@ -1667,7 +1690,7 @@
      "at": 0.679,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s4-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s4-plate.jpg",
      "box": [
       0.59,
       0.759,
@@ -1722,15 +1745,15 @@
     {
      "type": "inset",
      "at": 0.679,
-     "dur": 0.5,
+     "dur": 0.45,
      "box": [
-      0.06,
-      0.3,
-      0.44,
-      0.496
+      0.05,
+      0.35,
+      0.48,
+      0.42
      ],
-     "mat": true,
-     "src": "/video/assets/visuals/billing-country.jpg"
+     "bare": true,
+     "src": "/video/assets/cards/billing-card.png"
     }
    ]
   },
@@ -1820,7 +1843,7 @@
      "at": 0.311,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.657,
       0.783,
@@ -1833,7 +1856,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.72,
       0.274,
@@ -1846,7 +1869,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.09,
       0.274,
@@ -1859,7 +1882,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.21,
       0.783,
@@ -1872,7 +1895,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.282,
       0.227,
@@ -1885,7 +1908,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.517,
       0.227,
@@ -1898,7 +1921,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.428,
       0.839,
@@ -1969,7 +1992,7 @@
      "at": 0.353,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.72,
       0.274,
@@ -1982,7 +2005,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.09,
       0.274,
@@ -1995,7 +2018,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.21,
       0.783,
@@ -2008,7 +2031,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.282,
       0.227,
@@ -2021,7 +2044,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.517,
       0.227,
@@ -2034,7 +2057,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.428,
       0.839,
@@ -2129,7 +2152,7 @@
      "at": 0.127,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.09,
       0.274,
@@ -2142,7 +2165,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.21,
       0.783,
@@ -2155,7 +2178,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.282,
       0.227,
@@ -2168,7 +2191,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.517,
       0.227,
@@ -2181,7 +2204,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.428,
       0.839,
@@ -2312,7 +2335,7 @@
      "at": 0.374,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.21,
       0.783,
@@ -2325,7 +2348,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.282,
       0.227,
@@ -2338,7 +2361,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.517,
       0.227,
@@ -2351,7 +2374,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.428,
       0.839,
@@ -2498,7 +2521,7 @@
      "at": 0.269,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.282,
       0.227,
@@ -2511,7 +2534,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.517,
       0.227,
@@ -2524,7 +2547,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.428,
       0.839,
@@ -2668,7 +2691,7 @@
      "at": 0.042,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.517,
       0.227,
@@ -2681,7 +2704,7 @@
      "at": 0.042,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s5-plate.jpg",
      "box": [
       0.428,
       0.839,
@@ -2778,7 +2801,7 @@
      "at": 0.156,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s6-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s6-plate.jpg",
      "box": [
       0.315,
       0.44,
@@ -2791,7 +2814,7 @@
      "at": 0.507,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s6-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s6-plate.jpg",
      "box": [
       0.534,
       0.44,
@@ -2804,7 +2827,7 @@
      "at": 0.736,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s6-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s6-plate.jpg",
      "box": [
       0.753,
       0.44,
@@ -2843,6 +2866,20 @@
      "text": "📥 reply today · ⏳ can wait · 🗑️ ignore"
     },
     {
+     "type": "inset",
+     "at": 0.292,
+     "dur": 0.4,
+     "box": [
+      0.28,
+      0.64,
+      0.5,
+      0.15
+     ],
+     "bare": true,
+     "until": 0.736,
+     "src": "/video/assets/cards/repo-memory-callout.png"
+    },
+    {
      "type": "highlight",
      "at": 0.937,
      "dur": 0.8,
@@ -2872,6 +2909,19 @@
     ]
    ],
    "fx": [
+    {
+     "type": "inset",
+     "at": 0.08,
+     "dur": 0.4,
+     "box": [
+      0.3,
+      0.13,
+      0.64,
+      0.25
+     ],
+     "bare": true,
+     "src": "/video/assets/cards/standing-instruction.png"
+    },
     {
      "type": "arrow",
      "at": 0.192,
@@ -3000,7 +3050,7 @@
      "at": 0.03,
      "dur": 0.45,
      "dir": "up",
-     "src": "/video/frames/initial-format-v11/s7-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s7-plate.jpg",
      "box": [
       0.083,
       0.455,
@@ -3013,7 +3063,7 @@
      "at": 0.544,
      "dur": 0.45,
      "dir": "up",
-     "src": "/video/frames/initial-format-v11/s7-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s7-plate.jpg",
      "box": [
       0.281,
       0.316,
@@ -3026,7 +3076,7 @@
      "at": 0.823,
      "dur": 0.45,
      "dir": "up",
-     "src": "/video/frames/initial-format-v11/s7-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s7-plate.jpg",
      "box": [
       0.479,
       0.455,
@@ -3039,7 +3089,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s7-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s7-plate.jpg",
      "box": [
       0.715,
       0.302,
@@ -3129,7 +3179,7 @@
      "at": 0.789,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s7-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s7-plate.jpg",
      "box": [
       0.715,
       0.302,
@@ -3295,6 +3345,16 @@
       0.156,
       0.435
      ]
+    },
+    {
+     "type": "label",
+     "at": 0.858,
+     "dur": 0.3,
+     "pos": [
+      0.41,
+      0.75
+     ],
+     "text": "🖥️ Shared cloud VM across bots"
     }
    ]
   },
@@ -3320,7 +3380,7 @@
      "at": 0.555,
      "dur": 0.8,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s8-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s8-plate.jpg",
      "box": [
       0.033,
       0.396,
@@ -3333,7 +3393,7 @@
      "at": 2,
      "dur": 0.6,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s8-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s8-plate.jpg",
      "box": [
       0.543,
       0.403,
@@ -3344,15 +3404,25 @@
     {
      "type": "inset",
      "at": 0,
-     "dur": 0.35,
+     "dur": 0.05,
      "box": [
-      0.033,
-      0.163,
-      0.606,
-      0.196
+      0.03,
+      0.158,
+      0.635,
+      0.218
      ],
      "bare": true,
      "src": "/video/assets/cards/title-cost.png"
+    },
+    {
+     "type": "label",
+     "at": 0.351,
+     "dur": 0.35,
+     "pos": [
+      0.18,
+      0.34
+     ],
+     "text": "🌐 Web research · 🐙 PR triage · 💳 Checkouts ≤ $1k"
     },
     {
      "type": "inset",
@@ -3427,7 +3497,7 @@
      "at": 2,
      "dur": 0.6,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s8-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s8-plate.jpg",
      "box": [
       0.543,
       0.403,
@@ -3440,10 +3510,10 @@
      "at": 0,
      "dur": 0.05,
      "box": [
-      0.033,
-      0.163,
-      0.606,
-      0.196
+      0.03,
+      0.158,
+      0.635,
+      0.218
      ],
      "bare": true,
      "src": "/video/assets/cards/title-cost.png"
@@ -3515,7 +3585,7 @@
      "at": 2,
      "dur": 0.6,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s8-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s8-plate.jpg",
      "box": [
       0.543,
       0.403,
@@ -3528,10 +3598,10 @@
      "at": 0,
      "dur": 0.05,
      "box": [
-      0.033,
-      0.163,
-      0.606,
-      0.196
+      0.03,
+      0.158,
+      0.635,
+      0.218
      ],
      "bare": true,
      "src": "/video/assets/cards/title-cost.png"
@@ -3594,18 +3664,50 @@
      "at": 0.502,
      "dur": 0.6,
      "dir": "right",
-     "src": "/video/frames/initial-format-v11/s8-plate.jpg",
+     "src": "/video/frames/initial-format-v12/s8-plate.jpg",
      "box": [
       0.543,
       0.403,
       0.341,
       0.527
      ]
+    },
+    {
+     "type": "inset",
+     "at": 0,
+     "dur": 0.05,
+     "box": [
+      0.037,
+      0.4,
+      0.477,
+      0.526
+     ],
+     "crop": [
+      0.037,
+      0.4,
+      0.477,
+      0.526
+     ],
+     "flat": true,
+     "src": "/video/frames/initial-format-v12/s8-plate.jpg"
+    },
+    {
+     "type": "inset",
+     "at": 0.08,
+     "dur": 0.4,
+     "box": [
+      0.04,
+      0.37,
+      0.46,
+      0.41
+     ],
+     "bare": true,
+     "src": "/video/assets/cards/delivery-pilot-template.png"
     }
    ]
   },
   "s8-5": {
-   "description": "The ask: the slide’s own membership card gives way to the DELIVERY PILOT card on “Join” (one card, not two), 🎓 free for students lands top right, and the card holds 2 s after the last word before the end card.",
+   "description": "The ask: the heater art stays hidden while the FREE TEMPLATE INSIDE DELIVERY PILOT card holds on the left; the slide’s own membership card gives way to the DELIVERY PILOT card on “Join” (one card, not two), 🎓 free for students lands top right, and the card holds 2 s after the last word before the end card.",
    "layer": "Graphics",
    "tween": "Hold",
    "camera": [
@@ -3623,6 +3725,38 @@
    "fx": [
     {
      "type": "inset",
+     "at": 0,
+     "dur": 0.05,
+     "box": [
+      0.037,
+      0.4,
+      0.477,
+      0.526
+     ],
+     "crop": [
+      0.037,
+      0.4,
+      0.477,
+      0.526
+     ],
+     "flat": true,
+     "src": "/video/frames/initial-format-v12/s8-plate.jpg"
+    },
+    {
+     "type": "inset",
+     "at": 0,
+     "dur": 0.05,
+     "box": [
+      0.04,
+      0.37,
+      0.46,
+      0.41
+     ],
+     "bare": true,
+     "src": "/video/assets/cards/delivery-pilot-template.png"
+    },
+    {
+     "type": "inset",
      "at": 0.001,
      "dur": 0.3,
      "box": [
@@ -3638,7 +3772,7 @@
       0.519
      ],
      "flat": true,
-     "src": "/video/frames/initial-format-v11/s8-plate.jpg"
+     "src": "/video/frames/initial-format-v12/s8-plate.jpg"
     },
     {
      "type": "inset",

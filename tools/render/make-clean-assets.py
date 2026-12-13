@@ -123,9 +123,15 @@ reg('s2','ring',(cx-r-20,cy-r-20,cx+r+20,cy+r+20)); reg('s2','fixLabel',(cx+r+26
 reg('s2','title',(64,176,1228,388)); reg('s2','ringAll',(cx-r-30,372,cx+r+110,1008))
 im.save(f'{OUT}/S2.png'); save_plate(im,'S2')
 
-# S4 what changed: world map (fal.ai art, no text) + countries / waitlist / billing cards
+# S4 what changed: world map (fal.ai art) + launch availability overlay (UK/EEA/CH dimmed) + cards
 im,d=grad((14,20,38),(8,12,24))
 m=art('S4-map.jpg',(1000,562)); im.paste(m,(80,440)); d=ImageDraw.Draw(im)
+# Dim UK / EEA / Switzerland region in Europe (x ~510..625, y ~510..635) and highlight NA / LatAm / APAC
+d.rounded_rectangle((500,505,625,635),radius=14,fill=(10,15,28),outline=RED,width=3)
+ct(d,(500,505,625,635),'UK/EEA/CH\nexcluded',font(18,True),RED)
+for rx0,ry0,rx1,ry1,lbl in [(140,515,355,660,'Americas ✓'),(720,565,990,820,'APAC ✓')]:
+    d.rounded_rectangle((rx0,ry0,rx1,ry1),radius=14,outline=GR,width=3)
+    d.text((rx0+12,ry0+10),lbl,font=font(20,True),fill=GR)
 d.rounded_rectangle((80,440,1080,1002),radius=24,outline=(42,56,86),width=3)
 reg('s4','map',(80,440,1080,1002)); comp((80,440,1080,1002))
 cards=[('150+ countries','live across the map',CY,'countries'),('Waitlist possible','access can still queue',AMB,'waitlist'),('Billing country','can decide access',GR,'billing')]
@@ -166,11 +172,12 @@ im.save(f'{OUT}/S6.png'); save_plate(im,'S6')
 
 # S7 three agents (script order) + value check, below the one-line headline
 im,d=grad((12,18,36),(8,12,24))
-bars=[('Duet','$20',320,AMB,'duet'),('Grok bot','$30',470,GR,'grok'),('ChatGPT Dots','$20',320,CY,'dots')]
+bars=[('Duet','$20',320,AMB,'duet'),('Grok bot','$30',470,GR,'grok'),('ChatGPT Dots','$20+ (Plus/Pro)',320,CY,'dots')]
 for i,(who,amt,h,col,key) in enumerate(bars):
     x=180+i*380; rr(d,(x,900-h,x+300,900),22,col)
-    tw=d.textbbox((0,0),amt,font=font(44,True))[2]
-    d.text((x+150-tw/2, 900-h-72),amt,font=font(44,True),fill=INK)
+    af=font(30 if len(amt)>6 else 44,True)
+    tw=d.textbbox((0,0),amt,font=af)[2]
+    d.text((x+150-tw/2, 900-h-72),amt,font=af,fill=INK)
     ct(d,(x,915,x+300,965),who,font(26,True),MUT)
     reg('s7',key+'All',(x-12,900-h-84,x+312,972)); comp((x-12,900-h-84,x+312,972),pad=0)
     reg('s7',key,(x,900-h,x+300,900)); reg('s7',key+'Price',(x+150-tw/2-10,900-h-76,x+150+tw/2+10,900-h-20))

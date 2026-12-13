@@ -502,9 +502,9 @@
      "type": "inset",
      "box": [
       0.06,
-      0.04,
+      0.05,
       0.88,
-      0.16
+      0.175
      ],
      "src": "/video/assets/cards/hook-thumb.png",
      "bare": true,
@@ -748,6 +748,19 @@
    ],
    "fx": [
     {
+     "type": "inset",
+     "box": [
+      0.3,
+      0.13,
+      0.64,
+      0.25
+     ],
+     "src": "/video/assets/cards/standing-instruction.png",
+     "bare": true,
+     "at": 0.08,
+     "dur": 0.4
+    },
+    {
      "type": "arrow",
      "from": [
       0.42,
@@ -903,14 +916,14 @@
     {
      "type": "inset",
      "box": [
+      0.46,
+      0.12,
       0.36,
-      0.13,
-      0.56,
-      0.585
+      0.64
      ],
-     "src": "/video/assets/visuals/you-ask-duet-asks.jpg",
+     "src": "/video/assets/cards/duet-ui-updates.jpg",
      "at": 0.0,
-     "dur": 0.4,
+     "dur": 0.35,
      "mat": true
     }
    ]
@@ -918,7 +931,7 @@
   "s3-3": {
    "layer": "Graphics",
    "tween": "Push in",
-   "description": "The YOU ASK | DUET ASKS YOU picture holds on “Duet messages you first” and leaves on “every”; then the Claude Duet hub pops in at the centre on “Duet”, then an arrow reaches out to the morning brief: Duet messages you first.",
+   "description": "The real Claude Duet updates card holds on “Duet messages you first” and leaves on “every”; then the Claude Duet hub pops in at the centre on “Duet”, then an arrow reaches out to the morning brief: Duet messages you first.",
    "camera": [
     "wide",
     "wide"
@@ -927,12 +940,12 @@
     {
      "type": "inset",
      "box": [
+      0.46,
+      0.12,
       0.36,
-      0.13,
-      0.56,
-      0.585
+      0.64
      ],
-     "src": "/video/assets/visuals/you-ask-duet-asks.jpg",
+     "src": "/video/assets/cards/duet-ui-updates.jpg",
      "at": 0.0,
      "dur": 0.05,
      "until": "word:every",
@@ -1048,17 +1061,27 @@
      "dur": 0.8
     },
     {
+     "type": "label",
+     "pos": [
+      0.28,
+      0.17
+     ],
+     "text": "🛡️ Sandboxed VM · Injection Guardrails",
+     "at": "word:cloud,",
+     "dur": 0.35
+    },
+    {
      "type": "inset",
      "box": [
-      0.47,
-      0.1,
-      0.45,
-      0.463
+      0.48,
+      0.11,
+      0.43,
+      0.44
      ],
-     "src": "/video/assets/visuals/hitl-send-edit.jpg",
+     "src": "/video/assets/cards/duet-ui-hitl.png",
      "at": "word:asks",
-     "dur": 0.5,
-     "mat": true
+     "dur": 0.45,
+     "bare": true
     },
     {
      "type": "label",
@@ -1171,15 +1194,15 @@
     {
      "type": "inset",
      "box": [
-      0.06,
-      0.3,
-      0.44,
-      0.496
+      0.05,
+      0.35,
+      0.48,
+      0.42
      ],
-     "src": "/video/assets/visuals/billing-country.jpg",
+     "src": "/video/assets/cards/billing-card.png",
      "at": "word:billing",
-     "dur": 0.5,
-     "mat": true
+     "dur": 0.45,
+     "bare": true
     }
    ]
   },
@@ -1497,6 +1520,20 @@
      "dur": 0.3
     },
     {
+     "type": "inset",
+     "box": [
+      0.28,
+      0.64,
+      0.5,
+      0.15
+     ],
+     "src": "/video/assets/cards/repo-memory-callout.png",
+     "bare": true,
+     "at": "word:repo,",
+     "until": "word:sort",
+     "dur": 0.4
+    },
+    {
      "type": "highlight",
      "box": "strip",
      "at": "word:ignore.",
@@ -1513,6 +1550,19 @@
     "wide"
    ],
    "fx": [
+    {
+     "type": "inset",
+     "box": [
+      0.3,
+      0.13,
+      0.64,
+      0.25
+     ],
+     "src": "/video/assets/cards/standing-instruction.png",
+     "bare": true,
+     "at": 0.08,
+     "dur": 0.4
+    },
     {
      "type": "arrow",
      "from": [
@@ -1755,6 +1805,16 @@
      "box": "grok",
      "at": "word:empty",
      "dur": 1.0
+    },
+    {
+     "type": "label",
+     "pos": [
+      0.41,
+      0.75
+     ],
+     "text": "🖥️ Shared cloud VM across bots",
+     "at": "word:empty",
+     "dur": 0.3
     }
    ]
   },
@@ -1770,14 +1830,24 @@
     {
      "type": "inset",
      "box": [
-      0.033,
-      0.163,
-      0.606,
-      0.196
+      0.03,
+      0.158,
+      0.635,
+      0.218
      ],
      "src": "/video/assets/cards/title-cost.png",
      "bare": true,
      "at": 0.0,
+     "dur": 0.05
+    },
+    {
+     "type": "label",
+     "pos": [
+      0.18,
+      0.34
+     ],
+     "text": "🌐 Web research · 🐙 PR triage · 💳 Checkouts ≤ $1k",
+     "at": "word:work,",
      "dur": 0.35
     },
     {
@@ -1843,10 +1913,10 @@
     {
      "type": "inset",
      "box": [
-      0.033,
-      0.163,
-      0.606,
-      0.196
+      0.03,
+      0.158,
+      0.635,
+      0.218
      ],
      "src": "/video/assets/cards/title-cost.png",
      "bare": true,
@@ -1905,10 +1975,10 @@
     {
      "type": "inset",
      "box": [
-      0.033,
-      0.163,
-      0.606,
-      0.196
+      0.03,
+      0.158,
+      0.635,
+      0.218
      ],
      "src": "/video/assets/cards/title-cost.png",
      "bare": true,
@@ -1950,6 +2020,28 @@
    ],
    "fx": [
     {
+     "type": "inset",
+     "box": "artAll",
+     "src": "plate:S8",
+     "crop": "artAll",
+     "flat": true,
+     "at": 0.0,
+     "dur": 0.05
+    },
+    {
+     "type": "inset",
+     "box": [
+      0.04,
+      0.37,
+      0.46,
+      0.41
+     ],
+     "src": "/video/assets/cards/delivery-pilot-template.png",
+     "bare": true,
+     "at": 0.08,
+     "dur": 0.4
+    },
+    {
      "type": "pop",
      "box": "card",
      "at": "word:Delivery",
@@ -1960,12 +2052,34 @@
   "s8-5": {
    "layer": "Graphics",
    "tween": "Hold",
-   "description": "The ask: the slide’s own membership card gives way to the DELIVERY PILOT card on “Join” (one card, not two), 🎓 free for students lands top right, and the card holds 2 s after the last word before the end card.",
+   "description": "The ask: the heater art stays hidden while the FREE TEMPLATE INSIDE DELIVERY PILOT card holds on the left; the slide’s own membership card gives way to the DELIVERY PILOT card on “Join” (one card, not two), 🎓 free for students lands top right, and the card holds 2 s after the last word before the end card.",
    "camera": [
     "wide",
     "wide"
    ],
    "fx": [
+    {
+     "type": "inset",
+     "box": "artAll",
+     "src": "plate:S8",
+     "crop": "artAll",
+     "flat": true,
+     "at": 0.0,
+     "dur": 0.05
+    },
+    {
+     "type": "inset",
+     "box": [
+      0.04,
+      0.37,
+      0.46,
+      0.41
+     ],
+     "src": "/video/assets/cards/delivery-pilot-template.png",
+     "bare": true,
+     "at": 0.0,
+     "dur": 0.05
+    },
     {
      "type": "inset",
      "box": "card",

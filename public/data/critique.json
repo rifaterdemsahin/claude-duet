@@ -1,13 +1,13 @@
 {
   "_about": "Keynote-style critique of the latest render, shown on /critic. Words are authored here after watching the render; the motion numbers on the page are computed from /data/animation-plan.json. Rewrite for every new render id.",
-  "render": "initial-format-v11",
-  "video": "/video/renders/initial-format-v11-animated.mp4",
+  "render": "initial-format-v12",
+  "video": "/video/renders/initial-format-v12-animated.mp4",
   "reviewedAt": "2026-12-13",
   "title": [
-    "Render v11.",
-    "True 1080p polish."
+    "Render v12.",
+    "Critique addressed."
   ],
-  "subtitle": "Native 1920×1080 background frames & plates, refined 1080p shadows/pills, and centralized S7 AI Harness over a dimmed background.",
+  "subtitle": "Clean 00:00 hook, real claude.ai/duet UI + security guardrails, UK/EEA/CH launch map, copy-paste Standing Instruction, Dots/Grok nuances, zero 02:44 header overlap, and Delivery Pilot template CTA.",
   "thresholds": {
     "movesPerTenSeconds": 6,
     "firstMoveSeconds": 2.5
@@ -178,6 +178,30 @@
       "at": "general",
       "scene": "",
       "text": "Music is a composed ambient pad (royalty-free, generated). If you want a specific mood or a licensed track, replace music.wav in mix-audio.mjs and re-mix; the ducking and loudness stay."
+    }
+  ],
+  "externalReviews": [
+    {
+      "version": "initial-format-v11",
+      "date": "2026-12-13",
+      "prompt": "analyse this video and tell me what is missing and how can improve the value of this video",
+      "summary": "This 3-minute, 26-second explainer video provides a sharp, conceptual overview of Anthropic’s Claude Duet (and how it compares to proactive AI agents like ChatGPT Dots and Grok Bot), framed around the creator’s personal workflow and his Skool community (\"Delivery Pilot\"). While the pacing, custom motion graphics, and framing around Jevons Paradox and Human-in-the-Loop (HITL) judgment are strong, the video relies entirely on stylized mockups rather than real product footage and misses several key technical and practical details that viewers looking to adopt the tool will expect.",
+      "missing": [
+        { "title": "Real Screen Recordings / Live Product Walkthroughs", "detail": "Every visual of Claude Duet in the video is a custom vector UI mockup rather than an actual screen recording of the app or web interface (claude.ai/duet). Viewers never see what the actual onboarding, channel setup, or mobile notifications look like in practice." },
+        { "title": "How to Actually Access It (Separate App vs. Main Claude App)", "detail": "The video mentions it is available in 150+ countries and depends on billing country, but omits a major practical friction point: Claude Duet is a separate standalone app/web experience (claude.ai/duet), not a tab inside the standard Claude desktop/mobile app. Furthermore, it explicitly excludes the UK, EEA, and Switzerland at launch—crucial context for viewers in Europe." },
+        { "title": "Security, Privacy, and Prompt Injection Risks", "detail": "When an always-on agent has read/write access to your email, Slack, GitHub repos, and a cloud browser, prompt injection (e.g., an incoming email trying to trick the bot into leaking data or sending unauthorized messages) is the #1 concern for technical viewers. The video mentions HITL approval before sending, but doesn't explain how permissions or sandboxing work." },
+        { "title": "Setup Steps & Prerequisites (\"How-To\" Gap)", "detail": "You mention linking a \"second brain\" and GitHub repos as context holders (01:06), and cloning a Skool community to a repo (01:54). For viewers who aren't already building custom AI harnesses, skipping how those connections are made (e.g., MCP servers, native connectors, or scheduled GitHub Actions) leaves a gap between concept and execution." },
+        { "title": "Notable New Capabilities (e.g., Cloud Browser & Payments)", "detail": "Beyond email triage and repo reading, one of Claude Duet’s defining features at general availability is its ability to run background web tasks and even handle checkout/payment workflows (up to a $1,000 cap with user approval). Mentioning concrete multi-step web tasks would make the \"cloud computer\" point much more tangible." },
+        { "title": "Factual / Nuance Corrections on Pricing & Competitors", "detail": "Pricing nuance: ChatGPT Dots was recently rolled out to ChatGPT Plus ($20/mo) in addition to Pro/Business plans, though multi-dot/heavy usage scales up. Grok Bot architecture: At 02:42, the voiceover states \"Grok Bot gives each bot its own empty computer,\" whereas xAI's documentation notes that multiple Grok Bots actually share a cloud-based computer so they can collaborate and message each other." }
+      ],
+      "improvements": [
+        { "area": "Visual Proof", "current": "100% custom diagrams and stylized UI cards.", "action": "Cut in 15–20 seconds of real screen capture showing a live Morning Brief, a real drafted reply awaiting approval, and the actual settings/permissions toggle." },
+        { "area": "Actionable Takeaway", "current": "High-level workflow summary (\"I gave it three jobs\").", "action": "Show the exact prompt or \"Standing Instruction\" you gave Duet to triage your inbox into Reply Today / Can Wait / Ignore. Viewers love copy-pasteable agent prompts." },
+        { "area": "Audio & Pacing", "current": "Slightly flat, steady narration with a few abrupt sentence splices (00:58–01:02).", "action": "Tighten audio crossfades so periods don't break mid-thought, and vary vocal energy slightly when transitioning into warnings (like the usage/billing spike)." },
+        { "area": "Visual Polish & Text Bugs", "current": "At 00:00, a small thumbnail placeholder graphic sits in the top-left corner; at 02:44, two title headers overlap during a transition.", "action": "Clean up the 00:00 overlay and fix the overlapping text layer at 02:44." },
+        { "area": "Beginner vs. Builder Bridge", "current": "Assumes the viewer knows what a \"harness\" or \"cloned repo as a data source\" means.", "action": "Add a 10-second visual callout explaining why cloning a community/notes into GitHub works so well (giving the agent a structured, version-controlled memory)." },
+        { "area": "Hook & CTA Alignment", "current": "Strong conceptual hook, followed by a general pitch for Delivery Pilot at the end.", "action": "Tie the CTA directly to the video's core theme: offer your exact Claude Duet Inbox Triage & Repo Setup template inside the free Delivery Pilot community so viewers have an immediate reason to click through." }
+      ]
     }
   ]
 }

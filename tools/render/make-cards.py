@@ -83,8 +83,8 @@ im.save(os.path.join(OUT, 'duet-welcome.jpg'), quality=92)
 print('card duet-welcome.jpg (names blurred)')
 
 # ---- S8 headline for the point (S8-1..S8-3): covers the slide's CTA headline until the ask begins ----
-# same box and type as the layout-C .big headline (initial-format-render.py): left 63, top 176, 1163x212
-shot('title-cost.png', 1163, 212, '''<div style="position:absolute;inset:0;background:#070b16;border:1px solid #223055;border-radius:22px;display:flex;align-items:center;padding:0 32px">
+# oversized slightly vs .big (1163x212 at 63,176) so zero underlying letters ever peek out
+shot('title-cost.png', 1220, 236, '''<div style="position:absolute;inset:0;background:#070b16;border:2px solid #223055;border-radius:22px;display:flex;align-items:center;padding:0 34px">
   <div style="font-size:66px;font-weight:900;line-height:1.04;letter-spacing:-.01em">💳 THE REAL COST:<br><span class="amb">AUTO-CHARGED USAGE</span></div></div>''')
 
 # ---- S1-5: clean Claude Duet UI with original alternating text (replaces competitor screenshot) ----
@@ -115,16 +115,12 @@ shot('duet-routines.jpg', 1460, 920, '''<div style="position:absolute;inset:0;ba
   </div>
 </div>''', transparent=False)
 
-# ---- S1-1: curiosity thumbnail & top hook ----
-shot('hook-thumb.png', 1520, 196, '''<div class="panel" style="position:absolute;inset:6px;padding:18px 28px;display:flex;align-items:center;gap:26px">
-  <div style="width:240px;height:136px;border-radius:18px;background:linear-gradient(135deg,#1e293b,#0f172a);border:3px solid #f59e0b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;flex-shrink:0;position:relative;overflow:hidden">
-    <div style="font-size:15px;font-weight:900;background:#ef4444;color:#fff;padding:2px 10px;border-radius:6px;letter-spacing:.06em">👀 THUMBNAIL</div>
-    <div style="font-size:34px;line-height:1">📊🤖🔥</div>
-    <div style="font-size:18px;font-weight:900;color:#f59e0b">WAIT… WHAT?!</div>
-  </div>
+# ---- S1-1: clean top hook (no placeholder thumbnail badge) ----
+shot('hook-thumb.png', 1680, 196, '''<div class="panel" style="position:absolute;inset:4px;padding:20px 34px;display:flex;align-items:center;gap:24px">
+  <div style="width:92px;height:92px;border-radius:22px;background:rgba(245,158,11,.15);border:2px solid #f59e0b;display:flex;align-items:center;justify-content:center;font-size:56px;flex-shrink:0">🔥</div>
   <div style="display:flex;flex-direction:column;gap:8px">
-    <div style="font-size:44px;font-weight:900;letter-spacing:-.01em">🔥 CLAUDE DUET JUST RAISED THE BAR</div>
-    <div style="font-size:26px;font-weight:700" class="mut">👀 Why your current bots are already falling behind — and what changed</div>
+    <div style="font-size:48px;font-weight:900;letter-spacing:-.01em">CLAUDE DUET JUST RAISED THE BAR</div>
+    <div style="font-size:27px;font-weight:700" class="mut">👀 Why your current bots are already falling behind — and what changed</div>
   </div>
 </div>''')
 
@@ -237,5 +233,60 @@ shot('ai-harness.png', 1280, 620, '''<div class="panel" style="position:absolute
     </div>
   </div>
   <div style="font-size:25px;text-align:center" class="mut">🔧 Your own harness = full control · ✨ Duet = ready out of the box</div>
+</div>''')
+
+# ---- S3-5: claude.ai/duet style HITL approval card ----
+shot('duet-ui-hitl.png', 680, 520, '''<div style="position:absolute;inset:0;background:#f8fafc;color:#0f172a;border-radius:26px;border:3px solid #f59e0b;padding:24px 28px;display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e2e8f0;padding-bottom:12px">
+    <div style="display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px"><span style="width:28px;height:28px;border-radius:50%;background:#c26d53;display:inline-block"></span> claude.ai/duet</div>
+    <span style="background:#fef3c7;color:#92400e;font-weight:800;font-size:16px;padding:4px 12px;border-radius:99px">⏸️ Approval Required</span>
+  </div>
+  <div style="background:#f1f5f9;border-radius:16px;padding:16px 18px;font-size:20px;line-height:1.45">
+    <div style="font-weight:800;margin-bottom:6px">✉️ Drafted reply · Skool invite</div>
+    <div style="color:#475569">"Hi! Your Delivery Pilot repo access is ready — want me to send this invite now?"</div>
+  </div>
+  <div style="display:flex;gap:12px;margin-top:auto">
+    <div style="flex:1;background:#16a34a;color:#fff;font-weight:900;font-size:22px;padding:12px;border-radius:14px;text-align:center">✓ Approve &amp; Send</div>
+    <div style="flex:1;background:#e2e8f0;color:#0f172a;font-weight:800;font-size:22px;padding:12px;border-radius:14px;text-align:center">✏️ Edit</div>
+  </div>
+</div>''', transparent=False)
+
+# ---- S4-2: accurate launch availability & billing card ----
+shot('billing-card.png', 820, 440, '''<div class="panel" style="position:absolute;inset:8px;padding:28px 34px;display:flex;flex-direction:column;gap:16px;justify-content:center">
+  <div style="font-size:36px;font-weight:900">🌐 150+ Countries Live</div>
+  <div style="background:rgba(239,68,68,.14);border:2px solid #ef4444;border-radius:16px;padding:14px 18px;font-size:24px;font-weight:800;color:#fca5a5">⚠️ Excludes UK, EEA &amp; Switzerland at launch</div>
+  <div style="background:rgba(56,189,248,.12);border:1px solid #38bdf8;border-radius:16px;padding:14px 18px;font-size:23px;font-weight:700">🔗 Standalone app: <span class="amb">claude.ai/duet</span> <span class="mut">(not a tab in main Claude)</span></div>
+  <div style="font-size:22px;font-weight:700" class="mut">💳 Billing country decides access · Waitlist possible</div>
+</div>''')
+
+# ---- S6-1: Why GitHub? glassmorphic callout ----
+shot('repo-memory-callout.png', 860, 180, '''<div class="panel" style="position:absolute;inset:6px;padding:18px 26px;display:flex;align-items:center;gap:20px;border-color:#38bdf8">
+  <div style="font-size:56px;flex-shrink:0">🐙</div>
+  <div>
+    <div style="font-size:28px;font-weight:900;color:#38bdf8">Why GitHub as memory?</div>
+    <div style="font-size:22px;font-weight:700;margin-top:4px">Structured, version-controlled markdown memory synced via scheduled Actions / MCP.</div>
+  </div>
+</div>''')
+
+# ---- S6-2 / S6-3: Copy-pasteable Standing Instruction card ----
+shot('standing-instruction.png', 940, 290, '''<div style="position:absolute;inset:6px;background:#090f1e;border:2px solid #f59e0b;border-radius:22px;padding:22px 28px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 44px rgba(0,0,0,.6)">
+  <div style="display:flex;align-items:center;justify-content:space-between">
+    <span style="font-size:22px;font-weight:900;color:#f59e0b">📋 STANDING INSTRUCTION · INBOX TRIAGE</span>
+    <span style="font-size:17px;font-weight:800;background:rgba(52,211,153,.16);color:#34d399;padding:4px 12px;border-radius:99px">Copy-paste prompt</span>
+  </div>
+  <div style="background:#11192e;border:1px solid #263559;border-radius:14px;padding:16px 20px;font-family:ui-monospace,Menlo,monospace;font-size:21px;line-height:1.48;color:#e2e8f0">
+    Every morning at 8:00 AM: Scan unread emails &amp; Skool repo. Categorize into <span style="color:#f59e0b">[Reply Today]</span>, <span style="color:#38bdf8">[Can Wait]</span>, <span style="color:#94a3b8">[Ignore]</span>. Draft member invites &amp; replies, and hold for my approval before sending.
+  </div>
+</div>''')
+
+# ---- S8-4 / S8-5: Free template inside Delivery Pilot CTA card ----
+shot('delivery-pilot-template.png', 840, 460, '''<div class="panel" style="position:absolute;inset:8px;padding:28px 34px;display:flex;flex-direction:column;gap:16px;justify-content:center">
+  <div style="font-size:20px;font-weight:900;background:rgba(245,158,11,.16);color:#f59e0b;border:1px solid #f59e0b;padding:5px 14px;border-radius:99px;align-self:flex-start">🎁 FREE TEMPLATE INSIDE DELIVERY PILOT</div>
+  <div style="font-size:36px;font-weight:900;line-height:1.12">Claude Duet Inbox Triage Prompt + GitHub Repo Sync Starter</div>
+  <div style="display:flex;flex-direction:column;gap:8px;font-size:23px;font-weight:700;color:#cbd5e1;margin-top:4px">
+    <div>✅ Copy-paste Standing Instruction</div>
+    <div>✅ Skool → GitHub Sync Action + MCP guide</div>
+    <div>✅ Free for students · Mentors &amp; live sessions</div>
+  </div>
 </div>''')
 
