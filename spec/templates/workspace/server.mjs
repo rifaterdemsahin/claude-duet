@@ -7,6 +7,7 @@ import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { execFile } from 'node:child_process';
+import { cellPlan } from './public/assets/xsheet-plan.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)));
 const PUBLIC = join(ROOT, 'public');
@@ -462,14 +463,14 @@ async function xsheetData(render) {
     return { key: `m-${m.id}`, id: m.id, t: m.t, line: m.line || '', manual: true, kind: 'manual', sceneId: sc.id, sceneLabel: sc.label, sceneTitle: sc.title || sc.label };
   });
   const all = [...(frameData.frames || []), ...manual].sort((a, b) => a.t - b.t || (a.manual ? 1 : 0) - (b.manual ? 1 : 0));
-  const rows = all.map((f, i) => {
-    const next = all[i + 1];
-    const gap = ((next ? next.t : (Number(frameData.totalDuration) || f.t) + 0.1) - f.t) * 30;
+  const plan = cellPlan(all, frameData.totalDuration);
+  const rows = all.map((f) => {
+    const c = plan.get(f.key);
     const a = saved[f.key] || {};
     return {
-      frame: Math.round(f.t * 30) + 1,
-      time: Number(f.t.toFixed(2)),
-      exposure: a.exposure || Math.max(1, Math.round(gap)) || 1,
+      frame: c.frame,
+      time: Number(c.start.toFixed(2)),
+      exposure: a.exposure || c.exposure,
       layer: a.layer || (f.manual ? 'B-roll' : f.kind === 'end' ? 'FX' : 'Graphics'),
       keyframe: a.keyframe || (f.manual ? 'Added beat' : f.key),
       action: a.action ?? (f.line || f.sceneTitle || ''),

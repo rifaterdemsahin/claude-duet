@@ -1,0 +1,514 @@
+{
+ "scene": "S6",
+ "script": "v9 (CTA: free for students)",
+ "text": "I gave it three jobs: use my Skool community, which is cloned to a repo, as a data source; draft and send member invitations or fast replies proactively; and sort my inbox every morning into reply today, can wait, ignore. It read the repo, drafted the replies, checked who needed an invite, and asked before sending. At my volume I do not read everything, so it takes the admin and I keep the judgement. Useful if you already have Claude and proactive work to hand it.",
+ "voice": "bm_daniel",
+ "audioDuration": 26.592,
+ "words": [
+  {
+   "w": "I",
+   "start": 0.004,
+   "end": 0.104
+  },
+  {
+   "w": "gave",
+   "start": 0.104,
+   "end": 0.292
+  },
+  {
+   "w": "it",
+   "start": 0.292,
+   "end": 0.392
+  },
+  {
+   "w": "three",
+   "start": 0.392,
+   "end": 0.667
+  },
+  {
+   "w": "jobs",
+   "start": 0.667,
+   "end": 1.304
+  },
+  {
+   "w": ":",
+   "start": 1.304,
+   "end": 1.404
+  },
+  {
+   "w": "use",
+   "start": 1.404,
+   "end": 1.629
+  },
+  {
+   "w": "my",
+   "start": 1.629,
+   "end": 1.804
+  },
+  {
+   "w": "Skool",
+   "start": 1.804,
+   "end": 2.129
+  },
+  {
+   "w": "community",
+   "start": 2.129,
+   "end": 2.754
+  },
+  {
+   "w": ",",
+   "start": 2.754,
+   "end": 2.792
+  },
+  {
+   "w": "which",
+   "start": 2.792,
+   "end": 2.979
+  },
+  {
+   "w": "is",
+   "start": 2.979,
+   "end": 3.129
+  },
+  {
+   "w": "cloned",
+   "start": 3.129,
+   "end": 3.429
+  },
+  {
+   "w": "to",
+   "start": 3.429,
+   "end": 3.529
+  },
+  {
+   "w": "a",
+   "start": 3.529,
+   "end": 3.629
+  },
+  {
+   "w": "repo",
+   "start": 3.629,
+   "end": 4.054
+  },
+  {
+   "w": ",",
+   "start": 4.054,
+   "end": 4.129
+  },
+  {
+   "w": "as",
+   "start": 4.129,
+   "end": 4.242
+  },
+  {
+   "w": "a",
+   "start": 4.242,
+   "end": 4.329
+  },
+  {
+   "w": "data",
+   "start": 4.329,
+   "end": 4.692
+  },
+  {
+   "w": "source",
+   "start": 4.692,
+   "end": 5.279
+  },
+  {
+   "w": ";",
+   "start": 5.279,
+   "end": 5.392
+  },
+  {
+   "w": "draft",
+   "start": 5.392,
+   "end": 5.792
+  },
+  {
+   "w": "and",
+   "start": 5.792,
+   "end": 5.904
+  },
+  {
+   "w": "send",
+   "start": 5.904,
+   "end": 6.204
+  },
+  {
+   "w": "member",
+   "start": 6.204,
+   "end": 6.517
+  },
+  {
+   "w": "invitations",
+   "start": 6.517,
+   "end": 7.279
+  },
+  {
+   "w": "or",
+   "start": 7.279,
+   "end": 7.442
+  },
+  {
+   "w": "fast",
+   "start": 7.442,
+   "end": 7.879
+  },
+  {
+   "w": "replies",
+   "start": 7.879,
+   "end": 8.379
+  },
+  {
+   "w": "proactively",
+   "start": 8.379,
+   "end": 9.404
+  },
+  {
+   "w": ";",
+   "start": 9.404,
+   "end": 9.579
+  },
+  {
+   "w": "and",
+   "start": 9.495,
+   "end": 9.595
+  },
+  {
+   "w": "sort",
+   "start": 9.595,
+   "end": 9.807
+  },
+  {
+   "w": "my",
+   "start": 9.807,
+   "end": 9.97
+  },
+  {
+   "w": "inbox",
+   "start": 9.97,
+   "end": 10.395
+  },
+  {
+   "w": "every",
+   "start": 10.395,
+   "end": 10.695
+  },
+  {
+   "w": "morning",
+   "start": 10.695,
+   "end": 10.982
+  },
+  {
+   "w": "into",
+   "start": 10.982,
+   "end": 11.182
+  },
+  {
+   "w": "reply",
+   "start": 11.182,
+   "end": 11.545
+  },
+  {
+   "w": "today",
+   "start": 11.545,
+   "end": 11.845
+  },
+  {
+   "w": ",",
+   "start": 11.845,
+   "end": 11.895
+  },
+  {
+   "w": "can",
+   "start": 11.895,
+   "end": 12.045
+  },
+  {
+   "w": "wait",
+   "start": 12.045,
+   "end": 12.245
+  },
+  {
+   "w": ",",
+   "start": 12.245,
+   "end": 12.295
+  },
+  {
+   "w": "ignore",
+   "start": 12.295,
+   "end": 13.045
+  },
+  {
+   "w": ".",
+   "start": 13.045,
+   "end": 13.145
+  },
+  {
+   "w": "It",
+   "start": 13.145,
+   "end": 13.32
+  },
+  {
+   "w": "read",
+   "start": 13.32,
+   "end": 13.52
+  },
+  {
+   "w": "the",
+   "start": 13.52,
+   "end": 13.62
+  },
+  {
+   "w": "repo",
+   "start": 13.62,
+   "end": 14.07
+  },
+  {
+   "w": ",",
+   "start": 14.07,
+   "end": 14.145
+  },
+  {
+   "w": "drafted",
+   "start": 14.145,
+   "end": 14.582
+  },
+  {
+   "w": "the",
+   "start": 14.582,
+   "end": 14.67
+  },
+  {
+   "w": "replies",
+   "start": 14.67,
+   "end": 15.295
+  },
+  {
+   "w": ",",
+   "start": 15.295,
+   "end": 15.382
+  },
+  {
+   "w": "checked",
+   "start": 15.382,
+   "end": 15.657
+  },
+  {
+   "w": "who",
+   "start": 15.657,
+   "end": 15.795
+  },
+  {
+   "w": "needed",
+   "start": 15.795,
+   "end": 16.082
+  },
+  {
+   "w": "an",
+   "start": 16.082,
+   "end": 16.17
+  },
+  {
+   "w": "invite",
+   "start": 16.17,
+   "end": 16.595
+  },
+  {
+   "w": ",",
+   "start": 16.595,
+   "end": 16.645
+  },
+  {
+   "w": "and",
+   "start": 16.645,
+   "end": 16.782
+  },
+  {
+   "w": "asked",
+   "start": 16.782,
+   "end": 17.145
+  },
+  {
+   "w": "before",
+   "start": 17.145,
+   "end": 17.507
+  },
+  {
+   "w": "sending",
+   "start": 17.507,
+   "end": 18.295
+  },
+  {
+   "w": ".",
+   "start": 18.295,
+   "end": 18.47
+  },
+  {
+   "w": "At",
+   "start": 18.36,
+   "end": 18.473
+  },
+  {
+   "w": "my",
+   "start": 18.473,
+   "end": 18.635
+  },
+  {
+   "w": "volume",
+   "start": 18.635,
+   "end": 18.998
+  },
+  {
+   "w": "I",
+   "start": 18.998,
+   "end": 19.11
+  },
+  {
+   "w": "do",
+   "start": 19.11,
+   "end": 19.248
+  },
+  {
+   "w": "not",
+   "start": 19.248,
+   "end": 19.435
+  },
+  {
+   "w": "read",
+   "start": 19.435,
+   "end": 19.66
+  },
+  {
+   "w": "everything",
+   "start": 19.66,
+   "end": 20.26
+  },
+  {
+   "w": ",",
+   "start": 20.26,
+   "end": 20.335
+  },
+  {
+   "w": "so",
+   "start": 20.335,
+   "end": 20.473
+  },
+  {
+   "w": "it",
+   "start": 20.473,
+   "end": 20.56
+  },
+  {
+   "w": "takes",
+   "start": 20.56,
+   "end": 20.823
+  },
+  {
+   "w": "the",
+   "start": 20.823,
+   "end": 20.973
+  },
+  {
+   "w": "admin",
+   "start": 20.973,
+   "end": 21.46
+  },
+  {
+   "w": "and",
+   "start": 21.46,
+   "end": 21.573
+  },
+  {
+   "w": "I",
+   "start": 21.573,
+   "end": 21.71
+  },
+  {
+   "w": "keep",
+   "start": 21.71,
+   "end": 21.948
+  },
+  {
+   "w": "the",
+   "start": 21.948,
+   "end": 22.048
+  },
+  {
+   "w": "judgement",
+   "start": 22.048,
+   "end": 22.835
+  },
+  {
+   "w": ".",
+   "start": 22.835,
+   "end": 22.948
+  },
+  {
+   "w": "Useful",
+   "start": 22.948,
+   "end": 23.385
+  },
+  {
+   "w": "if",
+   "start": 23.385,
+   "end": 23.498
+  },
+  {
+   "w": "you",
+   "start": 23.498,
+   "end": 23.61
+  },
+  {
+   "w": "already",
+   "start": 23.61,
+   "end": 23.985
+  },
+  {
+   "w": "have",
+   "start": 23.985,
+   "end": 24.198
+  },
+  {
+   "w": "Claude",
+   "start": 24.198,
+   "end": 24.623
+  },
+  {
+   "w": "and",
+   "start": 24.623,
+   "end": 24.735
+  },
+  {
+   "w": "proactive",
+   "start": 24.735,
+   "end": 25.285
+  },
+  {
+   "w": "work",
+   "start": 25.285,
+   "end": 25.56
+  },
+  {
+   "w": "to",
+   "start": 25.56,
+   "end": 25.685
+  },
+  {
+   "w": "hand",
+   "start": 25.685,
+   "end": 25.96
+  },
+  {
+   "w": "it",
+   "start": 25.96,
+   "end": 26.41
+  },
+  {
+   "w": ".",
+   "start": 26.41,
+   "end": 26.585
+  }
+ ]
+}

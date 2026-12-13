@@ -1,0 +1,464 @@
+{
+ "scene": "S8",
+ "script": "v9 (CTA: free for students)",
+ "text": "The point is not another app. Expectations keep rising, and the people who adapt keep building, fixing and learning with the tools. One warning: Duet shares usage with Claude and Claude Code, and its check-ins count toward your weekly limit. So I am creating the AI courses inside Delivery Pilot, my Skool community. Join the membership — free for students — get a mentor to help you get your value recognised, and attend the live sessions or watch them online.",
+ "voice": "bm_daniel",
+ "audioDuration": 24.864,
+ "words": [
+  {
+   "w": "The",
+   "start": 0.013,
+   "end": 0.088
+  },
+  {
+   "w": "point",
+   "start": 0.088,
+   "end": 0.388
+  },
+  {
+   "w": "is",
+   "start": 0.388,
+   "end": 0.513
+  },
+  {
+   "w": "not",
+   "start": 0.513,
+   "end": 0.713
+  },
+  {
+   "w": "another",
+   "start": 0.713,
+   "end": 1.063
+  },
+  {
+   "w": "app",
+   "start": 1.063,
+   "end": 1.488
+  },
+  {
+   "w": ".",
+   "start": 1.488,
+   "end": 1.588
+  },
+  {
+   "w": "Expectations",
+   "start": 1.588,
+   "end": 2.413
+  },
+  {
+   "w": "keep",
+   "start": 2.413,
+   "end": 2.638
+  },
+  {
+   "w": "rising",
+   "start": 2.638,
+   "end": 3.088
+  },
+  {
+   "w": ",",
+   "start": 3.088,
+   "end": 3.126
+  },
+  {
+   "w": "and",
+   "start": 3.126,
+   "end": 3.226
+  },
+  {
+   "w": "the",
+   "start": 3.226,
+   "end": 3.313
+  },
+  {
+   "w": "people",
+   "start": 3.313,
+   "end": 3.651
+  },
+  {
+   "w": "who",
+   "start": 3.651,
+   "end": 3.788
+  },
+  {
+   "w": "adapt",
+   "start": 3.788,
+   "end": 4.163
+  },
+  {
+   "w": "keep",
+   "start": 4.163,
+   "end": 4.388
+  },
+  {
+   "w": "building",
+   "start": 4.388,
+   "end": 4.788
+  },
+  {
+   "w": ",",
+   "start": 4.788,
+   "end": 4.838
+  },
+  {
+   "w": "fixing",
+   "start": 4.838,
+   "end": 5.263
+  },
+  {
+   "w": "and",
+   "start": 5.263,
+   "end": 5.388
+  },
+  {
+   "w": "learning",
+   "start": 5.388,
+   "end": 5.676
+  },
+  {
+   "w": "with",
+   "start": 5.676,
+   "end": 5.776
+  },
+  {
+   "w": "the",
+   "start": 5.776,
+   "end": 5.876
+  },
+  {
+   "w": "tools",
+   "start": 5.876,
+   "end": 6.738
+  },
+  {
+   "w": ".",
+   "start": 6.738,
+   "end": 6.851
+  },
+  {
+   "w": "One",
+   "start": 6.851,
+   "end": 7.088
+  },
+  {
+   "w": "warning",
+   "start": 7.088,
+   "end": 7.613
+  },
+  {
+   "w": ":",
+   "start": 7.613,
+   "end": 7.688
+  },
+  {
+   "w": "Duet",
+   "start": 7.688,
+   "end": 8.026
+  },
+  {
+   "w": "shares",
+   "start": 8.026,
+   "end": 8.338
+  },
+  {
+   "w": "usage",
+   "start": 8.338,
+   "end": 8.701
+  },
+  {
+   "w": "with",
+   "start": 8.701,
+   "end": 8.863
+  },
+  {
+   "w": "Claude",
+   "start": 8.863,
+   "end": 9.176
+  },
+  {
+   "w": "and",
+   "start": 9.176,
+   "end": 9.288
+  },
+  {
+   "w": "Claude",
+   "start": 9.288,
+   "end": 9.613
+  },
+  {
+   "w": "Code",
+   "start": 9.613,
+   "end": 10.013
+  },
+  {
+   "w": ",",
+   "start": 10.013,
+   "end": 10.088
+  },
+  {
+   "w": "and",
+   "start": 10.088,
+   "end": 10.201
+  },
+  {
+   "w": "its",
+   "start": 10.201,
+   "end": 10.376
+  },
+  {
+   "w": "check-ins",
+   "start": 10.376,
+   "end": 10.863
+  },
+  {
+   "w": "count",
+   "start": 10.863,
+   "end": 11.138
+  },
+  {
+   "w": "toward",
+   "start": 11.138,
+   "end": 11.401
+  },
+  {
+   "w": "your",
+   "start": 11.401,
+   "end": 11.513
+  },
+  {
+   "w": "weekly",
+   "start": 11.513,
+   "end": 11.838
+  },
+  {
+   "w": "limit",
+   "start": 11.838,
+   "end": 12.513
+  },
+  {
+   "w": ".",
+   "start": 12.513,
+   "end": 12.713
+  },
+  {
+   "w": "So",
+   "start": 12.646,
+   "end": 12.796
+  },
+  {
+   "w": "I",
+   "start": 12.796,
+   "end": 12.908
+  },
+  {
+   "w": "am",
+   "start": 12.908,
+   "end": 13.021
+  },
+  {
+   "w": "creating",
+   "start": 13.021,
+   "end": 13.483
+  },
+  {
+   "w": "the",
+   "start": 13.483,
+   "end": 13.633
+  },
+  {
+   "w": "AI",
+   "start": 13.633,
+   "end": 13.996
+  },
+  {
+   "w": "courses",
+   "start": 13.996,
+   "end": 14.471
+  },
+  {
+   "w": "inside",
+   "start": 14.471,
+   "end": 14.921
+  },
+  {
+   "w": "Delivery",
+   "start": 14.921,
+   "end": 15.296
+  },
+  {
+   "w": "Pilot",
+   "start": 15.296,
+   "end": 15.721
+  },
+  {
+   "w": ",",
+   "start": 15.721,
+   "end": 15.796
+  },
+  {
+   "w": "my",
+   "start": 15.796,
+   "end": 15.971
+  },
+  {
+   "w": "Skool",
+   "start": 15.971,
+   "end": 16.296
+  },
+  {
+   "w": "community",
+   "start": 16.296,
+   "end": 17.246
+  },
+  {
+   "w": ".",
+   "start": 17.246,
+   "end": 17.383
+  },
+  {
+   "w": "Join",
+   "start": 17.383,
+   "end": 17.658
+  },
+  {
+   "w": "the",
+   "start": 17.658,
+   "end": 17.746
+  },
+  {
+   "w": "membership",
+   "start": 17.746,
+   "end": 18.283
+  },
+  {
+   "w": "—",
+   "start": 18.283,
+   "end": 18.346
+  },
+  {
+   "w": "free",
+   "start": 18.346,
+   "end": 18.571
+  },
+  {
+   "w": "for",
+   "start": 18.571,
+   "end": 18.696
+  },
+  {
+   "w": "students",
+   "start": 18.696,
+   "end": 19.396
+  },
+  {
+   "w": "—",
+   "start": 19.396,
+   "end": 19.471
+  },
+  {
+   "w": "get",
+   "start": 19.471,
+   "end": 19.608
+  },
+  {
+   "w": "a",
+   "start": 19.608,
+   "end": 19.671
+  },
+  {
+   "w": "mentor",
+   "start": 19.671,
+   "end": 20.121
+  },
+  {
+   "w": "to",
+   "start": 20.121,
+   "end": 20.221
+  },
+  {
+   "w": "help",
+   "start": 20.221,
+   "end": 20.408
+  },
+  {
+   "w": "you",
+   "start": 20.408,
+   "end": 20.521
+  },
+  {
+   "w": "get",
+   "start": 20.521,
+   "end": 20.696
+  },
+  {
+   "w": "your",
+   "start": 20.696,
+   "end": 20.846
+  },
+  {
+   "w": "value",
+   "start": 20.846,
+   "end": 21.171
+  },
+  {
+   "w": "recognised",
+   "start": 21.171,
+   "end": 21.946
+  },
+  {
+   "w": ",",
+   "start": 21.946,
+   "end": 22.021
+  },
+  {
+   "w": "and",
+   "start": 22.021,
+   "end": 22.133
+  },
+  {
+   "w": "attend",
+   "start": 22.133,
+   "end": 22.433
+  },
+  {
+   "w": "the",
+   "start": 22.433,
+   "end": 22.521
+  },
+  {
+   "w": "live",
+   "start": 22.521,
+   "end": 22.846
+  },
+  {
+   "w": "sessions",
+   "start": 22.846,
+   "end": 23.358
+  },
+  {
+   "w": "or",
+   "start": 23.358,
+   "end": 23.521
+  },
+  {
+   "w": "watch",
+   "start": 23.521,
+   "end": 23.758
+  },
+  {
+   "w": "them",
+   "start": 23.758,
+   "end": 23.921
+  },
+  {
+   "w": "online",
+   "start": 23.921,
+   "end": 24.746
+  },
+  {
+   "w": ".",
+   "start": 24.746,
+   "end": 24.921
+  }
+ ]
+}

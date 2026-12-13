@@ -92,7 +92,7 @@
   <div id="nav"></div>
   <main>
     <h1>🖼️ Frames · storyboard review</h1>
-    <p class="lead">Every sentence of the rendered video, frame by frame. Each card shows its exact timecode and the sentence being spoken; the scene header carries the shot from <a href="/shotlist">/shotlist</a> — A-roll framing, visual reference, feel/motion and B-roll — where that scene has one. Leave feedback on any sentence or scene: it saves to the server as you type, and you can copy it all as one prompt for the next render. In a feedback box, <b>Tab</b> or <b>↓</b> jumps to the next frame's box and <b>Shift+Tab</b> or <b>↑</b> goes back.</p>
+    <p class="lead">Every sentence of the rendered video, frame by frame — <b>🎞️ Play animatic</b> shows how the X-sheet moves, with sound and captions. Each card shows its exact timecode and the sentence being spoken; the scene header carries the shot from <a href="/shotlist">/shotlist</a> — A-roll framing, visual reference, feel/motion and B-roll — where that scene has one. Leave feedback on any sentence or scene: it saves to the server as you type, and you can copy it all as one prompt for the next render. In a feedback box, <b>Tab</b> or <b>↓</b> jumps to the next frame's box and <b>Shift+Tab</b> or <b>↑</b> goes back.</p>
 
     <div class="vtabs" id="vtabs"></div>
     <div class="stats" id="stats"></div>
@@ -110,6 +110,7 @@
       <a class="btn-sm" id="watchLink" href="/player" style="text-decoration:none">▶ Full render</a>
     </div>
     <div class="bar" style="margin-top:0">
+      <button class="btn-sm" type="button" id="animaticAll" title="Play every X-sheet cell with its tween, the render's sound and 8–12-word captions">🎞️ Play animatic</button>
       <span class="stat">🎬 X-sheet / OpenToonz handoff</span>
       <button class="btn-sm" type="button" id="xsheetCsv">⬇ X-sheet CSV</button>
       <button class="btn-sm" type="button" id="xsheetJson">⬇ OT handoff JSON</button>
@@ -167,6 +168,7 @@
   </div>
 
   <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
+  <script src="/assets/animatic.js?v={{APP_VERSION}}"></script>
   <script>
   (function () {
     const $ = (id) => document.getElementById(id);
@@ -179,7 +181,9 @@
     let anim = {};
     let addState = { id: null, image: '', t: 0 };
 
+    let XS = null;
     async function loadVersion(v) {
+      XS = XS || await import('/assets/xsheet-plan.mjs?v={{APP_VERSION}}');
       const [framesRes, fbRes, manualRes, animRes] = await Promise.all([
         fetch(`/video/frames/${v}/frames.json?ts=${Date.now()}`).then((r) => r.json()),
         fetch(`/api/frame-feedback?render=${v}`).then((x) => x.json()).catch(() => ({ items: {} })),
@@ -215,6 +219,7 @@
         };
       });
       data.frames = [...(data.generatedFrames || []), ...manual].sort((a, b) => a.t - b.t || (a.manual ? 1 : 0) - (b.manual ? 1 : 0));
+      plan = XS.cellPlan(data.frames, data.totalDuration, FPS);
     }
     async function reloadManual() {
       const r = await fetch(`/api/frames?render=${data.version}`).then((x) => x.json()).catch(() => ({ items: [] }));
@@ -223,15 +228,14 @@
       render();
     }
 
+    let plan = new Map();
     function animFor(f) {
       const saved = anim[f.key] || {};
-      const idx = data.frames.indexOf(f);
-      const next = data.frames[idx + 1];
-      const gap = ((next ? next.t : data.totalDuration + 0.1) - f.t) * FPS;
-      const exposure = saved.exposure || Math.max(1, Math.round(gap)) || 1;
+      const c = plan.get(f.key) || { frame: Math.round(f.t * FPS) + 1, exposure: 1, start: f.t };
       return {
-        frame: Math.round(f.t * FPS) + 1,
-        exposure,
+        frame: c.frame,
+        start: c.start,
+        exposure: saved.exposure || c.exposure,
         layer: saved.layer || (f.manual ? 'B-roll' : f.kind === 'end' ? 'FX' : 'Graphics'),
         keyframe: saved.keyframe || (f.manual ? 'Added beat' : f.key),
         action: saved.action ?? (f.line || f.sceneTitle || ''),
@@ -245,7 +249,7 @@
       return `<details class="xsheet" open data-key="${esc(f.key)}" data-frame="${a.frame}">
         <summary>🎬 Animation keyframe · X-sheet <span class="xsum">${esc(a.layer)} · ${esc(a.tween)} · ${a.exposure}f</span></summary>
         <div class="xgrid">
-          <label>X-sheet frame<input value="${a.frame}" readonly></label>
+          <label>X-sheet frame<input value="${a.frame} · ${tc(a.start)}" readonly title="Cell starts where the line starts"></label>
           <label>Exposure (frames)<input type="number" min="1" max="900" data-af="exposure" value="${a.exposure}"></label>
           <label>Layer<select data-af="layer">${LAYERS.map((l) => `<option ${a.layer === l ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
           <label>Keyframe<input data-af="keyframe" value="${esc(a.keyframe)}"></label>
@@ -253,6 +257,7 @@
           <label>Tween<select data-af="tween">${TWEENS.map((t) => `<option ${a.tween === t ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
           <label class="wide">X-sheet note<input data-af="note" value="${esc(a.note)}"></label>
         </div>
+        <div style="display:flex;gap:6px;align-items:center"><button class="btn-sm" type="button" data-anim="${esc(f.key)}" title="Play this cell's tween with sound">▶ Preview animation</button><button class="btn-sm" type="button" data-anim-scene="${esc(f.sceneId)}" data-anim-from="${esc(f.key)}" title="Play the scene from this cell">▶ From here to scene end</button></div>
         <div class="status xstat">Saved with the workspace · OpenToonz reads this via the X-sheet export.</div>
       </details>`;
     }
@@ -315,6 +320,7 @@
               ${(shot.feel || shot.motion) ? `<div class="stat">${esc(shot.feel)}${shot.motion ? ` · ${esc(shot.motion)}` : ''}</div>` : ''}
               ${(shot.broll && shot.broll.length) ? `<div class="stat">B-roll: ${shot.broll.map((b) => esc(b.title)).join(' · ')}</div>` : ''}
             </div>` : ''}
+            <div style="margin-top:8px"><button class="btn-sm" type="button" data-anim-scene="${esc(s.id)}">🎞️ Play scene animatic</button></div>
             <details><summary>Full scene voice-over (${s.vo.split(/\s+/).length} words)</summary><div class="vo">${esc(s.vo)}</div></details>
             <details><summary>Scene-level feedback${hasFb(fb['scene-' + s.id]) ? ' 💬' : ''}</summary>${fbBlock('scene-' + s.id, { t: s.start, scene: s.label, placeholder: 'Feedback on the whole scene: pacing, story, voice-over, layout…' })}</details>
           </div>`;
@@ -668,13 +674,39 @@
       if (e.target.classList?.contains('fb')) e.target.closest('.frame')?.classList.add('focus');
     });
 
+    // ---- animatic: the X-sheet cells played with their tweens, sound and captions ----
+    function animaticCells() {
+      return data.frames.map((f) => {
+        const a = domAnim(f, animFor(f));
+        return { key: f.key, start: a.start, end: a.start + a.exposure / FPS, frame: a.frame, exposure: a.exposure, img: f.img, layer: a.layer, tween: a.tween, keyframe: a.keyframe, action: a.action, scene: f.sceneLabel };
+      });
+    }
+    function openAnimatic(from, to, title) {
+      window.DuetAnimatic.open({ title, audio: data.render, total: data.totalDuration, cells: animaticCells(), captions: data.captions || [], from, to });
+    }
+    $('animaticAll').onclick = () => openAnimatic(0, data.totalDuration, `Animatic · ${data.version}`);
+    document.addEventListener('click', (e) => {
+      const one = e.target.closest('[data-anim]');
+      if (one) {
+        const c = animaticCells().find((x) => x.key === one.dataset.anim);
+        if (c) openAnimatic(c.start, Math.min(data.totalDuration, c.end), `Cell ${c.frame} · ${c.keyframe} · ${c.tween}`);
+        return;
+      }
+      const sc = e.target.closest('[data-anim-scene]');
+      if (sc) {
+        const s = data.scenes.find((x) => x.id === sc.dataset.animScene);
+        const from = sc.dataset.animFrom ? (plan.get(sc.dataset.animFrom)?.start ?? s.start) : s.start;
+        if (s) openAnimatic(from, s.end, `Animatic · ${s.label}`);
+      }
+    });
+
     // ---- X-sheet / OpenToonz handoff ----
     function domAnim(f, a) {
       const box = document.querySelector(`.xsheet[data-key="${f.key}"]`);
       if (!box) return a;
       const val = (n) => box.querySelector(`[data-af="${n}"]`)?.value;
       const out = { ...a };
-      if (val('exposure')) out.exposure = Math.max(1, Math.min(240, Math.round(Number(val('exposure'))) || a.exposure));
+      if (val('exposure')) out.exposure = Math.max(1, Math.min(900, Math.round(Number(val('exposure'))) || a.exposure));
       if (val('layer')) out.layer = val('layer');
       if (val('keyframe') !== undefined) out.keyframe = val('keyframe');
       if (val('action') !== undefined) out.action = val('action');
@@ -683,10 +715,10 @@
       return out;
     }
     function animationRows() {
-      return data.frames.map((f) => {
+      return data.frames.slice().sort((x, y) => plan.get(x.key).order - plan.get(y.key).order).map((f) => {
         const a = domAnim(f, animFor(f));
         return {
-          frame: a.frame, time: Number(f.t.toFixed(2)), timecode: tc(f.t), exposure: a.exposure,
+          frame: a.frame, time: Number(a.start.toFixed(2)), timecode: tc(a.start), exposure: a.exposure,
           layer: a.layer, keyframe: a.keyframe, action: a.action, tween: a.tween,
           vectorTween: { type: a.tween, easing: 'easeInOut', durationFrames: a.exposure },
           note: a.note, scene: f.sceneLabel, key: f.key, render: data.version,

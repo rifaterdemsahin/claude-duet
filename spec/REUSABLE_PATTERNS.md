@@ -77,7 +77,11 @@ same shape: static HTML → small JSON API → store state → activity entry. S
 
 - **`tools/render/make-clean-assets.py`** — PIL slide assets S1–S8 (gradients, cards, bars); regenerate with `python3 tools/render/make-clean-assets.py`. Keep pure-black shapes out of the safe area.
 - **`tools/render/initial-format-render.py`** — draft render: script from `/api/scripts`, Kokoro VO per scene, Chrome screenshots of layouts A/B/C, ffmpeg concat → `public/video/renders/initial-format-v1.mp4` + JSON. Run after regenerating assets.
-- **`tools/hyperframes/extract-frames.mjs`** — storyboard frames for `/frames` (§6).
+- **`tools/hyperframes/extract-frames.mjs`** — storyboard frames for `/frames` (§6); real per-sentence grabs + `captions` when `<ID>.words.json` exist.
+- **`tools/kokoro/word-timings.mjs`** — Kokoro word timings per scene (`audio/<ID>.words.json`), duration-checked against the committed MP3. Contract: `{scene, text, voice, audioDuration, words:[{w,start,end}]}`.
+- **`tools/hyperframes/caption-cues.mjs` + `build-captions.mjs <render>`** — 8–12-word cue chunker (sentence-bounded, punctuation merged, script spelling for numbers) → `renders/<id>.captions.json` + karaoke `.ass`. Reuse for any burned-in or web caption track.
+- **`public/assets/xsheet-plan.mjs`** — `cellPlan(frames, total)`: line-locked X-sheet cells that tile the timeline; imported by the browser and `server.mjs`.
+- **`public/assets/animatic.js`** — `DuetAnimatic.open({cells, captions, audio, total, from, to})`: plays timed stills with tween poses, sound and karaoke captions; scrub bar, ←/→ cells, Space, Esc. No dependencies.
 - **`tools/hyperframes/build-composition*.mjs`, `build-lineart.mjs`, `build-audio.mjs`, `extract-frames.mjs`** — HyperFrames composition, line-art and audio builders; `npm run build:video` chains VO → line-art → mix.
 - **Kokoro:** `tools/kokoro/start.sh`, `generate-previs.mjs`, `generate-captioned.mjs`, `tunnel.sh`; readiness via `/api/prereq-status` (§8, §17).
 - **Previs:** `spec/skills/claude-duet-video/src/previs.py` → `public/previs/manifest.json` + frames (§4, §6).

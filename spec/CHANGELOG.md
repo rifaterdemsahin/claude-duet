@@ -2,6 +2,16 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.46.0 · Animatic preview, real sentence timing, 8–12-word captions
+
+- **🎞️ Animatic on `/frames`:** play the whole video, one scene, or one X-sheet cell as a moving storyboard: each cell's image posed by its tween (Hold, Push in, Pull out, Pan, Pop, Fade), the render's sound, karaoke captions, an X-sheet HUD and a layer-coloured scrub bar (`public/assets/animatic.js`). Unsaved panel edits play straight away.
+- **Real timings:** `tools/kokoro/word-timings.mjs` writes Kokoro word timings for each scene (all 8 match the committed MP3s). `extract-frames.mjs` now uses real sentence spans and takes **one real grab per sentence**: 40 distinct frames instead of 9 shared slides.
+- **Line-locked X-sheet:** `public/assets/xsheet-plan.mjs` (shared by page + server) starts each cell where its line starts (frame 1 for the first, the scene start for each opener), so the cells tile all 5,522 frames; exports list cells in that order. The last 240-frame clamp in the export path is gone.
+- **Captions to spec:** `tools/hyperframes/build-captions.mjs` + `caption-cues.mjs` chunk 8–12 words per cue, never across a sentence, punctuation attached, the script's spelling for numbers ("150-plus", not "one hundred and fifty-plus"); `initial-format-v1.captions.json` + `.ass` (69 cues). `add-animated-subs.py` now uses the same builder instead of its 5-word chunks.
+- **Script v10:** S7's monthly prices carry a `[CONFIRM]` tag, so the publish-day check counts them; voice-over unchanged.
+- **Video kit:** `public/assets/*.mjs` is now carried by the templates, and new videos get a `script-competitor2.json` seed: `templates:test` had been failing with HTTP 500 on `/api/scripts` and `/api/workflow`.
+- **Spec:** §2 subtitle rules, §6 timings/animatic pattern, §0 index, reusable index, AGENTS.md.
+
 ## 0.45.0 · X-sheet keyframe beside the frame + sign-off fixes
 
 - **Layout:** on `/frames` the 🎬 animation keyframe (X-sheet) panel now sits open in the left column under the frame image, so picture and keyframe read together; the right column keeps the spoken line and feedback.

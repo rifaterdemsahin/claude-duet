@@ -9,8 +9,11 @@
 // Legacy HyperFrames renders use renders/skool-intro-<vN>.mp4 plus public/video/scenes.json
 // (which carries per-scene `subs` timings). Draft renders use renders/<id>.mp4 plus
 // renders/<id>.json for the scene durations, and the latest /api/scripts version for titles and
-// voice-over lines. One frame is taken per caption line in legacy mode; draft scenes are static
-// slides, so each draft scene gets one frame at its start and the last frame is the end card.
+// voice-over lines. One frame is taken per caption line in legacy mode. Draft mode takes one frame
+// per sentence: with Kokoro word timings (public/video/assets/audio/<ID>.words.json, from
+// tools/kokoro/word-timings.mjs) sentence times are the real spoken span and each frame is a real
+// grab from the render; without them times are estimated and the scene slide is shared.
+// frames.json also carries `captions` (8–12-word cues with word times) for the /frames animatic.
 //
 // Output: public/video/frames/<version>/*.jpg, frames.json, and public/video/frames/index.json.
 import { mkdir, readFile, writeFile, rm } from 'node:fs/promises';
@@ -18,6 +21,8 @@ import { existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadWords, sentencesOf } from './caption-cues.mjs';
+import { buildCaptions, AUDIO_DELAY } from './build-captions.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const VIDEO = join(ROOT, 'public/video');
@@ -100,10 +105,24 @@ if (isDraft) {
   });
   totalDuration = Number(rj.total) || r2(start);
 
-  // One frame per sentence, timed across the scene's VO span; the static slide image is shared.
-  scenes.forEach((s, si) => {
+  // One frame per sentence. Real word timings when present, else estimated across the VO span.
+  let timed = 0;
+  for (const [si, s] of scenes.entries()) {
     const sentences = splitSentences(s.vo);
-    if (!sentences.length) return;
+    if (!sentences.length) continue;
+    const words = await loadWords(join(VIDEO, 'assets', 'audio'), s.id.toUpperCase());
+    const spoken = words ? sentencesOf(words) : [];
+    if (spoken.length === sentences.length) {
+      timed++;
+      const off = s.start + AUDIO_DELAY;
+      sentences.forEach((text, i) => {
+        const ws = spoken[i];
+        const a = off + ws[0].start, b = Math.min(s.end - 0.05, off + ws[ws.length - 1].end);
+        frames.push({ kind: 'sentence', first: i === 0, keyBase: `${s.id}-${i + 1}`, t: r2((a + b) / 2), line: text, lineStart: r2(a), lineEnd: r2(b), si, grab: true });
+      });
+      continue;
+    }
+    if (words) console.warn(`${s.id}: ${spoken.length} spoken sentences vs ${sentences.length} in the script — times estimated`);
     const lineStart = s.start + s.audioStart;
     const lineEnd = Math.min(s.end - 0.05, lineStart + s.audioDur);
     const weights = sentences.map((x) => x.split(/\s+/).reduce((n, w) => n + w.length + 2, 0));
@@ -118,7 +137,8 @@ if (isDraft) {
       });
       t = end;
     });
-  });
+  }
+  console.log(`sentence timing: ${timed}/${scenes.length} scenes from Kokoro word timings`);
   frames.push({ kind: 'end', keyBase: 'end', imgKey: 'end', t: r2(Math.max(0, totalDuration - 0.1)), si: scenes.length - 1, line: '', lineStart: totalDuration, lineEnd: totalDuration });
   scenes = scenes.map(({ audioStart, audioDur, ...s }) => s);
 } else {
@@ -151,7 +171,7 @@ for (const f of frames) {
   const s = scenes[f.si];
   const key = f.keyBase || `t${Math.round(f.t * 1000)}`;
   let img;
-  if (isDraft) {
+  if (isDraft && !f.grab) {
     img = draftImages[f.imgKey || s.id];
   } else {
     const file = `${key}.jpg`;
@@ -172,6 +192,10 @@ const data = {
   scenes: scenes.map((s) => ({ id: s.id, label: s.label, title: s.title || s.label, start: s.start, end: r2(s.start + s.duration) || s.end, vo: s.vo, ...(s.shot ? { shot: s.shot } : {}) })),
   frames: out,
 };
+if (isDraft) {
+  const captions = await buildCaptions(JSON.parse(await readFile(renderJsonPath, 'utf8')));
+  if (captions) data.captions = captions;
+}
 await writeFile(join(outDir, 'frames.json'), JSON.stringify(data, null, 2));
 
 const idxPath = join(VIDEO, 'frames', 'index.json');

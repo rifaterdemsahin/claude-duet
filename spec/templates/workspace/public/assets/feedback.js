@@ -367,7 +367,7 @@
       const el = start.nodeType === 1 ? start : start.parentElement;
       const main = document.querySelector('main');
       if (!main || !el || !main.contains(el)) return clearPop();
-      if (el.closest('input,textarea,select,button,[contenteditable],#nav,footer,#duetFbDock,#duetFbPanel,#duetFbOverlay,#page-feedback,.ss-wrap,.lightbox,.sl-modal')) return clearPop();
+      if (el.closest('input,textarea,select,button,[contenteditable],#nav,footer,#duetFbDock,#duetFbPanel,#duetFbOverlay,#page-feedback,.ss-wrap,.lightbox,.sl-modal,.anx')) return clearPop();
       let section = '';
       const card = el.closest('section,.card,.scene-head,.frame');
       const h = card && card.querySelector('h1,h2,h3');

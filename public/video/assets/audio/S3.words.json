@@ -1,0 +1,444 @@
+{
+ "scene": "S3",
+ "script": "v9 (CTA: free for students)",
+ "text": "So what is it? Normal Claude waits for a question. Duet messages you first: every morning, a short brief of what needs you and what can wait. It watches email, calendar and Slack, and uses your own data sources — a second brain, a GitHub repo — as context. It has its own computer in the cloud, so bigger jobs keep running, and it asks before anything sensitive. A junior colleague with better manners.",
+ "voice": "bm_daniel",
+ "audioDuration": 22.056,
+ "words": [
+  {
+   "w": "So",
+   "start": 0.039,
+   "end": 0.189
+  },
+  {
+   "w": "what",
+   "start": 0.189,
+   "end": 0.389
+  },
+  {
+   "w": "is",
+   "start": 0.389,
+   "end": 0.539
+  },
+  {
+   "w": "it",
+   "start": 0.539,
+   "end": 0.689
+  },
+  {
+   "w": "?",
+   "start": 0.689,
+   "end": 0.739
+  },
+  {
+   "w": "Normal",
+   "start": 0.739,
+   "end": 1.089
+  },
+  {
+   "w": "Claude",
+   "start": 1.089,
+   "end": 1.414
+  },
+  {
+   "w": "waits",
+   "start": 1.414,
+   "end": 1.664
+  },
+  {
+   "w": "for",
+   "start": 1.664,
+   "end": 1.776
+  },
+  {
+   "w": "a",
+   "start": 1.776,
+   "end": 1.839
+  },
+  {
+   "w": "question",
+   "start": 1.839,
+   "end": 2.539
+  },
+  {
+   "w": ".",
+   "start": 2.539,
+   "end": 2.639
+  },
+  {
+   "w": "Duet",
+   "start": 2.639,
+   "end": 2.964
+  },
+  {
+   "w": "messages",
+   "start": 2.964,
+   "end": 3.414
+  },
+  {
+   "w": "you",
+   "start": 3.414,
+   "end": 3.551
+  },
+  {
+   "w": "first",
+   "start": 3.551,
+   "end": 4.089
+  },
+  {
+   "w": ":",
+   "start": 4.089,
+   "end": 4.189
+  },
+  {
+   "w": "every",
+   "start": 4.189,
+   "end": 4.464
+  },
+  {
+   "w": "morning",
+   "start": 4.464,
+   "end": 4.789
+  },
+  {
+   "w": ",",
+   "start": 4.789,
+   "end": 4.826
+  },
+  {
+   "w": "a",
+   "start": 4.826,
+   "end": 4.926
+  },
+  {
+   "w": "short",
+   "start": 4.926,
+   "end": 5.214
+  },
+  {
+   "w": "brief",
+   "start": 5.214,
+   "end": 5.501
+  },
+  {
+   "w": "of",
+   "start": 5.501,
+   "end": 5.576
+  },
+  {
+   "w": "what",
+   "start": 5.576,
+   "end": 5.714
+  },
+  {
+   "w": "needs",
+   "start": 5.714,
+   "end": 5.989
+  },
+  {
+   "w": "you",
+   "start": 5.989,
+   "end": 6.101
+  },
+  {
+   "w": "and",
+   "start": 6.101,
+   "end": 6.214
+  },
+  {
+   "w": "what",
+   "start": 6.214,
+   "end": 6.389
+  },
+  {
+   "w": "can",
+   "start": 6.389,
+   "end": 6.564
+  },
+  {
+   "w": "wait",
+   "start": 6.564,
+   "end": 7.114
+  },
+  {
+   "w": ".",
+   "start": 7.114,
+   "end": 7.189
+  },
+  {
+   "w": "It",
+   "start": 7.189,
+   "end": 7.314
+  },
+  {
+   "w": "watches",
+   "start": 7.314,
+   "end": 7.701
+  },
+  {
+   "w": "email",
+   "start": 7.701,
+   "end": 8.014
+  },
+  {
+   "w": ",",
+   "start": 8.014,
+   "end": 8.064
+  },
+  {
+   "w": "calendar",
+   "start": 8.064,
+   "end": 8.514
+  },
+  {
+   "w": "and",
+   "start": 8.514,
+   "end": 8.651
+  },
+  {
+   "w": "Slack",
+   "start": 8.651,
+   "end": 9.064
+  },
+  {
+   "w": ",",
+   "start": 9.064,
+   "end": 9.114
+  },
+  {
+   "w": "and",
+   "start": 9.114,
+   "end": 9.239
+  },
+  {
+   "w": "uses",
+   "start": 9.239,
+   "end": 9.526
+  },
+  {
+   "w": "your",
+   "start": 9.526,
+   "end": 9.639
+  },
+  {
+   "w": "own",
+   "start": 9.639,
+   "end": 9.839
+  },
+  {
+   "w": "data",
+   "start": 9.839,
+   "end": 10.176
+  },
+  {
+   "w": "sources",
+   "start": 10.176,
+   "end": 10.726
+  },
+  {
+   "w": "—",
+   "start": 10.726,
+   "end": 10.776
+  },
+  {
+   "w": "a",
+   "start": 10.776,
+   "end": 10.864
+  },
+  {
+   "w": "second",
+   "start": 10.864,
+   "end": 11.214
+  },
+  {
+   "w": "brain",
+   "start": 11.214,
+   "end": 11.614
+  },
+  {
+   "w": ",",
+   "start": 11.614,
+   "end": 11.651
+  },
+  {
+   "w": "a",
+   "start": 11.651,
+   "end": 11.714
+  },
+  {
+   "w": "GitHub",
+   "start": 11.714,
+   "end": 12.089
+  },
+  {
+   "w": "repo",
+   "start": 12.089,
+   "end": 12.489
+  },
+  {
+   "w": "—",
+   "start": 12.489,
+   "end": 12.551
+  },
+  {
+   "w": "as",
+   "start": 12.551,
+   "end": 12.689
+  },
+  {
+   "w": "context",
+   "start": 12.689,
+   "end": 13.664
+  },
+  {
+   "w": ".",
+   "start": 13.664,
+   "end": 13.864
+  },
+  {
+   "w": "It",
+   "start": 13.772,
+   "end": 13.897
+  },
+  {
+   "w": "has",
+   "start": 13.897,
+   "end": 14.072
+  },
+  {
+   "w": "its",
+   "start": 14.072,
+   "end": 14.247
+  },
+  {
+   "w": "own",
+   "start": 14.247,
+   "end": 14.497
+  },
+  {
+   "w": "computer",
+   "start": 14.497,
+   "end": 14.997
+  },
+  {
+   "w": "in",
+   "start": 14.997,
+   "end": 15.085
+  },
+  {
+   "w": "the",
+   "start": 15.085,
+   "end": 15.172
+  },
+  {
+   "w": "cloud",
+   "start": 15.172,
+   "end": 15.722
+  },
+  {
+   "w": ",",
+   "start": 15.722,
+   "end": 15.822
+  },
+  {
+   "w": "so",
+   "start": 15.822,
+   "end": 16.01
+  },
+  {
+   "w": "bigger",
+   "start": 16.01,
+   "end": 16.285
+  },
+  {
+   "w": "jobs",
+   "start": 16.285,
+   "end": 16.672
+  },
+  {
+   "w": "keep",
+   "start": 16.672,
+   "end": 16.897
+  },
+  {
+   "w": "running",
+   "start": 16.897,
+   "end": 17.297
+  },
+  {
+   "w": ",",
+   "start": 17.297,
+   "end": 17.372
+  },
+  {
+   "w": "and",
+   "start": 17.372,
+   "end": 17.485
+  },
+  {
+   "w": "it",
+   "start": 17.485,
+   "end": 17.572
+  },
+  {
+   "w": "asks",
+   "start": 17.572,
+   "end": 17.947
+  },
+  {
+   "w": "before",
+   "start": 17.947,
+   "end": 18.322
+  },
+  {
+   "w": "anything",
+   "start": 18.322,
+   "end": 18.735
+  },
+  {
+   "w": "sensitive",
+   "start": 18.735,
+   "end": 19.647
+  },
+  {
+   "w": ".",
+   "start": 19.647,
+   "end": 19.76
+  },
+  {
+   "w": "A",
+   "start": 19.76,
+   "end": 19.885
+  },
+  {
+   "w": "junior",
+   "start": 19.885,
+   "end": 20.272
+  },
+  {
+   "w": "colleague",
+   "start": 20.272,
+   "end": 20.71
+  },
+  {
+   "w": "with",
+   "start": 20.71,
+   "end": 20.872
+  },
+  {
+   "w": "better",
+   "start": 20.872,
+   "end": 21.147
+  },
+  {
+   "w": "manners",
+   "start": 21.147,
+   "end": 21.897
+  },
+  {
+   "w": ".",
+   "start": 21.897,
+   "end": 22.072
+  }
+ ]
+}
