@@ -1,474 +1,479 @@
 {
  "scene": "S5",
- "script": "v13 (S3: my second brain + GitHub repos as context holders)",
+ "script": "v15 (fal.ai George British documentary voice + stronger S1 hook)",
  "text": "On my phone it already knew my Claude history, even chats from my laptop — slightly terrifying, very useful. Channels feel like Slack inside Duet. It drafts an email and lets you send or edit, which is my whole IT career in one button. It talks to you, gives updates, builds your projects, and repeats them the next day. I set it to triage my inbox. My apps are more active now, because the tools are getting their AI brains.",
- "voice": "bm_daniel",
- "audioDuration": 23.424,
+ "voice": "fal-ai:elevenlabs/George",
+ "audioDuration": 28.421,
  "words": [
   {
    "w": "On",
-   "start": -0.004,
-   "end": 0.108
+   "start": 0.035,
+   "end": 0.151
   },
   {
    "w": "my",
-   "start": 0.108,
-   "end": 0.283
+   "start": 0.209,
+   "end": 0.313
   },
   {
    "w": "phone",
-   "start": 0.283,
-   "end": 0.583
+   "start": 0.383,
+   "end": 0.708
   },
   {
    "w": "it",
-   "start": 0.583,
-   "end": 0.658
+   "start": 0.755,
+   "end": 0.859
   },
   {
    "w": "already",
-   "start": 0.658,
-   "end": 0.971
+   "start": 0.894,
+   "end": 1.196
   },
   {
    "w": "knew",
-   "start": 0.971,
-   "end": 1.133
+   "start": 1.254,
+   "end": 1.416
   },
   {
    "w": "my",
-   "start": 1.133,
-   "end": 1.296
+   "start": 1.474,
+   "end": 1.579
   },
   {
    "w": "Claude",
-   "start": 1.296,
-   "end": 1.596
+   "start": 1.649,
+   "end": 1.985
   },
   {
    "w": "history",
-   "start": 1.596,
-   "end": 2.121
+   "start": 2.02,
+   "end": 2.615
   },
   {
    "w": ",",
-   "start": 2.121,
-   "end": 2.221
+   "start": 2.615,
+   "end": 2.635
   },
   {
    "w": "even",
-   "start": 2.221,
-   "end": 2.558
+   "start": 2.914,
+   "end": 3.146
   },
   {
    "w": "chats",
-   "start": 2.558,
-   "end": 2.871
+   "start": 3.204,
+   "end": 3.541
   },
   {
    "w": "from",
-   "start": 2.871,
-   "end": 3.008
+   "start": 3.576,
+   "end": 3.692
   },
   {
    "w": "my",
-   "start": 3.008,
-   "end": 3.171
+   "start": 3.738,
+   "end": 3.831
   },
   {
    "w": "laptop",
-   "start": 3.171,
-   "end": 3.646
+   "start": 3.913,
+   "end": 4.377
   },
   {
-   "w": "—",
-   "start": 3.646,
-   "end": 3.721
+   "w": "-",
+   "start": 4.528,
+   "end": 4.554
+  },
+  {
+   "w": "-",
+   "start": 4.554,
+   "end": 4.574
   },
   {
    "w": "slightly",
-   "start": 3.721,
-   "end": 4.096
+   "start": 4.818,
+   "end": 5.19
   },
   {
    "w": "terrifying",
-   "start": 4.096,
-   "end": 4.646
+   "start": 5.248,
+   "end": 6.029
   },
   {
    "w": ",",
-   "start": 4.646,
-   "end": 4.696
+   "start": 6.029,
+   "end": 6.049
   },
   {
    "w": "very",
-   "start": 4.696,
-   "end": 4.971
+   "start": 6.327,
+   "end": 6.606
   },
   {
    "w": "useful",
-   "start": 4.971,
-   "end": 5.671
+   "start": 6.676,
+   "end": 7.236
   },
   {
    "w": ".",
-   "start": 5.671,
-   "end": 5.783
+   "start": 7.236,
+   "end": 7.256
   },
   {
    "w": "Channels",
-   "start": 5.783,
-   "end": 6.196
+   "start": 7.384,
+   "end": 7.814
   },
   {
    "w": "feel",
-   "start": 6.196,
-   "end": 6.408
+   "start": 7.883,
+   "end": 8.104
   },
   {
    "w": "like",
-   "start": 6.408,
-   "end": 6.621
+   "start": 8.162,
+   "end": 8.324
   },
   {
    "w": "Slack",
-   "start": 6.621,
-   "end": 6.933
+   "start": 8.371,
+   "end": 8.8
   },
   {
    "w": "inside",
-   "start": 6.933,
-   "end": 7.421
+   "start": 8.916,
+   "end": 9.451
   },
   {
    "w": "Duet",
-   "start": 7.421,
-   "end": 8.021
+   "start": 9.509,
+   "end": 10.104
   },
   {
    "w": ".",
-   "start": 8.021,
-   "end": 8.121
+   "start": 10.104,
+   "end": 10.124
   },
   {
    "w": "It",
-   "start": 8.121,
-   "end": 8.271
+   "start": 10.635,
+   "end": 10.763
   },
   {
    "w": "drafts",
-   "start": 8.271,
-   "end": 8.658
+   "start": 10.809,
+   "end": 11.146
   },
   {
    "w": "an",
-   "start": 8.658,
-   "end": 8.783
+   "start": 11.181,
+   "end": 11.25
   },
   {
    "w": "email",
-   "start": 8.783,
-   "end": 9.121
+   "start": 11.308,
+   "end": 11.691
   },
   {
    "w": "and",
-   "start": 9.121,
-   "end": 9.233
+   "start": 11.749,
+   "end": 11.865
   },
   {
    "w": "lets",
-   "start": 9.233,
-   "end": 9.408
+   "start": 11.924,
+   "end": 12.098
   },
   {
    "w": "you",
-   "start": 9.408,
-   "end": 9.533
+   "start": 12.133,
+   "end": 12.214
   },
   {
    "w": "send",
-   "start": 9.533,
-   "end": 9.896
+   "start": 12.283,
+   "end": 12.562
   },
   {
    "w": "or",
-   "start": 9.896,
-   "end": 10.058
+   "start": 12.632,
+   "end": 12.725
   },
   {
    "w": "edit",
-   "start": 10.058,
-   "end": 10.446
+   "start": 12.794,
+   "end": 13.239
   },
   {
    "w": ",",
-   "start": 10.446,
-   "end": 10.508
+   "start": 13.239,
+   "end": 13.259
   },
   {
    "w": "which",
-   "start": 10.508,
-   "end": 10.696
+   "start": 13.433,
+   "end": 13.619
   },
   {
    "w": "is",
-   "start": 10.696,
-   "end": 10.821
+   "start": 13.653,
+   "end": 13.723
   },
   {
    "w": "my",
-   "start": 10.821,
-   "end": 10.996
+   "start": 13.781,
+   "end": 13.886
   },
   {
    "w": "whole",
-   "start": 10.996,
-   "end": 11.258
+   "start": 13.955,
+   "end": 14.199
   },
   {
    "w": "IT",
-   "start": 11.258,
-   "end": 11.696
+   "start": 14.269,
+   "end": 14.536
   },
   {
    "w": "career",
-   "start": 11.696,
-   "end": 12.121
+   "start": 14.664,
+   "end": 15.023
   },
   {
    "w": "in",
-   "start": 12.121,
-   "end": 12.271
+   "start": 15.151,
+   "end": 15.29
   },
   {
    "w": "one",
-   "start": 12.271,
-   "end": 12.496
+   "start": 15.372,
+   "end": 15.534
   },
   {
    "w": "button",
-   "start": 12.496,
-   "end": 13.171
+   "start": 15.569,
+   "end": 16.048
   },
   {
    "w": ".",
-   "start": 13.171,
-   "end": 13.371
+   "start": 16.048,
+   "end": 16.068
   },
   {
    "w": "It",
-   "start": 13.259,
-   "end": 13.384
+   "start": 16.509,
+   "end": 16.649
   },
   {
    "w": "talks",
-   "start": 13.384,
-   "end": 13.684
+   "start": 16.684,
+   "end": 16.939
   },
   {
    "w": "to",
-   "start": 13.684,
-   "end": 13.784
+   "start": 16.985,
+   "end": 17.044
   },
   {
    "w": "you",
-   "start": 13.784,
-   "end": 13.959
+   "start": 17.125,
+   "end": 17.337
   },
   {
    "w": ",",
-   "start": 13.959,
-   "end": 14.009
+   "start": 17.337,
+   "end": 17.357
   },
   {
    "w": "gives",
-   "start": 14.009,
-   "end": 14.234
+   "start": 17.427,
+   "end": 17.636
   },
   {
    "w": "updates",
-   "start": 14.234,
-   "end": 14.734
+   "start": 17.682,
+   "end": 18.277
   },
   {
    "w": ",",
-   "start": 14.734,
-   "end": 14.809
+   "start": 18.277,
+   "end": 18.297
   },
   {
    "w": "builds",
-   "start": 14.809,
-   "end": 15.097
+   "start": 18.448,
+   "end": 18.739
   },
   {
    "w": "your",
-   "start": 15.097,
-   "end": 15.209
+   "start": 18.773,
+   "end": 18.89
   },
   {
    "w": "projects",
-   "start": 15.209,
-   "end": 15.659
+   "start": 18.936,
+   "end": 19.496
   },
   {
    "w": ",",
-   "start": 15.659,
-   "end": 15.697
+   "start": 19.496,
+   "end": 19.516
   },
   {
    "w": "and",
-   "start": 15.697,
-   "end": 15.809
+   "start": 19.586,
+   "end": 19.714
   },
   {
    "w": "repeats",
-   "start": 15.809,
-   "end": 16.247
+   "start": 19.783,
+   "end": 20.132
   },
   {
    "w": "them",
-   "start": 16.247,
-   "end": 16.397
+   "start": 20.178,
+   "end": 20.306
   },
   {
    "w": "the",
-   "start": 16.397,
-   "end": 16.484
+   "start": 20.341,
+   "end": 20.41
   },
   {
    "w": "next",
-   "start": 16.484,
-   "end": 16.759
+   "start": 20.445,
+   "end": 20.654
   },
   {
    "w": "day",
-   "start": 16.759,
-   "end": 17.284
+   "start": 20.701,
+   "end": 21.145
   },
   {
    "w": ".",
-   "start": 17.284,
-   "end": 17.384
+   "start": 21.145,
+   "end": 21.165
   },
   {
    "w": "I",
-   "start": 17.384,
-   "end": 17.534
+   "start": 21.606,
+   "end": 21.653
   },
   {
    "w": "set",
-   "start": 17.534,
-   "end": 17.722
+   "start": 21.769,
+   "end": 21.943
   },
   {
    "w": "it",
-   "start": 17.722,
-   "end": 17.809
+   "start": 21.989,
+   "end": 22.059
   },
   {
    "w": "to",
-   "start": 17.809,
-   "end": 17.934
+   "start": 22.094,
+   "end": 22.152
   },
   {
    "w": "triage",
-   "start": 17.934,
-   "end": 18.334
+   "start": 22.21,
+   "end": 22.651
   },
   {
    "w": "my",
-   "start": 18.334,
-   "end": 18.509
+   "start": 22.686,
+   "end": 22.802
   },
   {
    "w": "inbox",
-   "start": 18.509,
-   "end": 19.284
+   "start": 22.883,
+   "end": 23.56
   },
   {
    "w": ".",
-   "start": 19.284,
-   "end": 19.384
+   "start": 23.56,
+   "end": 23.58
   },
   {
    "w": "My",
-   "start": 19.384,
-   "end": 19.559
+   "start": 24.091,
+   "end": 24.23
   },
   {
    "w": "apps",
-   "start": 19.559,
-   "end": 19.822
+   "start": 24.311,
+   "end": 24.52
   },
   {
    "w": "are",
-   "start": 19.822,
-   "end": 19.897
+   "start": 24.555,
+   "end": 24.636
   },
   {
    "w": "more",
-   "start": 19.897,
-   "end": 20.059
+   "start": 24.66,
+   "end": 24.811
   },
   {
    "w": "active",
-   "start": 20.059,
-   "end": 20.409
+   "start": 24.857,
+   "end": 25.205
   },
   {
    "w": "now",
-   "start": 20.409,
-   "end": 20.684
+   "start": 25.252,
+   "end": 25.603
   },
   {
    "w": ",",
-   "start": 20.684,
-   "end": 20.722
+   "start": 25.603,
+   "end": 25.623
   },
   {
    "w": "because",
-   "start": 20.722,
-   "end": 20.984
+   "start": 25.739,
+   "end": 25.995
   },
   {
    "w": "the",
-   "start": 20.984,
-   "end": 21.122
+   "start": 26.03,
+   "end": 26.099
   },
   {
    "w": "tools",
-   "start": 21.122,
-   "end": 21.497
+   "start": 26.146,
+   "end": 26.413
   },
   {
    "w": "are",
-   "start": 21.497,
-   "end": 21.584
+   "start": 26.448,
+   "end": 26.517
   },
   {
    "w": "getting",
-   "start": 21.584,
-   "end": 21.884
+   "start": 26.552,
+   "end": 26.784
   },
   {
    "w": "their",
-   "start": 21.884,
-   "end": 22.097
+   "start": 26.831,
+   "end": 26.993
   },
   {
    "w": "AI",
-   "start": 22.097,
-   "end": 22.459
+   "start": 27.051,
+   "end": 27.434
   },
   {
    "w": "brains",
-   "start": 22.459,
-   "end": 23.284
+   "start": 27.504,
+   "end": 28.111
   },
   {
    "w": ".",
-   "start": 23.284,
-   "end": 23.484
+   "start": 28.111,
+   "end": 28.131
   }
  ]
 }

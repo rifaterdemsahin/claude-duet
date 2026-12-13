@@ -1,0 +1,95 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Arial,62,&H000B9EF5,&H00FFFFFF,&H00101828,&H80000000,-1,0,0,0,100,100,1,0,1,5,2,2,260,260,64,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.34,0:00:03.78,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf37}AI {\kf28}just {\kf31}raised {\kf12}the {\kf27}bar {\kf72}again — {\kf19}and {\kf9}in {\kf12}the {\kf26}next {\kf24}three {\kf49}minutes,
+Dialogue: 0,0:00:03.78,0:00:06.07,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf12}you {\kf19}will {\kf19}see {\kf17}how {\kf34}Claude {\kf37}Duet {\kf92}works,
+Dialogue: 0,0:00:06.07,0:00:09.44,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf38}three {\kf32}real {\kf98}workflows, {\kf17}and {\kf28}whether {\kf12}it {\kf29}beats {\kf82}ChatGPT
+Dialogue: 0,0:00:09.44,0:00:12.27,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf38}Dots {\kf16}and {\kf30}Grok {\kf56}bot, {\kf32}plus {\kf12}the {\kf31}hidden {\kf67}cost.
+Dialogue: 0,0:00:12.88,0:00:15.63,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf65}Anthropic {\kf41}released {\kf37}Claude {\kf39}Duet {\kf14}to {\kf78}everyone,
+Dialogue: 0,0:00:15.63,0:00:18.64,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf22}as {\kf10}I {\kf14}am {\kf62}installing {\kf34}every {\kf30}bot {\kf17}that {\kf13}is {\kf100}available —
+Dialogue: 0,0:00:18.64,0:00:20.86,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf16}the {\kf22}ones {\kf16}that {\kf36}actually {\kf21}make {\kf16}my {\kf27}life {\kf67}easier.
+Dialogue: 0,0:00:21.29,0:00:22.41,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf44}Welcome, {\kf68}Claude.
+Dialogue: 0,0:00:22.85,0:00:24.92,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf20}It {\kf28}found {\kf11}a {\kf30}lead {\kf9}I {\kf14}had {\kf96}forgotten;
+Dialogue: 0,0:00:24.92,0:00:28.21,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf16}the {\kf28}number {\kf12}of {\kf43}cases {\kf13}I {\kf34}handle {\kf20}with {\kf39}bots {\kf30}keeps {\kf94}increasing,
+Dialogue: 0,0:00:28.21,0:00:29.98,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf22}so {\kf32}either {\kf9}I {\kf20}need {\kf9}to {\kf20}get {\kf64}sharper,
+Dialogue: 0,0:00:29.98,0:00:32.04,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf16}or {\kf15}my {\kf45}attention {\kf17}has {\kf11}to {\kf14}be {\kf88}outsourced.
+Dialogue: 0,0:00:32.04,0:00:33.90,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf27}Here {\kf13}is {\kf13}the {\kf58}simplified {\kf75}breakdown.
+Dialogue: 0,0:00:34.35,0:00:37.76,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf34}Every {\kf22}few {\kf38}months {\kf41}AI {\kf24}gets {\kf52}better, {\kf19}and {\kf15}the {\kf81}expectations {\kf14}on
+Dialogue: 0,0:00:37.76,0:00:41.39,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf20}us {\kf22}go {\kf86}up — {\kf14}I {\kf15}have {\kf31}worked {\kf14}at {\kf60}IBM {\kf19}and {\kf82}Microsoft,
+Dialogue: 0,0:00:41.39,0:00:44.12,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf20}and {\kf24}these {\kf10}are {\kf12}the {\kf23}most {\kf54}complex {\kf39}times {\kf9}I {\kf15}have {\kf66}seen,
+Dialogue: 0,0:00:44.12,0:00:46.75,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf22}with {\kf60}information {\kf15}and {\kf78}capabilities {\kf88}compounding.
+Dialogue: 0,0:00:47.37,0:00:49.94,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf41}Claude {\kf41}Duet {\kf15}is {\kf65}Anthropic's {\kf44}bet {\kf20}that {\kf12}you {\kf20}would
+Dialogue: 0,0:00:49.94,0:00:51.98,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf32}rather {\kf16}have {\kf13}an {\kf36}agent {\kf18}that {\kf29}comes {\kf15}to {\kf44}you.
+Dialogue: 0,0:00:52.50,0:00:54.91,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf20}You {\kf41}cannot {\kf93}out-memorise {\kf13}the {\kf75}change.
+Dialogue: 0,0:00:55.44,0:00:59.25,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf17}The {\kf66}sustainable {\kf37}move {\kf15}is {\kf15}to {\kf103}self-learn: {\kf34}build {\kf19}with {\kf74}AI,
+Dialogue: 0,0:00:59.25,0:01:01.93,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf33}force {\kf12}it {\kf13}to {\kf19}its {\kf35}limits {\kf16}for {\kf74}value, {\kf37}fix {\kf30}it,
+Dialogue: 0,0:01:01.93,0:01:05.22,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf23}and {\kf52}repeat {\kf29}until {\kf12}you {\kf15}can {\kf42}adapt {\kf10}to {\kf17}your {\kf52}meaningful {\kf77}purpose.
+Dialogue: 0,0:01:05.58,0:01:08.93,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf50}Duet {\kf49}shortens {\kf21}that {\kf57}loop: {\kf15}it {\kf21}does {\kf13}the {\kf35}first {\kf74}pass,
+Dialogue: 0,0:01:08.93,0:01:10.10,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf21}I {\kf16}do {\kf13}the {\kf67}judgement.
+Dialogue: 0,0:01:10.54,0:01:13.75,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf19}So {\kf22}what {\kf15}is {\kf65}it? {\kf42}Normal {\kf37}Claude {\kf29}waits {\kf15}for {\kf8}a {\kf70}question.
+Dialogue: 0,0:01:14.28,0:01:17.02,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf42}Duet {\kf50}messages {\kf20}you {\kf91}first: {\kf28}every {\kf44}morning,
+Dialogue: 0,0:01:17.02,0:01:19.60,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf14}a {\kf29}short {\kf30}brief {\kf11}of {\kf20}what {\kf28}needs {\kf20}you {\kf16}and {\kf20}what {\kf19}can {\kf53}wait.
+Dialogue: 0,0:01:20.13,0:01:22.48,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf19}It {\kf42}watches {\kf60}email, {\kf52}calendar {\kf16}and {\kf46}Slack,
+Dialogue: 0,0:01:22.48,0:01:25.44,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf26}and {\kf35}uses {\kf20}your {\kf23}own {\kf34}data {\kf48}sources {\kf20}as {\kf92}context —
+Dialogue: 0,0:01:25.80,0:01:30.06,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf19}I {\kf23}use {\kf17}my {\kf36}second {\kf41}brain {\kf21}and {\kf18}my {\kf44}GitHub {\kf66}repos {\kf23}as {\kf52}context {\kf66}holders.
+Dialogue: 0,0:01:30.37,0:01:32.33,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf16}It {\kf15}has {\kf17}its {\kf21}own {\kf49}computer {\kf9}in {\kf10}the {\kf58}cloud,
+Dialogue: 0,0:01:32.33,0:01:36.31,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf22}so {\kf29}bigger {\kf28}jobs {\kf24}keep {\kf50}running, {\kf19}and {\kf13}it {\kf44}asks {\kf39}before {\kf42}anything {\kf88}sensitive.
+Dialogue: 0,0:01:36.83,0:01:38.88,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf17}A {\kf38}junior {\kf41}colleague {\kf16}with {\kf30}better {\kf61}manners.
+Dialogue: 0,0:01:39.29,0:01:40.31,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf26}What {\kf77}changed?
+Dialogue: 0,0:01:40.67,0:01:44.06,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf19}It {\kf16}is {\kf29}live {\kf17}in {\kf105}150-plus {\kf74}countries, {\kf16}but {\kf15}there {\kf19}can {\kf29}still
+Dialogue: 0,0:01:44.06,0:01:47.56,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf13}be {\kf8}a {\kf81}waitlist, {\kf20}and {\kf17}your {\kf34}billing {\kf41}country {\kf17}can {\kf48}decide {\kf72}access.
+Dialogue: 0,0:01:47.99,0:01:50.15,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf21}The {\kf38}useful {\kf35}part {\kf11}is {\kf19}what {\kf10}it {\kf24}does {\kf58}next.
+Dialogue: 0,0:01:50.58,0:01:53.46,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf17}On {\kf17}my {\kf37}phone {\kf14}it {\kf36}already {\kf22}knew {\kf17}my {\kf37}Claude {\kf89}history,
+Dialogue: 0,0:01:53.46,0:01:57.93,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf29}even {\kf37}chats {\kf16}from {\kf17}my {\kf91}laptop — {\kf43}slightly {\kf108}terrifying, {\kf35}very {\kf71}useful.
+Dialogue: 0,0:01:57.93,0:02:00.75,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf50}Channels {\kf28}feel {\kf21}like {\kf54}Slack {\kf59}inside {\kf70}Duet.
+Dialogue: 0,0:02:01.19,0:02:03.98,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf17}It {\kf37}drafts {\kf13}an {\kf44}email {\kf17}and {\kf21}lets {\kf15}you {\kf35}send {\kf16}or {\kf64}edit,
+Dialogue: 0,0:02:03.98,0:02:06.70,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf22}which {\kf13}is {\kf17}my {\kf31}whole {\kf39}IT {\kf49}career {\kf22}in {\kf20}one {\kf58}button.
+Dialogue: 0,0:02:07.06,0:02:10.14,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf17}It {\kf30}talks {\kf14}to {\kf30}you, {\kf25}gives {\kf77}updates, {\kf33}builds {\kf16}your {\kf65}projects,
+Dialogue: 0,0:02:10.14,0:02:11.79,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf20}and {\kf40}repeats {\kf16}them {\kf10}the {\kf26}next {\kf54}day.
+Dialogue: 0,0:02:12.16,0:02:14.21,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf16}I {\kf22}set {\kf11}it {\kf12}to {\kf48}triage {\kf20}my {\kf78}inbox.
+Dialogue: 0,0:02:14.64,0:02:16.29,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf22}My {\kf24}apps {\kf11}are {\kf20}more {\kf39}active {\kf49}now,
+Dialogue: 0,0:02:16.29,0:02:18.76,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf29}because {\kf12}the {\kf30}tools {\kf10}are {\kf28}getting {\kf22}their {\kf45}AI {\kf71}brains.
+Dialogue: 0,0:02:19.23,0:02:22.64,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf14}I {\kf23}gave {\kf14}it {\kf31}three {\kf103}jobs: {\kf25}use {\kf19}my {\kf35}Skool {\kf77}community,
+Dialogue: 0,0:02:22.64,0:02:25.77,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf22}which {\kf13}is {\kf37}cloned {\kf14}to {\kf10}a {\kf65}repo, {\kf21}as {\kf9}a {\kf36}data {\kf86}source;
+Dialogue: 0,0:02:25.77,0:02:29.84,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf44}draft {\kf15}and {\kf36}send {\kf31}member {\kf75}invitations {\kf21}or {\kf35}fast {\kf51}replies {\kf97}proactively;
+Dialogue: 0,0:02:29.84,0:02:34.77,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf20}and {\kf27}sort {\kf17}my {\kf43}inbox {\kf26}every {\kf51}morning {\kf27}into {\kf41}reply {\kf36}today, {\kf21}can {\kf106}wait, {\kf80}ignore.
+Dialogue: 0,0:02:35.20,0:02:37.85,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf20}It {\kf21}read {\kf13}the {\kf73}repo, {\kf45}drafted {\kf12}the {\kf81}replies,
+Dialogue: 0,0:02:37.85,0:02:40.99,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf33}checked {\kf17}who {\kf32}needed {\kf12}an {\kf65}invite, {\kf22}and {\kf34}asked {\kf32}before {\kf67}sending.
+Dialogue: 0,0:02:41.87,0:02:44.08,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf23}At {\kf17}my {\kf44}volume {\kf14}I {\kf15}do {\kf19}not {\kf24}read {\kf65}everything,
+Dialogue: 0,0:02:44.08,0:02:46.64,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf19}so {\kf9}it {\kf28}takes {\kf14}the {\kf38}admin {\kf17}and {\kf19}I {\kf25}keep {\kf12}the {\kf74}judgement.
+Dialogue: 0,0:02:47.16,0:02:50.82,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf46}Useful {\kf14}if {\kf16}you {\kf43}already {\kf24}have {\kf38}Claude {\kf16}and {\kf59}proactive {\kf31}work {\kf14}to {\kf29}hand {\kf34}it.
+Dialogue: 0,0:02:51.26,0:02:55.27,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf38}Compared {\kf14}with {\kf13}the {\kf24}other {\kf57}agents: {\kf40}Duet {\kf40}starts {\kf20}at {\kf41}20 {\kf31}dollars {\kf8}a {\kf75}month,
+Dialogue: 0,0:02:55.27,0:02:59.49,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf34}Grok {\kf28}bot {\kf15}at {\kf128}30, {\kf93}ChatGPT {\kf38}Dots {\kf16}at {\kf71}20.
+Dialogue: 0,0:02:59.92,0:03:02.14,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf19}The {\kf37}cost {\kf44}rises {\kf19}with {\kf21}your {\kf22}use {\kf60}cases,
+Dialogue: 0,0:03:02.14,0:03:04.31,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf19}and {\kf12}the {\kf27}real {\kf44}question {\kf13}is {\kf13}the {\kf91}value.
+Dialogue: 0,0:03:04.31,0:03:06.37,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf19}If {\kf15}you {\kf25}build {\kf16}your {\kf20}own {\kf37}harness {\kf24}like {\kf49}me,
+Dialogue: 0,0:03:06.37,0:03:08.76,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf41}Duet {\kf21}might {\kf17}not {\kf26}add {\kf25}much {\kf9}at {\kf19}this {\kf81}stage.
+Dialogue: 0,0:03:08.76,0:03:10.92,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf19}For {\kf23}most {\kf34}people {\kf14}it {\kf10}is {\kf7}a {\kf28}great {\kf81}start —
+Dialogue: 0,0:03:10.92,0:03:12.55,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf16}if {\kf15}you {\kf38}already {\kf19}have {\kf12}the {\kf64}account.
+Dialogue: 0,0:03:12.98,0:03:16.22,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf21}On {\kf51}setup, {\kf41}Duet {\kf31}wins {\kf10}on {\kf12}the {\kf25}same {\kf32}login {\kf13}and {\kf87}memory;
+Dialogue: 0,0:03:16.22,0:03:18.61,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf36}Dots {\kf30}wins {\kf11}if {\kf13}you {\kf17}live {\kf13}in {\kf119}ChatGPT;
+Dialogue: 0,0:03:18.92,0:03:21.83,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf31}Grok {\kf29}bot {\kf28}gives {\kf28}each {\kf25}bot {\kf17}its {\kf22}own {\kf34}empty {\kf77}computer.
+Dialogue: 0,0:03:22.27,0:03:24.10,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf16}The {\kf30}point {\kf19}is {\kf28}not {\kf34}another {\kf57}app —
+Dialogue: 0,0:03:24.40,0:03:27.68,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf15}it {\kf15}is {\kf29}how {\kf47}AI {\kf43}companies {\kf20}will {\kf74}auto-charge {\kf13}for {\kf19}your {\kf53}work,
+Dialogue: 0,0:03:28.04,0:03:31.42,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf46}Jevons {\kf58}paradox {\kf13}at {\kf80}work: {\kf22}like {\kf13}the {\kf36}heater {\kf17}that {\kf24}now {\kf28}runs
+Dialogue: 0,0:03:31.42,0:03:33.78,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf9}in {\kf12}the {\kf73}background {\kf28}because {\kf14}we {\kf20}got {\kf22}used {\kf14}to {\kf45}it,
+Dialogue: 0,0:03:33.78,0:03:36.03,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf37}instead {\kf10}of {\kf30}putting {\kf15}on {\kf41}clothes {\kf12}to {\kf23}keep {\kf56}warm.
+Dialogue: 0,0:03:36.39,0:03:40.15,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf89}Expectations {\kf25}keep {\kf67}rising, {\kf17}and {\kf10}the {\kf28}people {\kf15}who {\kf42}adapt {\kf24}keep {\kf57}building,
+Dialogue: 0,0:03:40.15,0:03:42.11,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf50}fixing {\kf16}and {\kf32}learning {\kf15}with {\kf10}the {\kf72}tools.
+Dialogue: 0,0:03:42.54,0:03:46.23,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf24}One {\kf77}warning: {\kf37}bots {\kf38}also {\kf44}increase {\kf66}usage, {\kf24}so {\kf15}be {\kf43}aware,
+Dialogue: 0,0:03:46.23,0:03:48.72,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf28}set {\kf59}limits, {\kf20}and {\kf26}learn {\kf12}to {\kf29}manage {\kf16}your {\kf59}budget.
+Dialogue: 0,0:03:48.72,0:03:50.76,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf19}So {\kf10}we {\kf13}are {\kf48}creating {\kf16}the {\kf45}AI {\kf53}courses
+Dialogue: 0,0:03:50.76,0:03:53.56,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf52}inside {\kf45}Delivery {\kf70}Pilot, {\kf22}as {\kf7}a {\kf84}community.
+Dialogue: 0,0:03:53.99,0:03:56.65,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf29}Join {\kf12}the {\kf79}membership — {\kf28}free {\kf15}for {\kf103}students —
+Dialogue: 0,0:03:56.65,0:03:59.54,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf22}get {\kf8}a {\kf42}mentor {\kf13}to {\kf22}help {\kf13}you {\kf19}get {\kf17}your {\kf36}value {\kf97}recognised,
+Dialogue: 0,0:03:59.54,0:04:02.25,Sub,,0,0,0,,{\fad(70,40)\t(0,110,\fscx106\fscy106)\t(110,210,\fscx100\fscy100)}{\kf21}and {\kf34}attend {\kf13}the {\kf27}live {\kf51}sessions {\kf15}or {\kf26}watch {\kf17}them {\kf68}online.

@@ -115,12 +115,12 @@ shot('duet-routines.jpg', 1460, 920, '''<div style="position:absolute;inset:0;ba
   </div>
 </div>''', transparent=False)
 
-# ---- S1-1: clean top hook (no placeholder thumbnail badge) ----
+# ---- S1-1: stronger value-promise hook ----
 shot('hook-thumb.png', 1680, 196, '''<div class="panel" style="position:absolute;inset:4px;padding:20px 34px;display:flex;align-items:center;gap:24px">
   <div style="width:92px;height:92px;border-radius:22px;background:rgba(245,158,11,.15);border:2px solid #f59e0b;display:flex;align-items:center;justify-content:center;font-size:56px;flex-shrink:0">🔥</div>
   <div style="display:flex;flex-direction:column;gap:8px">
-    <div style="font-size:48px;font-weight:900;letter-spacing:-.01em">CLAUDE DUET JUST RAISED THE BAR</div>
-    <div style="font-size:27px;font-weight:700" class="mut">👀 Why your current bots are already falling behind — and what changed</div>
+    <div style="font-size:46px;font-weight:900;letter-spacing:-.01em">CLAUDE DUET: IS IT WORTH IT?</div>
+    <div style="font-size:25px;font-weight:700" class="mut">🎯 In 3 mins: How it works · 3 real workflows · $20 vs Dots &amp; Grok · Hidden cost</div>
   </div>
 </div>''')
 

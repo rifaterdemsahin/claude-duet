@@ -1,0 +1,208 @@
+{
+  "render": "initial-format-v13",
+  "createdAt": "2026-12-13T15:22:02.064Z",
+  "music": "composed Am–F–C–G pad + 70 bpm shimmer, ducked under the voice; lifts at 201.9 s (S8); fades in 2.5 s, out 4 s",
+  "measured": {
+    "voiceLufs": -21.1,
+    "bedLufs": -41.1,
+    "bedUnderVoiceDb": -20,
+    "finalLufs": -15.3
+  },
+  "target": {
+    "bedUnderVoiceDb": -20,
+    "finalLufs": -14,
+    "truePeakDb": -1
+  },
+  "effects": [
+    {
+      "t": 0,
+      "kind": "pop",
+      "why": "s1-1 inset hook-thumb.png"
+    },
+    {
+      "t": 23.43,
+      "kind": "pop",
+      "why": "s1-4 inset found-lead.jpg"
+    },
+    {
+      "t": 29.34,
+      "kind": "pop",
+      "why": "s1-4 inset meme-sharper.png"
+    },
+    {
+      "t": 31.16,
+      "kind": "click",
+      "why": "s1-4 “🎯 attention: outsourced”"
+    },
+    {
+      "t": 32.03,
+      "kind": "pop",
+      "why": "s1-5 inset duet-routines.jpg"
+    },
+    {
+      "t": 33.84,
+      "kind": "whoosh",
+      "why": "cut to s2"
+    },
+    {
+      "t": 39.78,
+      "kind": "pop",
+      "why": "s2-1 inset presenter.png"
+    },
+    {
+      "t": 47.78,
+      "kind": "pop",
+      "why": "s2-2 inset standing-instruction.png"
+    },
+    {
+      "t": 50.55,
+      "kind": "pop",
+      "why": "s2-2 inset duet-welcome.jpg"
+    },
+    {
+      "t": 52.5,
+      "kind": "pop",
+      "why": "s2-3 inset out-memorise.jpg"
+    },
+    {
+      "t": 67.84,
+      "kind": "pop",
+      "why": "s2-5 inset first-pass-judgement.jpg"
+    },
+    {
+      "t": 70.01,
+      "kind": "whoosh",
+      "why": "cut to s3"
+    },
+    {
+      "t": 71.73,
+      "kind": "pop",
+      "why": "s3-2 inset duet-ui-updates.jpg"
+    },
+    {
+      "t": 94.18,
+      "kind": "pop",
+      "why": "s3-5 inset duet-ui-hitl.png"
+    },
+    {
+      "t": 95.43,
+      "kind": "click",
+      "why": "s3-5 “🙋 HITL · human in the loop”"
+    },
+    {
+      "t": 96.83,
+      "kind": "pop",
+      "why": "s3-6 clip junior-dev.mp4"
+    },
+    {
+      "t": 97.36,
+      "kind": "pop",
+      "why": "s3-6 inset snapchat-phone.png"
+    },
+    {
+      "t": 98.76,
+      "kind": "whoosh",
+      "why": "cut to s4"
+    },
+    {
+      "t": 105.45,
+      "kind": "pop",
+      "why": "s4-2 inset billing-card.png"
+    },
+    {
+      "t": 110.07,
+      "kind": "whoosh",
+      "why": "cut to s5"
+    },
+    {
+      "t": 110.93,
+      "kind": "pop",
+      "why": "s5-1 inset synced-sources.jpg"
+    },
+    {
+      "t": 122.83,
+      "kind": "pop",
+      "why": "s5-3 inset hitl-send-edit.jpg"
+    },
+    {
+      "t": 128.23,
+      "kind": "pop",
+      "why": "s5-4 bubble ✅ Your project build is done."
+    },
+    {
+      "t": 133.43,
+      "kind": "click",
+      "why": "s5-5 “📥 daily inbox triage: active ✅”"
+    },
+    {
+      "t": 138.7,
+      "kind": "whoosh",
+      "why": "cut to s6"
+    },
+    {
+      "t": 143.6,
+      "kind": "pop",
+      "why": "s6-1 inset repo-memory-callout.png"
+    },
+    {
+      "t": 155.73,
+      "kind": "pop",
+      "why": "s6-2 inset standing-instruction.png"
+    },
+    {
+      "t": 170.7,
+      "kind": "whoosh",
+      "why": "cut to s7"
+    },
+    {
+      "t": 185.26,
+      "kind": "pop",
+      "why": "s7-3 inset ai-harness.png"
+    },
+    {
+      "t": 201.73,
+      "kind": "whoosh",
+      "why": "cut to s8"
+    },
+    {
+      "t": 202.44,
+      "kind": "pop",
+      "why": "s8-1 inset jevons.png"
+    },
+    {
+      "t": 210.35,
+      "kind": "click",
+      "why": "s8-1 “🧥 then: put on clothes”"
+    },
+    {
+      "t": 211.63,
+      "kind": "click",
+      "why": "s8-1 “🔥 now: the heater runs”"
+    },
+    {
+      "t": 224.75,
+      "kind": "pop",
+      "why": "s8-3 inset weekly-limit.jpg"
+    },
+    {
+      "t": 229.15,
+      "kind": "pop",
+      "why": "s8-4 inset delivery-pilot-template.png"
+    },
+    {
+      "t": 234,
+      "kind": "pop",
+      "why": "s8-5 inset s8-plate.jpg"
+    },
+    {
+      "t": 235.19,
+      "kind": "click",
+      "why": "s8-5 “🎓 free for students”"
+    },
+    {
+      "t": 244.34,
+      "kind": "hit",
+      "why": "end card"
+    }
+  ]
+}

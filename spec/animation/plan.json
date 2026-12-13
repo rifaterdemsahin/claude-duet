@@ -837,14 +837,19 @@
     },
     {
      "type": "flywheel",
-     "box": "ring",
+     "box": [
+      0.54,
+      0.34,
+      0.34,
+      0.52
+     ],
      "labels": [
       "1 🔨 build",
       "2 🚀 push limits",
       "3 🔧 fix",
       "4 🔁 repeat"
      ],
-     "text": "🧭 purpose",
+     "text": "🧭\npurpose",
      "at": "word:build",
      "dur": 6.2
     }
@@ -861,7 +866,12 @@
    "fx": [
     {
      "type": "flywheel",
-     "box": "ring",
+     "box": [
+      0.54,
+      0.34,
+      0.34,
+      0.52
+     ],
      "labels": [
       "1 🔨 build",
       "2 🚀 push limits",
@@ -1616,20 +1626,30 @@
       0.74
      ],
      "text": "🧠 judgement stays with me",
-     "at": "word:judgement.",
-     "dur": 0.3
+     "at": "word:admin",
+     "dur": 0.45
     }
    ]
   },
   "s6-4": {
    "layer": "Graphics",
    "tween": "Pull out",
-   "description": "Pull out to the full layout; the strip “REPO AS DATA · INVITES + FAST REPLIES · INBOX TRIAGE” highlights as the verdict.",
+   "description": "Pull out to the full layout; “🧠 judgement stays with me” holds on screen while the strip highlights as the verdict.",
    "camera": [
     "wide",
     "wide"
    ],
    "fx": [
+    {
+     "type": "label",
+     "pos": [
+      0.05,
+      0.74
+     ],
+     "text": "🧠 judgement stays with me",
+     "at": 0.0,
+     "dur": 0.05
+    },
     {
      "type": "highlight",
      "box": "strip",

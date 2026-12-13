@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.62.0 · Render v13: fal.ai British documentary voice & layout polish
+
+- **Voiceover (`fal-ai/elevenlabs/tts/turbo-v2.5` · `George`):** Re-generated S1–S8 narration with a charismatic British male documentary voice and full multi-chunk word timings.
+- **S1 hook:** Strengthened the opening line and `hook-thumb.png` so viewers immediately know why they are here and what they get in 3 minutes.
+- **S2 (`0:49`) & S3 (`0:56`):** Enlarged the S2 flywheel (`[0.54, 0.34, 0.34, 0.52]`) with a bigger 🧭 emoji + 2-line `purpose` (`r = 82` outer pills, zero overlap), and added `background-size: contain` to `.anx-fx .ins.mat` so S3's `duet-ui-updates.jpg` never stretches.
+- **S5 (`1:39`), S6 & S7 (`2:25`):** Raised the S5 face circle (`bottom: 210px`) above captions, held `🧠 judgement stays with me` through `s6-3` and `s6-4`, and wrote `Duet`, `Grok bot`, and `ChatGPT Dots` inside the S7 bars.
+
 ## 0.61.3 · Azure invoice prerequisite on /prerequisites
 
 - **Prerequisites (`/prerequisites`):** Added the Azure subscription invoice check and direct link (`portal.azure.com/.../invoices`) to both the checklist and tool matrix so `dp-kv-deliverypilot` Key Vault access for YouTube uploads is tracked.

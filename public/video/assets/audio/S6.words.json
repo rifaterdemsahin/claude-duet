@@ -1,514 +1,514 @@
 {
  "scene": "S6",
- "script": "v13 (S3: my second brain + GitHub repos as context holders)",
+ "script": "v15 (fal.ai George British documentary voice + stronger S1 hook)",
  "text": "I gave it three jobs: use my Skool community, which is cloned to a repo, as a data source; draft and send member invitations or fast replies proactively; and sort my inbox every morning into reply today, can wait, ignore. It read the repo, drafted the replies, checked who needed an invite, and asked before sending. At my volume I do not read everything, so it takes the admin and I keep the judgement. Useful if you already have Claude and proactive work to hand it.",
- "voice": "bm_daniel",
- "audioDuration": 26.568,
+ "voice": "fal-ai:elevenlabs/George",
+ "audioDuration": 31.791,
  "words": [
   {
    "w": "I",
-   "start": 0.004,
-   "end": 0.104
+   "start": 0.046,
+   "end": 0.093
   },
   {
    "w": "gave",
-   "start": 0.104,
-   "end": 0.292
+   "start": 0.186,
+   "end": 0.383
   },
   {
    "w": "it",
-   "start": 0.292,
-   "end": 0.392
+   "start": 0.418,
+   "end": 0.499
   },
   {
    "w": "three",
-   "start": 0.392,
-   "end": 0.667
+   "start": 0.557,
+   "end": 0.813
   },
   {
    "w": "jobs",
-   "start": 0.667,
-   "end": 1.304
+   "start": 0.871,
+   "end": 1.443
   },
   {
    "w": ":",
-   "start": 1.304,
-   "end": 1.404
+   "start": 1.443,
+   "end": 1.463
   },
   {
    "w": "use",
-   "start": 1.404,
-   "end": 1.629
+   "start": 1.904,
+   "end": 2.113
   },
   {
    "w": "my",
-   "start": 1.629,
-   "end": 1.804
+   "start": 2.159,
+   "end": 2.264
   },
   {
    "w": "Skool",
-   "start": 1.804,
-   "end": 2.129
+   "start": 2.345,
+   "end": 2.635
   },
   {
    "w": "community",
-   "start": 2.129,
-   "end": 2.754
+   "start": 2.694,
+   "end": 3.347
   },
   {
    "w": ",",
-   "start": 2.754,
-   "end": 2.792
+   "start": 3.347,
+   "end": 3.367
   },
   {
    "w": "which",
-   "start": 2.792,
-   "end": 2.979
+   "start": 3.46,
+   "end": 3.634
   },
   {
    "w": "is",
-   "start": 2.979,
-   "end": 3.129
+   "start": 3.68,
+   "end": 3.75
   },
   {
    "w": "cloned",
-   "start": 3.129,
-   "end": 3.429
+   "start": 3.808,
+   "end": 4.145
   },
   {
    "w": "to",
-   "start": 3.429,
-   "end": 3.529
+   "start": 4.18,
+   "end": 4.238
   },
   {
    "w": "a",
-   "start": 3.529,
-   "end": 3.629
+   "start": 4.319,
+   "end": 4.342
   },
   {
    "w": "repo",
-   "start": 3.629,
-   "end": 4.054
+   "start": 4.423,
+   "end": 4.961
   },
   {
    "w": ",",
-   "start": 4.054,
-   "end": 4.129
+   "start": 4.961,
+   "end": 4.981
   },
   {
    "w": "as",
-   "start": 4.129,
-   "end": 4.242
+   "start": 5.074,
+   "end": 5.236
   },
   {
    "w": "a",
-   "start": 4.242,
-   "end": 4.329
+   "start": 5.283,
+   "end": 5.317
   },
   {
    "w": "data",
-   "start": 4.329,
-   "end": 4.692
+   "start": 5.375,
+   "end": 5.666
   },
   {
    "w": "source",
-   "start": 4.692,
-   "end": 5.279
+   "start": 5.735,
+   "end": 6.249
   },
   {
    "w": ";",
-   "start": 5.279,
-   "end": 5.392
+   "start": 6.249,
+   "end": 6.269
   },
   {
    "w": "draft",
-   "start": 5.392,
-   "end": 5.792
+   "start": 6.594,
+   "end": 6.989
   },
   {
    "w": "and",
-   "start": 5.792,
-   "end": 5.904
+   "start": 7.036,
+   "end": 7.129
   },
   {
    "w": "send",
-   "start": 5.904,
-   "end": 6.204
+   "start": 7.187,
+   "end": 7.454
   },
   {
    "w": "member",
-   "start": 6.204,
-   "end": 6.517
+   "start": 7.546,
+   "end": 7.79
   },
   {
    "w": "invitations",
-   "start": 6.517,
-   "end": 7.279
+   "start": 7.86,
+   "end": 8.533
   },
   {
    "w": "or",
-   "start": 7.279,
-   "end": 7.442
+   "start": 8.615,
+   "end": 8.766
   },
   {
    "w": "fast",
-   "start": 7.442,
-   "end": 7.879
+   "start": 8.824,
+   "end": 9.114
   },
   {
    "w": "replies",
-   "start": 7.879,
-   "end": 8.379
+   "start": 9.172,
+   "end": 9.625
   },
   {
    "w": "proactively",
-   "start": 8.379,
-   "end": 9.404
+   "start": 9.683,
+   "end": 10.464
   },
   {
    "w": ";",
-   "start": 9.404,
-   "end": 9.579
+   "start": 10.464,
+   "end": 10.484
   },
   {
    "w": "and",
-   "start": 9.494,
-   "end": 9.594
+   "start": 10.658,
+   "end": 10.797
   },
   {
    "w": "sort",
-   "start": 9.594,
-   "end": 9.807
+   "start": 10.855,
+   "end": 11.076
   },
   {
    "w": "my",
-   "start": 9.807,
-   "end": 9.969
+   "start": 11.123,
+   "end": 11.215
   },
   {
    "w": "inbox",
-   "start": 9.969,
-   "end": 10.394
+   "start": 11.297,
+   "end": 11.668
   },
   {
    "w": "every",
-   "start": 10.394,
-   "end": 10.694
+   "start": 11.726,
+   "end": 11.924
   },
   {
    "w": "morning",
-   "start": 10.694,
-   "end": 10.982
+   "start": 11.982,
+   "end": 12.284
   },
   {
    "w": "into",
-   "start": 10.982,
-   "end": 11.182
+   "start": 12.492,
+   "end": 12.69
   },
   {
    "w": "reply",
-   "start": 11.182,
-   "end": 11.544
+   "start": 12.76,
+   "end": 13.096
   },
   {
    "w": "today",
-   "start": 11.544,
-   "end": 11.844
+   "start": 13.166,
+   "end": 13.471
   },
   {
    "w": ",",
-   "start": 11.844,
-   "end": 11.894
+   "start": 13.471,
+   "end": 13.491
   },
   {
    "w": "can",
-   "start": 11.894,
-   "end": 12.044
+   "start": 13.526,
+   "end": 13.665
   },
   {
    "w": "wait",
-   "start": 12.044,
-   "end": 12.244
+   "start": 13.735,
+   "end": 14.168
   },
   {
    "w": ",",
-   "start": 12.244,
-   "end": 12.294
+   "start": 14.168,
+   "end": 14.188
   },
   {
    "w": "ignore",
-   "start": 12.294,
-   "end": 13.044
+   "start": 14.791,
+   "end": 15.491
   },
   {
    "w": ".",
-   "start": 13.044,
-   "end": 13.144
+   "start": 15.491,
+   "end": 15.511
   },
   {
    "w": "It",
-   "start": 13.144,
-   "end": 13.319
+   "start": 16.022,
+   "end": 16.161
   },
   {
    "w": "read",
-   "start": 13.319,
-   "end": 13.519
+   "start": 16.219,
+   "end": 16.393
   },
   {
    "w": "the",
-   "start": 13.519,
-   "end": 13.619
+   "start": 16.428,
+   "end": 16.498
   },
   {
    "w": "repo",
-   "start": 13.619,
-   "end": 14.069
+   "start": 16.556,
+   "end": 17.116
   },
   {
    "w": ",",
-   "start": 14.069,
-   "end": 14.144
+   "start": 17.116,
+   "end": 17.136
   },
   {
    "w": "drafted",
-   "start": 14.144,
-   "end": 14.582
+   "start": 17.287,
+   "end": 17.705
   },
   {
    "w": "the",
-   "start": 14.582,
-   "end": 14.669
+   "start": 17.74,
+   "end": 17.81
   },
   {
    "w": "replies",
-   "start": 14.669,
-   "end": 15.294
+   "start": 17.856,
+   "end": 18.533
   },
   {
    "w": ",",
-   "start": 15.294,
-   "end": 15.382
+   "start": 18.533,
+   "end": 18.553
   },
   {
    "w": "checked",
-   "start": 15.382,
-   "end": 15.657
+   "start": 18.669,
+   "end": 18.971
   },
   {
    "w": "who",
-   "start": 15.657,
-   "end": 15.794
+   "start": 18.994,
+   "end": 19.099
   },
   {
    "w": "needed",
-   "start": 15.794,
-   "end": 16.082
+   "start": 19.168,
+   "end": 19.447
   },
   {
    "w": "an",
-   "start": 16.082,
-   "end": 16.169
+   "start": 19.493,
+   "end": 19.551
   },
   {
    "w": "invite",
-   "start": 16.169,
-   "end": 16.594
+   "start": 19.609,
+   "end": 20.123
   },
   {
    "w": ",",
-   "start": 16.594,
-   "end": 16.644
+   "start": 20.123,
+   "end": 20.143
   },
   {
    "w": "and",
-   "start": 16.644,
-   "end": 16.782
+   "start": 20.26,
+   "end": 20.41
   },
   {
    "w": "asked",
-   "start": 16.782,
-   "end": 17.144
+   "start": 20.48,
+   "end": 20.782
   },
   {
    "w": "before",
-   "start": 17.144,
-   "end": 17.507
+   "start": 20.817,
+   "end": 21.107
   },
   {
    "w": "sending",
-   "start": 17.507,
-   "end": 18.294
+   "start": 21.142,
+   "end": 21.714
   },
   {
    "w": ".",
-   "start": 18.294,
-   "end": 18.469
+   "start": 21.714,
+   "end": 21.734
   },
   {
    "w": "At",
-   "start": 18.359,
-   "end": 18.472
+   "start": 22.686,
+   "end": 22.849
   },
   {
    "w": "my",
-   "start": 18.472,
-   "end": 18.634
+   "start": 22.918,
+   "end": 23.023
   },
   {
    "w": "volume",
-   "start": 18.634,
-   "end": 18.997
+   "start": 23.092,
+   "end": 23.476
   },
   {
    "w": "I",
-   "start": 18.997,
-   "end": 19.109
+   "start": 23.534,
+   "end": 23.592
   },
   {
    "w": "do",
-   "start": 19.109,
-   "end": 19.247
+   "start": 23.673,
+   "end": 23.754
   },
   {
    "w": "not",
-   "start": 19.247,
-   "end": 19.434
+   "start": 23.824,
+   "end": 23.94
   },
   {
    "w": "read",
-   "start": 19.434,
-   "end": 19.659
+   "start": 24.01,
+   "end": 24.195
   },
   {
    "w": "everything",
-   "start": 19.659,
-   "end": 20.259
+   "start": 24.253,
+   "end": 24.767
   },
   {
    "w": ",",
-   "start": 20.259,
-   "end": 20.334
+   "start": 24.767,
+   "end": 24.787
   },
   {
    "w": "so",
-   "start": 20.334,
-   "end": 20.472
+   "start": 24.904,
+   "end": 25.02
   },
   {
    "w": "it",
-   "start": 20.472,
-   "end": 20.559
+   "start": 25.089,
+   "end": 25.147
   },
   {
    "w": "takes",
-   "start": 20.559,
-   "end": 20.822
+   "start": 25.182,
+   "end": 25.414
   },
   {
    "w": "the",
-   "start": 20.822,
-   "end": 20.972
+   "start": 25.461,
+   "end": 25.53
   },
   {
    "w": "admin",
-   "start": 20.972,
-   "end": 21.459
+   "start": 25.6,
+   "end": 25.925
   },
   {
    "w": "and",
-   "start": 21.459,
-   "end": 21.572
+   "start": 25.983,
+   "end": 26.065
   },
   {
    "w": "I",
-   "start": 21.572,
-   "end": 21.709
+   "start": 26.157,
+   "end": 26.227
   },
   {
    "w": "keep",
-   "start": 21.709,
-   "end": 21.947
+   "start": 26.343,
+   "end": 26.54
   },
   {
    "w": "the",
-   "start": 21.947,
-   "end": 22.047
+   "start": 26.598,
+   "end": 26.668
   },
   {
    "w": "judgement",
-   "start": 22.047,
-   "end": 22.834
+   "start": 26.715,
+   "end": 27.356
   },
   {
    "w": ".",
-   "start": 22.834,
-   "end": 22.947
+   "start": 27.356,
+   "end": 27.376
   },
   {
    "w": "Useful",
-   "start": 22.947,
-   "end": 23.384
+   "start": 27.98,
+   "end": 28.375
   },
   {
    "w": "if",
-   "start": 23.384,
-   "end": 23.497
+   "start": 28.444,
+   "end": 28.537
   },
   {
    "w": "you",
-   "start": 23.497,
-   "end": 23.609
+   "start": 28.584,
+   "end": 28.665
   },
   {
    "w": "already",
-   "start": 23.609,
-   "end": 23.984
+   "start": 28.746,
+   "end": 29.106
   },
   {
    "w": "have",
-   "start": 23.984,
-   "end": 24.197
+   "start": 29.176,
+   "end": 29.373
   },
   {
    "w": "Claude",
-   "start": 24.197,
-   "end": 24.622
+   "start": 29.42,
+   "end": 29.768
   },
   {
    "w": "and",
-   "start": 24.622,
-   "end": 24.734
+   "start": 29.803,
+   "end": 29.907
   },
   {
    "w": "proactive",
-   "start": 24.734,
-   "end": 25.284
+   "start": 29.965,
+   "end": 30.511
   },
   {
    "w": "work",
-   "start": 25.284,
-   "end": 25.559
+   "start": 30.557,
+   "end": 30.813
   },
   {
    "w": "to",
-   "start": 25.559,
-   "end": 25.684
+   "start": 30.871,
+   "end": 30.941
   },
   {
    "w": "hand",
-   "start": 25.684,
-   "end": 25.959
+   "start": 31.01,
+   "end": 31.219
   },
   {
    "w": "it",
-   "start": 25.959,
-   "end": 26.409
+   "start": 31.301,
+   "end": 31.536
   },
   {
    "w": ".",
-   "start": 26.409,
-   "end": 26.584
+   "start": 31.536,
+   "end": 31.556
   }
  ]
 }

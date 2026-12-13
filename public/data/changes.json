@@ -1,6 +1,18 @@
 {
-  "updatedAt": "2026-12-13T15:20:18.680Z",
+  "updatedAt": "2026-12-13T15:21:54.832Z",
   "entries": [
+    {
+      "version": "0.62.0",
+      "date": "2026-12-13",
+      "at": "2026-12-13T15:21:54.806Z",
+      "title": "Render v13: fal.ai British documentary voice & layout polish",
+      "items": [
+        "Voiceover (fal-ai/elevenlabs/tts/turbo-v2.5 · George): Re-generated S1–S8 narration with a charismatic British male documentary voice and full multi-chunk word timings.",
+        "S1 hook: Strengthened the opening line and hook-thumb.png so viewers immediately know why they are here and what they get in 3 minutes.",
+        "S2 (0:49) & S3 (0:56): Enlarged the S2 flywheel ([0.54, 0.34, 0.34, 0.52]) with a bigger 🧭 emoji + 2-line purpose (r = 82 outer pills, zero overlap), and added background-size: contain to .anx-fx .ins.mat so S3's due…",
+        "S5 (1:39), S6 & S7 (2:25): Raised the S5 face circle (bottom: 210px) above captions, held 🧠 judgement stays with me through s6-3 and s6-4, and wrote Duet, Grok bot, and ChatGPT Dots inside the S7 bars."
+      ]
+    },
     {
       "version": "0.61.3",
       "date": "2026-12-13",

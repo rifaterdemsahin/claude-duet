@@ -1,13 +1,13 @@
 {
   "_about": "Keynote-style critique of the latest render, shown on /critic. Words are authored here after watching the render; the motion numbers on the page are computed from /data/animation-plan.json. Rewrite for every new render id.",
-  "render": "initial-format-v12",
-  "video": "/video/renders/initial-format-v12-animated.mp4",
+  "render": "initial-format-v13",
+  "video": "/video/renders/initial-format-v13-animated.mp4",
   "reviewedAt": "2026-12-13",
   "title": [
-    "Render v12.",
-    "Critique addressed."
+    "Render v13.",
+    "British documentary voice."
   ],
-  "subtitle": "Clean 00:00 hook, real claude.ai/duet UI + security guardrails, UK/EEA/CH launch map, copy-paste Standing Instruction, Dots/Grok nuances, zero 02:44 header overlap, and Delivery Pilot template CTA.",
+  "subtitle": "Charismatic British male narration (fal.ai George), stronger 3-minute hook, bigger 2-line purpose flywheel, unstretched S3 UI, higher S5 face, longer S6 judgement hold, and tool names inside S7 bars.",
   "thresholds": {
     "movesPerTenSeconds": 6,
     "firstMoveSeconds": 2.5

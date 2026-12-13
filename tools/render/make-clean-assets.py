@@ -178,7 +178,8 @@ for i,(who,amt,h,col,key) in enumerate(bars):
     af=font(30 if len(amt)>6 else 44,True)
     tw=d.textbbox((0,0),amt,font=af)[2]
     d.text((x+150-tw/2, 900-h-72),amt,font=af,fill=INK)
-    ct(d,(x,915,x+300,965),who,font(26,True),MUT)
+    ct(d,(x,900-h,x+300,900),who,font(34,True),(10,15,28))
+    ct(d,(x,915,x+300,965),who,font(24,True),MUT)
     reg('s7',key+'All',(x-12,900-h-84,x+312,972)); comp((x-12,900-h-84,x+312,972),pad=0)
     reg('s7',key,(x,900-h,x+300,900)); reg('s7',key+'Price',(x+150-tw/2-10,900-h-76,x+150+tw/2+10,900-h-20))
 d.text((180,990),'per month · re-check on publish day',font=font(20),fill=MUT)

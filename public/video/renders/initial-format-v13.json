@@ -1,0 +1,63 @@
+{
+  "script": "v15 (fal.ai George British documentary voice + stronger S1 hook)",
+  "total": 247.891,
+  "scenes": [
+    {
+      "scene": "S1",
+      "layout": "F",
+      "audio_s": 33.52,
+      "video_s": 34.02,
+      "onscreen": "CLAUDE DUET · 3-MINUTE EXPLAINER"
+    },
+    {
+      "scene": "S2",
+      "layout": "C",
+      "audio_s": 35.68,
+      "video_s": 36.17,
+      "onscreen": "EXPECTATIONS ↑ · BUILD → FIX → ADAPT"
+    },
+    {
+      "scene": "S3",
+      "layout": "A",
+      "audio_s": 28.26,
+      "video_s": 28.75,
+      "onscreen": "IT MESSAGES YOU FIRST · OWN CLOUD COMPUTER · ASKS FIRST"
+    },
+    {
+      "scene": "S4",
+      "layout": "C",
+      "audio_s": 10.81,
+      "video_s": 11.31,
+      "onscreen": "150+ COUNTRIES · WAITLIST POSSIBLE · BILLING COUNTRY"
+    },
+    {
+      "scene": "S5",
+      "layout": "B",
+      "audio_s": 28.13,
+      "video_s": 28.63,
+      "onscreen": "HISTORY · CHANNELS · SEND/EDIT · VOICE · TASKS · MAKE"
+    },
+    {
+      "scene": "S6",
+      "layout": "A",
+      "audio_s": 31.51,
+      "video_s": 32,
+      "onscreen": "REPO AS DATA · INVITES + FAST REPLIES · INBOX TRIAGE"
+    },
+    {
+      "scene": "S7",
+      "layout": "C",
+      "audio_s": 30.55,
+      "video_s": 31.03,
+      "onscreen": "VALUE, NOT JUST COST"
+    },
+    {
+      "scene": "S8",
+      "layout": "C",
+      "audio_s": 39.95,
+      "video_s": 42.43,
+      "onscreen": "DELIVERY PILOT · FREE FOR STUDENTS"
+    }
+  ],
+  "outro_s": 3.5
+}
