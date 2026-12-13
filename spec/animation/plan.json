@@ -447,7 +447,7 @@
   "s1-1": {
    "layer": "Graphics",
    "tween": "Push in",
-   "description": "Cold open. The title “Hook: the bar went up again” wipes in left to right while the camera eases in from a wide shot. The face-cam panel and the Duet card are already on screen, quiet.",
+   "description": "Cold open: a skills-expectation chart takes over the right panel. Bars grow one after another — chat, copilot, agents, bots — each taller than the last, and an exponential curve draws over them; the final, tallest bar lands in amber as Claude Duet on “again”.",
    "camera": [
     "wide",
     [
@@ -458,24 +458,48 @@
    ],
    "fx": [
     {
-     "type": "reveal",
-     "box": "title",
+     "type": "bars",
+     "box": [
+      0.33,
+      0.32,
+      0.56,
+      0.5
+     ],
+     "values": [
+      0.12,
+      0.2,
+      0.33,
+      0.56,
+      0.95
+     ],
+     "labels": [
+      "chat",
+      "copilot",
+      "agents",
+      "bots",
+      "Claude Duet"
+     ],
      "at": 0,
-     "dur": 0.7,
-     "dir": "right"
+     "dur": 1.8
     },
     {
-     "type": "highlight",
-     "box": "title",
-     "at": "word:again.",
-     "dur": 0.8
+     "type": "curve",
+     "box": [
+      0.36,
+      0.38,
+      0.5,
+      0.42
+     ],
+     "text": "skills expected",
+     "at": 0.15,
+     "dur": 1.4
     }
    ]
   },
   "s1-2": {
    "layer": "Graphics",
    "tween": "Push in",
-   "description": "The camera pushes from the wide shot onto the Claude Duet card. The card pops forward on “Claude Duet”, then its three rows reveal top to bottom as “every bot that is available” is said.",
+   "description": "Installing the assistants: the camera pushes onto the Duet card while bot chips slide in one by one like new assistants joining the team — Grok bot, ChatGPT Dots, Muse — and a “+ new bot” chip arrives last, because another one is always coming.",
    "camera": [
     "wide",
     "card"
@@ -488,59 +512,72 @@
      "dur": 0.45
     },
     {
-     "type": "reveal",
-     "box": "row1",
+     "type": "chips",
+     "box": [
+      0.34,
+      0.74,
+      0.56,
+      0.08
+     ],
+     "items": [
+      "Grok bot",
+      "ChatGPT Dots",
+      "Muse",
+      "+ new bot"
+     ],
      "at": "word:installing",
-     "dur": 0.4,
-     "dir": "right"
+     "dur": 3.2
     },
     {
-     "type": "reveal",
-     "box": "row2",
-     "at": "word:available",
-     "dur": 0.4,
-     "dir": "right"
-    },
-    {
-     "type": "reveal",
-     "box": "row3",
-     "at": "word:actually",
-     "dur": 0.4,
-     "dir": "right"
+     "type": "label",
+     "pos": [
+      0.34,
+      0.37
+     ],
+     "text": "installing assistants…",
+     "at": "word:installing",
+     "dur": 0.3
     }
    ]
   },
   "s1-3": {
    "layer": "FX",
    "tween": "Pop",
-   "description": "Beat on “Welcome, Claude.” — the round R avatar on the first row pops in with an overshoot and a small “Welcome, Claude” chip appears beside it.",
+   "description": "Dramatic entry on “Welcome, Claude.”: the bot chips line up — Grok bot, ChatGPT Dots, Muse — and Claude Duet crashes in last, bigger, spinning into place with an amber glow, while the R avatar pops on the first row.",
    "camera": [
     "card",
     "card"
    ],
    "fx": [
     {
-     "type": "pop",
-     "box": "avatar",
-     "at": 0.05,
-     "dur": 0.35
+     "type": "chips",
+     "box": [
+      0.34,
+      0.74,
+      0.56,
+      0.08
+     ],
+     "items": [
+      "Grok bot",
+      "ChatGPT Dots",
+      "Muse",
+      "Claude Duet"
+     ],
+     "at": 0,
+     "dur": 1.2
     },
     {
-     "type": "label",
-     "pos": [
-      0.74,
-      0.4
-     ],
-     "text": "Welcome, Claude",
-     "at": 0,
-     "dur": 0.3
+     "type": "pop",
+     "box": "avatar",
+     "at": 0.3,
+     "dur": 0.35
     }
    ]
   },
   "s1-4": {
    "layer": "Graphics",
    "tween": "Push in",
-   "description": "The camera pushes into the first row: “Found: a Skool member waiting for an invite”. The row glows amber on “lead”, and the rest of the card dims as the joke lands on “outsourced”.",
+   "description": "Outsourced attention: the camera pushes into the first row (“Found: a Skool member waiting for an invite”), which glows on “lead”. Case chips — lead, invite, reply, triage — stream across as “the number of cases keeps increasing”, an arrow runs from the face cam into the Duet card, and “attention: outsourced” lands on “outsourced”.",
    "camera": [
     "card",
     "row1"
@@ -553,26 +590,73 @@
      "dur": 1.2
     },
     {
-     "type": "dim",
-     "box": "row1",
-     "at": "word:sharper,",
-     "dur": 0.5
+     "type": "chips",
+     "box": [
+      0.34,
+      0.59,
+      0.56,
+      0.07
+     ],
+     "items": [
+      "lead",
+      "invite",
+      "reply",
+      "triage",
+      "Duet handles it"
+     ],
+     "at": "word:cases",
+     "dur": 2.6
+    },
+    {
+     "type": "arrow",
+     "from": [
+      0.2,
+      0.55
+     ],
+     "to": [
+      0.34,
+      0.47
+     ],
+     "at": "word:attention",
+     "dur": 0.6
+    },
+    {
+     "type": "label",
+     "pos": [
+      0.4,
+      0.38
+     ],
+     "text": "attention: outsourced",
+     "size": "lg",
+     "at": "word:outsourced.",
+     "dur": 0.35
     }
    ]
   },
   "s1-5": {
    "layer": "Graphics",
    "tween": "Pull out",
-   "description": "Pull back to the full layout. The bottom strip “CLAUDE DUET · 3-MINUTE EXPLAINER” highlights on “one idea to keep” to set up the thesis.",
+   "description": "Pull back to the full layout for the promise: a big “Claude Duet · simplified” chip pops and the bottom strip glows. [CONFIRM: the draft runs 3:28 — trim to under 3:00 or change the line]",
    "camera": [
     "row1",
     "wide"
    ],
    "fx": [
     {
+     "type": "label",
+     "pos": [
+      0.33,
+      0.7
+     ],
+     "text": "Claude Duet · simplified",
+     "size": "lg",
+     "at": "word:simplified",
+     "dur": 0.35
+    },
+    {
      "type": "highlight",
      "box": "strip",
-     "at": "word:idea",
+     "at": "word:minutes.",
      "dur": 1.0
     }
    ]
@@ -580,7 +664,7 @@
   "s2-1": {
    "layer": "Graphics",
    "tween": "Push in",
-   "description": "Thesis card. The four expectation bars grow bottom to top one after another — every few months the bar goes up — and an “expectations ↑” chip pops beside the tallest.",
+   "description": "Thesis card: the expectation bars grow one after another, then the career line plays out as chips — IBM → Microsoft → now — and an exponential curve draws over the bars on “compounding”.",
    "camera": [
     "wide",
     [
@@ -619,21 +703,39 @@
      "dir": "up"
     },
     {
-     "type": "label",
-     "pos": [
-      0.37,
-      0.43
+     "type": "chips",
+     "box": [
+      0.08,
+      0.78,
+      0.6,
+      0.07
      ],
-     "text": "expectations ↑",
-     "at": "word:up.",
-     "dur": 0.3
+     "items": [
+      "IBM",
+      "Microsoft",
+      "now: most complex"
+     ],
+     "at": "word:IBM",
+     "dur": 3.0
+    },
+    {
+     "type": "curve",
+     "box": [
+      0.085,
+      0.2,
+      0.29,
+      0.53
+     ],
+     "text": "compounding",
+     "at": "word:capabilities",
+     "dur": 1.5
     }
    ]
   },
   "s2-2": {
    "layer": "Graphics",
    "tween": "Pan right",
-   "description": "The camera drifts right from the bars to the loop ring. An arrow draws from the tallest bar into the ring on “agent that comes to you”.",
+   "description": "An agent that comes to you: the camera drifts right as a Claude Duet UI panel (the found-lead card) slides up over the loop ring on “agent”, with an arrow from the tallest bar into it.",
    "camera": [
     "bars",
     "ring"
@@ -646,17 +748,30 @@
       0.3
      ],
      "to": [
-      0.55,
-      0.45
+      0.52,
+      0.42
      ],
      "at": "word:agent",
      "dur": 0.6
     },
     {
-     "type": "highlight",
-     "box": "ring",
-     "at": "word:comes",
-     "dur": 1.0
+     "type": "inset",
+     "box": [
+      0.52,
+      0.26,
+      0.42,
+      0.38
+     ],
+     "src": "frame:s1-1",
+     "crop": [
+      0.31,
+      0.3,
+      0.62,
+      0.552
+     ],
+     "text": "Claude Duet",
+     "at": "word:agent",
+     "dur": 0.6
     }
    ]
   },
@@ -686,63 +801,33 @@
   "s2-4": {
    "layer": "Graphics",
    "tween": "Push in",
-   "description": "The loop is drawn on the ring: labels appear in order build → fix → adapt as each word is spoken, with an arrow chasing around the circle.",
+   "description": "The flywheel: build → push limits → fix → repeat light up around the ring as each is spoken while the wheel spins faster, and it produces something meaningful — “your purpose” appears in the centre on “meaningful purpose”.",
    "camera": [
     "wide",
     [
-     0.4,
-     0.1,
-     0.6
+     0.32,
+     0.08,
+     0.76
     ]
    ],
    "fx": [
     {
-     "type": "label",
-     "pos": [
-      0.6,
-      0.29
+     "type": "flywheel",
+     "box": [
+      0.54,
+      0.25,
+      0.29,
+      0.52
      ],
-     "text": "build",
+     "labels": [
+      "build",
+      "push limits",
+      "fix",
+      "repeat"
+     ],
+     "text": "your purpose",
      "at": "word:build",
-     "dur": 0.3
-    },
-    {
-     "type": "arrow",
-     "from": [
-      0.72,
-      0.3
-     ],
-     "to": [
-      0.82,
-      0.48
-     ],
-     "at": "word:break",
-     "dur": 0.5
-    },
-    {
-     "type": "highlight",
-     "box": "fixLabel",
-     "at": "word:fix",
-     "dur": 0.8
-    },
-    {
-     "type": "arrow",
-     "from": [
-      0.8,
-      0.62
-     ],
-     "to": [
-      0.68,
-      0.78
-     ],
-     "at": "word:repeat",
-     "dur": 0.5
-    },
-    {
-     "type": "highlight",
-     "box": "adaptLabel",
-     "at": "word:adapt",
-     "dur": 0.8
+     "dur": 6.2
     }
    ]
   },
@@ -880,7 +965,7 @@
   "s3-4": {
    "layer": "Graphics",
    "tween": "Hold",
-   "description": "The sources light up in turn as they are named — Channels (email), Invites (calendar), Tasks (Slack) — then Triage on “data sources”, each with a line back to TOKENS.",
+   "description": "The sources light up in turn as they are named — Channels (email), Invites (calendar), Tasks (Slack), then Triage — while a “your data” database fills up beside the diagram on “data sources”.",
    "camera": [
     "diagram",
     "diagram"
@@ -911,12 +996,24 @@
      "dur": 0.6
     },
     {
+     "type": "fill",
+     "box": [
+      0.82,
+      0.29,
+      0.09,
+      0.16
+     ],
+     "text": "your data",
+     "at": "word:uses",
+     "dur": 2.5
+    },
+    {
      "type": "label",
      "pos": [
       0.56,
       0.82
      ],
-     "text": "your second brain · GitHub repo",
+     "text": "second brain · GitHub repo",
      "at": "word:brain,",
      "dur": 0.3
     }
@@ -925,7 +1022,7 @@
   "s3-5": {
    "layer": "Graphics",
    "tween": "Pan right",
-   "description": "Own computer in the cloud: the camera pans from Tasks across to Triage. Tasks glows on “bigger jobs”, Triage on “asks before anything sensitive” with an “asks first” chip.",
+   "description": "Own computer in the cloud: the camera pans from Tasks to Triage. Tasks glows on “bigger jobs”; on “asks” an assistant bubble pops — “Duet: Send these invites?” — and a big HITL · human in the loop chip lands.",
    "camera": [
     [
      0.25,
@@ -946,27 +1043,33 @@
      "dur": 0.8
     },
     {
-     "type": "highlight",
-     "box": "triage",
+     "type": "bubble",
+     "pos": [
+      0.5,
+      0.47
+     ],
+     "who": "Duet",
+     "text": "Send these invites?",
      "at": "word:asks",
-     "dur": 1.0
+     "dur": 0.9
     },
     {
      "type": "label",
      "pos": [
-      0.79,
-      0.84
+      0.5,
+      0.62
      ],
-     "text": "asks first",
+     "text": "HITL · human in the loop",
+     "size": "lg",
      "at": "word:sensitive.",
-     "dur": 0.3
+     "dur": 0.35
     }
    ]
   },
   "s3-6": {
    "layer": "Graphics",
    "tween": "Pull out",
-   "description": "Pull back to the full slide for the button line; the strip “IT MESSAGES YOU FIRST · OWN CLOUD COMPUTER · ASKS FIRST” wipes across.",
+   "description": "Pull back to the full slide: Duet speaks like an assistant — a chat bubble “Good morning — here is what needs you today.” — while the strip “IT MESSAGES YOU FIRST · OWN CLOUD COMPUTER · ASKS FIRST” wipes across.",
    "camera": [
     [
      0.45,
@@ -977,9 +1080,20 @@
    ],
    "fx": [
     {
+     "type": "bubble",
+     "pos": [
+      0.31,
+      0.4
+     ],
+     "who": "Duet",
+     "text": "Good morning — here is what needs you today.",
+     "at": 0.05,
+     "dur": 0.9
+    },
+    {
      "type": "reveal",
      "box": "strip",
-     "at": 0.1,
+     "at": 0.3,
      "dur": 0.7,
      "dir": "right"
     }
@@ -1138,7 +1252,7 @@
   "s5-3": {
    "layer": "Graphics",
    "tween": "Pan left",
-   "description": "Drafting: an arrow runs from Duet out to Email and a “Send / Edit” chip pops beside it on “send or edit”.",
+   "description": "Drafting: an arrow runs from Duet out to Email and a “Send / Edit” chip pops beside it on “send or edit” — the punchline “my whole IT career in one button” lands on the chip.",
    "camera": [
     [
      0.25,
@@ -1184,30 +1298,41 @@
    ]
   },
   "s5-4": {
-   "layer": "Captions",
+   "layer": "Graphics",
    "tween": "Hold",
-   "description": "Feature list: the chip row “HISTORY · CHANNELS · SEND/EDIT · VOICE · TASKS · MAKE” wipes across left to right in time with “voice mode, live task statuses, and Make”.",
+   "description": "It works like an assistant: a Duet bubble reports “Your project build is done.” while chips arrive in time with the line — talks to you → updates → builds → repeats tomorrow, the last one landing big.",
    "camera": [
     "wide",
     "wide"
    ],
    "fx": [
     {
-     "type": "reveal",
-     "box": "chips",
-     "at": 0,
-     "dur": 2.4,
-     "dir": "right"
+     "type": "bubble",
+     "pos": [
+      0.62,
+      0.57
+     ],
+     "who": "Duet",
+     "text": "Your project build is done.",
+     "at": "word:updates,",
+     "dur": 0.9
     },
     {
-     "type": "label",
-     "pos": [
-      0.46,
-      0.15
+     "type": "chips",
+     "box": [
+      0.5,
+      0.44,
+      0.48,
+      0.07
      ],
-     "text": "Make = repeat daily",
-     "at": "word:repeats",
-     "dur": 0.3
+     "items": [
+      "talks to you",
+      "updates",
+      "builds",
+      "repeats tomorrow"
+     ],
+     "at": "word:talks",
+     "dur": 3.8
     }
    ]
   },
@@ -1251,7 +1376,7 @@
   "s5-6": {
    "layer": "Graphics",
    "tween": "Pull out",
-   "description": "Pull out to the whole network: all the source nodes pulse at once — “the tools are getting their AI brains”.",
+   "description": "Pull out to the whole network: all the app nodes pulse at once — “the tools are getting their AI brains” — and an “apps get AI brains” chip lands.",
    "camera": [
     [
      0.0,
@@ -1264,7 +1389,7 @@
     {
      "type": "highlight",
      "box": "sources",
-     "at": "word:tools",
+     "at": "word:apps",
      "dur": 1.2
     },
     {
@@ -1272,13 +1397,23 @@
      "box": "duet",
      "at": "word:brains.",
      "dur": 0.8
+    },
+    {
+     "type": "label",
+     "pos": [
+      0.4,
+      0.43
+     ],
+     "text": "apps get AI brains",
+     "at": "word:brains.",
+     "dur": 0.3
     }
    ]
   },
   "s6-1": {
    "layer": "Graphics",
    "tween": "Push in",
-   "description": "Three jobs, one per clause: the Skool repo card pops on “Skool community”, the Invites card on “invitations”, and the Inbox card on “sort my inbox”.",
+   "description": "Three jobs, timed to the script on screen: each card pops as its clause is spoken and its words appear under it — “Skool repo → data source”, “invites + fast replies”, “inbox: reply today · can wait · ignore” — and the strip glows on “ignore”.",
    "camera": [
     "wide",
     "jobs"
@@ -1291,16 +1426,52 @@
      "dur": 0.4
     },
     {
+     "type": "label",
+     "pos": [
+      0.32,
+      0.77
+     ],
+     "text": "Skool repo → data source",
+     "at": "word:repo,",
+     "dur": 0.3
+    },
+    {
      "type": "pop",
      "box": "job2",
      "at": "word:invitations",
      "dur": 0.4
     },
     {
+     "type": "label",
+     "pos": [
+      0.54,
+      0.83
+     ],
+     "text": "invites + fast replies",
+     "at": "word:replies",
+     "dur": 0.3
+    },
+    {
      "type": "pop",
      "box": "job3",
      "at": "word:sort",
      "dur": 0.4
+    },
+    {
+     "type": "label",
+     "pos": [
+      0.66,
+      0.77
+     ],
+     "text": "inbox: reply today · can wait · ignore",
+     "at": "word:today,",
+     "dur": 0.3
+    },
+    {
+     "type": "highlight",
+     "box": "strip",
+     "at": "word:ignore.",
+     "dur": 0.8
     }
    ]
   },
@@ -1562,7 +1733,7 @@
   "s8-1": {
    "layer": "Graphics",
    "tween": "Pop",
-   "description": "The point: the headline card pops in on “not another app”.",
+   "description": "The point, and how times change: the headline pops, “auto-charged for your work” lands on “auto-charge”, then a then → now pair slides in — put on clothes → the heater runs in the background — with “Jevons paradox” stamped big on “Jevons”.",
    "camera": [
     "wide",
     "wide"
@@ -1573,6 +1744,42 @@
      "box": "title",
      "at": 0,
      "dur": 0.35
+    },
+    {
+     "type": "label",
+     "pos": [
+      0.06,
+      0.43
+     ],
+     "text": "auto-charged for your work",
+     "at": "word:auto-charge",
+     "dur": 0.3
+    },
+    {
+     "type": "label",
+     "pos": [
+      0.06,
+      0.55
+     ],
+     "text": "Jevons paradox",
+     "size": "lg",
+     "at": "word:Jevons",
+     "dur": 0.35
+    },
+    {
+     "type": "chips",
+     "box": [
+      0.06,
+      0.68,
+      0.85,
+      0.08
+     ],
+     "items": [
+      "then: put on clothes",
+      "now: the heater runs in the background"
+     ],
+     "at": "word:heater",
+     "dur": 2.4
     }
    ]
   },
@@ -1601,7 +1808,7 @@
   "s8-3": {
    "layer": "FX",
    "tween": "Hold",
-   "description": "One warning: a “⚠ shared weekly limit” chip pops over the list and pulses on “weekly limit”.",
+   "description": "One warning: a “usage” meter fills up as bots add work, then “set limits” and “manage your budget” chips pop in time with the advice.",
    "camera": [
     [
      0.0,
@@ -1616,27 +1823,43 @@
    ],
    "fx": [
     {
+     "type": "fill",
+     "box": [
+      0.1,
+      0.42,
+      0.1,
+      0.22
+     ],
+     "text": "usage",
+     "at": "word:usage,",
+     "dur": 2.0
+    },
+    {
      "type": "label",
      "pos": [
-      0.1,
-      0.62
+      0.23,
+      0.48
      ],
-     "text": "⚠ shared weekly limit",
-     "at": "word:warning:",
+     "text": "⚠ set limits",
+     "at": "word:limits,",
      "dur": 0.3
     },
     {
-     "type": "highlight",
-     "box": "list",
-     "at": "word:weekly",
-     "dur": 1.0
+     "type": "label",
+     "pos": [
+      0.23,
+      0.58
+     ],
+     "text": "manage your budget",
+     "at": "word:budget.",
+     "dur": 0.3
     }
    ]
   },
   "s8-4": {
    "layer": "Graphics",
    "tween": "Push in",
-   "description": "Delivery Pilot: the camera moves onto the membership card, which pops on “Delivery Pilot”.",
+   "description": "Delivery Pilot: the camera moves onto the membership card, which pops on “Delivery Pilot” — the AI courses we are building as a community.",
    "camera": [
     [
      0.0,

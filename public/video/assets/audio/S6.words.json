@@ -1,6 +1,6 @@
 {
  "scene": "S6",
- "script": "v9 (CTA: free for students)",
+ "script": "v11 (frames feedback: 13 voice-over edits)",
  "text": "I gave it three jobs: use my Skool community, which is cloned to a repo, as a data source; draft and send member invitations or fast replies proactively; and sort my inbox every morning into reply today, can wait, ignore. It read the repo, drafted the replies, checked who needed an invite, and asked before sending. At my volume I do not read everything, so it takes the admin and I keep the judgement. Useful if you already have Claude and proactive work to hand it.",
  "voice": "bm_daniel",
  "audioDuration": 26.592,
@@ -172,32 +172,32 @@
   },
   {
    "w": "and",
-   "start": 9.495,
-   "end": 9.595
+   "start": 9.494,
+   "end": 9.594
   },
   {
    "w": "sort",
-   "start": 9.595,
+   "start": 9.594,
    "end": 9.807
   },
   {
    "w": "my",
    "start": 9.807,
-   "end": 9.97
+   "end": 9.969
   },
   {
    "w": "inbox",
-   "start": 9.97,
-   "end": 10.395
+   "start": 9.969,
+   "end": 10.394
   },
   {
    "w": "every",
-   "start": 10.395,
-   "end": 10.695
+   "start": 10.394,
+   "end": 10.694
   },
   {
    "w": "morning",
-   "start": 10.695,
+   "start": 10.694,
    "end": 10.982
   },
   {
@@ -208,86 +208,86 @@
   {
    "w": "reply",
    "start": 11.182,
-   "end": 11.545
+   "end": 11.544
   },
   {
    "w": "today",
-   "start": 11.545,
-   "end": 11.845
+   "start": 11.544,
+   "end": 11.844
   },
   {
    "w": ",",
-   "start": 11.845,
-   "end": 11.895
+   "start": 11.844,
+   "end": 11.894
   },
   {
    "w": "can",
-   "start": 11.895,
-   "end": 12.045
+   "start": 11.894,
+   "end": 12.044
   },
   {
    "w": "wait",
-   "start": 12.045,
-   "end": 12.245
+   "start": 12.044,
+   "end": 12.244
   },
   {
    "w": ",",
-   "start": 12.245,
-   "end": 12.295
+   "start": 12.244,
+   "end": 12.294
   },
   {
    "w": "ignore",
-   "start": 12.295,
-   "end": 13.045
+   "start": 12.294,
+   "end": 13.044
   },
   {
    "w": ".",
-   "start": 13.045,
-   "end": 13.145
+   "start": 13.044,
+   "end": 13.144
   },
   {
    "w": "It",
-   "start": 13.145,
-   "end": 13.32
+   "start": 13.144,
+   "end": 13.319
   },
   {
    "w": "read",
-   "start": 13.32,
-   "end": 13.52
+   "start": 13.319,
+   "end": 13.519
   },
   {
    "w": "the",
-   "start": 13.52,
-   "end": 13.62
+   "start": 13.519,
+   "end": 13.619
   },
   {
    "w": "repo",
-   "start": 13.62,
-   "end": 14.07
+   "start": 13.619,
+   "end": 14.069
   },
   {
    "w": ",",
-   "start": 14.07,
-   "end": 14.145
+   "start": 14.069,
+   "end": 14.144
   },
   {
    "w": "drafted",
-   "start": 14.145,
+   "start": 14.144,
    "end": 14.582
   },
   {
    "w": "the",
    "start": 14.582,
-   "end": 14.67
+   "end": 14.669
   },
   {
    "w": "replies",
-   "start": 14.67,
-   "end": 15.295
+   "start": 14.669,
+   "end": 15.294
   },
   {
    "w": ",",
-   "start": 15.295,
+   "start": 15.294,
    "end": 15.382
   },
   {
@@ -298,52 +298,52 @@
   {
    "w": "who",
    "start": 15.657,
-   "end": 15.795
+   "end": 15.794
   },
   {
    "w": "needed",
-   "start": 15.795,
+   "start": 15.794,
    "end": 16.082
   },
   {
    "w": "an",
    "start": 16.082,
-   "end": 16.17
+   "end": 16.169
   },
   {
    "w": "invite",
-   "start": 16.17,
-   "end": 16.595
+   "start": 16.169,
+   "end": 16.594
   },
   {
    "w": ",",
-   "start": 16.595,
-   "end": 16.645
+   "start": 16.594,
+   "end": 16.644
   },
   {
    "w": "and",
-   "start": 16.645,
+   "start": 16.644,
    "end": 16.782
   },
   {
    "w": "asked",
    "start": 16.782,
-   "end": 17.145
+   "end": 17.144
   },
   {
    "w": "before",
-   "start": 17.145,
+   "start": 17.144,
    "end": 17.507
   },
   {
    "w": "sending",
    "start": 17.507,
-   "end": 18.295
+   "end": 18.294
   },
   {
    "w": ".",
-   "start": 18.295,
-   "end": 18.47
+   "start": 18.294,
+   "end": 18.469
   },
   {
    "w": "At",

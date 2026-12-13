@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.49.0 · Frames feedback applied: script v11, new draft v3, story-driven animation moves
+
+- **Script v11** (from 25 `/frames` annotations): 13 voice-over edits in S1, S2, S5, S7, S8 (installing bots as assistants, cases outsourced, “simplified video in less than three minutes”, IBM/Microsoft compounding times, force it to its limits, meaningful purpose, IT career, talks/updates/builds/repeats, apps, “at this stage”, Jevons paradox + heater, budget warning, “we … as a community”). Every edit stays inside its sentence so the frame keys (s1-1 … end) are unchanged. `[CONFIRM: final cut under 3:00]` added to S1.
+- **Draft render `initial-format-v3`** (3:28) with fresh Kokoro VO + word timings, no burned caption bar (`HIDE_CAP=1`), 80 caption cues and 40 per-sentence frames. `initial-format-render.py` takes `SCRIPT_URL`.
+- **New animatic moves:** `bars` (growing bars, last one amber), `curve` (exponential curve draws), `chips` (items arrive in turn, the last makes an entrance), `inset` (crop of another frame slides in — `"src": "frame:s1-1"`), `counter`, `fill` (database/meter fills), `flywheel` (labels light up, centre text lands), `bubble` (assistant asks/talks), and `size: "lg"` labels. Still, overlay, move list, server sanitizer and plan builder all understand them.
+- **Plan rewritten** for s1-1…s1-5, s2-1, s2-2, s2-4, s3-4…s3-6, s5-3, s5-4, s5-6, s6-1, s8-1, s8-3, s8-4: rising skills bar with Duet last, bots arriving and Duet's dramatic entry, outsourced attention, career chips + compounding curve, Duet UI inset, purpose flywheel, data filling up, HITL bubble, assistant bubbles, job captions timed to the words, then → now heater. 40/40 frames, 104 moves, 0 warnings.
+
 ## 0.48.0 · Feedback on animation descriptions
 
 - **Select any words in an animation description and press 💬 Feedback on this**, on the card's description box, the motion spec, the numbered move list, or the description line under the 🎞️ animatic. The note is filed under the frame (`s2-2 · 00:27:03 · S2 … › Animation description`) and lands in the 💬 dock, **Collect prompt** and `/feedback` with the rest.

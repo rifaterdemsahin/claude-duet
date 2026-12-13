@@ -1,6 +1,6 @@
 {
  "scene": "S3",
- "script": "v9 (CTA: free for students)",
+ "script": "v11 (frames feedback: 13 voice-over edits)",
  "text": "So what is it? Normal Claude waits for a question. Duet messages you first: every morning, a short brief of what needs you and what can wait. It watches email, calendar and Slack, and uses your own data sources — a second brain, a GitHub repo — as context. It has its own computer in the cloud, so bigger jobs keep running, and it asks before anything sensitive. A junior colleague with better manners.",
  "voice": "bm_daniel",
  "audioDuration": 22.056,
@@ -323,11 +323,11 @@
   {
    "w": "in",
    "start": 14.997,
-   "end": 15.085
+   "end": 15.084
   },
   {
    "w": "the",
-   "start": 15.085,
+   "start": 15.084,
    "end": 15.172
   },
   {
@@ -343,16 +343,16 @@
   {
    "w": "so",
    "start": 15.822,
-   "end": 16.01
+   "end": 16.009
   },
   {
    "w": "bigger",
-   "start": 16.01,
-   "end": 16.285
+   "start": 16.009,
+   "end": 16.284
   },
   {
    "w": "jobs",
-   "start": 16.285,
+   "start": 16.284,
    "end": 16.672
   },
   {
@@ -373,11 +373,11 @@
   {
    "w": "and",
    "start": 17.372,
-   "end": 17.485
+   "end": 17.484
   },
   {
    "w": "it",
-   "start": 17.485,
+   "start": 17.484,
    "end": 17.572
   },
   {
@@ -393,36 +393,36 @@
   {
    "w": "anything",
    "start": 18.322,
-   "end": 18.735
+   "end": 18.734
   },
   {
    "w": "sensitive",
-   "start": 18.735,
+   "start": 18.734,
    "end": 19.647
   },
   {
    "w": ".",
    "start": 19.647,
-   "end": 19.76
+   "end": 19.759
   },
   {
    "w": "A",
-   "start": 19.76,
-   "end": 19.885
+   "start": 19.759,
+   "end": 19.884
   },
   {
    "w": "junior",
-   "start": 19.885,
+   "start": 19.884,
    "end": 20.272
   },
   {
    "w": "colleague",
    "start": 20.272,
-   "end": 20.71
+   "end": 20.709
   },
   {
    "w": "with",
-   "start": 20.71,
+   "start": 20.709,
    "end": 20.872
   },
   {

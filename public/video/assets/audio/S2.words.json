@@ -1,9 +1,9 @@
 {
  "scene": "S2",
- "script": "v9 (CTA: free for students)",
- "text": "The core message: every few months AI gets better, and the expectations on us go up. Claude Duet is Anthropic's bet that you would rather have an agent that comes to you. You cannot out-memorise the change. The sustainable move is to self-learn: build with AI, break it, fix it, and repeat until you can adapt on purpose. Duet shortens that loop: it does the first pass, I do the judgement.",
+ "script": "v11 (frames feedback: 13 voice-over edits)",
+ "text": "The core message: every few months AI gets better, and the expectations on us go up — I have worked at IBM and Microsoft, and these are the most complex times I have seen, with information and capabilities compounding. Claude Duet is Anthropic's bet that you would rather have an agent that comes to you. You cannot out-memorise the change. The sustainable move is to self-learn: build with AI, force it to its limits for value, fix it, and repeat until you can adapt to your meaningful purpose. Duet shortens that loop: it does the first pass, I do the judgement.",
  "voice": "bm_daniel",
- "audioDuration": 21.696,
+ "audioDuration": 30.936,
  "words": [
   {
    "w": "The",
@@ -13,417 +13,577 @@
   {
    "w": "core",
    "start": 0.104,
-   "end": 0.354
+   "end": 0.379
   },
   {
    "w": "message",
-   "start": 0.354,
-   "end": 0.879
+   "start": 0.379,
+   "end": 0.904
   },
   {
    "w": ":",
-   "start": 0.879,
-   "end": 0.954
+   "start": 0.904,
+   "end": 1.004
   },
   {
    "w": "every",
-   "start": 0.954,
-   "end": 1.229
+   "start": 1.004,
+   "end": 1.279
   },
   {
    "w": "few",
-   "start": 1.229,
-   "end": 1.416
+   "start": 1.279,
+   "end": 1.466
   },
   {
    "w": "months",
-   "start": 1.416,
-   "end": 1.654
+   "start": 1.466,
+   "end": 1.704
   },
   {
    "w": "AI",
-   "start": 1.654,
-   "end": 1.954
+   "start": 1.704,
+   "end": 2.004
   },
   {
    "w": "gets",
-   "start": 1.954,
-   "end": 2.204
+   "start": 2.004,
+   "end": 2.254
   },
   {
    "w": "better",
-   "start": 2.204,
-   "end": 2.679
+   "start": 2.254,
+   "end": 2.754
   },
   {
    "w": ",",
-   "start": 2.679,
-   "end": 2.779
+   "start": 2.754,
+   "end": 2.854
   },
   {
    "w": "and",
-   "start": 2.779,
-   "end": 2.891
+   "start": 2.854,
+   "end": 2.966
   },
   {
    "w": "the",
-   "start": 2.891,
-   "end": 2.979
+   "start": 2.966,
+   "end": 3.054
   },
   {
    "w": "expectations",
-   "start": 2.979,
-   "end": 3.791
+   "start": 3.054,
+   "end": 3.841
   },
   {
    "w": "on",
-   "start": 3.791,
-   "end": 3.891
+   "start": 3.841,
+   "end": 3.941
   },
   {
    "w": "us",
-   "start": 3.891,
-   "end": 4.079
+   "start": 3.941,
+   "end": 4.129
   },
   {
    "w": "go",
-   "start": 4.079,
-   "end": 4.279
+   "start": 4.129,
+   "end": 4.329
   },
   {
    "w": "up",
-   "start": 4.279,
-   "end": 4.754
+   "start": 4.329,
+   "end": 4.729
   },
   {
-   "w": ".",
-   "start": 4.754,
-   "end": 4.891
-  },
-  {
-   "w": "Claude",
-   "start": 4.891,
-   "end": 5.204
-  },
-  {
-   "w": "Duet",
-   "start": 5.204,
-   "end": 5.616
-  },
-  {
-   "w": "is",
-   "start": 5.616,
-   "end": 5.791
-  },
-  {
-   "w": "Anthropic's",
-   "start": 5.791,
-   "end": 6.429
-  },
-  {
-   "w": "bet",
-   "start": 6.429,
-   "end": 6.654
-  },
-  {
-   "w": "that",
-   "start": 6.654,
-   "end": 6.779
-  },
-  {
-   "w": "you",
-   "start": 6.779,
-   "end": 6.891
-  },
-  {
-   "w": "would",
-   "start": 6.891,
-   "end": 7.054
-  },
-  {
-   "w": "rather",
-   "start": 7.054,
-   "end": 7.379
-  },
-  {
-   "w": "have",
-   "start": 7.379,
-   "end": 7.541
-  },
-  {
-   "w": "an",
-   "start": 7.541,
-   "end": 7.666
-  },
-  {
-   "w": "agent",
-   "start": 7.666,
-   "end": 8.041
-  },
-  {
-   "w": "that",
-   "start": 8.041,
-   "end": 8.154
-  },
-  {
-   "w": "comes",
-   "start": 8.154,
-   "end": 8.479
-  },
-  {
-   "w": "to",
-   "start": 8.479,
-   "end": 8.604
-  },
-  {
-   "w": "you",
-   "start": 8.604,
-   "end": 9.004
-  },
-  {
-   "w": ".",
-   "start": 9.004,
-   "end": 9.104
-  },
-  {
-   "w": "You",
-   "start": 9.104,
-   "end": 9.254
-  },
-  {
-   "w": "cannot",
-   "start": 9.254,
-   "end": 9.604
-  },
-  {
-   "w": "out-memorise",
-   "start": 9.604,
-   "end": 10.379
-  },
-  {
-   "w": "the",
-   "start": 10.379,
-   "end": 10.516
-  },
-  {
-   "w": "change",
-   "start": 10.516,
-   "end": 11.329
-  },
-  {
-   "w": ".",
-   "start": 11.329,
-   "end": 11.529
-  },
-  {
-   "w": "The",
-   "start": 11.456,
-   "end": 11.531
-  },
-  {
-   "w": "sustainable",
-   "start": 11.531,
-   "end": 12.181
-  },
-  {
-   "w": "move",
-   "start": 12.181,
-   "end": 12.418
-  },
-  {
-   "w": "is",
-   "start": 12.418,
-   "end": 12.556
-  },
-  {
-   "w": "to",
-   "start": 12.556,
-   "end": 12.681
-  },
-  {
-   "w": "self-learn",
-   "start": 12.681,
-   "end": 13.456
-  },
-  {
-   "w": ":",
-   "start": 13.456,
-   "end": 13.556
-  },
-  {
-   "w": "build",
-   "start": 13.556,
-   "end": 13.793
-  },
-  {
-   "w": "with",
-   "start": 13.793,
-   "end": 13.968
-  },
-  {
-   "w": "AI",
-   "start": 13.968,
-   "end": 14.381
-  },
-  {
-   "w": ",",
-   "start": 14.381,
-   "end": 14.431
-  },
-  {
-   "w": "break",
-   "start": 14.431,
-   "end": 14.731
-  },
-  {
-   "w": "it",
-   "start": 14.731,
-   "end": 14.881
-  },
-  {
-   "w": ",",
-   "start": 14.881,
-   "end": 14.956
-  },
-  {
-   "w": "fix",
-   "start": 14.956,
-   "end": 15.231
-  },
-  {
-   "w": "it",
-   "start": 15.231,
-   "end": 15.356
-  },
-  {
-   "w": ",",
-   "start": 15.356,
-   "end": 15.406
-  },
-  {
-   "w": "and",
-   "start": 15.406,
-   "end": 15.531
-  },
-  {
-   "w": "repeat",
-   "start": 15.531,
-   "end": 15.956
-  },
-  {
-   "w": "until",
-   "start": 15.956,
-   "end": 16.231
-  },
-  {
-   "w": "you",
-   "start": 16.231,
-   "end": 16.356
-  },
-  {
-   "w": "can",
-   "start": 16.356,
-   "end": 16.481
-  },
-  {
-   "w": "adapt",
-   "start": 16.481,
-   "end": 16.843
-  },
-  {
-   "w": "on",
-   "start": 16.843,
-   "end": 17.006
-  },
-  {
-   "w": "purpose",
-   "start": 17.006,
-   "end": 17.831
-  },
-  {
-   "w": ".",
-   "start": 17.831,
-   "end": 17.931
-  },
-  {
-   "w": "Duet",
-   "start": 17.931,
-   "end": 18.243
-  },
-  {
-   "w": "shortens",
-   "start": 18.243,
-   "end": 18.681
-  },
-  {
-   "w": "that",
-   "start": 18.681,
-   "end": 18.881
-  },
-  {
-   "w": "loop",
-   "start": 18.881,
-   "end": 19.256
-  },
-  {
-   "w": ":",
-   "start": 19.256,
-   "end": 19.331
-  },
-  {
-   "w": "it",
-   "start": 19.331,
-   "end": 19.418
-  },
-  {
-   "w": "does",
-   "start": 19.418,
-   "end": 19.618
-  },
-  {
-   "w": "the",
-   "start": 19.618,
-   "end": 19.718
-  },
-  {
-   "w": "first",
-   "start": 19.718,
-   "end": 20.056
-  },
-  {
-   "w": "pass",
-   "start": 20.056,
-   "end": 20.381
-  },
-  {
-   "w": ",",
-   "start": 20.381,
-   "end": 20.418
+   "w": "—",
+   "start": 4.729,
+   "end": 4.804
   },
   {
    "w": "I",
-   "start": 20.418,
-   "end": 20.531
+   "start": 4.804,
+   "end": 4.916
   },
   {
-   "w": "do",
-   "start": 20.531,
-   "end": 20.668
+   "w": "have",
+   "start": 4.916,
+   "end": 5.029
+  },
+  {
+   "w": "worked",
+   "start": 5.029,
+   "end": 5.291
+  },
+  {
+   "w": "at",
+   "start": 5.291,
+   "end": 5.416
+  },
+  {
+   "w": "IBM",
+   "start": 5.416,
+   "end": 5.966
+  },
+  {
+   "w": "and",
+   "start": 5.966,
+   "end": 6.079
+  },
+  {
+   "w": "Microsoft",
+   "start": 6.079,
+   "end": 6.879
+  },
+  {
+   "w": ",",
+   "start": 6.879,
+   "end": 6.979
+  },
+  {
+   "w": "and",
+   "start": 6.979,
+   "end": 7.104
+  },
+  {
+   "w": "these",
+   "start": 7.104,
+   "end": 7.391
+  },
+  {
+   "w": "are",
+   "start": 7.391,
+   "end": 7.466
   },
   {
    "w": "the",
-   "start": 20.668,
-   "end": 20.756
+   "start": 7.466,
+   "end": 7.554
   },
   {
-   "w": "judgement",
-   "start": 20.756,
-   "end": 21.556
+   "w": "most",
+   "start": 7.554,
+   "end": 7.804
+  },
+  {
+   "w": "complex",
+   "start": 7.804,
+   "end": 8.304
+  },
+  {
+   "w": "times",
+   "start": 8.304,
+   "end": 8.641
+  },
+  {
+   "w": "I",
+   "start": 8.641,
+   "end": 8.741
+  },
+  {
+   "w": "have",
+   "start": 8.741,
+   "end": 8.891
+  },
+  {
+   "w": "seen",
+   "start": 8.891,
+   "end": 9.279
+  },
+  {
+   "w": ",",
+   "start": 9.279,
+   "end": 9.316
+  },
+  {
+   "w": "with",
+   "start": 9.316,
+   "end": 9.454
+  },
+  {
+   "w": "information",
+   "start": 9.454,
+   "end": 10.129
+  },
+  {
+   "w": "and",
+   "start": 10.129,
+   "end": 10.254
+  },
+  {
+   "w": "capabilities",
+   "start": 10.254,
+   "end": 10.979
+  },
+  {
+   "w": "compounding",
+   "start": 10.979,
+   "end": 11.954
   },
   {
    "w": ".",
-   "start": 21.556,
-   "end": 21.731
+   "start": 11.954,
+   "end": 12.129
+  },
+  {
+   "w": "Claude",
+   "start": 12.027,
+   "end": 12.302
+  },
+  {
+   "w": "Duet",
+   "start": 12.302,
+   "end": 12.652
+  },
+  {
+   "w": "is",
+   "start": 12.652,
+   "end": 12.79
+  },
+  {
+   "w": "Anthropic's",
+   "start": 12.79,
+   "end": 13.402
+  },
+  {
+   "w": "bet",
+   "start": 13.402,
+   "end": 13.602
+  },
+  {
+   "w": "that",
+   "start": 13.602,
+   "end": 13.727
+  },
+  {
+   "w": "you",
+   "start": 13.727,
+   "end": 13.839
+  },
+  {
+   "w": "would",
+   "start": 13.839,
+   "end": 14.002
+  },
+  {
+   "w": "rather",
+   "start": 14.002,
+   "end": 14.302
+  },
+  {
+   "w": "have",
+   "start": 14.302,
+   "end": 14.464
+  },
+  {
+   "w": "an",
+   "start": 14.464,
+   "end": 14.589
+  },
+  {
+   "w": "agent",
+   "start": 14.589,
+   "end": 14.939
+  },
+  {
+   "w": "that",
+   "start": 14.939,
+   "end": 15.052
+  },
+  {
+   "w": "comes",
+   "start": 15.052,
+   "end": 15.377
+  },
+  {
+   "w": "to",
+   "start": 15.377,
+   "end": 15.502
+  },
+  {
+   "w": "you",
+   "start": 15.502,
+   "end": 15.902
+  },
+  {
+   "w": ".",
+   "start": 15.902,
+   "end": 16.002
+  },
+  {
+   "w": "You",
+   "start": 16.002,
+   "end": 16.152
+  },
+  {
+   "w": "cannot",
+   "start": 16.152,
+   "end": 16.527
+  },
+  {
+   "w": "out-memorise",
+   "start": 16.527,
+   "end": 17.302
+  },
+  {
+   "w": "the",
+   "start": 17.302,
+   "end": 17.439
+  },
+  {
+   "w": "change",
+   "start": 17.439,
+   "end": 18.227
+  },
+  {
+   "w": ".",
+   "start": 18.227,
+   "end": 18.352
+  },
+  {
+   "w": "The",
+   "start": 18.352,
+   "end": 18.452
+  },
+  {
+   "w": "sustainable",
+   "start": 18.452,
+   "end": 19.102
+  },
+  {
+   "w": "move",
+   "start": 19.102,
+   "end": 19.352
+  },
+  {
+   "w": "is",
+   "start": 19.352,
+   "end": 19.502
+  },
+  {
+   "w": "to",
+   "start": 19.502,
+   "end": 19.627
+  },
+  {
+   "w": "self-learn",
+   "start": 19.627,
+   "end": 20.452
+  },
+  {
+   "w": ":",
+   "start": 20.452,
+   "end": 20.552
+  },
+  {
+   "w": "build",
+   "start": 20.552,
+   "end": 20.79
+  },
+  {
+   "w": "with",
+   "start": 20.79,
+   "end": 20.952
+  },
+  {
+   "w": "AI",
+   "start": 20.952,
+   "end": 21.402
+  },
+  {
+   "w": ",",
+   "start": 21.402,
+   "end": 21.489
+  },
+  {
+   "w": "force",
+   "start": 21.489,
+   "end": 21.739
+  },
+  {
+   "w": "it",
+   "start": 21.739,
+   "end": 21.827
+  },
+  {
+   "w": "to",
+   "start": 21.827,
+   "end": 21.939
+  },
+  {
+   "w": "its",
+   "start": 21.939,
+   "end": 22.127
+  },
+  {
+   "w": "limits",
+   "start": 22.127,
+   "end": 22.477
+  },
+  {
+   "w": "for",
+   "start": 22.477,
+   "end": 22.602
+  },
+  {
+   "w": "value",
+   "start": 22.602,
+   "end": 23.027
+  },
+  {
+   "w": ",",
+   "start": 23.027,
+   "end": 23.114
+  },
+  {
+   "w": "fix",
+   "start": 23.114,
+   "end": 23.402
+  },
+  {
+   "w": "it",
+   "start": 23.402,
+   "end": 23.677
+  },
+  {
+   "w": ",",
+   "start": 23.677,
+   "end": 23.752
+  },
+  {
+   "w": "and",
+   "start": 23.752,
+   "end": 23.877
+  },
+  {
+   "w": "repeat",
+   "start": 23.877,
+   "end": 24.302
+  },
+  {
+   "w": "until",
+   "start": 24.302,
+   "end": 24.602
+  },
+  {
+   "w": "you",
+   "start": 24.602,
+   "end": 24.727
+  },
+  {
+   "w": "can",
+   "start": 24.727,
+   "end": 24.852
+  },
+  {
+   "w": "adapt",
+   "start": 24.852,
+   "end": 25.227
+  },
+  {
+   "w": "to",
+   "start": 25.227,
+   "end": 25.314
+  },
+  {
+   "w": "your",
+   "start": 25.314,
+   "end": 25.427
+  },
+  {
+   "w": "meaningful",
+   "start": 25.427,
+   "end": 25.877
+  },
+  {
+   "w": "purpose",
+   "start": 25.877,
+   "end": 26.677
+  },
+  {
+   "w": ".",
+   "start": 26.677,
+   "end": 26.852
+  },
+  {
+   "w": "Duet",
+   "start": 26.804,
+   "end": 27.142
+  },
+  {
+   "w": "shortens",
+   "start": 27.142,
+   "end": 27.629
+  },
+  {
+   "w": "that",
+   "start": 27.629,
+   "end": 27.842
+  },
+  {
+   "w": "loop",
+   "start": 27.842,
+   "end": 28.304
+  },
+  {
+   "w": ":",
+   "start": 28.304,
+   "end": 28.404
+  },
+  {
+   "w": "it",
+   "start": 28.404,
+   "end": 28.492
+  },
+  {
+   "w": "does",
+   "start": 28.492,
+   "end": 28.667
+  },
+  {
+   "w": "the",
+   "start": 28.667,
+   "end": 28.792
+  },
+  {
+   "w": "first",
+   "start": 28.792,
+   "end": 29.129
+  },
+  {
+   "w": "pass",
+   "start": 29.129,
+   "end": 29.504
+  },
+  {
+   "w": ",",
+   "start": 29.504,
+   "end": 29.542
+  },
+  {
+   "w": "I",
+   "start": 29.542,
+   "end": 29.679
+  },
+  {
+   "w": "do",
+   "start": 29.679,
+   "end": 29.817
+  },
+  {
+   "w": "the",
+   "start": 29.817,
+   "end": 29.917
+  },
+  {
+   "w": "judgement",
+   "start": 29.917,
+   "end": 30.754
+  },
+  {
+   "w": ".",
+   "start": 30.754,
+   "end": 30.929
   }
  ]
 }

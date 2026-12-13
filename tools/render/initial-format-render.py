@@ -19,7 +19,8 @@ LAYOUT = {'S1':'A','S2':'C','S3':'A','S4':'C','S5':'B','S6':'A','S7':'C','S8':'C
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 
 def get_script():
-    with urllib.request.urlopen('http://localhost:8080/api/scripts?doc=ours', timeout=20) as r:
+    url = os.environ.get('SCRIPT_URL', 'http://localhost:8080/api/scripts?doc=ours')
+    with urllib.request.urlopen(url, timeout=20) as r:
         d = json.load(r)
     return d['versions'][-1]
 

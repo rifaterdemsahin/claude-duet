@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { cellPlan } from '../../public/assets/xsheet-plan.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)));
-const FX = new Set(['reveal', 'pop', 'highlight', 'dim', 'arrow', 'label', 'fadeout']);
+const FX = new Set(['reveal', 'pop', 'highlight', 'dim', 'arrow', 'label', 'fadeout', 'bars', 'curve', 'chips', 'inset', 'counter', 'fill', 'flywheel', 'bubble']);
 const r3 = (n) => Number(Number(n).toFixed(3));
 const clamp = (n, a, b) => Math.min(b, Math.max(a, Number(n) || 0));
 const norm = (w) => String(w).toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
@@ -70,6 +70,8 @@ async function main() {
       if (x.pos) o.pos = x.pos.map(r3);
       if (x.text) o.text = String(x.text).slice(0, 60);
       if (x.dir) o.dir = x.dir;
+      for (const k of ['labels', 'items', 'values', 'crop', 'n0', 'n1', 'who', 'size']) if (x[k] !== undefined) o[k] = x[k];
+      if (x.src) o.src = String(x.src).replace(/^frame:([\w-]+)$/, (m, key) => `/video/frames/${render}/${key}.jpg`);
       if (x.type === 'label' && !o.pos) o.pos = [0.5, 0.5];
       return o;
     });

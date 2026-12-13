@@ -29,6 +29,23 @@
   .anx-fx .d { position: absolute; box-shadow: 0 0 0 300cqw rgba(3,6,14,.62); border-radius: .5cqw; }
   .anx-fx .l { position: absolute; transform-origin: 0 50%; white-space: nowrap; font: 800 1.45cqw/1 Arial, Helvetica, sans-serif; color: #111; background: var(--brand); border-radius: 99px; padding: .55cqw 1.1cqw; box-shadow: 0 .4cqw 1.2cqw rgba(0,0,0,.5); }
   .anx-fx .f { position: absolute; inset: 0; background: #000; }
+  .anx-fx .l.lg { font-size: 3.2cqw; padding: .9cqw 2cqw; letter-spacing: .02em; }
+  .anx-fx .bx { position: absolute; display: flex; align-items: flex-end; gap: 1.2%; box-sizing: border-box; padding: 3cqw 1.6cqw 0; background: rgba(11,16,32,.95); border: .12cqw solid var(--line); border-radius: .8cqw; }
+  .anx-fx .bx > div { position: relative; flex: 1; height: 0; border-radius: .5cqw .5cqw 0 0; background: linear-gradient(var(--accent), rgba(56,189,248,.45)); transform-origin: 50% 100%; }
+  .anx-fx .bx > div.last { background: linear-gradient(var(--brand), rgba(245,158,11,.55)); box-shadow: 0 0 2.4cqw rgba(245,158,11,.75); }
+  .anx-fx .bx > div span { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -.5cqw); white-space: nowrap; font: 800 1.15cqw Arial, sans-serif; color: var(--text); text-shadow: 0 .2cqw .5cqw #000; }
+  .anx-fx .bx > div.last span { color: var(--brand); font-size: 1.45cqw; }
+  .anx-fx .chipsx { position: absolute; display: flex; align-items: center; gap: 1cqw; }
+  .anx-fx .chipsx > div { flex: 0 0 auto; font: 800 1.35cqw/1 Arial, sans-serif; color: var(--text); background: rgba(19,26,48,.96); border: .15cqw solid var(--line); border-radius: 99px; padding: .8cqw 1.3cqw; box-shadow: 0 .5cqw 1.4cqw rgba(0,0,0,.5); }
+  .anx-fx .chipsx > div.last { color: #111; background: var(--brand); border-color: var(--brand); font-size: 1.7cqw; box-shadow: 0 0 0 .4cqw rgba(245,158,11,.25), 0 0 3cqw rgba(245,158,11,.9); }
+  .anx-fx .ins { position: absolute; border-radius: .8cqw; border: .2cqw solid var(--accent); background-repeat: no-repeat; box-shadow: 0 1.6cqw 4cqw rgba(0,0,0,.7); overflow: hidden; }
+  .anx-fx .ins b { position: absolute; left: 0; right: 0; top: 0; font: 800 1.1cqw Arial, sans-serif; color: #111; background: var(--accent); padding: .35cqw .8cqw; }
+  .anx-fx .cnt { position: absolute; transform: translateY(-50%); font: 900 3.6cqw/1 Arial, sans-serif; color: var(--brand); text-shadow: 0 .3cqw 1cqw rgba(0,0,0,.8); white-space: nowrap; }
+  .anx-fx .cnt small { font-size: 1.5cqw; color: var(--text); margin-left: .6cqw; }
+  .anx-fx .bub { position: absolute; display: flex; gap: .8cqw; align-items: flex-start; transform-origin: 0 100%; max-width: 34cqw; }
+  .anx-fx .bub i { flex: 0 0 auto; width: 3.2cqw; height: 3.2cqw; border-radius: 50%; background: var(--brand); color: #111; font: 900 1.5cqw/3.2cqw Arial, sans-serif; text-align: center; font-style: normal; }
+  .anx-fx .bub div { background: #f4f6fb; color: #111; border-radius: 1.2cqw 1.2cqw 1.2cqw .2cqw; padding: .9cqw 1.2cqw; font: 700 1.35cqw/1.35 Arial, sans-serif; box-shadow: 0 .6cqw 1.6cqw rgba(0,0,0,.5); }
+  .anx-fx .bub div em { font-style: normal; display: block; font-size: 1cqw; color: #64748b; margin-bottom: .2cqw; }
   .anx-fx svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .anx-hud { position: absolute; top: 1.6cqw; right: 1.6cqw; display: flex; gap: .6cqw; font: 700 max(10px, 1.05cqw) ui-monospace, monospace; }
   .anx-hud span { background: rgba(7,11,22,.78); border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: .3cqw .9cqw; }
@@ -115,7 +132,7 @@
       } else if (f.type === 'highlight' && f.box) n.el = place(Object.assign(document.createElement('div'), { className: 'h' }), f.box);
       else if (f.type === 'dim' && f.box) n.el = place(Object.assign(document.createElement('div'), { className: 'd' }), f.box);
       else if (f.type === 'label') {
-        const l = Object.assign(document.createElement('div'), { className: 'l', textContent: f.text || '' });
+        const l = Object.assign(document.createElement('div'), { className: f.size === 'lg' ? 'l lg' : 'l', textContent: f.text || '' });
         l.style.left = pct(f.pos[0]); l.style.top = pct(f.pos[1]);
         v.fx.appendChild(l); n.el = l;
       } else if (f.type === 'arrow' && f.from && f.to) {
@@ -130,6 +147,75 @@
         v.fx.appendChild(svg);
         n.line = svg.children[0]; n.head = svg.children[1]; n.len = len;
       } else if (f.type === 'fadeout') n.el = Object.assign(v.fx.appendChild(document.createElement('div')), { className: 'f' });
+      else if (f.type === 'bars' && f.box) {
+        const wrap = place(Object.assign(document.createElement('div'), { className: 'bx' }), f.box);
+        const vals = f.values && f.values.length ? f.values : [0.2, 0.35, 0.55, 0.8, 1];
+        n.bars = vals.map((val, i) => {
+          const b = document.createElement('div');
+          if (i === vals.length - 1) b.className = 'last';
+          const lab = (f.labels || [])[i];
+          if (lab) b.innerHTML = `<span>${esc(lab)}</span>`;
+          wrap.appendChild(b);
+          return { b, val };
+        });
+      } else if (f.type === 'curve' && f.box) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 1000 562.5');
+        svg.setAttribute('preserveAspectRatio', 'none');
+        const [x, y, w, h] = f.box, X = (u) => (x + u * w) * 1000, Y = (u) => (y + h - u * h) * 562.5;
+        let d = '';
+        for (let i = 0; i <= 40; i++) { const u = i / 40, val = (Math.exp(3.2 * u) - 1) / (Math.exp(3.2) - 1); d += `${i ? 'L' : 'M'}${X(u).toFixed(1)} ${Y(val).toFixed(1)} `; }
+        svg.innerHTML = `<path d="M${X(0)} ${Y(0)} L${X(1)} ${Y(0)} M${X(0)} ${Y(0)} L${X(0)} ${Y(1)}" stroke="rgba(231,236,247,.35)" stroke-width="2" fill="none"/><path d="${d}" stroke="var(--brand)" stroke-width="5" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="filter:drop-shadow(0 0 6px rgba(245,158,11,.8))"/>${f.text ? `<text x="${X(0.02)}" y="${Y(0.92)}" fill="var(--text)" font-size="20" font-weight="800" font-family="Arial,sans-serif">${esc(f.text)}</text>` : ''}`;
+        v.fx.appendChild(svg);
+        n.line = svg.children[1];
+      } else if (f.type === 'chips' && f.box) {
+        const wrap = place(Object.assign(document.createElement('div'), { className: 'chipsx' }), f.box);
+        const items = f.items || [];
+        n.chips = items.map((t, i) => { const c = document.createElement('div'); c.textContent = t; if (i === items.length - 1) c.className = 'last'; wrap.appendChild(c); return c; });
+      } else if (f.type === 'inset' && f.box && f.src) {
+        const c = place(Object.assign(document.createElement('div'), { className: 'ins' }), f.box);
+        const [x, y, w, h] = f.crop || [0, 0, 1, 1];
+        c.style.backgroundImage = `url("${f.src}")`;
+        c.style.backgroundSize = `${100 / w}% ${100 / h}%`;
+        c.style.backgroundPosition = `${w < 1 ? (x / (1 - w)) * 100 : 0}% ${h < 1 ? (y / (1 - h)) * 100 : 0}%`;
+        if (f.text) c.innerHTML = `<b>${esc(f.text)}</b>`;
+        n.el = c;
+      } else if (f.type === 'counter' && f.pos) {
+        const c = Object.assign(document.createElement('div'), { className: 'cnt' });
+        c.style.left = pct(f.pos[0]); c.style.top = pct(f.pos[1]);
+        c.innerHTML = `<span></span>${f.text ? `<small>${esc(f.text)}</small>` : ''}`;
+        v.fx.appendChild(c); n.el = c; n.num = c.querySelector('span');
+      } else if (f.type === 'fill' && f.box) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 100 140');
+        svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+        svg.style.left = pct(f.box[0]); svg.style.top = pct(f.box[1]); svg.style.width = pct(f.box[2]); svg.style.height = pct(f.box[3]); svg.style.right = 'auto'; svg.style.bottom = 'auto';
+        svg.innerHTML = `<defs><clipPath id="cyl${n.id = Math.random().toString(36).slice(2, 8)}"><path d="M8 22 A42 12 0 0 1 92 22 L92 112 A42 12 0 0 1 8 112 Z"/></clipPath></defs>
+          <path d="M8 22 A42 12 0 0 1 92 22 L92 112 A42 12 0 0 1 8 112 Z" fill="rgba(19,26,48,.95)" stroke="var(--accent)" stroke-width="2"/>
+          <g clip-path="url(#cyl${n.id})"><rect class="lvl" x="0" y="124" width="100" height="124" fill="var(--ok)" opacity=".75"/></g>
+          <ellipse cx="50" cy="22" rx="42" ry="12" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          ${f.text ? `<text x="50" y="136" text-anchor="middle" fill="var(--text)" font-size="9" font-weight="800" font-family="Arial,sans-serif">${esc(f.text)}</text>` : ''}`;
+        v.fx.appendChild(svg); n.lvl = svg.querySelector('.lvl');
+      } else if (f.type === 'flywheel' && f.box) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 200 200');
+        svg.style.left = pct(f.box[0]); svg.style.top = pct(f.box[1]); svg.style.width = pct(f.box[2]); svg.style.height = pct(f.box[3]); svg.style.right = 'auto'; svg.style.bottom = 'auto';
+        const labels = f.labels && f.labels.length ? f.labels : ['build', 'fix', 'adapt'];
+        const pts = labels.map((t, i) => { const a = -Math.PI / 2 + (i / labels.length) * Math.PI * 2; return { t, x: 100 + 74 * Math.cos(a), y: 100 + 74 * Math.sin(a) }; });
+        svg.innerHTML = `<circle cx="100" cy="100" r="74" fill="none" stroke="rgba(56,189,248,.35)" stroke-width="10"/>
+          <g class="spin"><circle cx="100" cy="100" r="74" fill="none" stroke="var(--brand)" stroke-width="10" stroke-dasharray="70 395" stroke-linecap="round"/></g>
+          ${pts.map((p) => `<g class="lab" opacity=".3"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="21" fill="#131a30" stroke="var(--brand)" stroke-width="2.5"/><text x="${p.x.toFixed(1)}" y="${(p.y + 3.5).toFixed(1)}" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="800" font-family="Arial,sans-serif">${esc(p.t)}</text></g>`).join('')}
+          ${f.text ? `<text class="ctr" x="100" y="104" text-anchor="middle" fill="var(--brand)" font-size="13" font-weight="900" font-family="Arial,sans-serif" opacity="0">${esc(f.text)}</text>` : ''}`;
+        v.fx.appendChild(svg); n.spin = svg.querySelector('.spin'); n.labs = [...svg.querySelectorAll('.lab')]; n.ctr = svg.querySelector('.ctr');
+      } else if (f.type === 'bubble' && f.pos) {
+        const b = Object.assign(document.createElement('div'), { className: 'bub' });
+        b.style.left = pct(f.pos[0]); b.style.top = pct(f.pos[1]);
+        b.innerHTML = `<i>${esc((f.who || 'D').slice(0, 1))}</i><div><em>${esc(f.who || 'Duet')}</em><span></span></div>`;
+        v.fx.appendChild(b); n.el = b; n.txt = b.querySelector('span');
+      }
       return n;
     });
   }
@@ -172,6 +258,62 @@
           break;
         }
         case 'fadeout': n.el.style.opacity = ease(q); break;
+        case 'bars': {
+          const k = n.bars.length;
+          n.bars.forEach(({ b, val }, i) => {
+            const last = i === k - 1;
+            const seg = last ? [0.62, 1] : [(i / k) * 0.6, (i / k) * 0.6 + 0.6 / k + 0.1];
+            const qi = clamp01((q - seg[0]) / (seg[1] - seg[0]));
+            b.style.height = `${(val * (last ? backOut(qi) : ease(qi)) * 100).toFixed(2)}%`;
+            b.style.opacity = qi > 0 ? 1 : 0;
+          });
+          break;
+        }
+        case 'curve': if (n.line) n.line.setAttribute('stroke-dashoffset', String(1 - ease(q))); break;
+        case 'chips': {
+          const k = n.chips.length;
+          n.chips.forEach((c, i) => {
+            const last = i === k - 1;
+            const seg = last ? [0.6, 1] : [(i / k) * 0.55, (i / k) * 0.55 + 0.2];
+            const qi = clamp01((q - seg[0]) / (seg[1] - seg[0]));
+            c.style.opacity = qi > 0 ? Math.min(1, qi * 2.5) : 0;
+            c.style.transform = last ? `scale(${qi > 0 ? 0.3 + 0.7 * backOut(qi) : 0.3}) rotate(${(1 - ease(qi)) * -8}deg)` : `translateX(${(1 - ease(qi)) * 6}cqw)`;
+          });
+          break;
+        }
+        case 'inset': {
+          const on = tl >= t0;
+          n.el.style.opacity = on ? Math.min(1, q * 2) : 0;
+          n.el.style.transform = `translateY(${(1 - ease(q)) * 6}cqw) scale(${0.92 + 0.08 * ease(q)})`;
+          break;
+        }
+        case 'counter': {
+          const on = tl >= t0;
+          n.el.style.opacity = on ? 1 : 0;
+          const a = Number(f.n0) || 0, b = Number(f.n1) || 100;
+          n.num.textContent = Math.round(a + (b - a) * ease(q)).toLocaleString();
+          break;
+        }
+        case 'fill': {
+          const on = tl >= t0 - 0.0001;
+          n.lvl.setAttribute('y', String(124 - 102 * ease(q)));
+          n.lvl.parentNode.parentNode.style.opacity = on || q > 0 ? 1 : 0.35;
+          break;
+        }
+        case 'flywheel': {
+          const k = n.labs.length;
+          n.spin.setAttribute('transform', `rotate(${(Math.max(0, tl - t0) * 140 + ease(q) * 360).toFixed(1)} 100 100)`);
+          n.labs.forEach((g, i) => g.setAttribute('opacity', q >= (i + 0.5) / (k + 1) ? '1' : '.3'));
+          if (n.ctr) n.ctr.setAttribute('opacity', String(clamp01((q - k / (k + 1)) * (k + 1))));
+          break;
+        }
+        case 'bubble': {
+          const on = tl >= t0;
+          n.el.style.opacity = on ? Math.min(1, q * 4) : 0;
+          n.el.style.transform = `scale(${on ? 0.75 + 0.25 * backOut(q * 2) : 0.75})`;
+          n.txt.textContent = q < 0.3 ? '• • •' : (f.text || '');
+          break;
+        }
       }
     }
   }
@@ -220,7 +362,9 @@
         const [x, y, w, h] = f.box;
         const col = f.type === 'dim' ? '#e7ecf7' : '#f59e0b';
         const dash = f.type === 'reveal' ? 'stroke-dasharray="8 6"' : f.type === 'dim' ? 'stroke-dasharray="3 5"' : '';
-        if (f.type !== 'fadeout') parts.push(`<rect x="${X(x)}" y="${Y(y)}" width="${X(w)}" height="${Y(h)}" fill="${f.type === 'highlight' ? 'rgba(245,158,11,.10)' : 'none'}" stroke="${col}" stroke-width="2.5" ${dash} rx="5"/>`);
+        if (f.type !== 'fadeout') parts.push(`<rect x="${X(x)}" y="${Y(y)}" width="${X(w)}" height="${Y(h)}" fill="${f.type === 'highlight' ? 'rgba(245,158,11,.10)' : ['bars', 'curve', 'chips', 'inset', 'fill', 'flywheel'].includes(f.type) ? 'rgba(11,16,32,.55)' : 'none'}" stroke="${col}" stroke-width="2.5" ${dash} rx="5"/>`);
+        const hint = { bars: `▮▮▮ ${(f.labels || []).join(' · ')}`, curve: `⤴ ${f.text || 'exponential'}`, chips: `${(f.items || []).join(' → ')}`, inset: `▣ ${f.text || 'inset'}`, fill: `⛁ ${f.text || 'fills up'}`, flywheel: `⟳ ${(f.labels || []).join(' → ')}${f.text ? ` ⇒ ${f.text}` : ''}` }[f.type];
+        if (hint) parts.push(`<text x="${(+X(x) + 24).toFixed(1)}" y="${(+Y(y + h / 2) + 5).toFixed(1)}" fill="#e7ecf7" font-size="14" font-weight="800" font-family="Arial,sans-serif">${esc(hint.slice(0, 70))}</text>`);
         if (f.type === 'reveal') {
           const cx = x + w / 2, cy = y + h / 2, dx = { left: -1, right: 1 }[f.dir || 'right'] || 0, dy = { up: -1, down: 1 }[f.dir] || 0;
           const L = 0.035;
@@ -234,19 +378,23 @@
         const tw = Math.max(60, (f.text || '').length * 8.6 + 22);
         parts.push(`<rect x="${X(f.pos[0])}" y="${(+Y(f.pos[1]) - 13).toFixed(1)}" width="${tw}" height="26" rx="13" fill="#f59e0b"/><text x="${(+X(f.pos[0]) + 11).toFixed(1)}" y="${(+Y(f.pos[1]) + 5).toFixed(1)}" fill="#111" font-size="14" font-weight="800" font-family="Arial,sans-serif">${esc(f.text)}</text>`);
         bx = f.pos[0]; by = f.pos[1] - 0.025;
+      } else if ((f.type === 'counter' || f.type === 'bubble') && f.pos) {
+        const tw = Math.max(70, (f.text || '').length * 7.5 + 40);
+        parts.push(`<rect x="${X(f.pos[0])}" y="${(+Y(f.pos[1]) - 15).toFixed(1)}" width="${Math.min(tw, 360)}" height="30" rx="${f.type === 'bubble' ? 14 : 6}" fill="${f.type === 'bubble' ? 'rgba(244,246,251,.92)' : 'rgba(245,158,11,.18)'}" stroke="#f59e0b" stroke-width="2"/><text x="${(+X(f.pos[0]) + 10).toFixed(1)}" y="${(+Y(f.pos[1]) + 5).toFixed(1)}" fill="${f.type === 'bubble' ? '#111' : '#f59e0b'}" font-size="13" font-weight="800" font-family="Arial,sans-serif">${esc(f.type === 'counter' ? `${f.n0 ?? 0} → ${f.n1 ?? 100} ${f.text || ''}` : `${f.who || 'Duet'}: ${f.text || ''}`).slice(0, 60)}</text>`);
+        bx = f.pos[0]; by = f.pos[1] - 0.03;
       } else if (f.type === 'fadeout') { bx = 0.94; by = 0.06; }
       if (bx !== null) parts.push(`<circle cx="${X(bx)}" cy="${Y(by)}" r="13" fill="#111" stroke="#f59e0b" stroke-width="2.5"/><text x="${X(bx)}" y="${(+Y(by) + 5).toFixed(1)}" text-anchor="middle" fill="#f59e0b" font-size="14" font-weight="800" font-family="Arial,sans-serif">${n}</text>`);
     });
     return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><marker id="mh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#38bdf8"/></marker><marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker></defs>${parts.join('')}</svg>`;
   }
-  const FX_WORD = { reveal: 'wipe in', pop: 'pop in', highlight: 'glow', dim: 'spotlight', arrow: 'arrow draws', label: 'chip', fadeout: 'fade to black' };
+  const FX_WORD = { reveal: 'wipe in', pop: 'pop in', highlight: 'glow', dim: 'spotlight', arrow: 'arrow draws', label: 'chip', fadeout: 'fade to black', bars: 'bars grow', curve: 'curve draws', chips: 'chips arrive', inset: 'inset slides in', counter: 'counter ticks', fill: 'fills up', flywheel: 'flywheel spins', bubble: 'assistant asks' };
   /** Numbered move list for the still's legend. */
   function moveList(cell) {
     const dur = Math.max(1 / FPS, cell.end - cell.start);
     const out = [];
     const cam = cell.camera;
     if (cam && cam.length === 2 && !cam[0].every((n, i) => Math.abs(n - cam[1][i]) < 0.005)) out.push({ n: '🎥', type: 'camera', time: `0.0–${dur.toFixed(1)} s`, what: cam[1][2] < cam[0][2] - 0.01 ? 'push in' : cam[1][2] > cam[0][2] + 0.01 ? 'pull out' : 'pan' });
-    (cell.fx || []).forEach((f, i) => out.push({ n: i + 1, type: f.type, time: `${((f.at || 0) * dur).toFixed(1)} s`, what: `${FX_WORD[f.type] || f.type}${f.text ? ` “${f.text}”` : ''}${f.type === 'reveal' && f.dir ? ` (${f.dir})` : ''}` }));
+    (cell.fx || []).forEach((f, i) => out.push({ n: i + 1, type: f.type, time: `${((f.at || 0) * dur).toFixed(1)} s`, what: `${FX_WORD[f.type] || f.type}${f.items ? ` ${f.items.join(' → ')}` : ''}${f.text ? ` “${f.text}”` : ''}${f.type === 'reveal' && f.dir ? ` (${f.dir})` : ''}` }));
     return out;
   }
 
