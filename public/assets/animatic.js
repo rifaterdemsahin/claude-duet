@@ -27,7 +27,7 @@
   .anx-fx .cv { position: absolute; background-repeat: no-repeat; }
   .anx-fx .c { position: absolute; background-repeat: no-repeat; transform-origin: 50% 50%; box-shadow: 0 1.2cqw 3cqw rgba(0,0,0,.55); border-radius: .4cqw; }
   .anx-fx .h { position: absolute; border: .28cqw solid var(--brand); border-radius: .7cqw; box-shadow: 0 0 1.6cqw rgba(245,158,11,.75), inset 0 0 1cqw rgba(245,158,11,.35); }
-  .anx-fx .d { position: absolute; box-shadow: 0 0 0 300cqw rgba(3,6,14,.62); border-radius: .5cqw; }
+  .anx-fx .d { position: absolute; box-shadow: 0 0 0 300cqw rgba(3,6,14,.4); border-radius: .5cqw; }
   .anx-fx .l { position: absolute; transform-origin: 0 50%; white-space: nowrap; font: 800 1.45cqw/1 Arial, Helvetica, sans-serif; color: #111; background: var(--brand); border-radius: 99px; padding: .55cqw 1.1cqw; box-shadow: 0 .4cqw 1.2cqw rgba(0,0,0,.5); }
   .anx-fx .f { position: absolute; inset: 0; background: #000; }
   .anx-fx .l.lg { font-size: 3.2cqw; padding: .9cqw 2cqw; letter-spacing: .02em; }
@@ -41,6 +41,8 @@
   .anx-fx .chipsx > div.last { color: #111; background: var(--brand); border-color: var(--brand); font-size: 1.7cqw; box-shadow: 0 0 0 .4cqw rgba(245,158,11,.25), 0 0 3cqw rgba(245,158,11,.9); }
   .anx-fx .ins { position: absolute; border-radius: .8cqw; border: .2cqw solid var(--accent); background-repeat: no-repeat; box-shadow: 0 1.6cqw 4cqw rgba(0,0,0,.7); overflow: hidden; }
   .anx-fx .ins.bare { border: 0; border-radius: 0; box-shadow: none; overflow: visible; background-size: contain !important; background-position: center !important; }
+  .anx-fx .ins.flat { border: 0; border-radius: 0; box-shadow: none; }
+  .anx-fx .ins.mat { padding: .7cqw; background-color: #0b1226; background-origin: content-box; background-clip: content-box; border-color: var(--brand); }
   .anx-fx .clp { position: absolute; border-radius: .8cqw; border: .2cqw solid var(--accent); box-shadow: 0 1.6cqw 4cqw rgba(0,0,0,.7); overflow: hidden; background: #000; }
   .anx-fx .clp canvas { width: 100%; height: 100%; display: block; }
   .anx-fx .clp b { position: absolute; left: 0; top: 0; font: 800 1.1cqw Arial, sans-serif; color: #111; background: var(--accent); padding: .35cqw .8cqw; border-radius: 0 0 .6cqw 0; }
@@ -203,6 +205,8 @@
         c.style.backgroundSize = `${100 / w}% ${100 / h}%`;
         c.style.backgroundPosition = `${w < 1 ? (x / (1 - w)) * 100 : 0}% ${h < 1 ? (y / (1 - h)) * 100 : 0}%`;
         if (f.bare) c.classList.add('bare');
+        if (f.flat) c.classList.add('flat'); // no frame: paints a plate crop over a slide component to hide it
+        if (f.mat) c.classList.add('mat');   // navy mat inside the border: illustrations sit on brand cards
         if (f.text) c.innerHTML = `<b>${esc(f.text)}</b>`;
         n.el = c;
       } else if (f.type === 'clip' && f.box && f.src) {
@@ -244,9 +248,10 @@
         const pts = labels.map((t, i) => { const a = -Math.PI / 2 + (i / labels.length) * Math.PI * 2; return { t, x: 100 + 74 * Math.cos(a), y: 100 + 74 * Math.sin(a) }; });
         svg.innerHTML = `<circle cx="100" cy="100" r="74" fill="none" stroke="rgba(56,189,248,.35)" stroke-width="10"/>
           <g class="spin"><circle cx="100" cy="100" r="74" fill="none" stroke="var(--brand)" stroke-width="10" stroke-dasharray="70 395" stroke-linecap="round"/></g>
-          ${pts.map((p) => `<g class="lab" opacity=".3"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="21" fill="#131a30" stroke="var(--brand)" stroke-width="2.5"/><text x="${p.x.toFixed(1)}" y="${(p.y + 3.5).toFixed(1)}" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="800" font-family="Arial,sans-serif">${esc(p.t)}</text></g>`).join('')}
+          ${pts.map((p) => { const w = Math.max(40, [...p.t].length * 5.4 + 14); return `<g class="lab" opacity=".3"><rect x="${(p.x - w / 2).toFixed(1)}" y="${(p.y - 12).toFixed(1)}" width="${w.toFixed(1)}" height="24" rx="12" fill="#131a30" stroke="var(--brand)" stroke-width="2"/><text x="${p.x.toFixed(1)}" y="${(p.y + 3.5).toFixed(1)}" text-anchor="middle" fill="var(--text)" font-size="9.5" font-weight="800" font-family="Arial,sans-serif">${esc(p.t)}</text></g>`; }).join('')}
           ${f.text ? `<text class="ctr" x="100" y="104" text-anchor="middle" fill="var(--brand)" font-size="13" font-weight="900" font-family="Arial,sans-serif" opacity="0">${esc(f.text)}</text>` : ''}`;
-        v.fx.appendChild(svg); n.spin = svg.querySelector('.spin'); n.labs = [...svg.querySelectorAll('.lab')]; n.ctr = svg.querySelector('.ctr');
+        svg.style.overflow = 'visible';
+        v.fx.appendChild(svg); n.svg = svg; n.spin = svg.querySelector('.spin'); n.labs = [...svg.querySelectorAll('.lab')]; n.ctr = svg.querySelector('.ctr');
       } else if (f.type === 'bubble' && f.pos) {
         const b = Object.assign(document.createElement('div'), { className: 'bub' });
         b.style.left = pct(f.pos[0]); b.style.top = pct(f.pos[1]);
@@ -365,6 +370,7 @@
         }
         case 'flywheel': {
           const k = n.labs.length;
+          n.svg.style.opacity = tl >= t0 ? String(Math.min(1, q * 4)) : '0'; // nothing before its cue
           n.spin.setAttribute('transform', `rotate(${(Math.max(0, tl - t0) * 140 + ease(q) * 360).toFixed(1)} 100 100)`);
           n.labs.forEach((g, i) => g.setAttribute('opacity', q >= (i + 0.5) / (k + 1) ? '1' : '.3'));
           if (n.ctr) n.ctr.setAttribute('opacity', String(clamp01((q - k / (k + 1)) * (k + 1))));

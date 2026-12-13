@@ -103,19 +103,15 @@ def art(name,size):
     p=os.path.join(ART,name)
     return Image.open(p).convert('RGB').resize(size,Image.LANCZOS) if os.path.exists(p) else Image.new('RGB',size,(22,31,52))
 im,d=grad((13,20,40),(8,12,24))
-d.text((170,428),'expectations',font=font(26,True),fill=MUT)
+# (no small 'expectations' caption: the headline already says EXPECTATIONS ↑, and it collided with the curve label)
 cols=[(30,64,100),(32,90,130),(30,120,110),AMB]
 for i,h in enumerate([200,290,390,500]):
     x=170+i*170; rr(d,(x,980-h,x+120,980),14,cols[i]); reg('s2',f'bar{i+1}',(x,980-h,x+120,980)); comp((x,980-h,x+120,980))
 reg('s2','bars',(150,420,820,990))
 cx,cy,r=1400,690,240
-for (a0,a1,col) in [(-90,30,CY),(30,150,GR),(150,270,AMB)]:
-    d.arc((cx-r,cy-r,cx+r,cy+r),a0,a1,fill=col,width=36)
-ct(d,(cx-120,380,cx+120,430),'build',font(30,True),INK)
-d.text((cx+r+30,cy-18),'fix',font=font(30,True),fill=INK)
-ct(d,(cx-120,950,cx+120,1000),'adapt',font(30,True),INK)
+# no painted ring: the animated flywheel (4 numbered pills) is the only loop, so no label is drawn twice
 reg('s2','ring',(cx-r-20,cy-r-20,cx+r+20,cy+r+20)); reg('s2','fixLabel',(cx+r+26,cy-24,cx+r+90,cy+20)); reg('s2','adaptLabel',(cx-60,952,cx+60,998))
-reg('s2','title',(64,176,1228,388)); reg('s2','ringAll',(cx-r-30,372,cx+r+110,1008)); comp((cx-r-30,372,cx+r+110,1008),pad=0)
+reg('s2','title',(64,176,1228,388)); reg('s2','ringAll',(cx-r-30,372,cx+r+110,1008))
 im.save(f'{OUT}/S2.png'); save_plate(im,'S2')
 
 # S4 what changed: world map (fal.ai art, no text) + countries / waitlist / billing cards

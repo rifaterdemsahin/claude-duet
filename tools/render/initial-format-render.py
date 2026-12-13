@@ -18,7 +18,7 @@ os.makedirs(FRAMES, exist_ok=True); os.makedirs(AUDIO, exist_ok=True); os.makedi
 # F = focus: the slide alone, full frame, no top bar, title or face panel (S1 opens on the centre)
 LAYOUT = {'S1':'F','S2':'C','S3':'A','S4':'C','S5':'B','S6':'A','S7':'C','S8':'C'}
 SHOW_META = os.environ.get('SHOW_META') == '1'         # scene pill, timecode, brand, layout tag: off in renders viewers see
-TAIL_S = float(os.environ.get('TAIL_S', '0.55'))        # silence after each scene's last word (was ~1.5 s)
+TAIL_S = float(os.environ.get('TAIL_S', '0.2'))         # pad after each scene's last word: cuts land at about 0.6 s (were ~1.5 s)
 END_HOLD_S = float(os.environ.get('END_HOLD_S', '2.0'))  # hold the last scene (the CTA card) after the VO
 LOUDNESS = os.environ.get('LOUDNESS', '-14')             # integrated LUFS for the final mix ('' = leave as is)
 CARDS = os.path.join(ROOT, 'public', 'video', 'assets', 'cards')

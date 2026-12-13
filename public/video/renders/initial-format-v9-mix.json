@@ -1,0 +1,178 @@
+{
+  "render": "initial-format-v9",
+  "createdAt": "2026-12-13T11:04:37.529Z",
+  "music": "composed Am–F–C–G pad + 70 bpm shimmer, ducked under the voice; lifts at 167.0 s (S8); fades in 2.5 s, out 4 s",
+  "measured": {
+    "voiceLufs": -14.8,
+    "bedLufs": -34.8,
+    "bedUnderVoiceDb": -20,
+    "finalLufs": -14.4
+  },
+  "target": {
+    "bedUnderVoiceDb": -20,
+    "finalLufs": -14,
+    "truePeakDb": -1
+  },
+  "effects": [
+    {
+      "t": 2.41,
+      "kind": "click",
+      "why": "s1-2 “🤖 Grok bot”"
+    },
+    {
+      "t": 2.98,
+      "kind": "click",
+      "why": "s1-2 “🎨 Muse”"
+    },
+    {
+      "t": 10.9,
+      "kind": "pop",
+      "why": "s1-4 inset found-lead.jpg"
+    },
+    {
+      "t": 18.32,
+      "kind": "click",
+      "why": "s1-4 “🎯 attention: outsourced”"
+    },
+    {
+      "t": 20.97,
+      "kind": "pop",
+      "why": "s1-5 inset duet-routines.jpg"
+    },
+    {
+      "t": 23.05,
+      "kind": "whoosh",
+      "why": "cut to s2"
+    },
+    {
+      "t": 28.04,
+      "kind": "pop",
+      "why": "s2-1 inset presenter.png"
+    },
+    {
+      "t": 37.33,
+      "kind": "pop",
+      "why": "s2-2 inset duet-welcome.jpg"
+    },
+    {
+      "t": 38.73,
+      "kind": "pop",
+      "why": "s2-3 inset out-memorise.jpg"
+    },
+    {
+      "t": 51.53,
+      "kind": "pop",
+      "why": "s2-5 inset first-pass-judgement.jpg"
+    },
+    {
+      "t": 53.35,
+      "kind": "whoosh",
+      "why": "cut to s3"
+    },
+    {
+      "t": 54.57,
+      "kind": "pop",
+      "why": "s3-2 inset you-ask-duet-asks.jpg"
+    },
+    {
+      "t": 73.19,
+      "kind": "pop",
+      "why": "s3-5 inset hitl-send-edit.jpg"
+    },
+    {
+      "t": 74.35,
+      "kind": "click",
+      "why": "s3-5 “🙋 HITL · human in the loop”"
+    },
+    {
+      "t": 75.37,
+      "kind": "pop",
+      "why": "s3-6 clip junior-dev.mp4"
+    },
+    {
+      "t": 77.36,
+      "kind": "whoosh",
+      "why": "cut to s4"
+    },
+    {
+      "t": 83.26,
+      "kind": "pop",
+      "why": "s4-2 inset billing-country.jpg"
+    },
+    {
+      "t": 89.65,
+      "kind": "whoosh",
+      "why": "cut to s5"
+    },
+    {
+      "t": 90.42,
+      "kind": "pop",
+      "why": "s5-1 inset synced-sources.jpg"
+    },
+    {
+      "t": 99.66,
+      "kind": "pop",
+      "why": "s5-3 inset hitl-send-edit.jpg"
+    },
+    {
+      "t": 104.36,
+      "kind": "pop",
+      "why": "s5-4 bubble ✅ Your project build is done."
+    },
+    {
+      "t": 108.64,
+      "kind": "click",
+      "why": "s5-5 “📥 daily inbox triage: active ✅”"
+    },
+    {
+      "t": 113.24,
+      "kind": "whoosh",
+      "why": "cut to s6"
+    },
+    {
+      "t": 139.98,
+      "kind": "whoosh",
+      "why": "cut to s7"
+    },
+    {
+      "t": 166.85,
+      "kind": "whoosh",
+      "why": "cut to s8"
+    },
+    {
+      "t": 167.42,
+      "kind": "pop",
+      "why": "s8-1 inset jevons.png"
+    },
+    {
+      "t": 173.96,
+      "kind": "click",
+      "why": "s8-1 “🧥 then: put on clothes”"
+    },
+    {
+      "t": 175.17,
+      "kind": "click",
+      "why": "s8-1 “🔥 now: the heater runs”"
+    },
+    {
+      "t": 186.91,
+      "kind": "pop",
+      "why": "s8-3 inset weekly-limit.jpg"
+    },
+    {
+      "t": 195.28,
+      "kind": "pop",
+      "why": "s8-5 inset s8-plate.jpg"
+    },
+    {
+      "t": 196.23,
+      "kind": "click",
+      "why": "s8-5 “🎓 free for students”"
+    },
+    {
+      "t": 204.63,
+      "kind": "hit",
+      "why": "end card"
+    }
+  ]
+}

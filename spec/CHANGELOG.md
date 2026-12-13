@@ -2,6 +2,46 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.58.0 · Render v9: publish-ready polish — locked camera, one style, music + sound effects, −14 LUFS
+
+From the v8 recommendations, the external review and the final-cut brief.
+
+**Picture**
+- No production chrome on screen: the scene pill, timecode, brand strip and layout tag are hidden (`SHOW_META=1` brings them back). Their space is kept, so layout-A mapping holds.
+- **Locked camera:** every cell is `wide`, so no label, bar or node is ever cropped. Only the end card keeps a slow push.
+- One visual style: the supplied illustrations sit on navy brand mats (`inset` `mat`).
+- Dims let 60% through (were 38%), so dimmed bars and labels stay readable.
+- Nothing sits in the caption band any more: every label, chip and card ends above y 0.81.
+- In layout-A scenes (S3, S6) the caption band starts right of the face panel, so captions never cover the face.
+
+**By scene**
+- **S1:** the bots pop in big from the first beat. The found-lead card is 30% larger. S1-5 shows the real Duet routines screen (shot list C2-05, name blurred) instead of the empty chat.
+- **S2:**
+  - The painted ring and the small "expectations" caption are gone.
+  - The flywheel is the only loop: four numbered pills (1 build · 2 push limits · 3 fix · 4 repeat), hidden until its cue.
+  - The out-memorise card sits lower.
+  - The first-pass card sits over the bars while the loop stays visible.
+- **S3:** the HITL label lifts above the subtitles.
+- **S4:** no dimming for "the details can wait"; 👉 next: what it does.
+- **S5:** the synced phone arrives on "phone". The drafted-reply card (SEND ALL / EDIT) lands on "send". 📥 daily inbox triage: active ✅.
+- **S6:** the chips sit above the subtitles.
+- **S7:** the first bar builds on the first beat.
+- **S8:**
+  - The point gets its own headline (💳 THE REAL COST: AUTO-CHARGED USAGE, `make-cards.py` `title-cost.png`) until the ask.
+  - The Jevons card starts on "point". 🧥 then / 🔥 now are large on the right.
+  - The weekly-limit card moves off the headline.
+  - On "Join" the slide's own membership card is painted out with a plate crop (`inset` `flat`, `src: plate:S8`, `crop: <region>`), so there is one Delivery Pilot card, not two.
+  - The CTA holds 2 s after the last word (`END_HOLD_S`).
+
+**Sound**
+- Scene cuts are tight: the voice's trailing silence is trimmed and the pad is 0.2 s, so gaps are about 0.6 s (were 1.5 s). v9 runs 3:28 (v8 3:33).
+- New `tools/render/mix-audio.mjs`:
+  - a composed Am–F–C–G music bed, measured and calibrated to sit 20 dB under the voice after sidechain ducking; it fades in, lifts for S8 and fades out;
+  - synthesised whoosh on cuts, pop when a card or clip lands, click on big labels, and a soft hit on the end card, never two within 0.35 s;
+  - loudnorm to −14 LUFS / −1 dBTP.
+  - It keeps the dry voice and refuses to mix a mix. `<id>-mix.json` lists every effect with its time.
+- The draft render is normalised to −14 LUFS too (`LOUDNESS`).
+
 ## 0.57.0 · Render v8: supporting visuals on their spoken lines
 
 - Nine supporting illustrations (`public/video/assets/visuals/`) land as `inset` cards on the word they illustrate, each box sized to the image's aspect ratio:

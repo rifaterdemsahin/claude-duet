@@ -81,3 +81,16 @@ for box in [(352, 394, 430, 418), (6, 550, 110, 578)]:           # "Hi Nate," in
     im.paste(im.crop(box).filter(ImageFilter.GaussianBlur(9)), box)
 im.save(os.path.join(OUT, 'duet-welcome.jpg'), quality=92)
 print('card duet-welcome.jpg (names blurred)')
+
+# ---- S8 headline for the point (S8-1..S8-3): covers the slide's CTA headline until the ask begins ----
+# same box and type as the layout-C .big headline (initial-format-render.py): left 63, top 176, 1163x212
+shot('title-cost.png', 1163, 212, '''<div style="position:absolute;inset:0;background:#070b16;border:1px solid #223055;border-radius:22px;display:flex;align-items:center;padding:0 32px">
+  <div style="font-size:66px;font-weight:900;line-height:1.04;letter-spacing:-.01em">💳 THE REAL COST:<br><span class="amb">AUTO-CHARGED USAGE</span></div></div>''')
+
+# ---- S1-5: shot list C2-05 (Duet routines: Morning brief, Check-ins) instead of the empty-chat still; name blurred ----
+src = os.path.join(ROOT, 'public', 'shotlist', 'competitor2', 'v2', 'c2_05-20.jpg')
+im = Image.open(src).convert('RGB')
+for box in [(6, 550, 110, 578)]:                                 # "Nate · Ultra" at bottom left
+    im.paste(im.crop(box).filter(ImageFilter.GaussianBlur(9)), box)
+im.save(os.path.join(OUT, 'duet-routines.jpg'), quality=92)
+print('card duet-routines.jpg (name blurred)')

@@ -555,6 +555,8 @@ function sanitizeMotion(m) {
     if (typeof f.src === 'string' && /^\/(video|storyboard|previs|shotlist)\/[\w./-]{1,180}\.(jpe?g|png|webp|mp4)$/.test(f.src) && !f.src.includes('..')) o.src = f.src;
     if (f.until !== undefined) o.until = r(n(f.until));
     if (f.bare === true) o.bare = true;
+    if (f.flat === true) o.flat = true;
+    if (f.mat === true) o.mat = true;
     if (typeof f.from === 'number') o.from = r(n(f.from, 0, 600));
     if (f.rate !== undefined) o.rate = r(n(f.rate, 0.1, 4));
     if (f.n0 !== undefined) o.n0 = Math.round(n(f.n0, -1e6, 1e6));

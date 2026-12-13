@@ -48,6 +48,13 @@
       "frames": 40,
       "totalDuration": 212.877333,
       "createdAt": "2026-12-13T10:34:01.528Z"
+    },
+    {
+      "version": "initial-format-v9",
+      "render": "/video/renders/initial-format-v9.mp4",
+      "frames": 40,
+      "totalDuration": 208.176667,
+      "createdAt": "2026-12-13T10:51:55.636Z"
     }
   ]
 }

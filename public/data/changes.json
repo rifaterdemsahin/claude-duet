@@ -1,6 +1,31 @@
 {
-  "updatedAt": "2026-12-13T10:35:39.542Z",
+  "updatedAt": "2026-12-13T10:56:34.818Z",
   "entries": [
+    {
+      "version": "0.58.0",
+      "date": "2026-12-13",
+      "at": "2026-12-13T10:56:34.795Z",
+      "title": "Render v9: publish-ready polish — locked camera, one style, music + sound effects, −14 LUFS",
+      "items": [
+        "No production chrome on screen: the scene pill, timecode, brand strip and layout tag are hidden (SHOW_META=1 brings them back).",
+        "Locked camera: every cell is wide, so no label, bar or node is ever cropped.",
+        "One visual style: the supplied illustrations sit on navy brand mats (inset mat).",
+        "Dims let 60% through (were 38%), so dimmed bars and labels stay readable.",
+        "Nothing sits in the caption band any more: every label, chip and card ends above y 0.81.",
+        "In layout-A scenes (S3, S6) the caption band starts right of the face panel, so captions never cover the face.",
+        "S1: the bots pop in big from the first beat.",
+        "S2:",
+        "S3: the HITL label lifts above the subtitles.",
+        "S4: no dimming for \"the details can wait\"; 👉 next: what it does.",
+        "S5: the synced phone arrives on \"phone\".",
+        "S6: the chips sit above the subtitles.",
+        "S7: the first bar builds on the first beat.",
+        "S8:",
+        "Scene cuts are tight: the voice's trailing silence is trimmed and the pad is 0.2 s, so gaps are about 0.6 s (were 1.5 s).",
+        "New tools/render/mix-audio.mjs:",
+        "The draft render is normalised to −14 LUFS too (LOUDNESS)."
+      ]
+    },
     {
       "version": "0.57.0",
       "date": "2026-12-13",
