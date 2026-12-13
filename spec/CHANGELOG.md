@@ -2,6 +2,10 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.60.1 · YouTube title, description & embed on /videos
+
+- **Videos (`/videos`):** Added copyable YouTube title (*"Claude Duet Explained in 3 Minutes — The Bar Just Moved Again"*), chaptered description for `https://youtu.be/ZFz_SbOAjIw`, thumbnail preview, and YouTube embed alongside `format-v11`.
+
 ## 0.60.0 · Render v11: native 1080p visual polish & centralized S7 AI Harness
 
 - **1080p visuals:** `extract-frames.mjs` now extracts all scene slides, end card, and build-in plates at native **1920×1080** (`-q:v 2`, previously `960×540`), and `animatic.js` refines 1080p shadows, gradients, and pill borders.

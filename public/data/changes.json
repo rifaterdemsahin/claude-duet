@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-13T14:07:38.852Z",
+  "updatedAt": "2026-12-13T14:11:16.044Z",
   "entries": [
+    {
+      "version": "0.60.1",
+      "date": "2026-12-13",
+      "at": "2026-12-13T14:11:16.014Z",
+      "title": "YouTube title, description & embed on /videos",
+      "items": [
+        "Videos (/videos): Added copyable YouTube title (*\"Claude Duet Explained in 3 Minutes — The Bar Just Moved Again\"*), chaptered description for https://youtu.be/ZFz_SbOAjIw, thumbnail preview, and YouTube embed alongsid…"
+      ]
+    },
     {
       "version": "0.60.0",
       "date": "2026-12-13",
