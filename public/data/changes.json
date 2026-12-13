@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-13T14:36:28.933Z",
+  "updatedAt": "2026-12-13T15:06:34.800Z",
   "entries": [
+    {
+      "version": "0.61.2",
+      "date": "2026-12-13",
+      "at": "2026-12-13T15:06:34.774Z",
+      "title": "Auto-favorite /videos in publish stage",
+      "items": [
+        "Favorites & Workflow (server.mjs, spec/MASTER_SPEC.md §16): Moving the workflow into the publish stage (POST /api/workflow {current: \"publish\"}) now automatically pins /videos (YouTube title, description, thumbnail & …"
+      ]
+    },
     {
       "version": "0.61.1",
       "date": "2026-12-13",

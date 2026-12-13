@@ -1043,7 +1043,10 @@ const server = createServer(async (req, res) => {
       if (body.current) {
         const st = seed.stages.find((x) => x.id === body.current);
         if (!st) return send(res, 400, { error: 'unknown stage' });
-        if (wf.current !== st.id) { wf.current = st.id; log.push(`stage → ${st.emoji} ${st.name}`); }
+        if (wf.current !== st.id) {
+          wf.current = st.id; log.push(`stage → ${st.emoji} ${st.name}`);
+          if (st.id === 'publish') addMenuFavorite(store, 'videos', 'publish stage active');
+        }
       }
       if (body.task) {
         const st = seed.stages.find((x) => x.id === body.task.stage);

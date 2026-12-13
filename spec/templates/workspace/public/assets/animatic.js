@@ -42,7 +42,7 @@
   .anx-fx .ins { position: absolute; border-radius: 1cqw; border: .2cqw solid var(--accent); background-repeat: no-repeat; box-shadow: 0 2cqw 5cqw rgba(0,0,0,.78), 0 0 0 1px rgba(255,255,255,.08); overflow: hidden; }
   .anx-fx .ins.bare { border: 0; border-radius: 0; box-shadow: none; overflow: visible; background-size: contain !important; background-position: center !important; }
   .anx-fx .ins.flat { border: 0; border-radius: 0; box-shadow: none; }
-  .anx-fx .ins.mat { padding: .7cqw; background-color: #0b1226; background-origin: content-box; background-clip: content-box; border-color: var(--brand); }
+  .anx-fx .ins.mat { padding: .7cqw; background-color: #0b1226; background-origin: content-box; background-clip: content-box; border-color: var(--brand); background-size: contain !important; background-position: center !important; }
   .anx-fx .clp { position: absolute; border-radius: .8cqw; border: .2cqw solid var(--accent); box-shadow: 0 1.6cqw 4cqw rgba(0,0,0,.7); overflow: hidden; background: #000; }
   .anx-fx .clp canvas { width: 100%; height: 100%; display: block; }
   .anx-fx .clp b { position: absolute; left: 0; top: 0; font: 800 1.1cqw Arial, sans-serif; color: #111; background: var(--accent); padding: .35cqw .8cqw; border-radius: 0 0 .6cqw 0; }
@@ -253,15 +253,18 @@
         svg.setAttribute('viewBox', '0 0 200 200');
         svg.style.left = pct(f.box[0]); svg.style.top = pct(f.box[1]); svg.style.width = pct(f.box[2]); svg.style.height = pct(f.box[3]); svg.style.right = 'auto'; svg.style.bottom = 'auto';
         const labels = f.labels && f.labels.length ? f.labels : ['build', 'fix', 'adapt'];
-        const pts = labels.map((t, i) => { const a = -Math.PI / 2 + (i / labels.length) * Math.PI * 2; return { t, x: 100 + 74 * Math.cos(a), y: 100 + 74 * Math.sin(a) }; });
-        svg.innerHTML = `<circle cx="100" cy="100" r="74" fill="none" stroke="rgba(56,189,248,.35)" stroke-width="10"/>
-          <g class="spin"><circle cx="100" cy="100" r="74" fill="none" stroke="var(--brand)" stroke-width="10" stroke-dasharray="70 395" stroke-linecap="round"/></g>
-          ${pts.map((p) => { const w = Math.max(40, [...p.t].length * 5.4 + 14); return `<g class="lab" opacity=".3"><rect x="${(p.x - w / 2).toFixed(1)}" y="${(p.y - 12).toFixed(1)}" width="${w.toFixed(1)}" height="24" rx="12" fill="#131a30" stroke="var(--brand)" stroke-width="2"/><text x="${p.x.toFixed(1)}" y="${(p.y + 3.5).toFixed(1)}" text-anchor="middle" fill="var(--text)" font-size="9.5" font-weight="800" font-family="Arial,sans-serif">${esc(p.t)}</text></g>`; }).join('')}
+        const pts = labels.map((t, i) => { const a = -Math.PI / 2 + (i / labels.length) * Math.PI * 2; return { t, x: 100 + 82 * Math.cos(a), y: 100 + 82 * Math.sin(a) }; });
+        svg.innerHTML = `<circle cx="100" cy="100" r="82" fill="none" stroke="rgba(56,189,248,.35)" stroke-width="10"/>
+          <g class="spin"><circle cx="100" cy="100" r="82" fill="none" stroke="var(--brand)" stroke-width="10" stroke-dasharray="78 437" stroke-linecap="round"/></g>
+          ${pts.map((p) => { const w = Math.max(40, [...p.t].length * 5.2 + 14); return `<g class="lab" opacity=".3"><rect x="${(p.x - w / 2).toFixed(1)}" y="${(p.y - 12).toFixed(1)}" width="${w.toFixed(1)}" height="24" rx="12" fill="#131a30" stroke="var(--brand)" stroke-width="2"/><text x="${p.x.toFixed(1)}" y="${(p.y + 3.5).toFixed(1)}" text-anchor="middle" fill="var(--text)" font-size="9.5" font-weight="800" font-family="Arial,sans-serif">${esc(p.t)}</text></g>`; }).join('')}
           ${(() => {
             if (!f.text) return '';
             const lines = String(f.text).split('\n');
-            const y0 = 104 - (lines.length - 1) * 7.5;
-            return `<text class="ctr" x="100" y="${y0}" text-anchor="middle" fill="var(--brand)" font-size="13" font-weight="900" font-family="Arial,sans-serif" opacity="0">${lines.map((ln, li) => `<tspan x="100" dy="${li === 0 ? 0 : 15}">${esc(ln)}</tspan>`).join('')}</text>`;
+            const y0 = lines.length > 1 ? 94 : 104;
+            return `<text class="ctr" x="100" y="${y0}" text-anchor="middle" fill="var(--brand)" font-weight="900" font-family="Arial,sans-serif" opacity="0">${lines.map((ln, li) => {
+              const isEmoji = li === 0 && lines.length > 1 && [...ln.trim()].length <= 2;
+              return `<tspan x="100" dy="${li === 0 ? 0 : (isEmoji ? 20 : 19)}" font-size="${isEmoji ? 26 : 15}">${esc(ln)}</tspan>`;
+            }).join('')}</text>`;
           })()}`;
         svg.style.overflow = 'visible';
         v.fx.appendChild(svg); n.svg = svg; n.spin = svg.querySelector('.spin'); n.labs = [...svg.querySelectorAll('.lab')]; n.ctr = svg.querySelector('.ctr');

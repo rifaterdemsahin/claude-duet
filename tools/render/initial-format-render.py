@@ -90,7 +90,7 @@ def frame_html(s, layout, img_abs):
     .full,.slide{{position:absolute;inset:0}}
     .full img,.slide img{{width:100%;height:100%;object-fit:cover;opacity:1}}
     .onyx{{position:absolute;left:72px;right:72px;top:150px;font-size:26px;font-weight:800;background:rgba(5,8,16,.78);border:1px solid #2a3a5c;border-radius:14px;padding:14px 20px;display:inline-block;width:max-content;max-width:1400px}}
-    .circle{{position:absolute;left:56px;bottom:56px;width:190px;height:190px;border-radius:50%;border:4px solid #f59e0b;background:#1a2440;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:800;color:#f59e0b}}
+    .circle{{position:absolute;left:56px;bottom:210px;width:190px;height:190px;border-radius:50%;border:4px solid #f59e0b;background:#1a2440;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:800;color:#f59e0b}}
     .shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,18,.9) 0%,rgba(6,9,18,.55) 30%,rgba(6,9,18,0) 40%)}}
     .big{{position:absolute;left:66px;top:178px;width:max-content;max-width:1160px;font-size:72px;font-weight:900;line-height:1.06;letter-spacing:-.01em;background:rgba(6,9,18,.74);border:1px solid #223055;border-radius:22px;padding:26px 32px}}
     .mini{{position:absolute;right:64px;bottom:64px;width:140px;height:140px;border-radius:50%;border:3px solid #f59e0b;background:#1a2440;display:flex;align-items:center;justify-content:center;font-weight:800;color:#f59e0b;font-size:44px}}
@@ -162,9 +162,10 @@ def main():
             open(ppage,'w').write(frame_html(s,layout,plate))
             subprocess.run([CHROME,'--headless=new','--disable-gpu',f'--screenshot={ppng}','--window-size=1920,1080','--hide-scrollbars',f'file://{ppage}'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         seg=os.path.join(FRAMES,f'{sid}.mp4'); vd=ad+0.3+TAIL_S+(END_HOLD_S if i==len(scenes)-1 else 0)
-        subprocess.run(['ffmpeg','-y','-v','error','-loop','1','-i',png,'-i',audio,'-filter_complex',
-                        f'[1:a]adelay=300|300,apad=pad_dur={vd:.3f},volume=1.0[a]','-map','0:v','-map','[a]','-t',f'{vd:.3f}','-r','30',
-                        '-c:v','libx264','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k',seg], check=True)
+        padded=os.path.join(FRAMES,f'{sid}.pad.wav')
+        subprocess.run(['ffmpeg','-y','-v','error','-i',audio,'-af',f'adelay=300:all=1,apad=pad_dur={vd:.3f},volume=1.0','-t',f'{vd:.3f}','-ar','24000','-ac','1',padded], check=True)
+        subprocess.run(['ffmpeg','-y','-v','error','-loop','1','-i',png,'-i',padded,'-t',f'{vd:.3f}','-r','30',
+                        '-c:v','libx264','-preset','veryfast','-tune','stillimage','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest',seg], check=True)
         parts.append(seg); report.append({'scene':sid,'layout':layout,'audio_s':round(ad,2),'video_s':round(vd,2),'onscreen':s.get('onscreen','')})
         print(f'{sid} layout {layout} audio {ad:.2f}s -> {vd:.2f}s')
     if OUTRO_S > 0 and os.path.exists(OUTRO):
