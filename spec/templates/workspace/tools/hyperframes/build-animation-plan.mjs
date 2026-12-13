@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { cellPlan } from '../../public/assets/xsheet-plan.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)));
-const FX = new Set(['reveal', 'pop', 'highlight', 'dim', 'arrow', 'label', 'fadeout', 'bars', 'curve', 'chips', 'inset', 'counter', 'fill', 'flywheel', 'bubble', 'link']);
+const FX = new Set(['reveal', 'pop', 'highlight', 'dim', 'arrow', 'label', 'fadeout', 'bars', 'curve', 'chips', 'inset', 'counter', 'fill', 'flywheel', 'bubble', 'link', 'clip']);
 const r3 = (n) => Number(Number(n).toFixed(3));
 const clamp = (n, a, b) => Math.min(b, Math.max(a, Number(n) || 0));
 const norm = (w) => String(w).toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
@@ -69,12 +69,14 @@ async function main() {
     const fx = (s.fx || []).filter((x) => FX.has(x.type)).map((x, i) => {
       const o = { type: x.type, at: when(x.at, `fx ${i + 1}`), dur: r3(clamp(x.dur ?? 0.5, 0.05, 10)) };
       if (x.box !== undefined) o.box = box(x.box, `fx ${i + 1}`);
-      if (x.from) o.from = x.from.map(r3);
+      if (Array.isArray(x.from)) o.from = x.from.map(r3);
       if (x.to) o.to = x.to.map(r3);
       if (x.pos) o.pos = x.pos.map(r3);
       if (x.text) o.text = String(x.text).slice(0, 60);
       if (x.dir) o.dir = x.dir;
-      for (const k of ['labels', 'items', 'values', 'crop', 'n0', 'n1', 'who', 'size']) if (x[k] !== undefined) o[k] = x[k];
+      for (const k of ['labels', 'items', 'values', 'crop', 'n0', 'n1', 'who', 'size', 'bare', 'rate']) if (x[k] !== undefined) o[k] = x[k];
+      if (x.until !== undefined) o.until = when(x.until, `fx ${i + 1} until`); // inset/clip leave on this cue
+      if (x.from !== undefined && !Array.isArray(x.from)) o.from = Number(x.from) || 0; // clip: seconds into the footage
       if (x.src) o.src = String(x.src).replace(/^frame:([\w-]+)$/, (m, key) => `/video/frames/${render}/${key}.jpg`);
       if (x.type === 'label' && !o.pos) o.pos = [0.5, 0.5];
       return o;

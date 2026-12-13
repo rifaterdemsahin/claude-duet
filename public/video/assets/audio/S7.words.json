@@ -1,6 +1,6 @@
 {
  "scene": "S7",
- "script": "v12 (S2 opens on “Every few months”)",
+ "script": "v13 (S3: my second brain + GitHub repos as context holders)",
  "text": "Compared with the other agents: Duet starts at 20 dollars a month, Grok bot at 30, ChatGPT Dots at 20. The cost rises with your use cases, and the real question is the value. If you build your own harness like me, Duet might not add much at this stage. For most people it is a great start — if you already have the account. On setup, Duet wins on the same login and memory; Dots wins if you live in ChatGPT; Grok bot gives each bot its own empty computer.",
  "voice": "bm_daniel",
  "audioDuration": 26.712,
@@ -207,323 +207,323 @@
   },
   {
    "w": "If",
-   "start": 10.755,
-   "end": 10.893
+   "start": 10.754,
+   "end": 10.891
   },
   {
    "w": "you",
-   "start": 10.893,
-   "end": 11.005
+   "start": 10.891,
+   "end": 11.004
   },
   {
    "w": "build",
-   "start": 11.005,
-   "end": 11.242
+   "start": 11.004,
+   "end": 11.241
   },
   {
    "w": "your",
-   "start": 11.242,
-   "end": 11.355
+   "start": 11.241,
+   "end": 11.354
   },
   {
    "w": "own",
-   "start": 11.355,
-   "end": 11.58
+   "start": 11.354,
+   "end": 11.579
   },
   {
    "w": "harness",
-   "start": 11.58,
-   "end": 11.955
+   "start": 11.579,
+   "end": 11.954
   },
   {
    "w": "like",
-   "start": 11.955,
-   "end": 12.18
+   "start": 11.954,
+   "end": 12.179
   },
   {
    "w": "me",
-   "start": 12.18,
-   "end": 12.405
+   "start": 12.179,
+   "end": 12.404
   },
   {
    "w": ",",
-   "start": 12.405,
-   "end": 12.48
+   "start": 12.404,
+   "end": 12.479
   },
   {
    "w": "Duet",
-   "start": 12.48,
-   "end": 12.705
+   "start": 12.479,
+   "end": 12.704
   },
   {
    "w": "might",
-   "start": 12.705,
-   "end": 12.892
+   "start": 12.704,
+   "end": 12.891
   },
   {
    "w": "not",
-   "start": 12.892,
-   "end": 13.08
+   "start": 12.891,
+   "end": 13.079
   },
   {
    "w": "add",
-   "start": 13.08,
-   "end": 13.305
+   "start": 13.079,
+   "end": 13.304
   },
   {
    "w": "much",
-   "start": 13.305,
-   "end": 13.543
+   "start": 13.304,
+   "end": 13.541
   },
   {
    "w": "at",
-   "start": 13.543,
-   "end": 13.63
+   "start": 13.541,
+   "end": 13.629
   },
   {
    "w": "this",
-   "start": 13.63,
-   "end": 13.805
+   "start": 13.629,
+   "end": 13.804
   },
   {
    "w": "stage",
-   "start": 13.805,
-   "end": 14.455
+   "start": 13.804,
+   "end": 14.454
   },
   {
    "w": ".",
-   "start": 14.455,
-   "end": 14.555
+   "start": 14.454,
+   "end": 14.554
   },
   {
    "w": "For",
-   "start": 14.555,
-   "end": 14.705
+   "start": 14.554,
+   "end": 14.704
   },
   {
    "w": "most",
-   "start": 14.705,
-   "end": 14.98
+   "start": 14.704,
+   "end": 14.979
   },
   {
    "w": "people",
-   "start": 14.98,
-   "end": 15.293
+   "start": 14.979,
+   "end": 15.291
   },
   {
    "w": "it",
-   "start": 15.293,
-   "end": 15.38
+   "start": 15.291,
+   "end": 15.379
   },
   {
    "w": "is",
-   "start": 15.38,
-   "end": 15.492
+   "start": 15.379,
+   "end": 15.491
   },
   {
    "w": "a",
-   "start": 15.492,
-   "end": 15.555
+   "start": 15.491,
+   "end": 15.554
   },
   {
    "w": "great",
-   "start": 15.555,
-   "end": 15.842
+   "start": 15.554,
+   "end": 15.841
   },
   {
    "w": "start",
-   "start": 15.842,
-   "end": 16.267
+   "start": 15.841,
+   "end": 16.266
   },
   {
    "w": "—",
-   "start": 16.267,
-   "end": 16.317
+   "start": 16.266,
+   "end": 16.316
   },
   {
    "w": "if",
-   "start": 16.317,
-   "end": 16.418
+   "start": 16.316,
+   "end": 16.416
   },
   {
    "w": "you",
-   "start": 16.418,
-   "end": 16.53
+   "start": 16.416,
+   "end": 16.529
   },
   {
    "w": "already",
-   "start": 16.53,
-   "end": 16.88
+   "start": 16.529,
+   "end": 16.879
   },
   {
    "w": "have",
-   "start": 16.88,
-   "end": 17.043
+   "start": 16.879,
+   "end": 17.041
   },
   {
    "w": "the",
-   "start": 17.043,
-   "end": 17.18
+   "start": 17.041,
+   "end": 17.179
   },
   {
    "w": "account",
-   "start": 17.18,
-   "end": 17.88
+   "start": 17.179,
+   "end": 17.879
   },
   {
    "w": ".",
-   "start": 17.88,
-   "end": 17.98
+   "start": 17.879,
+   "end": 17.979
   },
   {
    "w": "On",
-   "start": 17.98,
-   "end": 18.192
+   "start": 17.979,
+   "end": 18.191
   },
   {
    "w": "setup",
-   "start": 18.192,
-   "end": 18.605
+   "start": 18.191,
+   "end": 18.604
   },
   {
    "w": ",",
-   "start": 18.605,
-   "end": 18.655
+   "start": 18.604,
+   "end": 18.654
   },
   {
    "w": "Duet",
-   "start": 18.655,
-   "end": 18.942
+   "start": 18.654,
+   "end": 18.941
   },
   {
    "w": "wins",
-   "start": 18.942,
-   "end": 19.242
+   "start": 18.941,
+   "end": 19.241
   },
   {
    "w": "on",
-   "start": 19.242,
-   "end": 19.343
+   "start": 19.241,
+   "end": 19.341
   },
   {
    "w": "the",
-   "start": 19.343,
-   "end": 19.442
+   "start": 19.341,
+   "end": 19.441
   },
   {
    "w": "same",
-   "start": 19.442,
-   "end": 19.755
+   "start": 19.441,
+   "end": 19.754
   },
   {
    "w": "login",
-   "start": 19.755,
-   "end": 20.155
+   "start": 19.754,
+   "end": 20.154
   },
   {
    "w": "and",
-   "start": 20.155,
-   "end": 20.28
+   "start": 20.154,
+   "end": 20.279
   },
   {
    "w": "memory",
-   "start": 20.28,
-   "end": 21.03
+   "start": 20.279,
+   "end": 21.029
   },
   {
    "w": ";",
-   "start": 21.03,
-   "end": 21.205
+   "start": 21.029,
+   "end": 21.204
   },
   {
    "w": "Dots",
-   "start": 21.101,
-   "end": 21.376
+   "start": 21.099,
+   "end": 21.374
   },
   {
    "w": "wins",
-   "start": 21.376,
-   "end": 21.751
+   "start": 21.374,
+   "end": 21.749
   },
   {
    "w": "if",
-   "start": 21.751,
-   "end": 21.876
+   "start": 21.749,
+   "end": 21.874
   },
   {
    "w": "you",
-   "start": 21.876,
-   "end": 22.001
+   "start": 21.874,
+   "end": 21.999
   },
   {
    "w": "live",
-   "start": 22.001,
-   "end": 22.226
+   "start": 21.999,
+   "end": 22.224
   },
   {
    "w": "in",
-   "start": 22.226,
-   "end": 22.388
+   "start": 22.224,
+   "end": 22.387
   },
   {
    "w": "ChatGPT",
-   "start": 22.388,
-   "end": 23.576
+   "start": 22.387,
+   "end": 23.574
   },
   {
    "w": ";",
-   "start": 23.576,
-   "end": 23.676
+   "start": 23.574,
+   "end": 23.674
   },
   {
    "w": "Grok",
-   "start": 23.676,
-   "end": 23.951
+   "start": 23.674,
+   "end": 23.949
   },
   {
    "w": "bot",
-   "start": 23.951,
-   "end": 24.201
+   "start": 23.949,
+   "end": 24.199
   },
   {
    "w": "gives",
-   "start": 24.201,
-   "end": 24.463
+   "start": 24.199,
+   "end": 24.462
   },
   {
    "w": "each",
-   "start": 24.463,
-   "end": 24.751
+   "start": 24.462,
+   "end": 24.749
   },
   {
    "w": "bot",
-   "start": 24.751,
-   "end": 24.938
+   "start": 24.749,
+   "end": 24.937
   },
   {
    "w": "its",
-   "start": 24.938,
-   "end": 25.101
+   "start": 24.937,
+   "end": 25.099
   },
   {
    "w": "own",
-   "start": 25.101,
-   "end": 25.351
+   "start": 25.099,
+   "end": 25.349
   },
   {
    "w": "empty",
-   "start": 25.351,
-   "end": 25.676
+   "start": 25.349,
+   "end": 25.674
   },
   {
    "w": "computer",
-   "start": 25.676,
-   "end": 26.526
+   "start": 25.674,
+   "end": 26.524
   },
   {
    "w": ".",
-   "start": 26.526,
-   "end": 26.726
+   "start": 26.524,
+   "end": 26.724
   }
  ]
 }

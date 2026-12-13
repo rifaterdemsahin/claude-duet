@@ -59,6 +59,19 @@
       <button class="btn primary" id="presentBtn" title="Full-screen slides · ↑/↓ or Space to move · Esc to leave">▶ Present</button>
       <button class="btn" id="copyFixes">📋 Copy fixes as prompt</button>
     </div>
+    <section class="card kn-hide-present" id="recBox" style="margin-bottom:22px">
+      <div class="toolbar" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <h2 style="margin:0">📝 Recommendations → prompt</h2>
+        <span class="stat" id="recMeta">Loading…</span>
+      </div>
+      <p class="stat" style="margin:6px 0 10px">The critic watched the whole render and wrote these, one per line with the timecode. Edit, add or delete anything: it saves in this browser for this render. Then copy it and paste it back to Claude.</p>
+      <textarea id="recText" spellcheck="true" rows="16" style="width:100%;box-sizing:border-box;font:13px/1.55 ui-monospace,Menlo,monospace;padding:12px;border-radius:10px;resize:vertical"></textarea>
+      <div class="toolbar" style="margin-top:10px;gap:8px;flex-wrap:wrap">
+        <button class="btn primary" id="recCopy">📋 Copy as prompt</button>
+        <button class="btn" id="recReset" title="Discard your edits and reload the critic's text">↺ Reset to critic</button>
+        <span class="stat" id="recSaved"></span>
+      </div>
+    </section>
     <div class="kn" id="kn"><div class="kn-slide center"><p class="kn-sub">Loading the latest render…</p></div></div>
 
     <details class="card kn-hide-present" style="margin-top:26px">
@@ -196,6 +209,27 @@
       else if (['ArrowDown', 'ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); list[Math.min(list.length - 1, cur + 1)]?.scrollIntoView({ behavior: 'smooth' }); }
       else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); list[Math.max(0, cur - 1)]?.scrollIntoView({ behavior: 'smooth' }); }
     });
+
+    // ---- editable recommendations → prompt (localStorage per render) ----
+    {
+      const ta = document.getElementById('recText'), meta = document.getElementById('recMeta'), saved = document.getElementById('recSaved');
+      const KEY = `duet.critic.recs.${crit.render || v}`;
+      const recs = Array.isArray(crit.recommendations) ? crit.recommendations : [];
+      const base = () => [`# Video review recommendations (${crit.render || v})`, `Render: ${crit.video}`, '',
+        ...recs.map((r, i) => `${i + 1}. [${r.at || 'general'}] ${r.scene ? r.scene + ' · ' : ''}${r.text}`), '',
+        'Apply these to the next render: edit spec/animation/plan.json (and the script or cards where needed), rebuild, re-capture, update /critic.'].join('\n');
+      const stored = localStorage.getItem(KEY);
+      ta.value = stored ?? base();
+      meta.textContent = `${recs.length} recommendation${recs.length === 1 ? '' : 's'} · ${crit.reviewedAt || ''}${stored != null ? ' · edited' : ''}`;
+      let tmr;
+      ta.addEventListener('input', () => { clearTimeout(tmr); saved.textContent = 'Saving…'; tmr = setTimeout(() => { localStorage.setItem(KEY, ta.value); saved.textContent = '✓ Saved in this browser'; }, 400); });
+      document.getElementById('recReset').onclick = () => { localStorage.removeItem(KEY); ta.value = base(); saved.textContent = '↺ Reset to the critic\'s text'; };
+      document.getElementById('recCopy').onclick = async (e) => {
+        const b = e.currentTarget;
+        try { await navigator.clipboard.writeText(ta.value); b.textContent = '✓ Copied: paste it to Claude'; } catch { ta.select(); b.textContent = 'Select-all done: ⌘C to copy'; }
+        setTimeout(() => { b.textContent = '📋 Copy as prompt'; }, 2200);
+      };
+    }
 
     // ---- fixes as one prompt ----
     document.getElementById('copyFixes').onclick = async (e) => {

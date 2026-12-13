@@ -1,13 +1,13 @@
 {
   "_about": "Keynote-style critique of the latest render, shown on /critic. Words are authored here after watching the render; the motion numbers on the page are computed from /data/animation-plan.json. Rewrite for every new render id.",
-  "render": "initial-format-v6",
-  "video": "/video/renders/initial-format-v6-animated.mp4",
+  "render": "initial-format-v8",
+  "video": "/video/renders/initial-format-v8-animated.mp4",
   "reviewedAt": "2026-12-13",
   "title": [
-    "Render v6.",
-    "It holds the centre."
+    "Render v8.",
+    "Every idea has a picture."
   ],
-  "subtitle": "The hook owns the frame, the hub is Duet, and every line arrives with the thing it connects. What works, what is left, scene by scene.",
+  "subtitle": "Nine supporting illustrations now land on the exact word they explain. What works, what is left, scene by scene.",
   "thresholds": {
     "movesPerTenSeconds": 6,
     "firstMoveSeconds": 2.5
@@ -16,16 +16,16 @@
     "headline": "It finally follows the voice.",
     "items": [
       {
-        "title": "Only what's being said is on screen.",
-        "why": "33 build-ins. S4's three facts land on “countries”, “waitlist”, “billing”. S7's bars rise as each agent is named. Your eye arrives where your ear already is."
+        "title": "The picture arrives with the word.",
+        "why": "“Lead” brings the found-lead phone, “first” brings first pass → judgement, “billing” brings the billing check, “usage” brings the weekly limit. The eye and the ear get the same idea at the same moment."
       },
       {
-        "title": "Lines arrive with what they connect.",
-        "why": "S3 and S5 no longer open on a web of lines to nowhere. Each connector draws on the same word as its node, so the diagram grows the way the sentence does."
+        "title": "Contrast, drawn.",
+        "why": "“Cannot out-memorise change / self-learn” and “you ask | Duet asks you” are split pictures: the argument of S2 and S3 reads in one glance, without a sentence on screen."
       },
       {
-        "title": "One drawing, three places.",
-        "why": "The still on /frames, the 🎞️ player and this MP4 are the same renderer. What you approve is exactly what ships."
+        "title": "A person at both ends.",
+        "why": "Your card opens S2, the Delivery Pilot card makes the ask on “Join”, and the film still ends on your face and LinkedIn."
       }
     ]
   },
@@ -33,19 +33,19 @@
     "headline": "Three things. Then it’s ready.",
     "items": [
       {
-        "title": "Lose the silhouette.",
-        "why": "S3 and S6 still give a third of the frame to a grey face-cam placeholder. S1 proves how much better a scene looks when the animation owns the frame.",
-        "do": "Record the face cam, or until then switch S3 and S6 to the full-slide layout (B or F) so the diagram gets the whole frame."
+        "title": "Check the claims inside the pictures.",
+        "why": "The billing card says “US / UK / EU (Approved)”, and the weekly-limit card says “85%” and “shared usage with Claude and Claude Code”. Neither is in the script or the source yet.",
+        "do": "Confirm both on publish day, or redraw the cards without the specifics ([CONFIRM])."
       },
       {
-        "title": "One ring, not two.",
-        "why": "In S2-4 the flywheel still sits on top of the slide’s own ring, with two sets of labels.",
-        "do": "Move the slide ring’s build to S2-5 so the flywheel is the only ring while “build, force it to its limits, fix it, repeat” is spoken."
+        "title": "Match the drawing style.",
+        "why": "The supplied visuals are warm pencil illustrations; the slides are dark navy UI. Side by side, they read as two films.",
+        "do": "Pick one: give the slides a paper texture, or put the illustrations on navy cards with the brand border."
       },
       {
-        "title": "Keep the art clean.",
-        "why": "In S8-3 the usage meter and its chips sit on top of the person in the heater illustration — the most memorable picture in the film.",
-        "do": "Move the S8-3 meter and chips to the right of the art, above the Delivery Pilot card."
+        "title": "Record your voice and face cam.",
+        "why": "Every card is timed to the Kokoro voice, and the face is still a photo.",
+        "do": "Record the v13 script and S3/S6 to camera, run word-timings, rebuild the plan and capture."
       }
     ]
   },
@@ -53,58 +53,56 @@
     "S1": {
       "name": "Hook",
       "verdict": "Keep",
-      "headline": "Centre stage.",
-      "critique": "No title bar, no face panel, no chips on top of the rows. The chart rises in the middle, the workspace builds row by row on its words, and the scene ends on the real Claude Duet workspace from the shot list. One idea at a time.",
+      "headline": "The lead, shown.",
+      "critique": "The found-lead notification lands on “lead” and leaves on “either”, so the “attention: outsourced” beat still gets the stage to itself.",
       "do": [
-        "Swap the C2-01 still for your own Claude Duet screen recording when you have it"
+        "Keep the phone card clear of the row highlight"
       ]
     },
     "S2": {
       "name": "Thesis",
-      "verdict": "Simplify",
-      "headline": "Two rings. One idea.",
-      "critique": "The bars rising on “every few months … better … expectations” are right. The career chips and the compounding curve support the line. But S2-4 stacks the flywheel on the slide's ring, and the “compounding” label sits on top of “expectations”.",
+      "verdict": "Keep",
+      "headline": "The thesis in two pictures.",
+      "critique": "“You cannot out-memorise the change” is now a picture that carries through “self-learn” and leaves on “build”, and “first pass, judgement” is a two-sided card instead of two chips.",
       "do": [
-        "Hide the slide ring until S2-5 (move its build to s2-5)",
-        "Move the curve label clear of the “expectations” label"
+        "Check the flywheel still reads after the split card leaves"
       ]
     },
     "S3": {
       "name": "What it is",
-      "verdict": "Simplify",
-      "headline": "The hub is Duet now.",
-      "critique": "Claude Duet sits at the centre on “Duet”, each channel arrives with its line, and its own computer in the cloud builds in above the hub on “computer” and plugs into it. The diagram finally tells the sentence. What still holds it back is the face panel taking the left third.",
+      "verdict": "Keep",
+      "headline": "You ask. Duet asks you.",
+      "critique": "The contrast picture makes the whole product idea before the diagram starts, and the HITL card with SEND ALL / EDIT shows “asks before anything sensitive” instead of saying it.",
       "do": [
-        "Switch S3 to a full-slide layout until the face cam is recorded",
-        "Let the HITL label hold into S3-6"
+        "Record this scene to camera for the face panel"
       ]
     },
     "S4": {
       "name": "What changed",
-      "verdict": "Keep",
-      "headline": "This is the model.",
-      "critique": "Map on “What changed?”. Each fact on its word. A spotlight on “that is the headline”. Nothing on screen that isn't being said. Every scene should feel like this one.",
+      "verdict": "Confirm",
+      "headline": "Billing, pictured — and unverified.",
+      "critique": "The billing country check lands on “billing” over the map. Its “US / UK / EU” line is not in the source.",
       "do": [
-        "Re-verify “150+ countries” and billing regions on publish day"
+        "Confirm or remove the regions on the card ([CONFIRM])"
       ]
     },
     "S5": {
-      "name": "Demo",
+      "name": "On my phone",
       "verdict": "Keep",
-      "headline": "The network grows with the sentence.",
-      "critique": "Second brain, Slack, email, GitHub, calendar, then Drive and Skool arrive in the order you mention them, each with its own line to Duet — nothing on screen before it is said. One shot overreaches: S5-4 runs a chip row and an assistant bubble at the same time.",
+      "headline": "Synced, visibly.",
+      "critique": "“It already knew my Claude history” now shows the phone with “synced from laptop” and the channels list, which also sets up “channels feel like Slack”.",
       "do": [
-        "In S5-4 keep the assistant bubble; drop the chip row or vice versa"
+        "Hold the phone card through “Channels” if it reads too fast"
       ]
     },
     "S6": {
       "name": "Three jobs",
       "verdict": "Keep",
-      "headline": "Three jobs. Three cards. Three words.",
-      "critique": "Each card lands on “Skool”, “invitations” and “sort”, and the captions under them read like the script on screen. The motion is right; the frame around it is not: the silhouette takes the left third.",
+      "headline": "Three jobs. Your face beside them.",
+      "critique": "Each card lands on “Skool”, “invitations” and “sort”, with emoji chips that read at a glance. The photo replaces the silhouette, so the left third finally belongs to someone.",
       "do": [
-        "Record the face cam for S6 or use the full-slide layout",
-        "Lift the S6-1 job chips above the caption band: “invites + fast replies” sits under the subtitles"
+        "Lift the S6-1 chips above the caption band",
+        "Record the face cam for S6"
       ]
     },
     "S7": {
@@ -119,15 +117,123 @@
     "S8": {
       "name": "The point and the ask",
       "verdict": "Keep",
-      "headline": "Warm picture. Clear ask.",
-      "critique": "The heater picture wipes in on “heater” and carries the Jevons idea. The ask lands on the Delivery Pilot card. One misstep: the usage meter in S8-3 sits on top of the person in the illustration.",
+      "headline": "The limit and the ask, as cards.",
+      "critique": "The Jevons infographic, then the weekly-limit card on “usage”, then the Delivery Pilot membership card on “Join”, then your face. Four beats, four pictures.",
       "do": [
-        "Move the S8-3 usage meter and its two chips off the illustration (right of the art, above the card)"
+        "Confirm the weekly-limit wording ([CONFIRM])",
+        "Re-confirm student eligibility and mentor details ([CONFIRM])"
       ]
     }
   },
   "oneMore": {
-    "headline": "The voice is the timeline.",
-    "body": "Every build-in and every line is anchored to a spoken word, not to a second. Record your own voice-over, run word-timings, rebuild the plan, and every card, bar, node and connector re-times itself to you. The last step between this draft and your film is your voice and your face."
-  }
+    "headline": "Show it, then say it.",
+    "body": "Every claim now has a picture that arrives on its word. Confirm what the pictures say, record your voice, and capture once more: the cards re-time themselves to you."
+  },
+  "recommendations": [
+    {
+      "at": "general",
+      "scene": "",
+      "text": "Sound: the mix measures −24.9 LUFS integrated. Normalise to about −14 LUFS (YouTube) with a −1 dBTP ceiling, or it will play noticeably quieter than other videos."
+    },
+    {
+      "at": "general",
+      "scene": "",
+      "text": "Pacing: each of the 7 scene cuts has about 1.5 s of silence (0:23, 0:54, 1:19, 1:32, 1:56 …). Tighten them to about 0.5 s; that saves roughly 7 s and keeps momentum."
+    },
+    {
+      "at": "general",
+      "scene": "",
+      "text": "Style: the supplied pencil illustrations and the dark navy slides read as two films. Put each illustration on a navy card with the brand border, or give the slides a paper texture."
+    },
+    {
+      "at": "0:02",
+      "scene": "S1",
+      "text": "0:02–0:08 is nearly empty: dark rows and one small chip while “Anthropic released Claude Duet to everyone” plays. Bring in the bot chips (Grok bot, ChatGPT Dots, Muse) on their words, or show the Duet launch screen."
+    },
+    {
+      "at": "0:10",
+      "scene": "S1",
+      "text": "The found-lead phone card is small in the top-right corner and overlaps the first row. Make it about 30% larger and centre it on the right half."
+    },
+    {
+      "at": "0:26",
+      "scene": "S2",
+      "text": "The “📈 compounding” label sits on top of the slide’s small “expectations” text. Move it above the bars."
+    },
+    {
+      "at": "0:40",
+      "scene": "S2",
+      "text": "The out-memorise card covers the S2 headline, and the flywheel ring peeks out under its bottom edge. Drop the card about 5% lower and hide the ring until the card leaves on “build”."
+    },
+    {
+      "at": "0:48",
+      "scene": "S2",
+      "text": "S2-5: the ring builds and is then covered by the first-pass card, with its arc still showing under the card. Either keep the ring and put the card on the left over the bars, or skip the ring build in S2-5."
+    },
+    {
+      "at": "1:14",
+      "scene": "S3",
+      "text": "The “🙋 HITL · human in the loop” label lands on the subtitles. Move it up to about y 0.70, under the HITL card."
+    },
+    {
+      "at": "1:28",
+      "scene": "S4",
+      "text": "1:28–1:32: the whole S4 slide dims for “the details can wait”, which reads as dead air. Keep it lit and highlight “what it does next” instead, or cut straight to S5."
+    },
+    {
+      "at": "1:34",
+      "scene": "S5",
+      "text": "S5-1 opens on a nearly empty frame (one small Claude Duet box), and the presenter circle is cut off at the bottom-left all through S5. Pull the camera out so the avatar is whole, and bring the synced-phone card in earlier, on “phone”."
+    },
+    {
+      "at": "1:40",
+      "scene": "S5",
+      "text": "S5-2 “Channels feel like Slack”: the camera crops the Claude Duet box at the bottom. Frame the Slack node and the Duet node together."
+    },
+    {
+      "at": "1:58",
+      "scene": "S6",
+      "text": "S6 camera push-ins crop the title “Three jobs, one loop” and the face panel, and the chips at the bottom (Skool repo → data source, invites, inbox) sit on the subtitles from 2:04 to 2:10. Lift the chips above y 0.80 and keep the title in frame."
+    },
+    {
+      "at": "2:24",
+      "scene": "S7",
+      "text": "S7 opens on an empty chart for about 2 s, with the Grok bot / ChatGPT Dots labels too faint. Start the first bar on the first beat and raise the label contrast."
+    },
+    {
+      "at": "2:34",
+      "scene": "S7",
+      "text": "2:34–2:40: the push-in crops “VALUE, NOT JUST COST” and cuts off the right bar and the value-check list. Use a wider camera or move the list inside the frame."
+    },
+    {
+      "at": "2:52",
+      "scene": "S8",
+      "text": "S8 opens on about 4 s of empty dark frame before the Jevons infographic on “auto-charge”. Bring in the heater picture or the S8 headline at the start."
+    },
+    {
+      "at": "2:56",
+      "scene": "S8",
+      "text": "The S8 headline says “DELIVERY PILOT · FREE FOR STUDENTS” during the Jevons point and the weekly-limit warning. Split S8 into “The point” and “The ask”, each with its own headline."
+    },
+    {
+      "at": "3:04",
+      "scene": "S8",
+      "text": "3:04–3:16: the heater art holds for about 12 s on the left half with the right half empty. Add the 🧥 then / 🔥 now chips large on the right, or push in slowly on the art."
+    },
+    {
+      "at": "3:22",
+      "scene": "S8",
+      "text": "Two membership cards: the supplied Delivery Pilot card sits over the slide’s own Membership card, and “🎓 free for students” is half hidden behind it and on the subtitles. Hide the slide card while the Delivery Pilot card is up, and move the label to the top right."
+    },
+    {
+      "at": "3:26",
+      "scene": "S8",
+      "text": "Confirm the claims printed inside the supplied cards before publishing: “US / UK / EU (Approved)” on the billing card, “85% · shared usage with Claude and Claude Code” on the weekly-limit card. [CONFIRM]"
+    },
+    {
+      "at": "general",
+      "scene": "",
+      "text": "Record your own voice and the S3/S6 face cam, run word-timings, rebuild the plan and capture: every card re-times itself to your delivery."
+    }
+  ]
 }

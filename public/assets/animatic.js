@@ -9,7 +9,7 @@
 //   camera: [[x, y, s], [x, y, s]],                 // viewport start → end (0–1, s = scale)
 //   fx: [{ type, at (0–1 of cell), dur (s), box?: [x,y,w,h], from?, to?, pos?, text?, dir? }] }
 // fx types: reveal (wipe in), pop (scale in), highlight (amber glow), dim (spotlight), arrow (draws),
-// label (chip), fadeout, link (a connector that draws in with its node, no arrowhead). Without camera/fx a cell falls back to its tween (Hold, Push in, Pull out,
+// label (chip), fadeout, clip (video footage, seeked to t), link (a connector that draws in with its node, no arrowhead). Without camera/fx a cell falls back to its tween (Hold, Push in, Pull out,
 // Pan left/right, Pop, Fade). Every pose is a pure function of (cell, t), so scrubbing, pausing and the
 // stills show exactly what plays. Sound comes from the render; a silent clock takes over if it can't play.
 (function () {
@@ -40,6 +40,10 @@
   .anx-fx .chipsx > div { flex: 0 0 auto; font: 800 1.35cqw/1 Arial, sans-serif; color: var(--text); background: rgba(19,26,48,.96); border: .15cqw solid var(--line); border-radius: 99px; padding: .8cqw 1.3cqw; box-shadow: 0 .5cqw 1.4cqw rgba(0,0,0,.5); }
   .anx-fx .chipsx > div.last { color: #111; background: var(--brand); border-color: var(--brand); font-size: 1.7cqw; box-shadow: 0 0 0 .4cqw rgba(245,158,11,.25), 0 0 3cqw rgba(245,158,11,.9); }
   .anx-fx .ins { position: absolute; border-radius: .8cqw; border: .2cqw solid var(--accent); background-repeat: no-repeat; box-shadow: 0 1.6cqw 4cqw rgba(0,0,0,.7); overflow: hidden; }
+  .anx-fx .ins.bare { border: 0; border-radius: 0; box-shadow: none; overflow: visible; background-size: contain !important; background-position: center !important; }
+  .anx-fx .clp { position: absolute; border-radius: .8cqw; border: .2cqw solid var(--accent); box-shadow: 0 1.6cqw 4cqw rgba(0,0,0,.7); overflow: hidden; background: #000; }
+  .anx-fx .clp canvas { width: 100%; height: 100%; display: block; }
+  .anx-fx .clp b { position: absolute; left: 0; top: 0; font: 800 1.1cqw Arial, sans-serif; color: #111; background: var(--accent); padding: .35cqw .8cqw; border-radius: 0 0 .6cqw 0; }
   .anx-fx .ins b { position: absolute; left: 0; right: 0; top: 0; font: 800 1.1cqw Arial, sans-serif; color: #111; background: var(--accent); padding: .35cqw .8cqw; }
   .anx-fx .cnt { position: absolute; transform: translateY(-50%); font: 900 3.6cqw/1 Arial, sans-serif; color: var(--brand); text-shadow: 0 .3cqw 1cqw rgba(0,0,0,.8); white-space: nowrap; }
   .anx-fx .cnt small { font-size: 1.5cqw; color: var(--text); margin-left: .6cqw; }
@@ -198,8 +202,22 @@
         c.style.backgroundImage = `url("${f.src}")`;
         c.style.backgroundSize = `${100 / w}% ${100 / h}%`;
         c.style.backgroundPosition = `${w < 1 ? (x / (1 - w)) * 100 : 0}% ${h < 1 ? (y / (1 - h)) * 100 : 0}%`;
+        if (f.bare) c.classList.add('bare');
         if (f.text) c.innerHTML = `<b>${esc(f.text)}</b>`;
         n.el = c;
+      } else if (f.type === 'clip' && f.box && f.src) {
+        // footage: a muted video seeked to the cell's time (pure function of t; the capture awaits the seek)
+        const c = place(Object.assign(document.createElement('div'), { className: 'clp' }), f.box);
+        // frames are painted into a canvas: headless Chrome screenshots a <video> layer at the wrong size
+        const cw = 1280, ch = Math.max(2, Math.round((cw * f.box[3] * 9) / (f.box[2] * 16)));
+        c.innerHTML = `<canvas width="${cw}" height="${ch}"></canvas>${f.text ? `<b>${esc(f.text)}</b>` : ''}`;
+        n.el = c; n.cv = c.querySelector('canvas');
+        n.vid = Object.assign(document.createElement('video'), { muted: true, playsInline: true, preload: 'auto', src: f.src });
+        n.paint = () => {
+          const vd = n.vid, w = vd.videoWidth, h = vd.videoHeight; if (!w || !h) return;
+          const s = Math.max(cw / w, ch / h), g = n.cv.getContext('2d');
+          g.drawImage(vd, (cw - w * s) / 2, (ch - h * s) / 2, w * s, h * s);
+        };
       } else if (f.type === 'counter' && f.pos) {
         const c = Object.assign(document.createElement('div'), { className: 'cnt' });
         c.style.left = pct(f.pos[0]); c.style.top = pct(f.pos[1]);
@@ -287,6 +305,20 @@
           if (n.line) { n.line.setAttribute('stroke-dashoffset', String(n.len * (1 - ease(ql)))); n.head.setAttribute('opacity', ql > 0.9 ? '1' : '0'); }
           break;
         }
+        case 'clip': {
+          const on = tl >= t0;
+          const off = f.until != null && f.until < 1 ? clamp01((tl - f.until * dur) / 0.35) : 0;
+          n.el.style.opacity = on ? Math.min(1, q * 2.5) * (1 - off) : 0;
+          n.el.style.transform = `scale(${0.94 + 0.06 * ease(q)})`;
+          const vd = n.vid.duration || 0;
+          const want = Math.max(0, (f.from || 0) + Math.max(0, tl - t0) * (f.rate || 1));
+          const target = vd ? Math.min(want, vd - 0.05) : want;
+          if (Math.abs((n.vid.currentTime || 0) - target) > 0.02) {
+            const seek = new Promise((ok) => { const done = () => ok(); n.vid.addEventListener('seeked', done, { once: true }); setTimeout(done, 3000); });
+            try { n.vid.currentTime = target; (v.pending || (v.pending = [])).push(seek.then(n.paint)); if (v.pending.length > 60) v.pending.splice(0, 30); /* the live player never awaits them */ } catch { /* not loaded yet */ }
+          } else n.paint();
+          break;
+        }
         case 'fadeout': n.el.style.opacity = ease(q); break;
         case 'bars': {
           const k = n.bars.length;
@@ -313,7 +345,8 @@
         }
         case 'inset': {
           const on = tl >= t0;
-          n.el.style.opacity = on ? Math.min(1, q * 2) : 0;
+          const off = f.until != null && f.until < 1 ? clamp01((tl - f.until * dur) / 0.35) : 0; // leaves on its cue
+          n.el.style.opacity = on ? Math.min(1, q * 2) * (1 - off) : 0;
           n.el.style.transform = `translateY(${(1 - ease(q)) * 6}cqw) scale(${0.92 + 0.08 * ease(q)})`;
           break;
         }
@@ -423,7 +456,7 @@
   /** Moves worth showing: covers that stay shut for the whole cell (component not spoken yet) are left out. */
   // hidden covers (at ≥ 1) and links already drawn by an earlier cell (instant at 0) are not moves of this cell
   function shownFx(cell) { return (cell.fx || []).filter((f) => !(f.type === 'cover' && (f.at || 0) >= 1) && !(f.type === 'link' && (f.dur || 0) <= 0.05)); }
-  const FX_WORD = { cover: 'builds in', reveal: 'wipe in', pop: 'pop in', highlight: 'glow', dim: 'spotlight', arrow: 'arrow draws', link: 'connects', label: 'chip', fadeout: 'fade to black', bars: 'bars grow', curve: 'curve draws', chips: 'chips arrive', inset: 'inset slides in', counter: 'counter ticks', fill: 'fills up', flywheel: 'flywheel spins', bubble: 'assistant asks' };
+  const FX_WORD = { cover: 'builds in', reveal: 'wipe in', pop: 'pop in', highlight: 'glow', dim: 'spotlight', arrow: 'arrow draws', link: 'connects', clip: 'footage plays', label: 'chip', fadeout: 'fade to black', bars: 'bars grow', curve: 'curve draws', chips: 'chips arrive', inset: 'inset slides in', counter: 'counter ticks', fill: 'fills up', flywheel: 'flywheel spins', bubble: 'assistant asks' };
   /** Numbered move list for the still's legend. */
   function moveList(cell) {
     const dur = Math.max(1 / FPS, cell.end - cell.start);

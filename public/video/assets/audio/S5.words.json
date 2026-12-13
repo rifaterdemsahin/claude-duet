@@ -1,6 +1,6 @@
 {
  "scene": "S5",
- "script": "v12 (S2 opens on “Every few months”)",
+ "script": "v13 (S3: my second brain + GitHub repos as context holders)",
  "text": "On my phone it already knew my Claude history, even chats from my laptop — slightly terrifying, very useful. Channels feel like Slack inside Duet. It drafts an email and lets you send or edit, which is my whole IT career in one button. It talks to you, gives updates, builds your projects, and repeats them the next day. I set it to triage my inbox. My apps are more active now, because the tools are getting their AI brains.",
  "voice": "bm_daniel",
  "audioDuration": 23.424,
@@ -8,36 +8,36 @@
   {
    "w": "On",
    "start": -0.004,
-   "end": 0.109
+   "end": 0.108
   },
   {
    "w": "my",
-   "start": 0.109,
-   "end": 0.284
+   "start": 0.108,
+   "end": 0.283
   },
   {
    "w": "phone",
-   "start": 0.284,
-   "end": 0.584
+   "start": 0.283,
+   "end": 0.583
   },
   {
    "w": "it",
-   "start": 0.584,
-   "end": 0.659
+   "start": 0.583,
+   "end": 0.658
   },
   {
    "w": "already",
-   "start": 0.659,
+   "start": 0.658,
    "end": 0.971
   },
   {
    "w": "knew",
    "start": 0.971,
-   "end": 1.134
+   "end": 1.133
   },
   {
    "w": "my",
-   "start": 1.134,
+   "start": 1.133,
    "end": 1.296
   },
   {
@@ -58,21 +58,21 @@
   {
    "w": "even",
    "start": 2.221,
-   "end": 2.559
+   "end": 2.558
   },
   {
    "w": "chats",
-   "start": 2.559,
+   "start": 2.558,
    "end": 2.871
   },
   {
    "w": "from",
    "start": 2.871,
-   "end": 3.009
+   "end": 3.008
   },
   {
    "w": "my",
-   "start": 3.009,
+   "start": 3.008,
    "end": 3.171
   },
   {
@@ -113,31 +113,31 @@
   {
    "w": ".",
    "start": 5.671,
-   "end": 5.784
+   "end": 5.783
   },
   {
    "w": "Channels",
-   "start": 5.784,
+   "start": 5.783,
    "end": 6.196
   },
   {
    "w": "feel",
    "start": 6.196,
-   "end": 6.409
+   "end": 6.408
   },
   {
    "w": "like",
-   "start": 6.409,
+   "start": 6.408,
    "end": 6.621
   },
   {
    "w": "Slack",
    "start": 6.621,
-   "end": 6.934
+   "end": 6.933
   },
   {
    "w": "inside",
-   "start": 6.934,
+   "start": 6.933,
    "end": 7.421
   },
   {
@@ -158,56 +158,56 @@
   {
    "w": "drafts",
    "start": 8.271,
-   "end": 8.659
+   "end": 8.658
   },
   {
    "w": "an",
-   "start": 8.659,
-   "end": 8.784
+   "start": 8.658,
+   "end": 8.783
   },
   {
    "w": "email",
-   "start": 8.784,
+   "start": 8.783,
    "end": 9.121
   },
   {
    "w": "and",
    "start": 9.121,
-   "end": 9.234
+   "end": 9.233
   },
   {
    "w": "lets",
-   "start": 9.234,
-   "end": 9.409
+   "start": 9.233,
+   "end": 9.408
   },
   {
    "w": "you",
-   "start": 9.409,
-   "end": 9.534
+   "start": 9.408,
+   "end": 9.533
   },
   {
    "w": "send",
-   "start": 9.534,
+   "start": 9.533,
    "end": 9.896
   },
   {
    "w": "or",
    "start": 9.896,
-   "end": 10.059
+   "end": 10.058
   },
   {
    "w": "edit",
-   "start": 10.059,
+   "start": 10.058,
    "end": 10.446
   },
   {
    "w": ",",
    "start": 10.446,
-   "end": 10.509
+   "end": 10.508
   },
   {
    "w": "which",
-   "start": 10.509,
+   "start": 10.508,
    "end": 10.696
   },
   {
@@ -223,11 +223,11 @@
   {
    "w": "whole",
    "start": 10.996,
-   "end": 11.259
+   "end": 11.258
   },
   {
    "w": "IT",
-   "start": 11.259,
+   "start": 11.258,
    "end": 11.696
   },
   {

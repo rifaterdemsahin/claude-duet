@@ -1,6 +1,35 @@
 {
-  "updatedAt": "2026-12-13T09:52:38.787Z",
+  "updatedAt": "2026-12-13T10:35:39.542Z",
   "entries": [
+    {
+      "version": "0.57.0",
+      "date": "2026-12-13",
+      "at": "2026-12-13T10:35:39.515Z",
+      "title": "Render v8: supporting visuals on their spoken lines",
+      "items": [
+        "Nine supporting illustrations (public/video/assets/visuals/) land as inset cards on the word they illustrate, each box sized to the image's aspect ratio:",
+        "A card that carries across a cut re-appears instantly in the next cell (dur 0.05) so it does not blink.",
+        "/critic recommendations → prompt: the critic watches the whole render (frames every 2 s plus the sound) and writes timed recommendations to critique.json recommendations[] (at, scene, text).",
+        "Fixes found by watching the whole render:",
+        "Render initial-format-v8 (same draft and voice as v7) is current on /review; /critic reviews it."
+      ]
+    },
+    {
+      "version": "0.56.0",
+      "date": "2026-12-13",
+      "at": "2026-12-13T10:15:20.708Z",
+      "title": "Render v7 from the v6 review: your face, real Duet UI, B-roll, Jevons infographic, emojis",
+      "items": [
+        "Show, not tell: every chip, label, bubble and bar label in the animation plan carries an emoji (☀️ morning brief, 🙋 HITL, 💳 auto-charge, 📊 usage …).",
+        "Presenter on screen: tools/render/make-cards.py (new) builds cards as HTML → headless Chrome screenshots (so emoji render): the presenter photo, a name card (face, Rifat Erdem Sahin, 🏢 IBM · 🪟 Microsoft, LinkedIn) t…",
+        "S2-2 shows the actual Claude Duet UI from the shot list (C2-03, Duet’s welcome “… come to you when something needs you”), with the other creator’s name blurred.",
+        "Script v13: S3 says “I use my second brain and my GitHub repos as context holders.”",
+        "Footage: a new clip move plays muted video in a box, seeked to the cell time (the capture awaits each seek), with rate, from and until.",
+        "S8 infographic: auto-charge × Jevons paradox in the centre (🤖 AI does more → 📈 we use more → 💳 auto-charge tops up → 🔁 usage and spend rise) from “auto-charge” until “like”, then the heater picture.",
+        "Critic fixes: one ring in S2-4 (the slide ring now builds on S2-5); the S8-3 usage meter and chips moved off the illustration; the silhouette is gone.",
+        "Render initial-format-v7 (3:33) is current on /review, /critic reviews it, and /render lists the cards step."
+      ]
+    },
     {
       "version": "0.55.0",
       "date": "2026-12-13",

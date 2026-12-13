@@ -8,6 +8,8 @@
 export const FPS = 30;
 
 export function cellStart(f) {
+  // the end card starts at lineStart when that is earlier (an outro hold appended after the last line), else at t
+  if (f.kind === 'end' && Number.isFinite(Number(f.lineStart)) && Number(f.lineStart) < Number(f.t)) return Number(f.lineStart);
   if (f.manual || f.kind === 'manual' || f.kind === 'end') return Number(f.t) || 0;
   if (f.first || f.kind === 'scene-start') return Number(f.sceneStart ?? f.lineStart ?? f.t) || 0;
   return Number(f.lineStart ?? f.t) || 0;

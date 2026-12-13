@@ -1,0 +1,63 @@
+{
+  "script": "v13 (S3: my second brain + GitHub repos as context holders)",
+  "total": 212.877333,
+  "scenes": [
+    {
+      "scene": "S1",
+      "layout": "F",
+      "audio_s": 23.06,
+      "video_s": 24.06,
+      "onscreen": "CLAUDE DUET \u00b7 3-MINUTE EXPLAINER"
+    },
+    {
+      "scene": "S2",
+      "layout": "C",
+      "audio_s": 30.14,
+      "video_s": 31.14,
+      "onscreen": "EXPECTATIONS \u2191 \u00b7 BUILD \u2192 FIX \u2192 ADAPT"
+    },
+    {
+      "scene": "S3",
+      "layout": "A",
+      "audio_s": 23.83,
+      "video_s": 24.83,
+      "onscreen": "IT MESSAGES YOU FIRST \u00b7 OWN CLOUD COMPUTER \u00b7 ASKS FIRST"
+    },
+    {
+      "scene": "S4",
+      "layout": "C",
+      "audio_s": 12.12,
+      "video_s": 13.12,
+      "onscreen": "150+ COUNTRIES \u00b7 WAITLIST POSSIBLE \u00b7 BILLING COUNTRY"
+    },
+    {
+      "scene": "S5",
+      "layout": "B",
+      "audio_s": 23.42,
+      "video_s": 24.42,
+      "onscreen": "HISTORY \u00b7 CHANNELS \u00b7 SEND/EDIT \u00b7 VOICE \u00b7 TASKS \u00b7 MAKE"
+    },
+    {
+      "scene": "S6",
+      "layout": "A",
+      "audio_s": 26.57,
+      "video_s": 27.57,
+      "onscreen": "REPO AS DATA \u00b7 INVITES + FAST REPLIES \u00b7 INBOX TRIAGE"
+    },
+    {
+      "scene": "S7",
+      "layout": "C",
+      "audio_s": 26.71,
+      "video_s": 27.71,
+      "onscreen": "VALUE, NOT JUST COST"
+    },
+    {
+      "scene": "S8",
+      "layout": "C",
+      "audio_s": 35.4,
+      "video_s": 36.4,
+      "onscreen": "DELIVERY PILOT \u00b7 FREE FOR STUDENTS"
+    }
+  ],
+  "outro_s": 3.5
+}

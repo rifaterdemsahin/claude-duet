@@ -139,7 +139,9 @@ if (isDraft) {
     });
   }
   console.log(`sentence timing: ${timed}/${scenes.length} scenes from Kokoro word timings`);
-  frames.push({ kind: 'end', keyBase: 'end', imgKey: 'end', t: r2(Math.max(0, totalDuration - 0.1)), si: scenes.length - 1, line: '', lineStart: totalDuration, lineEnd: totalDuration });
+  // the end cell starts where the outro card starts (initial-format-render.py appends OUTRO_S seconds), else at the very end
+  const outroAt = r2(Math.max(0, totalDuration - (Number(rj.outro_s) || 0)));
+  frames.push({ kind: 'end', keyBase: 'end', imgKey: 'end', t: r2(Math.max(0, totalDuration - 0.1)), si: scenes.length - 1, line: '', lineStart: outroAt, lineEnd: totalDuration });
   scenes = scenes.map(({ audioStart, audioDur, ...s }) => s);
 } else {
   const scenesFile = JSON.parse(await readFile(join(VIDEO, 'scenes.json'), 'utf8'));

@@ -536,7 +536,7 @@ function sanitizeMotion(m) {
   const n = (v, a = 0, b = 1) => Math.min(b, Math.max(a, Number(v) || 0));
   const r = (v) => Number(v.toFixed(3));
   const pt = (p) => Array.isArray(p) && p.length >= 2 ? [r(n(p[0])), r(n(p[1]))] : null;
-  const FX = ['reveal', 'pop', 'highlight', 'dim', 'arrow', 'label', 'fadeout', 'bars', 'curve', 'chips', 'inset', 'counter', 'fill', 'flywheel', 'bubble', 'cover', 'link'];
+  const FX = ['reveal', 'pop', 'highlight', 'dim', 'arrow', 'label', 'fadeout', 'bars', 'curve', 'chips', 'inset', 'counter', 'fill', 'flywheel', 'bubble', 'cover', 'link', 'clip'];
   const strs = (a, max = 8) => (Array.isArray(a) ? a.slice(0, max).map((x) => String(x).slice(0, 40)) : undefined);
   const cam = Array.isArray(m.camera) && m.camera.length === 2 && m.camera.every((c) => Array.isArray(c) && c.length === 3)
     ? m.camera.map((c) => { const sc = n(c[2], 0.2, 1); return [r(n(c[0], 0, 1 - sc)), r(n(c[1], 0, 1 - sc)), r(sc)]; }) : null;
@@ -552,7 +552,11 @@ function sanitizeMotion(m) {
     if (strs(f.items)) o.items = strs(f.items);
     if (Array.isArray(f.values)) o.values = f.values.slice(0, 12).map((v) => r(n(v)));
     if (Array.isArray(f.crop) && f.crop.length === 4) o.crop = f.crop.map((v) => r(n(v)));
-    if (typeof f.src === 'string' && /^\/(video|storyboard|previs|shotlist)\/[\w./-]{1,180}\.(jpe?g|png|webp)$/.test(f.src) && !f.src.includes('..')) o.src = f.src;
+    if (typeof f.src === 'string' && /^\/(video|storyboard|previs|shotlist)\/[\w./-]{1,180}\.(jpe?g|png|webp|mp4)$/.test(f.src) && !f.src.includes('..')) o.src = f.src;
+    if (f.until !== undefined) o.until = r(n(f.until));
+    if (f.bare === true) o.bare = true;
+    if (typeof f.from === 'number') o.from = r(n(f.from, 0, 600));
+    if (f.rate !== undefined) o.rate = r(n(f.rate, 0.1, 4));
     if (f.n0 !== undefined) o.n0 = Math.round(n(f.n0, -1e6, 1e6));
     if (f.n1 !== undefined) o.n1 = Math.round(n(f.n1, -1e6, 1e6));
     if (f.who) o.who = String(f.who).slice(0, 30);

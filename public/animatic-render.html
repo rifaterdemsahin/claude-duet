@@ -69,6 +69,7 @@
         capText.style.opacity = String(Math.min(1, k / 0.55));
       }
       await Promise.all([...stage.querySelectorAll('img')].map((im) => (im.complete ? null : im.decode().catch(() => {}))));
+      if (view.pending && view.pending.length) { const p = view.pending; view.pending = []; await Promise.all(p); } // footage seeks
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       return n;
     };

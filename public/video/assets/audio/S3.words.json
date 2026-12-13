@@ -1,444 +1,464 @@
 {
  "scene": "S3",
- "script": "v12 (S2 opens on “Every few months”)",
- "text": "So what is it? Normal Claude waits for a question. Duet messages you first: every morning, a short brief of what needs you and what can wait. It watches email, calendar and Slack, and uses your own data sources — a second brain, a GitHub repo — as context. It has its own computer in the cloud, so bigger jobs keep running, and it asks before anything sensitive. A junior colleague with better manners.",
+ "script": "v13 (S3: my second brain + GitHub repos as context holders)",
+ "text": "So what is it? Normal Claude waits for a question. Duet messages you first: every morning, a short brief of what needs you and what can wait. It watches email, calendar and Slack, and uses your own data sources as context — I use my second brain and my GitHub repos as context holders. It has its own computer in the cloud, so bigger jobs keep running, and it asks before anything sensitive. A junior colleague with better manners.",
  "voice": "bm_daniel",
- "audioDuration": 22.056,
+ "audioDuration": 23.832,
  "words": [
   {
    "w": "So",
-   "start": 0.039,
-   "end": 0.189
+   "start": 0.037,
+   "end": 0.187
   },
   {
    "w": "what",
-   "start": 0.189,
-   "end": 0.389
+   "start": 0.187,
+   "end": 0.387
   },
   {
    "w": "is",
-   "start": 0.389,
-   "end": 0.539
+   "start": 0.387,
+   "end": 0.537
   },
   {
    "w": "it",
-   "start": 0.539,
-   "end": 0.689
+   "start": 0.537,
+   "end": 0.687
   },
   {
    "w": "?",
-   "start": 0.689,
-   "end": 0.739
+   "start": 0.687,
+   "end": 0.737
   },
   {
    "w": "Normal",
-   "start": 0.739,
-   "end": 1.089
+   "start": 0.737,
+   "end": 1.087
   },
   {
    "w": "Claude",
-   "start": 1.089,
-   "end": 1.414
+   "start": 1.087,
+   "end": 1.412
   },
   {
    "w": "waits",
-   "start": 1.414,
-   "end": 1.664
+   "start": 1.412,
+   "end": 1.662
   },
   {
    "w": "for",
-   "start": 1.664,
-   "end": 1.776
+   "start": 1.662,
+   "end": 1.774
   },
   {
    "w": "a",
-   "start": 1.776,
-   "end": 1.839
+   "start": 1.774,
+   "end": 1.837
   },
   {
    "w": "question",
-   "start": 1.839,
-   "end": 2.539
+   "start": 1.837,
+   "end": 2.537
   },
   {
    "w": ".",
-   "start": 2.539,
-   "end": 2.639
+   "start": 2.537,
+   "end": 2.637
   },
   {
    "w": "Duet",
-   "start": 2.639,
-   "end": 2.964
+   "start": 2.637,
+   "end": 2.962
   },
   {
    "w": "messages",
-   "start": 2.964,
-   "end": 3.414
+   "start": 2.962,
+   "end": 3.412
   },
   {
    "w": "you",
-   "start": 3.414,
-   "end": 3.551
+   "start": 3.412,
+   "end": 3.549
   },
   {
    "w": "first",
-   "start": 3.551,
-   "end": 4.089
+   "start": 3.549,
+   "end": 4.087
   },
   {
    "w": ":",
-   "start": 4.089,
-   "end": 4.189
+   "start": 4.087,
+   "end": 4.187
   },
   {
    "w": "every",
-   "start": 4.189,
-   "end": 4.464
+   "start": 4.187,
+   "end": 4.487
   },
   {
    "w": "morning",
-   "start": 4.464,
-   "end": 4.789
+   "start": 4.487,
+   "end": 4.837
   },
   {
    "w": ",",
-   "start": 4.789,
-   "end": 4.826
+   "start": 4.837,
+   "end": 4.887
   },
   {
    "w": "a",
-   "start": 4.826,
-   "end": 4.926
+   "start": 4.887,
+   "end": 4.999
   },
   {
    "w": "short",
-   "start": 4.926,
-   "end": 5.214
+   "start": 4.999,
+   "end": 5.287
   },
   {
    "w": "brief",
-   "start": 5.214,
-   "end": 5.501
+   "start": 5.287,
+   "end": 5.549
   },
   {
    "w": "of",
-   "start": 5.501,
-   "end": 5.576
+   "start": 5.549,
+   "end": 5.624
   },
   {
    "w": "what",
-   "start": 5.576,
-   "end": 5.714
+   "start": 5.624,
+   "end": 5.762
   },
   {
    "w": "needs",
-   "start": 5.714,
-   "end": 5.989
+   "start": 5.762,
+   "end": 6.037
   },
   {
    "w": "you",
-   "start": 5.989,
-   "end": 6.101
+   "start": 6.037,
+   "end": 6.174
   },
   {
    "w": "and",
-   "start": 6.101,
-   "end": 6.214
+   "start": 6.174,
+   "end": 6.287
   },
   {
    "w": "what",
-   "start": 6.214,
-   "end": 6.389
+   "start": 6.287,
+   "end": 6.487
   },
   {
    "w": "can",
-   "start": 6.389,
-   "end": 6.564
+   "start": 6.487,
+   "end": 6.662
   },
   {
    "w": "wait",
-   "start": 6.564,
-   "end": 7.114
+   "start": 6.662,
+   "end": 7.187
   },
   {
    "w": ".",
-   "start": 7.114,
-   "end": 7.189
+   "start": 7.187,
+   "end": 7.262
   },
   {
    "w": "It",
-   "start": 7.189,
-   "end": 7.314
+   "start": 7.262,
+   "end": 7.387
   },
   {
    "w": "watches",
-   "start": 7.314,
-   "end": 7.701
+   "start": 7.387,
+   "end": 7.774
   },
   {
    "w": "email",
-   "start": 7.701,
-   "end": 8.014
+   "start": 7.774,
+   "end": 8.087
   },
   {
    "w": ",",
-   "start": 8.014,
-   "end": 8.064
+   "start": 8.087,
+   "end": 8.137
   },
   {
    "w": "calendar",
-   "start": 8.064,
-   "end": 8.514
+   "start": 8.137,
+   "end": 8.587
   },
   {
    "w": "and",
-   "start": 8.514,
-   "end": 8.651
+   "start": 8.587,
+   "end": 8.724
   },
   {
    "w": "Slack",
-   "start": 8.651,
-   "end": 9.064
+   "start": 8.724,
+   "end": 9.137
   },
   {
    "w": ",",
-   "start": 9.064,
-   "end": 9.114
+   "start": 9.137,
+   "end": 9.187
   },
   {
    "w": "and",
-   "start": 9.114,
-   "end": 9.239
+   "start": 9.187,
+   "end": 9.312
   },
   {
    "w": "uses",
-   "start": 9.239,
-   "end": 9.526
+   "start": 9.312,
+   "end": 9.599
   },
   {
    "w": "your",
-   "start": 9.526,
-   "end": 9.639
+   "start": 9.599,
+   "end": 9.712
   },
   {
    "w": "own",
-   "start": 9.639,
-   "end": 9.839
+   "start": 9.712,
+   "end": 9.912
   },
   {
    "w": "data",
-   "start": 9.839,
-   "end": 10.176
+   "start": 9.912,
+   "end": 10.274
   },
   {
    "w": "sources",
-   "start": 10.176,
-   "end": 10.726
-  },
-  {
-   "w": "—",
-   "start": 10.726,
-   "end": 10.776
-  },
-  {
-   "w": "a",
-   "start": 10.776,
-   "end": 10.864
-  },
-  {
-   "w": "second",
-   "start": 10.864,
-   "end": 11.214
-  },
-  {
-   "w": "brain",
-   "start": 11.214,
-   "end": 11.614
-  },
-  {
-   "w": ",",
-   "start": 11.614,
-   "end": 11.651
-  },
-  {
-   "w": "a",
-   "start": 11.651,
-   "end": 11.714
-  },
-  {
-   "w": "GitHub",
-   "start": 11.714,
-   "end": 12.089
-  },
-  {
-   "w": "repo",
-   "start": 12.089,
-   "end": 12.489
-  },
-  {
-   "w": "—",
-   "start": 12.489,
-   "end": 12.551
+   "start": 10.274,
+   "end": 10.687
   },
   {
    "w": "as",
-   "start": 12.551,
-   "end": 12.689
+   "start": 10.687,
+   "end": 10.837
   },
   {
    "w": "context",
-   "start": 12.689,
-   "end": 13.664
+   "start": 10.837,
+   "end": 11.612
   },
   {
-   "w": ".",
-   "start": 13.664,
-   "end": 13.864
+   "w": "—",
+   "start": 11.612,
+   "end": 11.687
   },
   {
-   "w": "It",
-   "start": 13.772,
-   "end": 13.897
+   "w": "I",
+   "start": 11.687,
+   "end": 11.812
   },
   {
-   "w": "has",
-   "start": 13.897,
-   "end": 14.072
+   "w": "use",
+   "start": 11.812,
+   "end": 12.012
   },
   {
-   "w": "its",
-   "start": 14.072,
-   "end": 14.247
+   "w": "my",
+   "start": 12.012,
+   "end": 12.199
   },
   {
-   "w": "own",
-   "start": 14.247,
-   "end": 14.497
+   "w": "second",
+   "start": 12.199,
+   "end": 12.562
   },
   {
-   "w": "computer",
-   "start": 14.497,
-   "end": 14.997
-  },
-  {
-   "w": "in",
-   "start": 14.997,
-   "end": 15.084
-  },
-  {
-   "w": "the",
-   "start": 15.084,
-   "end": 15.172
-  },
-  {
-   "w": "cloud",
-   "start": 15.172,
-   "end": 15.722
-  },
-  {
-   "w": ",",
-   "start": 15.722,
-   "end": 15.822
-  },
-  {
-   "w": "so",
-   "start": 15.822,
-   "end": 16.009
-  },
-  {
-   "w": "bigger",
-   "start": 16.009,
-   "end": 16.284
-  },
-  {
-   "w": "jobs",
-   "start": 16.284,
-   "end": 16.672
-  },
-  {
-   "w": "keep",
-   "start": 16.672,
-   "end": 16.897
-  },
-  {
-   "w": "running",
-   "start": 16.897,
-   "end": 17.297
-  },
-  {
-   "w": ",",
-   "start": 17.297,
-   "end": 17.372
+   "w": "brain",
+   "start": 12.562,
+   "end": 12.924
   },
   {
    "w": "and",
-   "start": 17.372,
-   "end": 17.484
+   "start": 12.924,
+   "end": 13.024
+  },
+  {
+   "w": "my",
+   "start": 13.024,
+   "end": 13.162
+  },
+  {
+   "w": "GitHub",
+   "start": 13.162,
+   "end": 13.537
+  },
+  {
+   "w": "repos",
+   "start": 13.537,
+   "end": 13.987
+  },
+  {
+   "w": "as",
+   "start": 13.987,
+   "end": 14.137
+  },
+  {
+   "w": "context",
+   "start": 14.137,
+   "end": 14.687
+  },
+  {
+   "w": "holders",
+   "start": 14.687,
+   "end": 15.487
+  },
+  {
+   "w": ".",
+   "start": 15.487,
+   "end": 15.662
+  },
+  {
+   "w": "It",
+   "start": 15.557,
+   "end": 15.682
+  },
+  {
+   "w": "has",
+   "start": 15.682,
+   "end": 15.857
+  },
+  {
+   "w": "its",
+   "start": 15.857,
+   "end": 16.032
+  },
+  {
+   "w": "own",
+   "start": 16.032,
+   "end": 16.282
+  },
+  {
+   "w": "computer",
+   "start": 16.282,
+   "end": 16.782
+  },
+  {
+   "w": "in",
+   "start": 16.782,
+   "end": 16.87
+  },
+  {
+   "w": "the",
+   "start": 16.87,
+   "end": 16.957
+  },
+  {
+   "w": "cloud",
+   "start": 16.957,
+   "end": 17.507
+  },
+  {
+   "w": ",",
+   "start": 17.507,
+   "end": 17.607
+  },
+  {
+   "w": "so",
+   "start": 17.607,
+   "end": 17.795
+  },
+  {
+   "w": "bigger",
+   "start": 17.795,
+   "end": 18.07
+  },
+  {
+   "w": "jobs",
+   "start": 18.07,
+   "end": 18.457
+  },
+  {
+   "w": "keep",
+   "start": 18.457,
+   "end": 18.682
+  },
+  {
+   "w": "running",
+   "start": 18.682,
+   "end": 19.082
+  },
+  {
+   "w": ",",
+   "start": 19.082,
+   "end": 19.157
+  },
+  {
+   "w": "and",
+   "start": 19.157,
+   "end": 19.27
   },
   {
    "w": "it",
-   "start": 17.484,
-   "end": 17.572
+   "start": 19.27,
+   "end": 19.357
   },
   {
    "w": "asks",
-   "start": 17.572,
-   "end": 17.947
+   "start": 19.357,
+   "end": 19.732
   },
   {
    "w": "before",
-   "start": 17.947,
-   "end": 18.322
+   "start": 19.732,
+   "end": 20.107
   },
   {
    "w": "anything",
-   "start": 18.322,
-   "end": 18.734
+   "start": 20.107,
+   "end": 20.52
   },
   {
    "w": "sensitive",
-   "start": 18.734,
-   "end": 19.647
+   "start": 20.52,
+   "end": 21.432
   },
   {
    "w": ".",
-   "start": 19.647,
-   "end": 19.759
+   "start": 21.432,
+   "end": 21.545
   },
   {
    "w": "A",
-   "start": 19.759,
-   "end": 19.884
+   "start": 21.545,
+   "end": 21.67
   },
   {
    "w": "junior",
-   "start": 19.884,
-   "end": 20.272
+   "start": 21.67,
+   "end": 22.057
   },
   {
    "w": "colleague",
-   "start": 20.272,
-   "end": 20.709
+   "start": 22.057,
+   "end": 22.495
   },
   {
    "w": "with",
-   "start": 20.709,
-   "end": 20.872
+   "start": 22.495,
+   "end": 22.657
   },
   {
    "w": "better",
-   "start": 20.872,
-   "end": 21.147
+   "start": 22.657,
+   "end": 22.932
   },
   {
    "w": "manners",
-   "start": 21.147,
-   "end": 21.897
+   "start": 22.932,
+   "end": 23.682
   },
   {
    "w": ".",
-   "start": 21.897,
-   "end": 22.072
+   "start": 23.682,
+   "end": 23.857
   }
  ]
 }

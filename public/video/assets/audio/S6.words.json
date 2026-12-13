@@ -1,6 +1,6 @@
 {
  "scene": "S6",
- "script": "v12 (S2 opens on “Every few months”)",
+ "script": "v13 (S3: my second brain + GitHub repos as context holders)",
  "text": "I gave it three jobs: use my Skool community, which is cloned to a repo, as a data source; draft and send member invitations or fast replies proactively; and sort my inbox every morning into reply today, can wait, ignore. It read the repo, drafted the replies, checked who needed an invite, and asked before sending. At my volume I do not read everything, so it takes the admin and I keep the judgement. Useful if you already have Claude and proactive work to hand it.",
  "voice": "bm_daniel",
  "audioDuration": 26.568,

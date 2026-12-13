@@ -2,6 +2,36 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.57.0 · Render v8: supporting visuals on their spoken lines
+
+- Nine supporting illustrations (`public/video/assets/visuals/`) land as `inset` cards on the word they illustrate, each box sized to the image's aspect ratio:
+  - S1-4 *found lead* phone on “lead”, gone on “either”;
+  - S2-3 *cannot out-memorise change / self-learn*, held into S2-4 until “build”;
+  - S2-5 *first pass: Claude Duet → judgement: you* on “first”;
+  - S3-2 *you ask | Duet asks you*, held into S3-3 until “every”;
+  - S3-5 *HITL* drafted reply with SEND ALL / EDIT on “asks”;
+  - S4-2 *billing country check* on “billing”;
+  - S5-1 *synced from laptop* phone with channels on “history”;
+  - S8-3 *weekly limit* on “usage”;
+  - S8-5 *Delivery Pilot* membership card on “Join”, before the outro.
+- A card that carries across a cut re-appears instantly in the next cell (`dur` 0.05) so it does not blink.
+- **`/critic` recommendations → prompt:** the critic watches the whole render (frames every 2 s plus the sound) and writes timed recommendations to `critique.json` `recommendations[]` (`at`, `scene`, `text`). `/critic` shows them in an editable text box that autosaves per render in the browser (`localStorage`), with **📋 Copy as prompt** to paste back to Claude and **↺ Reset to critic**.
+- **Fixes found by watching the whole render:**
+  - The `clip` footage was painted at the wrong size in headless Chrome, leaving the right two-thirds black. Frames now paint into a `<canvas>`.
+  - The outro end card never showed, because the `end` cell started at the last frame. `extract-frames.mjs` now starts it at `total − outro_s`, and `cellPlan` honours an earlier `lineStart` for the end card. v7's animated MP4 still has both faults; v8 is the fixed one.
+- Render `initial-format-v8` (same draft and voice as v7) is current on `/review`; `/critic` reviews it.
+
+## 0.56.0 · Render v7 from the v6 review: your face, real Duet UI, B-roll, Jevons infographic, emojis
+
+- **Show, not tell:** every chip, label, bubble and bar label in the animation plan carries an emoji (☀️ morning brief, 🙋 HITL, 💳 auto-charge, 📊 usage …).
+- **Presenter on screen:** `tools/render/make-cards.py` (new) builds cards as HTML → headless Chrome screenshots (so emoji render): the presenter photo, a name card (face, Rifat Erdem Sahin, 🏢 IBM · 🪟 Microsoft, LinkedIn) that slides into the empty right half of S2 on “IBM”, and a 1920×1080 outro. The draft render puts the photo in the layout-A face panel (S3, S6) and the B/C corner circles instead of the silhouette, and appends a 3.5 s end card so the film **ends on your face** (`OUTRO_S`).
+- **S2-2 shows the actual Claude Duet UI** from the shot list (C2-03, Duet’s welcome “… come to you when something needs you”), with the other creator’s name blurred.
+- **Script v13:** S3 says “I use my second brain and my GitHub repos as context holders.”
+- **Footage:** a new `clip` move plays muted video in a box, seeked to the cell time (the capture awaits each seek), with `rate`, `from` and `until`. S3-6 cuts to junior-developer B-roll generated in Canva (`public/video/assets/broll/junior-dev.mp4`) on “a junior colleague with better manners”.
+- **S8 infographic:** auto-charge × Jevons paradox in the centre (🤖 AI does more → 📈 we use more → 💳 auto-charge tops up → 🔁 usage and spend rise) from “auto-charge” until “like”, then the heater picture. `inset` gains `bare` (no frame, whole image) and `until` (leaves on a cue).
+- **Critic fixes:** one ring in S2-4 (the slide ring now builds on S2-5); the S8-3 usage meter and chips moved off the illustration; the silhouette is gone.
+- **Render `initial-format-v7`** (3:33) is current on `/review`, `/critic` reviews it, and `/render` lists the cards step.
+
 ## 0.55.0 · Download links on /render
 
 - **⬇ Downloads on `/render`:** every render row and the player list the files that exist for it, each a real `download` link with a clear file name: 🎞️ animated MP4 (`<id>-animated.mp4`), 🎬 draft MP4 (`<id>-draft.mp4`), 💬 subtitles (`.ass`), 🔤 captions JSON and 📄 scene report, with MP4 sizes. The main download under the player is highlighted. `GET /api/renders` now returns `files: {ass, captions, report}` beside `draft` and `animated`.

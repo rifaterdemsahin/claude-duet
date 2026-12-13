@@ -1,6 +1,6 @@
 {
- "render": "initial-format-v6",
- "builtAt": "2026-12-13T09:37:34.273Z",
+ "render": "initial-format-v8",
+ "builtAt": "2026-12-13T10:34:43.851Z",
  "source": "spec/animation/plan.json",
  "frames": {
   "s1-1": {
@@ -25,7 +25,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s1-plate.jpg",
      "box": [
       0.085,
       0.274,
@@ -38,7 +38,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s1-plate.jpg",
      "box": [
       0.085,
       0.45,
@@ -51,7 +51,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s1-plate.jpg",
      "box": [
       0.085,
       0.626,
@@ -70,11 +70,11 @@
       0.62
      ],
      "labels": [
-      "chat",
-      "copilot",
-      "agents",
-      "bots",
-      "Claude Duet"
+      "💬 chat",
+      "🧑‍✈️ copilot",
+      "🤖 agents",
+      "🦾 bots",
+      "✨ Claude Duet"
      ],
      "values": [
       0.12,
@@ -94,7 +94,7 @@
       0.68,
       0.54
      ],
-     "text": "skills expected"
+     "text": "📈 skills expected"
     }
    ]
   },
@@ -131,7 +131,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s1-plate.jpg",
      "box": [
       0.085,
       0.274,
@@ -144,7 +144,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s1-plate.jpg",
      "box": [
       0.085,
       0.45,
@@ -157,7 +157,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s1-plate.jpg",
      "box": [
       0.085,
       0.626,
@@ -176,10 +176,10 @@
       0.07
      ],
      "items": [
-      "Grok bot",
-      "ChatGPT Dots",
-      "Muse",
-      "+ new bot"
+      "🤖 Grok bot",
+      "💬 ChatGPT Dots",
+      "🎨 Muse",
+      "➕ new bot"
      ]
     },
     {
@@ -190,7 +190,7 @@
       0.62,
       0.17
      ],
-     "text": "installing assistants…"
+     "text": "⬇️ installing assistants…"
     }
    ]
   },
@@ -227,7 +227,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s1-plate.jpg",
      "box": [
       0.085,
       0.274,
@@ -240,7 +240,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s1-plate.jpg",
      "box": [
       0.085,
       0.45,
@@ -253,7 +253,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s1-plate.jpg",
      "box": [
       0.085,
       0.626,
@@ -272,16 +272,16 @@
       0.07
      ],
      "items": [
-      "Grok bot",
-      "ChatGPT Dots",
-      "Muse",
-      "Claude Duet"
+      "🤖 Grok bot",
+      "💬 ChatGPT Dots",
+      "🎨 Muse",
+      "✨ Claude Duet"
      ]
     }
    ]
   },
   "s1-4": {
-   "description": "The three jobs build in on their words — the waiting invite on “lead”, the drafted reply on “cases”, the triaged inbox on “outsourced” — and the first row glows. One idea per row, nothing on top of them.",
+   "description": "On “lead” the phone notification slides in on the right — ⭐ FOUND LEAD · follow-up recommended, “I found an unresolved contact from your forgotten notes…” — and leaves on “either”; then 🎯 attention: outsourced lands big.",
    "layer": "Graphics",
    "tween": "Push in",
    "camera": [
@@ -302,7 +302,7 @@
      "at": 0.052,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s1-plate.jpg",
      "box": [
       0.085,
       0.274,
@@ -315,7 +315,7 @@
      "at": 0.259,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s1-plate.jpg",
      "box": [
       0.085,
       0.45,
@@ -328,7 +328,7 @@
      "at": 0.886,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s1-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s1-plate.jpg",
      "box": [
       0.085,
       0.626,
@@ -348,6 +348,19 @@
      ]
     },
     {
+     "type": "inset",
+     "at": 0.052,
+     "dur": 0.5,
+     "box": [
+      0.7,
+      0.1,
+      0.25,
+      0.535
+     ],
+     "until": 0.582,
+     "src": "/video/assets/visuals/found-lead.jpg"
+    },
+    {
      "type": "label",
      "at": 0.886,
      "dur": 0.35,
@@ -355,7 +368,7 @@
       0.56,
       0.17
      ],
-     "text": "attention: outsourced",
+     "text": "🎯 attention: outsourced",
      "size": "lg"
     }
    ]
@@ -393,7 +406,7 @@
    ]
   },
   "s2-1": {
-   "description": "Thesis card: the expectation bars grow one after another, then the career line plays out as chips — IBM → Microsoft → now — and an exponential curve draws over the bars on “compounding”.",
+   "description": "Thesis card: the expectation bars grow one after another, then the career line plays out as chips — IBM → Microsoft → now — and an exponential curve draws over the bars on “compounding”. On “IBM and Microsoft” the presenter card slides in on the right of the empty half: Rifat Erdem Sahin’s face, name, 🏢 IBM · 🪟 Microsoft and his LinkedIn.",
    "layer": "Graphics",
    "tween": "Push in",
    "camera": [
@@ -403,9 +416,9 @@
      1
     ],
     [
-     0,
-     0.08,
-     0.9
+     0.04,
+     0.06,
+     0.92
     ]
    ],
    "fx": [
@@ -414,7 +427,7 @@
      "at": 0.026,
      "dur": 0.45,
      "dir": "up",
-     "src": "/video/frames/initial-format-v6/s2-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s2-plate.jpg",
      "box": [
       0.085,
       0.718,
@@ -427,7 +440,7 @@
      "at": 0.065,
      "dur": 0.45,
      "dir": "up",
-     "src": "/video/frames/initial-format-v6/s2-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s2-plate.jpg",
      "box": [
       0.173,
       0.635,
@@ -440,7 +453,7 @@
      "at": 0.139,
      "dur": 0.45,
      "dir": "up",
-     "src": "/video/frames/initial-format-v6/s2-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s2-plate.jpg",
      "box": [
       0.262,
       0.542,
@@ -450,10 +463,10 @@
     },
     {
      "type": "cover",
-     "at": 0.211,
+     "at": 0.21,
      "dur": 0.45,
      "dir": "up",
-     "src": "/video/frames/initial-format-v6/s2-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s2-plate.jpg",
      "box": [
       0.35,
       0.44,
@@ -466,7 +479,7 @@
      "at": 2,
      "dur": 0.7,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s2-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s2-plate.jpg",
      "box": [
       0.585,
       0.34,
@@ -475,24 +488,8 @@
      ]
     },
     {
-     "type": "chips",
-     "at": 0.417,
-     "dur": 3,
-     "box": [
-      0.08,
-      0.925,
-      0.6,
-      0.06
-     ],
-     "items": [
-      "IBM",
-      "Microsoft",
-      "now: most complex"
-     ]
-    },
-    {
      "type": "curve",
-     "at": 0.846,
+     "at": 0.845,
      "dur": 1.5,
      "box": [
       0.078,
@@ -500,24 +497,37 @@
       0.349,
       0.528
      ],
-     "text": "compounding"
+     "text": "📈 compounding"
+    },
+    {
+     "type": "inset",
+     "at": 0.416,
+     "dur": 0.6,
+     "box": [
+      0.57,
+      0.29,
+      0.38,
+      0.57
+     ],
+     "bare": true,
+     "src": "/video/assets/cards/presenter.png"
     }
    ]
   },
   "s2-2": {
-   "description": "An agent that comes to you: the camera drifts right as a Claude Duet UI panel (the found-lead card) slides up over the loop ring on “agent”, with an arrow from the tallest bar into it.",
+   "description": "The real Claude Duet: on “agent” the shot-list screen (C2-03) slides in — Duet’s own welcome, “I’ll … come to you when something needs you” — with an arrow from the expectations chart.",
    "layer": "Graphics",
    "tween": "Pan right",
    "camera": [
     [
      0,
-     0.31,
-     0.686
+     0,
+     1
     ],
     [
-     0.375,
-     0.326,
-     0.625
+     0,
+     0,
+     1
     ]
    ],
    "fx": [
@@ -526,7 +536,7 @@
      "at": 2,
      "dur": 0.7,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s2-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s2-plate.jpg",
      "box": [
       0.585,
       0.34,
@@ -536,40 +546,34 @@
     },
     {
      "type": "arrow",
-     "at": 0.646,
+     "at": 0.645,
      "dur": 0.6,
      "from": [
-      0.44,
+      0.42,
       0.62
      ],
      "to": [
-      0.56,
+      0.5,
       0.56
      ]
     },
     {
      "type": "inset",
-     "at": 0.646,
+     "at": 0.645,
      "dur": 0.6,
      "box": [
-      0.56,
-      0.4,
-      0.4,
-      0.37
+      0.5,
+      0.28,
+      0.46,
+      0.464
      ],
-     "text": "Claude Duet",
-     "crop": [
-      0.31,
-      0.3,
-      0.62,
-      0.552
-     ],
-     "src": "/video/frames/initial-format-v6/s1-1.jpg"
+     "text": "✨ Claude Duet comes to you",
+     "src": "/video/assets/cards/duet-welcome.jpg"
     }
    ]
   },
   "s2-3": {
-   "description": "Short punch line “You cannot out-memorise the change.” The title card pops forward and everything else dims behind it.",
+   "description": "“You cannot out-memorise the change.” — the split picture fills the centre: ⚠️ CANNOT OUT-MEMORISE CHANGE (a head overflowing with books) beside SUSTAINABLE MOVE: SELF-LEARN (building at the screen). It stays into S2-4 until “build”.",
    "layer": "Graphics",
    "tween": "Pop",
    "camera": [
@@ -586,22 +590,11 @@
    ],
    "fx": [
     {
-     "type": "pop",
-     "at": 0.02,
-     "dur": 0.35,
-     "box": [
-      0.033,
-      0.163,
-      0.606,
-      0.196
-     ]
-    },
-    {
      "type": "cover",
      "at": 2,
      "dur": 0.7,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s2-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s2-plate.jpg",
      "box": [
       0.585,
       0.34,
@@ -610,20 +603,21 @@
      ]
     },
     {
-     "type": "dim",
+     "type": "inset",
      "at": 0,
-     "dur": 0.3,
+     "dur": 0.45,
      "box": [
-      0.033,
-      0.163,
-      0.606,
-      0.196
-     ]
+      0.2,
+      0.1,
+      0.6,
+      0.632
+     ],
+     "src": "/video/assets/visuals/out-memorise.jpg"
     }
    ]
   },
   "s2-4": {
-   "description": "The flywheel: build → push limits → fix → repeat light up around the ring as each is spoken while the wheel spins faster, and it produces something meaningful — “your purpose” appears in the centre on “meaningful purpose”.",
+   "description": "The split picture holds on “self-learn” and leaves on “build”; then the flywheel: build → push limits → fix → repeat light up around the ring as each is spoken while the wheel spins faster, and it produces something meaningful — “your purpose” appears in the centre on “meaningful purpose”.",
    "layer": "Graphics",
    "tween": "Push in",
    "camera": [
@@ -641,10 +635,10 @@
    "fx": [
     {
      "type": "cover",
-     "at": 0.26,
+     "at": 2,
      "dur": 0.7,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s2-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s2-plate.jpg",
      "box": [
       0.585,
       0.34,
@@ -653,8 +647,21 @@
      ]
     },
     {
+     "type": "inset",
+     "at": 0,
+     "dur": 0.05,
+     "box": [
+      0.2,
+      0.1,
+      0.6,
+      0.632
+     ],
+     "until": 0.259,
+     "src": "/video/assets/visuals/out-memorise.jpg"
+    },
+    {
      "type": "flywheel",
-     "at": 0.26,
+     "at": 0.259,
      "dur": 6.2,
      "box": [
       0.594,
@@ -662,52 +669,57 @@
       0.271,
       0.481
      ],
-     "text": "your purpose",
+     "text": "🧭 your purpose",
      "labels": [
-      "build",
-      "push limits",
-      "fix",
-      "repeat"
+      "🔨 build",
+      "🚀 push limits",
+      "🔧 fix",
+      "🔁 repeat"
      ]
     }
    ]
   },
   "s2-5": {
-   "description": "Push into the centre of the ring. Two chips split the loop: “Duet: first pass” then “You: judgement”.",
+   "description": "On “first” the two-sided picture slides in on the right: FIRST PASS: CLAUDE DUET (an autonomous draft) → JUDGEMENT: YOU (HUMAN) — 👍 review / edit / check.",
    "layer": "Graphics",
    "tween": "Push in",
    "camera": [
     [
-     0.4,
-     0.2,
-     0.6
+     0,
+     0,
+     1
     ],
     [
-     0.375,
-     0.326,
-     0.625
+     0,
+     0,
+     1
     ]
    ],
    "fx": [
     {
-     "type": "label",
-     "at": 0.413,
-     "dur": 0.3,
-     "pos": [
-      0.66,
-      0.6
-     ],
-     "text": "Duet: first pass"
+     "type": "cover",
+     "at": 0.03,
+     "dur": 0.7,
+     "dir": "right",
+     "src": "/video/frames/initial-format-v8/s2-plate.jpg",
+     "box": [
+      0.585,
+      0.34,
+      0.331,
+      0.597
+     ]
     },
     {
-     "type": "label",
-     "at": 0.646,
-     "dur": 0.3,
-     "pos": [
-      0.66,
-      0.68
+     "type": "inset",
+     "at": 0.412,
+     "dur": 0.5,
+     "box": [
+      0.42,
+      0.12,
+      0.54,
+      0.59
      ],
-     "text": "You: judgement"
+     "src": "/video/assets/visuals/first-pass-judgement.jpg"
     }
    ]
   },
@@ -733,7 +745,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.539,
       0.57,
@@ -746,7 +758,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.315,
       0.476,
@@ -759,7 +771,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.799,
       0.476,
@@ -772,7 +784,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.315,
       0.737,
@@ -785,7 +797,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.799,
       0.737,
@@ -798,7 +810,7 @@
      "at": 2,
      "dur": 0.6,
      "dir": "down",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.541,
       0.349,
@@ -820,19 +832,19 @@
    ]
   },
   "s3-2": {
-   "description": "“Normal Claude waits for a question.” The diagram side dims and holds still — nothing happens until you ask — while the face cam stays lit.",
+   "description": "“Normal Claude waits for a question.” — the contrast picture: YOU ASK (at the desk, typing) | DUET ASKS YOU (a phone glowing with “Good morning! Morning Brief ready”). It holds into S3-3 until “every”.",
    "layer": "Graphics",
    "tween": "Hold",
    "camera": [
     [
      0,
-     0.15,
-     0.75
+     0,
+     1
     ],
     [
      0,
-     0.15,
-     0.75
+     0,
+     1
     ]
    ],
    "fx": [
@@ -841,7 +853,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.539,
       0.57,
@@ -854,7 +866,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.315,
       0.476,
@@ -867,7 +879,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.799,
       0.476,
@@ -880,7 +892,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.315,
       0.737,
@@ -893,7 +905,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.799,
       0.737,
@@ -906,7 +918,7 @@
      "at": 2,
      "dur": 0.6,
      "dir": "down",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.541,
       0.349,
@@ -915,30 +927,21 @@
      ]
     },
     {
-     "type": "dim",
+     "type": "inset",
      "at": 0,
      "dur": 0.4,
      "box": [
-      0.035,
-      0.228,
-      0.222,
-      0.68
-     ]
-    },
-    {
-     "type": "label",
-     "at": 0.358,
-     "dur": 0.3,
-     "pos": [
-      0.32,
-      0.62
+      0.36,
+      0.13,
+      0.56,
+      0.585
      ],
-     "text": "waiting…"
+     "src": "/video/assets/visuals/you-ask-duet-asks.jpg"
     }
    ]
   },
   "s3-3": {
-   "description": "The Claude Duet hub pops in at the centre on “Duet”, then an arrow reaches out to the morning brief: Duet messages you first.",
+   "description": "The YOU ASK | DUET ASKS YOU picture holds on “Duet messages you first” and leaves on “every”; then the Claude Duet hub pops in at the centre on “Duet”, then an arrow reaches out to the morning brief: Duet messages you first.",
    "layer": "Graphics",
    "tween": "Push in",
    "camera": [
@@ -970,7 +973,7 @@
      "at": 0.001,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.539,
       0.57,
@@ -983,7 +986,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.315,
       0.476,
@@ -996,7 +999,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.799,
       0.476,
@@ -1009,7 +1012,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.315,
       0.737,
@@ -1022,7 +1025,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.799,
       0.737,
@@ -1035,7 +1038,7 @@
      "at": 2,
      "dur": 0.6,
      "dir": "down",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.541,
       0.349,
@@ -1044,8 +1047,21 @@
      ]
     },
     {
+     "type": "inset",
+     "at": 0,
+     "dur": 0.05,
+     "box": [
+      0.36,
+      0.13,
+      0.56,
+      0.585
+     ],
+     "until": 0.335,
+     "src": "/video/assets/visuals/you-ask-duet-asks.jpg"
+    },
+    {
      "type": "arrow",
-     "at": 0.201,
+     "at": 0.198,
      "dur": 0.5,
      "from": [
       0.545,
@@ -1058,13 +1074,13 @@
     },
     {
      "type": "label",
-     "at": 0.401,
+     "at": 0.4,
      "dur": 0.3,
      "pos": [
       0.33,
       0.43
      ],
-     "text": "morning brief"
+     "text": "☀️ morning brief"
     }
    ]
   },
@@ -1095,7 +1111,7 @@
       0.5428,
       0.6103
      ],
-     "at": 0.086,
+     "at": 0.071,
      "dur": 0.5
     },
     {
@@ -1108,7 +1124,7 @@
       0.6968,
       0.6103
      ],
-     "at": 0.142,
+     "at": 0.115,
      "dur": 0.5
     },
     {
@@ -1121,7 +1137,7 @@
       0.5428,
       0.6885
      ],
-     "at": 0.231,
+     "at": 0.186,
      "dur": 0.5
     },
     {
@@ -1134,15 +1150,15 @@
       0.6968,
       0.6885
      ],
-     "at": 0.463,
+     "at": 0.372,
      "dur": 0.5
     },
     {
      "type": "cover",
-     "at": 0.076,
+     "at": 0.061,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.315,
       0.476,
@@ -1152,10 +1168,10 @@
     },
     {
      "type": "cover",
-     "at": 0.132,
+     "at": 0.105,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.799,
       0.476,
@@ -1165,10 +1181,10 @@
     },
     {
      "type": "cover",
-     "at": 0.221,
+     "at": 0.176,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.315,
       0.737,
@@ -1178,10 +1194,10 @@
     },
     {
      "type": "cover",
-     "at": 0.453,
+     "at": 0.362,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.799,
       0.737,
@@ -1194,7 +1210,7 @@
      "at": 2,
      "dur": 0.6,
      "dir": "down",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.541,
       0.349,
@@ -1204,7 +1220,7 @@
     },
     {
      "type": "highlight",
-     "at": 0.076,
+     "at": 0.061,
      "dur": 0.6,
      "box": [
       0.319,
@@ -1215,7 +1231,7 @@
     },
     {
      "type": "highlight",
-     "at": 0.132,
+     "at": 0.105,
      "dur": 0.6,
      "box": [
       0.803,
@@ -1226,7 +1242,7 @@
     },
     {
      "type": "highlight",
-     "at": 0.221,
+     "at": 0.176,
      "dur": 0.6,
      "box": [
       0.319,
@@ -1237,7 +1253,7 @@
     },
     {
      "type": "highlight",
-     "at": 0.453,
+     "at": 0.362,
      "dur": 0.6,
      "box": [
       0.803,
@@ -1248,7 +1264,7 @@
     },
     {
      "type": "fill",
-     "at": 0.311,
+     "at": 0.246,
      "dur": 2.5,
      "box": [
       0.82,
@@ -1256,34 +1272,34 @@
       0.09,
       0.16
      ],
-     "text": "your data"
+     "text": "🗄️ your data"
     },
     {
      "type": "label",
-     "at": 0.611,
+     "at": 0.638,
      "dur": 0.3,
      "pos": [
       0.56,
       0.82
      ],
-     "text": "second brain · GitHub repo"
+     "text": "🧠 second brain · 🐙 GitHub repos"
     }
    ]
   },
   "s3-5": {
-   "description": "Its own computer in the cloud builds in above the hub on “computer” and connects down to it; the Tasks node glows on “jobs”, Duet asks “Send these invites?”, and the HITL label lands on “sensitive”.",
+   "description": "The cloud computer and the jobs light up; on “asks” the human-in-the-loop picture slides in — a drafted reply with “Ask before sending?” and SEND ALL / EDIT — and 🙋 HITL · human in the loop lands under it on “sensitive”.",
    "layer": "Graphics",
    "tween": "Pan right",
    "camera": [
     [
-     0.29,
-     0.3,
-     0.68
+     0,
+     0,
+     1
     ],
     [
-     0.31,
-     0.31,
-     0.66
+     0,
+     0,
+     1
     ]
    ],
    "fx": [
@@ -1349,15 +1365,15 @@
       0.6198,
       0.5745
      ],
-     "at": 0.132,
+     "at": 0.129,
      "dur": 0.5
     },
     {
      "type": "cover",
-     "at": 0.122,
+     "at": 0.119,
      "dur": 0.6,
      "dir": "down",
-     "src": "/video/frames/initial-format-v6/s3-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s3-plate.jpg",
      "box": [
       0.541,
       0.349,
@@ -1367,7 +1383,7 @@
     },
     {
      "type": "highlight",
-     "at": 0.234,
+     "at": 0.232,
      "dur": 0.8,
      "box": [
       0.545,
@@ -1378,7 +1394,7 @@
     },
     {
      "type": "highlight",
-     "at": 0.42,
+     "at": 0.417,
      "dur": 0.8,
      "box": [
       0.319,
@@ -1388,38 +1404,39 @@
      ]
     },
     {
-     "type": "bubble",
-     "at": 0.634,
-     "dur": 0.9,
-     "pos": [
-      0.712,
-      0.655
+     "type": "inset",
+     "at": 0.632,
+     "dur": 0.5,
+     "box": [
+      0.47,
+      0.1,
+      0.45,
+      0.463
      ],
-     "text": "Send these invites?",
-     "who": "Duet"
+     "src": "/video/assets/visuals/hitl-send-edit.jpg"
     },
     {
      "type": "label",
-     "at": 0.828,
+     "at": 0.826,
      "dur": 0.35,
      "pos": [
-      0.455,
-      0.795
+      0.5,
+      0.8
      ],
-     "text": "HITL · human in the loop",
+     "text": "🙋 HITL · human in the loop",
      "size": "lg"
     }
    ]
   },
   "s3-6": {
-   "description": "Pull back to the full slide: Duet speaks like an assistant — a chat bubble “Good morning — here is what needs you today.” — while the strip “IT MESSAGES YOU FIRST · OWN CLOUD COMPUTER · ASKS FIRST” wipes across.",
+   "description": "B-roll: a junior developer at his desk (Canva footage) types, then looks up with a polite smile — “a junior colleague with better manners” — while the strip wipes across.",
    "layer": "Graphics",
    "tween": "Pull out",
    "camera": [
     [
-     0.45,
-     0.4,
-     0.55
+     0,
+     0,
+     1
     ],
     [
      0,
@@ -1494,15 +1511,18 @@
      "dur": 0.01
     },
     {
-     "type": "bubble",
-     "at": 0.05,
-     "dur": 0.9,
-     "pos": [
-      0.31,
-      0.4
+     "type": "clip",
+     "at": 0,
+     "dur": 0.4,
+     "box": [
+      0.3,
+      0.16,
+      0.62,
+      0.62
      ],
-     "text": "Good morning — here is what needs you today.",
-     "who": "Duet"
+     "text": "🧑‍💻 a junior colleague… with better manners",
+     "rate": 1.4,
+     "src": "/video/assets/broll/junior-dev.mp4"
     },
     {
      "type": "reveal",
@@ -1551,7 +1571,7 @@
      "at": 0.15,
      "dur": 0.8,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s4-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s4-plate.jpg",
      "box": [
       0.038,
       0.403,
@@ -1564,7 +1584,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s4-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s4-plate.jpg",
      "box": [
       0.59,
       0.403,
@@ -1577,7 +1597,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s4-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s4-plate.jpg",
      "box": [
       0.59,
       0.581,
@@ -1590,7 +1610,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s4-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s4-plate.jpg",
      "box": [
       0.59,
       0.759,
@@ -1601,7 +1621,7 @@
    ]
   },
   "s4-2": {
-   "description": "The three facts land as they are spoken: the map glows and “150+ countries” lights up on “countries”, “Waitlist possible” on “waitlist”, “Billing country” on “billing”. [CONFIRM: supported countries + billing regions on publish day]",
+   "description": "The map lights up on “live”, then the waitlist; on “billing” the BILLING COUNTRY CHECK card slides over the map (🌐 → 💳, ✓ billing region) while the billing chip flashes.",
    "layer": "Graphics",
    "tween": "Push in",
    "camera": [
@@ -1611,9 +1631,9 @@
      1
     ],
     [
-     0.04,
-     0.04,
-     0.96
+     0,
+     0,
+     1
     ]
    ],
    "fx": [
@@ -1622,7 +1642,7 @@
      "at": 0.283,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s4-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s4-plate.jpg",
      "box": [
       0.59,
       0.403,
@@ -1632,10 +1652,10 @@
     },
     {
      "type": "cover",
-     "at": 0.515,
+     "at": 0.514,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s4-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s4-plate.jpg",
      "box": [
       0.59,
       0.581,
@@ -1648,7 +1668,7 @@
      "at": 0.674,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s4-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s4-plate.jpg",
      "box": [
       0.59,
       0.759,
@@ -1680,7 +1700,7 @@
     },
     {
      "type": "highlight",
-     "at": 0.515,
+     "at": 0.514,
      "dur": 0.8,
      "box": [
       0.594,
@@ -1699,6 +1719,18 @@
       0.365,
       0.157
      ]
+    },
+    {
+     "type": "inset",
+     "at": 0.674,
+     "dur": 0.5,
+     "box": [
+      0.06,
+      0.3,
+      0.44,
+      0.496
+     ],
+     "src": "/video/assets/visuals/billing-country.jpg"
     }
    ]
   },
@@ -1721,7 +1753,7 @@
    "fx": [
     {
      "type": "dim",
-     "at": 0.088,
+     "at": 0.087,
      "dur": 0.8,
      "box": [
       0.042,
@@ -1733,19 +1765,19 @@
    ]
   },
   "s5-1": {
-   "description": "Phone memory: the R avatar pops bottom-left and an arrow carries “history” up into the Claude Duet hub; the HISTORY chip lights.",
+   "description": "On “history” the synced phone slides in on the right — the same Claude Duet on the phone, “Synced from Laptop (10m ago)”, channels # inbox-triage · # member-replies · # leads — your data sources in one place.",
    "layer": "B-roll",
    "tween": "Push in",
    "camera": [
     [
      0,
-     0.3,
-     0.7
+     0,
+     1
     ],
     [
      0,
-     0.2,
-     0.8
+     0,
+     1
     ]
    ],
    "fx": [
@@ -1770,15 +1802,15 @@
       0.5839,
       0.6759
      ],
-     "at": 0.323,
+     "at": 0.32,
      "dur": 0.5
     },
     {
      "type": "cover",
-     "at": 0.313,
+     "at": 0.31,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.657,
       0.783,
@@ -1791,7 +1823,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.72,
       0.274,
@@ -1804,7 +1836,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.09,
       0.274,
@@ -1817,7 +1849,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.21,
       0.783,
@@ -1830,7 +1862,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.282,
       0.227,
@@ -1843,7 +1875,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.517,
       0.227,
@@ -1856,7 +1888,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.428,
       0.839,
@@ -1865,28 +1897,16 @@
      ]
     },
     {
-     "type": "arrow",
-     "at": 0.313,
-     "dur": 0.6,
-     "from": [
-      0.12,
-      0.8
-     ],
-     "to": [
-      0.39,
-      0.62
-     ]
-    },
-    {
-     "type": "highlight",
-     "at": 0.571,
-     "dur": 0.8,
+     "type": "inset",
+     "at": 0.31,
+     "dur": 0.5,
      "box": [
-      0.037,
-      0.139,
-      0.483,
-      0.057
-     ]
+      0.66,
+      0.08,
+      0.28,
+      0.583
+     ],
+     "src": "/video/assets/visuals/synced-sources.jpg"
     }
    ]
   },
@@ -1930,15 +1950,15 @@
       0.6042,
       0.5093
      ],
-     "at": 0.368,
+     "at": 0.369,
      "dur": 0.5
     },
     {
      "type": "cover",
-     "at": 0.358,
+     "at": 0.359,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.72,
       0.274,
@@ -1951,7 +1971,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.09,
       0.274,
@@ -1964,7 +1984,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.21,
       0.783,
@@ -1977,7 +1997,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.282,
       0.227,
@@ -1990,7 +2010,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.517,
       0.227,
@@ -2003,7 +2023,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.428,
       0.839,
@@ -2013,7 +2033,7 @@
     },
     {
      "type": "highlight",
-     "at": 0.358,
+     "at": 0.359,
      "dur": 0.8,
      "box": [
       0.724,
@@ -2024,7 +2044,7 @@
     },
     {
      "type": "arrow",
-     "at": 0.492,
+     "at": 0.493,
      "dur": 0.5,
      "from": [
       0.76,
@@ -2090,15 +2110,15 @@
       0.3958,
       0.5093
      ],
-     "at": 0.139,
+     "at": 0.14,
      "dur": 0.5
     },
     {
      "type": "cover",
-     "at": 0.129,
+     "at": 0.13,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.09,
       0.274,
@@ -2111,7 +2131,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.21,
       0.783,
@@ -2124,7 +2144,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.282,
       0.227,
@@ -2137,7 +2157,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.517,
       0.227,
@@ -2150,7 +2170,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.428,
       0.839,
@@ -2160,7 +2180,7 @@
     },
     {
      "type": "arrow",
-     "at": 0.029,
+     "at": 0.03,
      "dur": 0.6,
      "from": [
       0.39,
@@ -2173,7 +2193,7 @@
     },
     {
      "type": "highlight",
-     "at": 0.129,
+     "at": 0.13,
      "dur": 0.8,
      "box": [
       0.094,
@@ -2184,13 +2204,13 @@
     },
     {
      "type": "label",
-     "at": 0.275,
+     "at": 0.276,
      "dur": 0.3,
      "pos": [
       0.08,
       0.38
      ],
-     "text": "Send / Edit"
+     "text": "📤 Send / ✏️ Edit"
     }
    ]
   },
@@ -2260,15 +2280,15 @@
       0.4271,
       0.6759
      ],
-     "at": 0.386,
+     "at": 0.387,
      "dur": 0.5
     },
     {
      "type": "cover",
-     "at": 0.376,
+     "at": 0.377,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.21,
       0.783,
@@ -2281,7 +2301,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.282,
       0.227,
@@ -2294,7 +2314,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.517,
       0.227,
@@ -2307,7 +2327,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.428,
       0.839,
@@ -2317,13 +2337,13 @@
     },
     {
      "type": "bubble",
-     "at": 0.237,
+     "at": 0.238,
      "dur": 0.9,
      "pos": [
       0.62,
       0.57
      ],
-     "text": "Your project build is done.",
+     "text": "✅ Your project build is done.",
      "who": "Duet"
     },
     {
@@ -2337,10 +2357,10 @@
       0.07
      ],
      "items": [
-      "talks to you",
-      "updates",
-      "builds",
-      "repeats tomorrow"
+      "🗣️ talks to you",
+      "🔔 updates",
+      "🏗️ builds",
+      "🔁 repeats tomorrow"
      ]
     }
    ]
@@ -2364,7 +2384,7 @@
    "fx": [
     {
      "type": "pop",
-     "at": 0.274,
+     "at": 0.275,
      "dur": 0.35,
      "box": [
       0.094,
@@ -2375,7 +2395,7 @@
     },
     {
      "type": "pop",
-     "at": 0.274,
+     "at": 0.275,
      "dur": 0.35,
      "box": [
       0.286,
@@ -2446,15 +2466,15 @@
       0.4526,
       0.5093
      ],
-     "at": 0.284,
+     "at": 0.285,
      "dur": 0.5
     },
     {
      "type": "cover",
-     "at": 0.274,
+     "at": 0.275,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.282,
       0.227,
@@ -2467,7 +2487,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.517,
       0.227,
@@ -2480,7 +2500,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.428,
       0.839,
@@ -2490,13 +2510,13 @@
     },
     {
      "type": "label",
-     "at": 0.561,
+     "at": 0.563,
      "dur": 0.3,
      "pos": [
       0.15,
       0.43
      ],
-     "text": "triage"
+     "text": "🗂️ triage"
     }
    ]
   },
@@ -2592,7 +2612,7 @@
       0.5346,
       0.5093
      ],
-     "at": 0.046,
+     "at": 0.047,
      "dur": 0.5
     },
     {
@@ -2605,15 +2625,15 @@
       0.5036,
       0.6759
      ],
-     "at": 0.046,
+     "at": 0.047,
      "dur": 0.5
     },
     {
      "type": "cover",
-     "at": 0.036,
+     "at": 0.037,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.517,
       0.227,
@@ -2623,10 +2643,10 @@
     },
     {
      "type": "cover",
-     "at": 0.036,
+     "at": 0.037,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s5-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s5-plate.jpg",
      "box": [
       0.428,
       0.839,
@@ -2636,7 +2656,7 @@
     },
     {
      "type": "highlight",
-     "at": 0.036,
+     "at": 0.037,
      "dur": 1.2,
      "box": [
       0.089,
@@ -2647,7 +2667,7 @@
     },
     {
      "type": "highlight",
-     "at": 0.649,
+     "at": 0.65,
      "dur": 0.8,
      "box": [
       0.385,
@@ -2658,13 +2678,13 @@
     },
     {
      "type": "label",
-     "at": 0.649,
+     "at": 0.65,
      "dur": 0.3,
      "pos": [
       0.4,
       0.43
      ],
-     "text": "apps get AI brains"
+     "text": "🧠 apps get AI brains"
     }
    ]
   },
@@ -2698,7 +2718,7 @@
     },
     {
      "type": "pop",
-     "at": 0.507,
+     "at": 0.508,
      "dur": 0.4,
      "box": [
       0.538,
@@ -2723,7 +2743,7 @@
      "at": 0.157,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s6-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s6-plate.jpg",
      "box": [
       0.315,
       0.44,
@@ -2733,10 +2753,10 @@
     },
     {
      "type": "cover",
-     "at": 0.507,
+     "at": 0.508,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s6-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s6-plate.jpg",
      "box": [
       0.534,
       0.44,
@@ -2749,7 +2769,7 @@
      "at": 0.737,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s6-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s6-plate.jpg",
      "box": [
       0.753,
       0.44,
@@ -2759,13 +2779,13 @@
     },
     {
      "type": "label",
-     "at": 0.292,
+     "at": 0.293,
      "dur": 0.3,
      "pos": [
       0.32,
       0.77
      ],
-     "text": "Skool repo → data source"
+     "text": "🏫 Skool repo → 🗄️ data source"
     },
     {
      "type": "label",
@@ -2775,7 +2795,7 @@
       0.54,
       0.83
      ],
-     "text": "invites + fast replies"
+     "text": "✉️ invites + ⚡ fast replies"
     },
     {
      "type": "label",
@@ -2785,7 +2805,7 @@
       0.66,
       0.77
      ],
-     "text": "inbox: reply today · can wait · ignore"
+     "text": "📥 reply today · ⏳ can wait · 🗑️ ignore"
     },
     {
      "type": "highlight",
@@ -2819,7 +2839,7 @@
    "fx": [
     {
      "type": "arrow",
-     "at": 0.193,
+     "at": 0.194,
      "dur": 0.4,
      "from": [
       0.51,
@@ -2832,7 +2852,7 @@
     },
     {
      "type": "highlight",
-     "at": 0.58,
+     "at": 0.581,
      "dur": 1,
      "box": [
       0.538,
@@ -2843,13 +2863,13 @@
     },
     {
      "type": "label",
-     "at": 0.697,
+     "at": 0.698,
      "dur": 0.3,
      "pos": [
       0.55,
       0.76
      ],
-     "text": "asks before sending"
+     "text": "🙋 asks before sending"
     }
    ]
   },
@@ -2872,7 +2892,7 @@
    "fx": [
     {
      "type": "dim",
-     "at": 0.566,
+     "at": 0.567,
      "dur": 0.5,
      "box": [
       0.035,
@@ -2883,13 +2903,13 @@
     },
     {
      "type": "label",
-     "at": 0.8,
+     "at": 0.801,
      "dur": 0.3,
      "pos": [
       0.05,
       0.86
      ],
-     "text": "judgement stays with me"
+     "text": "🧠 judgement stays with me"
     }
    ]
   },
@@ -2942,10 +2962,10 @@
    "fx": [
     {
      "type": "cover",
-     "at": 0.277,
+     "at": 0.276,
      "dur": 0.45,
      "dir": "up",
-     "src": "/video/frames/initial-format-v6/s7-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s7-plate.jpg",
      "box": [
       0.083,
       0.455,
@@ -2955,10 +2975,10 @@
     },
     {
      "type": "cover",
-     "at": 0.545,
+     "at": 0.543,
      "dur": 0.45,
      "dir": "up",
-     "src": "/video/frames/initial-format-v6/s7-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s7-plate.jpg",
      "box": [
       0.281,
       0.316,
@@ -2968,10 +2988,10 @@
     },
     {
      "type": "cover",
-     "at": 0.823,
+     "at": 0.82,
      "dur": 0.45,
      "dir": "up",
-     "src": "/video/frames/initial-format-v6/s7-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s7-plate.jpg",
      "box": [
       0.479,
       0.455,
@@ -2984,7 +3004,7 @@
      "at": 2,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s7-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s7-plate.jpg",
      "box": [
       0.715,
       0.302,
@@ -2994,7 +3014,7 @@
     },
     {
      "type": "reveal",
-     "at": 0.277,
+     "at": 0.276,
      "dur": 0.5,
      "box": [
       0.094,
@@ -3006,7 +3026,7 @@
     },
     {
      "type": "reveal",
-     "at": 0.545,
+     "at": 0.543,
      "dur": 0.5,
      "box": [
       0.292,
@@ -3018,7 +3038,7 @@
     },
     {
      "type": "reveal",
-     "at": 0.823,
+     "at": 0.82,
      "dur": 0.5,
      "box": [
       0.49,
@@ -3030,7 +3050,7 @@
     },
     {
      "type": "highlight",
-     "at": 0.38,
+     "at": 0.379,
      "dur": 0.6,
      "box": [
       0.148,
@@ -3060,7 +3080,7 @@
    "fx": [
     {
      "type": "pop",
-     "at": 0.544,
+     "at": 0.541,
      "dur": 0.4,
      "box": [
       0.719,
@@ -3071,10 +3091,10 @@
     },
     {
      "type": "cover",
-     "at": 0.79,
+     "at": 0.789,
      "dur": 0.45,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s7-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s7-plate.jpg",
      "box": [
       0.715,
       0.302,
@@ -3084,7 +3104,7 @@
     },
     {
      "type": "arrow",
-     "at": 0.79,
+     "at": 0.789,
      "dur": 0.4,
      "from": [
       0.655,
@@ -3127,13 +3147,13 @@
     },
     {
      "type": "label",
-     "at": 0.215,
+     "at": 0.216,
      "dur": 0.3,
      "pos": [
       0.1,
       0.36
      ],
-     "text": "own harness"
+     "text": "🛠️ own harness"
     }
    ]
   },
@@ -3156,7 +3176,7 @@
    "fx": [
     {
      "type": "highlight",
-     "at": 0.289,
+     "at": 0.29,
      "dur": 1.2,
      "box": [
       0.094,
@@ -3167,13 +3187,13 @@
     },
     {
      "type": "label",
-     "at": 0.372,
+     "at": 0.373,
      "dur": 0.3,
      "pos": [
       0.1,
       0.86
      ],
-     "text": "great start"
+     "text": "👍 great start"
     }
    ]
   },
@@ -3207,7 +3227,7 @@
     },
     {
      "type": "highlight",
-     "at": 0.467,
+     "at": 0.466,
      "dur": 1,
      "box": [
       0.49,
@@ -3218,7 +3238,7 @@
     },
     {
      "type": "highlight",
-     "at": 0.782,
+     "at": 0.78,
      "dur": 1,
      "box": [
       0.292,
@@ -3230,7 +3250,7 @@
    ]
   },
   "s8-1": {
-   "description": "The point, and how times change: the headline pops, “auto-charged for your work” lands on “auto-charge” and “Jevons paradox” is stamped big on “Jevons”; on “heater” the then → now picture wipes in — bundled up in a sweater → the heater running in the background — with then/now chips under it.",
+   "description": "The point, shown: on “auto-charge” an infographic fills the centre — 🤖 AI does more of your work → 📈 so we use it more → 💳 auto-charge tops it up → 🔁 usage and spend keep rising: the Jevons paradox. It leaves on “like”, and the then → now heater picture wipes in on “heater” with its 🧥/🔥 chips.",
    "layer": "Graphics",
    "tween": "Pop",
    "camera": [
@@ -3259,10 +3279,10 @@
     },
     {
      "type": "cover",
-     "at": 0.556,
+     "at": 0.555,
      "dur": 0.8,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s8-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s8-plate.jpg",
      "box": [
       0.033,
       0.396,
@@ -3275,7 +3295,7 @@
      "at": 2,
      "dur": 0.6,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s8-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s8-plate.jpg",
      "box": [
       0.543,
       0.403,
@@ -3284,29 +3304,22 @@
      ]
     },
     {
-     "type": "label",
-     "at": 0.278,
-     "dur": 0.3,
-     "pos": [
-      0.66,
-      0.22
+     "type": "inset",
+     "at": 0.276,
+     "dur": 0.6,
+     "box": [
+      0.1,
+      0.24,
+      0.8,
+      0.53
      ],
-     "text": "auto-charged for your work"
-    },
-    {
-     "type": "label",
-     "at": 0.394,
-     "dur": 0.35,
-     "pos": [
-      0.66,
-      0.3
-     ],
-     "text": "Jevons paradox",
-     "size": "lg"
+     "bare": true,
+     "until": 0.533,
+     "src": "/video/assets/cards/jevons.png"
     },
     {
      "type": "chips",
-     "at": 0.556,
+     "at": 0.555,
      "dur": 2.4,
      "box": [
       0.05,
@@ -3315,8 +3328,8 @@
       0.06
      ],
      "items": [
-      "then: put on clothes",
-      "now: the heater runs"
+      "🧥 then: put on clothes",
+      "🔥 now: the heater runs"
      ]
     }
    ]
@@ -3343,7 +3356,7 @@
      "at": 2,
      "dur": 0.6,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s8-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s8-plate.jpg",
      "box": [
       0.543,
       0.403,
@@ -3353,7 +3366,7 @@
     },
     {
      "type": "highlight",
-     "at": 0.418,
+     "at": 0.419,
      "dur": 1.2,
      "box": [
       0.042,
@@ -3370,24 +3383,24 @@
       0.08,
       0.46
      ],
-     "text": "adapt → build · fix · learn"
+     "text": "🌱 adapt → 🔨 build · 🔧 fix · 📚 learn"
     }
    ]
   },
   "s8-3": {
-   "description": "One warning: a “usage” meter fills up as bots add work, then “set limits” and “manage your budget” chips pop in time with the advice.",
+   "description": "The warning, as a picture: on “usage” the ⚠️ WEEKLY LIMIT card (85% bar) lands beside the build → fix → adapt loop, top right, off the illustration; then ⚠️ set limits · 💰 manage your budget lands under it.",
    "layer": "FX",
    "tween": "Hold",
    "camera": [
     [
      0,
-     0.34,
-     0.545
+     0,
+     1
     ],
     [
      0,
-     0.34,
-     0.545
+     0,
+     1
     ]
    ],
    "fx": [
@@ -3396,7 +3409,7 @@
      "at": 2,
      "dur": 0.6,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s8-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s8-plate.jpg",
      "box": [
       0.543,
       0.403,
@@ -3405,36 +3418,26 @@
      ]
     },
     {
-     "type": "fill",
-     "at": 0.349,
-     "dur": 2,
+     "type": "inset",
+     "at": 0.35,
+     "dur": 0.5,
      "box": [
-      0.07,
-      0.45,
+      0.5,
       0.08,
-      0.2
+      0.46,
+      0.443
      ],
-     "text": "usage"
+     "src": "/video/assets/visuals/weekly-limit.jpg"
     },
     {
      "type": "label",
      "at": 0.604,
      "dur": 0.3,
      "pos": [
-      0.17,
-      0.5
-     ],
-     "text": "⚠ set limits"
-    },
-    {
-     "type": "label",
-     "at": 0.854,
-     "dur": 0.3,
-     "pos": [
-      0.17,
+      0.52,
       0.6
      ],
-     "text": "manage your budget"
+     "text": "⚠️ set limits · 💰 manage your budget"
     }
    ]
   },
@@ -3457,7 +3460,7 @@
    "fx": [
     {
      "type": "pop",
-     "at": 0.499,
+     "at": 0.501,
      "dur": 0.4,
      "box": [
       0.547,
@@ -3468,10 +3471,10 @@
     },
     {
      "type": "cover",
-     "at": 0.499,
+     "at": 0.501,
      "dur": 0.6,
      "dir": "right",
-     "src": "/video/frames/initial-format-v6/s8-plate.jpg",
+     "src": "/video/frames/initial-format-v8/s8-plate.jpg",
      "box": [
       0.543,
       0.403,
@@ -3482,88 +3485,67 @@
    ]
   },
   "s8-5": {
-   "description": "Call to action: “Free for students” highlights on “free”, the Join button pulses, and the R avatar pops bottom-right on “mentor”. [CONFIRM: student eligibility + mentor details]",
+   "description": "The ask, as a card: on “Join” the DELIVERY PILOT card fills the centre — Skool community & membership, AI courses & mentorship, live sessions & online library, JOIN MEMBERSHIP / GET A MENTOR — then the film ends on your face.",
    "layer": "Graphics",
    "tween": "Hold",
    "camera": [
     [
-     0.325,
-     0.325,
-     0.675
+     0,
+     0,
+     1
     ],
     [
-     0.325,
-     0.325,
-     0.675
+     0,
+     0,
+     1
     ]
    ],
    "fx": [
     {
-     "type": "pop",
-     "at": 0.275,
-     "dur": 0.35,
+     "type": "inset",
+     "at": 0,
+     "dur": 0.5,
      "box": [
-      0.892,
-      0.807,
-      0.077,
-      0.137
-     ]
+      0.2,
+      0.1,
+      0.6,
+      0.593
+     ],
+     "src": "/video/assets/visuals/delivery-pilot.jpg"
     },
     {
-     "type": "highlight",
+     "type": "label",
      "at": 0.116,
-     "dur": 1,
-     "box": [
-      0.565,
-      0.552,
-      0.175,
-      0.048
-     ]
-    },
-    {
-     "type": "highlight",
-     "at": 0.574,
-     "dur": 1.6,
-     "box": [
-      0.565,
-      0.735,
-      0.225,
-      0.076
-     ]
+     "dur": 0.3,
+     "pos": [
+      0.36,
+      0.82
+     ],
+     "text": "🎓 free for students",
+     "size": "lg"
     }
    ]
   },
   "end": {
-   "description": "End card hold: the Join button keeps pulsing, then the picture fades to black.",
+   "description": "End on the presenter: Rifat Erdem Sahin’s face, name and LinkedIn (👋 thanks for watching · 🎓 Delivery Pilot), a slow push in, then fade to black.",
    "layer": "FX",
-   "tween": "Fade",
+   "tween": "Push in",
    "camera": [
     [
-     0.246,
-     0.15,
-     0.754
+     0,
+     0,
+     1
     ],
     [
-     0.246,
-     0.15,
-     0.754
+     0.02,
+     0.02,
+     0.96
     ]
    ],
    "fx": [
     {
-     "type": "highlight",
-     "at": 0,
-     "dur": 0.5,
-     "box": [
-      0.581,
-      0.551,
-      0.223,
-      0.072
-     ]
-    },
-    {
      "type": "fadeout",
-     "at": 0.3,
+     "at": 0.86,
      "dur": 0.4
     }
    ]
