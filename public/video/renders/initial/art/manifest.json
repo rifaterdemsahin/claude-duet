@@ -1,0 +1,18 @@
+{
+  "S4-map": {
+    "id": "S4-map",
+    "model": "fal-ai/flux/dev",
+    "seed": 327244677,
+    "images": 2,
+    "prompt": "A world map drawn entirely from small round dots on a deep navy background; most continents are lit with many small glowing amber and cyan dots as if a service is switched on across the world, a few regions stay dim grey, faint thin latitude lines. Flat vector editorial illustration, calm, generous negative space, wide 16:9. STRICT: no typography, no readable words, no letters, no numbers, no captions, no labels, no logos, no watermarks.",
+    "generatedAt": "2026-12-13T08:44:52.305Z"
+  },
+  "S8-heater": {
+    "id": "S8-heater",
+    "model": "fal-ai/flux/dev",
+    "seed": 397402950,
+    "images": 2,
+    "prompt": "Two-panel illustration side by side in one wide image. Left panel, cold blue tones: a person at home bundled up in a thick knitted sweater, scarf and woolly hat, hugging a mug. Right panel, warm amber tones: the same cozy living room, a modern wall radiator heater glowing softly in the background while the same person relaxes in a t-shirt on the sofa. Flat vector editorial illustration, deep navy background, amber and cyan accents, thick clean outlines, wide 16:9. STRICT: no typography, no readable words, no letters, no numbers, no captions, no labels, no logos, no watermarks.",
+    "generatedAt": "2026-12-13T08:44:52.306Z"
+  }
+}

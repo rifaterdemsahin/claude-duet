@@ -35,6 +35,7 @@
 | Text-selection feedback + bulk prompt (`/feedback`) | §16 | `public/assets/feedback.js` (`DuetFeedback`), `/api/page-feedback`, `public/feedback.html` | v0.40 |
 | Opt-in selection feedback for fields and overlays (`data-feedback`, `data-fb-section`) | §16 | `public/assets/feedback.js`, `/frames`, `animatic.js` | v0.48 |
 | Story moves for the animatic (bars, curve, chips, inset, counter, fill, flywheel, bubble) | §6 | `public/assets/animatic.js`, `spec/animation/plan.json` | v0.49 |
+| Text-free AI art under locally drawn slide text; slide regions feed the animation plan | §6 | `tools/fal/scene-art.mjs`, `tools/render/make-clean-assets.py` | v0.50 |
 | Version + last deployment in the footer (every page) | §16 | `nav.js` (`mountFootMeta`), `GET /api/version`, store `deploy` stamp | v0.36 |
 | Stage deck PDF for Canva (`/canva`) | §16 | `buildStageDeckPdf` (frames + subtitle script), `GET/POST /api/canva/stage-deck` | v0.37–v0.38 |
 

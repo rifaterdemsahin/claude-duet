@@ -70,10 +70,10 @@ def frame_html(s, layout, img_abs):
     .proof img{{width:100%;height:100%;object-fit:cover}}
     .onscreen{{position:absolute;left:24px;right:24px;bottom:24px;background:rgba(5,8,16,.82);border:1px solid #2a3a5c;border-radius:14px;padding:18px 22px;font-size:26px;font-weight:800;letter-spacing:.03em}}
     .full,.slide{{position:absolute;inset:0}}
-    .full img,.slide img{{width:100%;height:100%;object-fit:cover;opacity:.9}}
+    .full img,.slide img{{width:100%;height:100%;object-fit:cover;opacity:1}}
     .onyx{{position:absolute;left:72px;right:72px;top:150px;font-size:26px;font-weight:800;background:rgba(5,8,16,.78);border:1px solid #2a3a5c;border-radius:14px;padding:14px 20px;display:inline-block;width:max-content;max-width:1400px}}
     .circle{{position:absolute;left:56px;bottom:56px;width:190px;height:190px;border-radius:50%;border:4px solid #f59e0b;background:#1a2440;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:800;color:#f59e0b}}
-    .shade{{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,9,18,.94) 0%,rgba(6,9,18,.55) 52%,rgba(6,9,18,.2) 100%)}}
+    .shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,18,.9) 0%,rgba(6,9,18,.55) 30%,rgba(6,9,18,0) 40%)}}
     .big{{position:absolute;left:66px;top:178px;width:max-content;max-width:1160px;font-size:72px;font-weight:900;line-height:1.06;letter-spacing:-.01em;background:rgba(6,9,18,.74);border:1px solid #223055;border-radius:22px;padding:26px 32px}}
     .mini{{position:absolute;right:64px;bottom:64px;width:140px;height:140px;border-radius:50%;border:3px solid #f59e0b;background:#1a2440;display:flex;align-items:center;justify-content:center;font-weight:800;color:#f59e0b;font-size:44px}}
     .cap{{position:absolute;left:72px;right:72px;bottom:44px;background:#060a14;border-left:6px solid #38bdf8;border-radius:10px;padding:14px 22px;font-size:24px;color:#dbe6f6}}

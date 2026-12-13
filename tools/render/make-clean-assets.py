@@ -45,29 +45,57 @@ for (label,col),(x,y) in zip(items,pos):
     d.line([(x+(160 if x<cx else -160),y),(cx+(170 if x<cx else -170),cy)],fill=(60,76,106),width=3)
 im.save(f'{OUT}/S3.png')
 
-# S4 usage $250
+# S2 thesis: expectation bars + build/fix/adapt ring (content sits below the layout-C headline)
+REG={}
+def reg(scene,name,box): REG.setdefault(scene,{})[name]=[round(box[0]/W,3),round(box[1]/H,3),round((box[2]-box[0])/W,3),round((box[3]-box[1])/H,3)]
+ART=os.path.join(os.path.dirname(OUT),'art')
+def art(name,size):
+    p=os.path.join(ART,name)
+    return Image.open(p).convert('RGB').resize(size,Image.LANCZOS) if os.path.exists(p) else Image.new('RGB',size,(22,31,52))
+im,d=grad((13,20,40),(8,12,24))
+d.text((170,428),'expectations',font=font(26,True),fill=MUT)
+cols=[(30,64,100),(32,90,130),(30,120,110),AMB]
+for i,h in enumerate([200,290,390,500]):
+    x=170+i*170; rr(d,(x,980-h,x+120,980),14,cols[i]); reg('s2',f'bar{i+1}',(x,980-h,x+120,980))
+reg('s2','bars',(150,420,820,990))
+cx,cy,r=1400,690,240
+for (a0,a1,col) in [(-90,30,CY),(30,150,GR),(150,270,AMB)]:
+    d.arc((cx-r,cy-r,cx+r,cy+r),a0,a1,fill=col,width=36)
+ct(d,(cx-120,380,cx+120,430),'build',font(30,True),INK)
+d.text((cx+r+30,cy-18),'fix',font=font(30,True),fill=INK)
+ct(d,(cx-120,950,cx+120,1000),'adapt',font(30,True),INK)
+reg('s2','ring',(cx-r-20,cy-r-20,cx+r+20,cy+r+20)); reg('s2','fixLabel',(cx+r+26,cy-24,cx+r+90,cy+20)); reg('s2','adaptLabel',(cx-60,952,cx+60,998))
+reg('s2','title',(64,176,1228,388))
+im.save(f'{OUT}/S2.png')
+
+# S4 what changed: world map (fal.ai art, no text) + countries / waitlist / billing cards
 im,d=grad((14,20,38),(8,12,24))
-rr(d,(200,150,1720,930),28,PANEL,(40,54,84),2)
-d.text((260,200),'Usage',font=font(40,True),fill=INK); d.text((260,258),'critical: shared with Claude and Claude Code',font=font(24),fill=AMB)
-rr(d,(260,330,1660,560),20,(24,33,54),(45,60,90),2)
-d.text((300,370),'Weekly credit',font=font(26,True),fill=INK); d.text((300,420),'$250 of credit each week',font=font(22),fill=MUT)
-d.text((300,480),'$51.85 / $250 used',font=font(36,True),fill=INK)
-rr(d,(300,530,1500,546),8,(40,52,78)); rr(d,(300,530,300+int(1200*0.2074),546),8,AMB)
-for i,(a,b) in enumerate([('Messages','10%'),('Calendar refresh','New'),('Check-ins','New'),('Morning brief','New')]):
-    y=620+i*70; d.text((300,y),a,font=font(22),fill=INK); d.text((1480,y),b,font=font(20,True),fill=MUT); d.line([(300,y+42),(1620,y+42)],fill=(34,46,72))
+m=art('S4-map.jpg',(1000,562)); im.paste(m,(80,440)); d=ImageDraw.Draw(im)
+d.rounded_rectangle((80,440,1080,1002),radius=24,outline=(42,56,86),width=3)
+reg('s4','map',(80,440,1080,1002))
+cards=[('150+ countries','live across the map',CY,'countries'),('Waitlist possible','access can still queue',AMB,'waitlist'),('Billing country','can decide access',GR,'billing')]
+for i,(t1,t2,col,key) in enumerate(cards):
+    y=440+i*192
+    rr(d,(1140,y,1840,y+170),22,(22,31,52),col,3)
+    d.ellipse((1172,y+55,1232,y+115),fill=col)
+    d.text((1260,y+40),t1,font=font(38,True),fill=INK); d.text((1260,y+98),t2,font=font(24),fill=MUT)
+    reg('s4',key,(1140,y,1840,y+170))
+reg('s4','panel',(1130,430,1850,1012)); reg('s4','title',(64,176,1228,388))
+reg('s4','line1',(92,203,1110,285)); reg('s4','line2',(92,281,1130,365))
 im.save(f'{OUT}/S4.png')
 
-# S5 data sources
+# S5 data sources (layout B: the scene's own on-screen bar covers the top, the face circle sits bottom-left)
 im,d=grad((10,15,30),(16,24,44))
-d.text((120,110),'Data sources feed Claude Duet',font=font(40,True),fill=INK)
-d.text((120,164),'second brain · GitHub · Skool repo · email · calendar',font=font(22),fill=MUT)
-cx,cy=960,650
+cx,cy=960,640
 rr(d,(cx-220,cy-90,cx+220,cy+90),24,(30,41,66),AMB,3); ct(d,(cx-220,cy-90,cx+220,cy+90),'Claude Duet',font(34,True),AMB)
-chips=[('Email',CY),('Calendar',CY),('Drive',CY),('Slack',CY),('GitHub repo',GR),('Skool repo',GR),('Second brain',PU)]
-pos=[(300,330),(620,260),(1020,250),(1440,320),(380,930),(900,980),(1480,920)]
-for (label,col),(x,y) in zip(chips,pos):
+reg('s5','duet',(cx-220,cy-90,cx+220,cy+90))
+chips=[('Email',CY,'email'),('Calendar',CY,'calendar'),('Drive',CY,'drive'),('Slack',CY,'slack'),('GitHub repo',GR,'github'),('Skool repo',GR,'skool'),('Second brain',PU,'brain')]
+pos=[(330,350),(700,300),(1150,300),(1540,350),(560,900),(980,960),(1420,900)]
+for (label,col,key),(x,y) in zip(chips,pos):
     rr(d,(x-150,y-50,x+150,y+50),16,(24,33,54),col,2); ct(d,(x-150,y-50,x+150,y+50),label,font(22,True),col)
     d.line([(x, y+(50 if y<cy else -50)),(cx, cy+(-90 if y<cy else 90))],fill=(60,76,106),width=3)
+    reg('s5',key,(x-150,y-50,x+150,y+50))
+reg('s5','sources',(170,240,1700,410)); reg('s5','chips',(72,150,1000,212)); reg('s5','heading',(72,150,1000,212)); reg('s5','avatar',(52,830,250,1028))
 im.save(f'{OUT}/S5.png')
 
 # S6 repo/invites/triage
@@ -80,32 +108,44 @@ for i,(t1,t2,col) in enumerate(cards):
     for j in range(4): rr(d,(x+34,520+j*46,x+486,556+j*46),10,(32,44,70))
 im.save(f'{OUT}/S6.png')
 
-# S7 four bars + evaluation
+# S7 three agents (script order) + value check, below the one-line headline
 im,d=grad((12,18,36),(8,12,24))
-bars=[('Duet','$20',430,AMB),('Dots','$20',430,CY),('Grok bot','$30+',600,GR),('DeepSeek','low cost',300,PU)]
-for i,(who,amt,h,col) in enumerate(bars):
-    x=180+i*400; rr(d,(x,880-h,x+300,880),22,col)
-    d.text((x+150-(d.textbbox((0,0),amt,font=font(40,True))[2])/2, 880-h-70),amt,font=font(40,True),fill=INK)
-    ct(d,(x,900,x+300,950),who,font(24),MUT)
-# evaluation card on the right
-rr(d,(1540,270,1840,850),24,(22,31,52),(42,56,86),2)
-d.text((1565,300),'Value check',font=font(24,True),fill=AMB)
-for i,line in enumerate(['setup','context','proactive','students']):
-    d.text((1565,370+i*90),'✓',font=font(30,True),fill=GR); d.text((1610,374+i*90),line,font=font(20),fill=INK)
-d.text((1565,760),'more bots → more cost',font=font(18,True),fill=RED)
+bars=[('Duet','$20',320,AMB,'duet'),('Grok bot','$30',470,GR,'grok'),('ChatGPT Dots','$20',320,CY,'dots')]
+for i,(who,amt,h,col,key) in enumerate(bars):
+    x=180+i*380; rr(d,(x,900-h,x+300,900),22,col)
+    tw=d.textbbox((0,0),amt,font=font(44,True))[2]
+    d.text((x+150-tw/2, 900-h-72),amt,font=font(44,True),fill=INK)
+    ct(d,(x,915,x+300,965),who,font(26,True),MUT)
+    reg('s7',key,(x,900-h,x+300,900)); reg('s7',key+'Price',(x+150-tw/2-10,900-h-76,x+150+tw/2+10,900-h-20))
+d.text((180,990),'per month · re-check on publish day',font=font(20),fill=MUT)
+reg('s7','chart',(150,320,1300,1000))
+rr(d,(1380,330,1800,900),24,(22,31,52),(42,56,86),2)
+d.text((1414,366),'Value check',font=font(30,True),fill=AMB)
+for i,line in enumerate(['same login','your memory','messages you first','students free']):
+    y0=450+i*95; d.line([(1416,y0+18),(1428,y0+32),(1448,y0+6)],fill=GR,width=6); d.text((1462,y0+2),line,font=font(24),fill=INK)
+d.text((1414,840),'more bots → more cost',font=font(22,True),fill=RED)
+reg('s7','value',(1380,330,1800,900)); reg('s7','title',(64,176,938,316))
 im.save(f'{OUT}/S7.png')
 
-# S8 rules + end card
+# S8 then → now (fal.ai art, no text) + Delivery Pilot card, below the two-line headline
 im,d=grad((24,14,34),(9,14,30))
-rr(d,(120,240,980,900),26,(22,30,50),(60,44,80),2)
-d.text((160,280),'Example rules',font=font(34,True),fill=INK)
-for i,t in enumerate(['Ask before paying','No auto-send to new contacts','Stop if a site blocks the browser']):
-    d.text((160,380+i*120),'• '+t,font=font(24,True),fill=[AMB,PU,GR][i])
-rr(d,(1080,260,1800,880),28,(26,36,62),AMB,4)
-d.text((1120,310),'DELIVERY PILOT',font=font(26,True),fill=AMB)
-d.text((1120,370),'Membership',font=font(46,True),fill=INK)
-d.text((1120,430),'Free for students',font=font(34,True),fill=GR)
-d.text((1120,500),'AI courses · mentor · live sessions',font=font(22),fill=MUT)
-rr(d,(1120,600,1540,670),34,AMB); ct(d,(1120,600,1540,670),'Join the community',font(22,True),(17,24,39))
+m=art('S8-heater.jpg',(900,506)); im.paste(m,(80,440)); d=ImageDraw.Draw(im)
+d.rounded_rectangle((80,440,980,946),radius=24,outline=(60,44,80),width=3)
+reg('s8','list',(80,440,980,946)); reg('s8','art',(80,440,980,946))
+d.text((96,962),'then: clothes keep us warm',font=font(22,True),fill=CY)
+tw=d.textbbox((0,0),'now: the heater runs in the background',font=font(22,True))[2]
+d.text((964-tw,962),'now: the heater runs in the background',font=font(22,True),fill=AMB)
+rr(d,(1050,440,1690,1000),28,(26,36,62),AMB,4)
+d.text((1090,480),'DELIVERY PILOT',font=font(26,True),fill=AMB)
+d.text((1090,530),'Membership',font=font(50,True),fill=INK)
+d.text((1090,600),'Free for students',font=font(36,True),fill=GR)
+reg('s8','free',(1084,596,1420,648))
+d.text((1090,670),'AI courses · mentor · live sessions',font=font(24),fill=MUT)
+d.text((1090,710),'built together, as a community',font=font(24),fill=MUT)
+rr(d,(1090,800,1510,870),34,AMB); ct(d,(1090,800,1510,870),'Join the community',font(24,True),(17,24,39))
+reg('s8','join',(1084,794,1516,876)); reg('s8','card',(1050,440,1690,1000))
+reg('s8','avatar',(1712,872,1860,1020)); reg('s8','title',(64,176,1228,388))
 im.save(f'{OUT}/S8.png')
+import json
+json.dump(REG,open(f'{OUT}/regions.json','w'),indent=1)
 print('assets written')

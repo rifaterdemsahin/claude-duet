@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.50.0 · Render v4: slide fixes + fal.ai illustrations, /review on v4
+
+- **Draft render `initial-format-v4`** (3:28, script v11) is now the default on `/review` (v1 stays in the version menu; the scene list reads the selected render's JSON) and the latest on `/frames`.
+- **Slide fixes** in `tools/render/make-clean-assets.py`: content on layout-C slides (S2, S4, S7, S8) now sits below the headline instead of under it, and the layout-C shade only darkens the headline band. S4 now shows what the script says (world map + 150+ countries · waitlist · billing country) instead of the unscripted usage panel; S7 shows the three scripted agents in VO order (Duet $20, Grok bot $30, ChatGPT Dots $20) without the DeepSeek bar or clipped label, with drawn check marks; S5's nodes clear the on-screen bar and the face circle; S8 pairs a then → now picture with the Delivery Pilot card. S2 is now drawn by the same script.
+- **fal.ai illustrations** (`tools/fal/scene-art.mjs`, prompts in `spec/render/scene-art.json`): text-free art only — the S4 dotted world map and the S8 sweater → heater picture (flux/dev, 2 variants each, about $0.06; `--dry-run` prints the estimate and the script refuses anything over $2). All words and numbers stay drawn locally, so no model invents a label or price. The key is read from `FAL_KEY` only.
+- **Animation regions follow the slides:** the slide script writes `clean/regions.json`, merged into `spec/animation/plan.json`; S4's three frames are rewritten (map wipe, facts light up on their words, spotlight), S8-1 wipes the then → now picture in on “heater”. 40/40 frames, 108 moves, 0 warnings.
+
 ## 0.49.0 · Frames feedback applied: script v11, new draft v3, story-driven animation moves
 
 - **Script v11** (from 25 `/frames` annotations): 13 voice-over edits in S1, S2, S5, S7, S8 (installing bots as assistants, cases outsourced, “simplified video in less than three minutes”, IBM/Microsoft compounding times, force it to its limits, meaningful purpose, IT career, talks/updates/builds/repeats, apps, “at this stage”, Jevons paradox + heater, budget warning, “we … as a community”). Every edit stays inside its sentence so the frame keys (s1-1 … end) are unchanged. `[CONFIRM: final cut under 3:00]` added to S1.

@@ -14,5 +14,7 @@ public/video/assets/audio/.tmp/
 
 .kokoro-tunnel
 
-public/video/renders/initial/
+public/video/renders/initial/*
+!public/video/renders/initial/art/
+public/video/renders/initial/art/*-[0-9].jpg
 __pycache__/
