@@ -2,8 +2,83 @@
   "_about": "Launch record for /ads (🚀 Launch log). One entry per campaign launch; steps follow spec/ads/RUNBOOK.md. status: done | waiting | todo. Screenshots live in public/ads/shots/<id>/ and must not show emails, card digits or account IDs.",
   "launches": [
     {
+      "id": "claude-duet-2026-12-gbp",
+      "title": "Claude Duet · $5 cold-audience test (GBP account)",
+      "video": "https://www.youtube.com/watch?v=BWLZbg5IXcU",
+      "campaignName": "claude-duet · min-spend",
+      "route": "Claude in Chrome (Google Ads UI); no API secrets, nothing in Key Vault",
+      "account": "Second Google account's Google Ads account, finished in Expert mode: UK · UK time · GBP",
+      "cap": "£3.90 campaign total (≤ $5 at GBP/USD 1.25–1.35)",
+      "dates": "start after payment setup → +5 days",
+      "estimate": "after the campaign is built",
+      "steps": [
+        {
+          "n": 1,
+          "title": "Switch to the GBP account",
+          "status": "done",
+          "detail": "Signed in as the second Google account (already in Chrome). Its Google Ads account was stuck in Smart-campaign signup → Switch to Expert Mode → Create an account without a campaign."
+        },
+        {
+          "n": 2,
+          "title": "Account settings: UK · UK time · GBP",
+          "status": "done",
+          "detail": "Billing country, time zone and currency can't be changed later.",
+          "shot": "/ads/shots/claude-duet-2026-12-gbp/01-gbp-account-settings.png"
+        },
+        {
+          "n": 3,
+          "title": "Payment method (owner)",
+          "status": "waiting",
+          "detail": "Google prefilled the existing payments profile and a card; the owner picks or adds the Mettle card under Payment method → Change, reviews the terms and submits. Google places a temporary £10 authorisation. Claude never enters card details or reads them from Key Vault."
+        },
+        {
+          "n": 4,
+          "title": "Link the YouTube channel",
+          "status": "todo",
+          "detail": "Data manager → YouTube → Link channel → Connect directly to this Google Ads account."
+        },
+        {
+          "n": 5,
+          "title": "Build the campaign",
+          "status": "todo",
+          "detail": "Same settings as the TRY draft: Video views, in-feed only, YouTube only, UK/US/IE/CA/AU, English, 25–54, 6 keywords, AI label, final URL = channel, campaign total £3.90, 5 days, target CPV £0.03."
+        },
+        {
+          "n": 6,
+          "title": "Confirm that it's you (owner)",
+          "status": "todo",
+          "detail": "Expected again because of the final URL; see spec/ads/GOOGLE_PASSKEYS.md."
+        },
+        {
+          "n": 7,
+          "title": "Create campaign",
+          "status": "todo",
+          "detail": "Approved by the owner for £3.90 total."
+        },
+        {
+          "n": 8,
+          "title": "Exclude your own audience",
+          "status": "todo",
+          "detail": "Campaign → Audiences → Exclusions → channel subscribers + viewers."
+        },
+        {
+          "n": 9,
+          "title": "Spend guard (hourly)",
+          "status": "todo",
+          "detail": "Pauses at £3.90 lifetime or £1.00 in a day.",
+          "code": "curl -s https://claude-duet.fly.dev/api/ads/guard.js"
+        },
+        {
+          "n": 10,
+          "title": "Read the results",
+          "status": "todo",
+          "detail": "YouTube Studio → Analytics → Traffic source: YouTube advertising → Results on /ads."
+        }
+      ]
+    },
+    {
       "id": "claude-duet-2026-12",
-      "title": "Claude Duet · $5 cold-audience test",
+      "title": "Claude Duet · $5 cold-audience test (TRY draft, superseded)",
       "video": "https://www.youtube.com/watch?v=BWLZbg5IXcU",
       "campaignName": "claude-duet · min-spend",
       "route": "Claude in Chrome (Google Ads UI); no API secrets, nothing in Key Vault",
@@ -12,20 +87,95 @@
       "dates": "14 → 19 Dec 2026",
       "estimate": "290–770 views · ₺0.46–₺1.20 per view (Google's estimate)",
       "steps": [
-        { "n": 1, "title": "Video is public and embeddable", "status": "done", "detail": "YouTube oEmbed returned 200 for BWLZbg5IXcU (the older ZFz_SbOAjIw returns 403).", "code": "curl -s -o /dev/null -w '%{http_code}\\n' \"https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DBWLZbg5IXcU\"" },
-        { "n": 2, "title": "Plan saved on /ads", "status": "done", "detail": "Video switched to BWLZbg5IXcU; cap converted to the account currency.", "code": "curl -s https://claude-duet.fly.dev/api/ads | python3 -m json.tool" },
-        { "n": 3, "title": "Pick the active Google Ads account", "status": "done", "detail": "The only active account (two others are cancelled). Bills in TRY with a card on file." },
-        { "n": 4, "title": "Link the YouTube channel", "status": "done", "detail": "Data manager → YouTube → Link channel → Connect directly to this Google Ads account (no new Business Manager). View counts, audience segments and engagement on. Status: Linked.", "code": "curl -s -XPOST https://claude-duet.fly.dev/api/ads/prereqs -H 'content-type: application/json' -d '{\"id\":\"link\",\"done\":true}'" },
-        { "n": 5, "title": "New Video campaign · Video views", "status": "done", "detail": "Objective: YouTube reach, views and engagements → goal Video views → type Video. Name: claude-duet · min-spend." },
-        { "n": 6, "title": "In-feed only, YouTube only", "status": "done", "detail": "Skippable in-stream and Shorts unticked; Video partners on the Display Network unticked." },
-        { "n": 7, "title": "Where and who", "status": "done", "detail": "UK, US, Ireland, Canada, Australia · English · ages 25–54 · keywords: Claude Duet, Claude AI, Anthropic Claude, AI agent, Claude Code, AI assistant for work." },
-        { "n": 8, "title": "₺190 campaign total, ends 19 Dec", "status": "done", "detail": "Google: ₺190 total ≈ ₺31.67/day for 6 days. Target CPV ₺1.20 (Google suggests ₺2.22; the total cap is the limit either way). EU political ads: No." },
-        { "n": 9, "title": "Video ad", "status": "done", "detail": "Video BWLZbg5IXcU (4:08), labelled as created or edited with AI. Long headline: “Claude Duet: the Claude that messages you first”. Description: “What it does, what it costs, and when it is worth it.” Final URL: the YouTube channel. Business name: Rifat Erdem Sahin.", "shot": "/ads/shots/claude-duet-2026-12/12-estimate.png" },
-        { "n": 10, "title": "Confirm that it's you", "status": "waiting", "detail": "Google re-authenticates before saving (the final URL triggers it). Passkey-only is refused while Workspace ‘Skip passwords’ is off. Owner: Continue with the passkey, or Try another way → password. See spec/ads/GOOGLE_PASSKEYS.md." },
-        { "n": 11, "title": "Create campaign", "status": "todo", "detail": "Approved by the owner for exactly ₺190 and 14–19 Dec. Spending starts after Google's ad review." },
-        { "n": 12, "title": "Exclude your own audience", "status": "todo", "detail": "Campaign → Audiences → Exclusions → Your data → channel subscribers + viewers of any video. Lists from a channel linked today fill over the next days." },
-        { "n": 13, "title": "Install the spend guard (hourly)", "status": "todo", "detail": "Tools → Bulk actions → Scripts → paste → Authorize (owner) → Preview → Run → Hourly. Pauses the campaign at ₺190 lifetime or ₺38 in one day.", "code": "curl -s https://claude-duet.fly.dev/api/ads/guard.js" },
-        { "n": 14, "title": "Read the results after 19 Dec", "status": "todo", "detail": "YouTube Studio → Analytics → Traffic source: YouTube advertising → fill Results on /ads; compare paid average % viewed with organic." }
+        {
+          "n": 1,
+          "title": "Video is public and embeddable",
+          "status": "done",
+          "detail": "YouTube oEmbed returned 200 for BWLZbg5IXcU (the older ZFz_SbOAjIw returns 403).",
+          "code": "curl -s -o /dev/null -w '%{http_code}\\n' \"https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DBWLZbg5IXcU\""
+        },
+        {
+          "n": 2,
+          "title": "Plan saved on /ads",
+          "status": "done",
+          "detail": "Video switched to BWLZbg5IXcU; cap converted to the account currency.",
+          "code": "curl -s https://claude-duet.fly.dev/api/ads | python3 -m json.tool"
+        },
+        {
+          "n": 3,
+          "title": "Pick the active Google Ads account",
+          "status": "done",
+          "detail": "The only active account (two others are cancelled). Bills in TRY with a card on file."
+        },
+        {
+          "n": 4,
+          "title": "Link the YouTube channel",
+          "status": "done",
+          "detail": "Data manager → YouTube → Link channel → Connect directly to this Google Ads account (no new Business Manager). View counts, audience segments and engagement on. Status: Linked.",
+          "code": "curl -s -XPOST https://claude-duet.fly.dev/api/ads/prereqs -H 'content-type: application/json' -d '{\"id\":\"link\",\"done\":true}'"
+        },
+        {
+          "n": 5,
+          "title": "New Video campaign · Video views",
+          "status": "done",
+          "detail": "Objective: YouTube reach, views and engagements → goal Video views → type Video. Name: claude-duet · min-spend."
+        },
+        {
+          "n": 6,
+          "title": "In-feed only, YouTube only",
+          "status": "done",
+          "detail": "Skippable in-stream and Shorts unticked; Video partners on the Display Network unticked."
+        },
+        {
+          "n": 7,
+          "title": "Where and who",
+          "status": "done",
+          "detail": "UK, US, Ireland, Canada, Australia · English · ages 25–54 · keywords: Claude Duet, Claude AI, Anthropic Claude, AI agent, Claude Code, AI assistant for work."
+        },
+        {
+          "n": 8,
+          "title": "₺190 campaign total, ends 19 Dec",
+          "status": "done",
+          "detail": "Google: ₺190 total ≈ ₺31.67/day for 6 days. Target CPV ₺1.20 (Google suggests ₺2.22; the total cap is the limit either way). EU political ads: No."
+        },
+        {
+          "n": 9,
+          "title": "Video ad",
+          "status": "done",
+          "detail": "Video BWLZbg5IXcU (4:08), labelled as created or edited with AI. Long headline: “Claude Duet: the Claude that messages you first”. Description: “What it does, what it costs, and when it is worth it.” Final URL: the YouTube channel. Business name: Rifat Erdem Sahin.",
+          "shot": "/ads/shots/claude-duet-2026-12/12-estimate.png"
+        },
+        {
+          "n": 10,
+          "title": "Confirm that it's you",
+          "status": "todo",
+          "detail": "Google re-authenticates before saving (the final URL triggers it). Passkey-only is refused while Workspace ‘Skip passwords’ is off. Owner: Continue with the passkey, or Try another way → password. See spec/ads/GOOGLE_PASSKEYS.md. Not completed: the launch moved to a GBP account (see the newer launch). The ₺190 draft stays a draft and never spends."
+        },
+        {
+          "n": 11,
+          "title": "Create campaign",
+          "status": "todo",
+          "detail": "Approved by the owner for exactly ₺190 and 14–19 Dec. Spending starts after Google's ad review."
+        },
+        {
+          "n": 12,
+          "title": "Exclude your own audience",
+          "status": "todo",
+          "detail": "Campaign → Audiences → Exclusions → Your data → channel subscribers + viewers of any video. Lists from a channel linked today fill over the next days."
+        },
+        {
+          "n": 13,
+          "title": "Install the spend guard (hourly)",
+          "status": "todo",
+          "detail": "Tools → Bulk actions → Scripts → paste → Authorize (owner) → Preview → Run → Hourly. Pauses the campaign at ₺190 lifetime or ₺38 in one day.",
+          "code": "curl -s https://claude-duet.fly.dev/api/ads/guard.js"
+        },
+        {
+          "n": 14,
+          "title": "Read the results after 19 Dec",
+          "status": "todo",
+          "detail": "YouTube Studio → Analytics → Traffic source: YouTube advertising → fill Results on /ads; compare paid average % viewed with organic."
+        }
       ]
     }
   ]

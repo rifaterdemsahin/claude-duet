@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-14T10:14:08.375Z",
+  "updatedAt": "2026-12-14T10:31:33.061Z",
   "entries": [
+    {
+      "version": "0.69.1",
+      "date": "2026-12-14",
+      "at": "2026-12-14T10:31:33.027Z",
+      "title": "Ads launch moves to a GBP account",
+      "items": [
+        "Launch log (public/data/ads-launch.json): new launch claude-duet-2026-12-gbp."
+      ]
+    },
     {
       "version": "0.69.0",
       "date": "2026-12-14",

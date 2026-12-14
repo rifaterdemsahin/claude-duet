@@ -2,6 +2,10 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.69.1 · Ads launch moves to a GBP account
+
+- **Launch log (`public/data/ads-launch.json`):** new launch `claude-duet-2026-12-gbp`. A second Google Ads account was finished in Expert mode (UK · UK time · GBP, which can't be changed later) with a £3.90 cap; the ₺190 TRY draft stays a draft and never spends. Payment method: the owner adds it on Google's payment screen, never Claude.
+
 ## 0.69.0 · 🚀 Ads launch log, runbook and passkey guide
 
 - **🚀 Launch log on `/ads` (`public/data/ads-launch.json`, MASTER_SPEC §6.2):** the first real launch (Claude Duet video `BWLZbg5IXcU`, ₺190 ≈ $5 cap, 14–19 Dec 2026) step by step with ✅/⏳/⬜ status, screenshots (`public/ads/shots/<launch>/`) and copy-ready code (oEmbed check, plan, prereq ticks, spend guard).
