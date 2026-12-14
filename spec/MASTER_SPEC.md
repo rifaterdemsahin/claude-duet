@@ -149,6 +149,8 @@ Every video workspace follows this layout so `spec/` and `tools/` are 100% porta
 | `/api/why` | GET, POST | Why-page rationale `{question, video, rationale, criteria:[{id,emoji,name,weight,planned,actual,note}]}` + computed `totals {planned, actual}` (0–100); scores clamp to 0–5 in 0.5 steps | §18 |
 | `/api/ads` | GET, POST | YouTube ads plan `{route, video, campaignName, currency, totalCap, dailyBudget, format, goal, cpvLow, cpvHigh, maxCpv, countries, languages, ages, keywords, excludeOwnAudience, excludeKids, headline, line1, line2, alertEmail, results}` + computed `estimate {days, viewsLow, viewsHigh, capUsedPct, costPerView, costPerSubscriber, costPerLike}`; all numbers clamped, daily ≤ total | §6.2 |
 | `/api/ads/guard.js` | GET | Google Ads Script generated from the saved plan: pauses matching video campaigns at the lifetime or daily cap (pause only) | §6.2 |
+| `/api/ads/status` | GET | Ads readiness `{ok, done, total, campaignName, checks:[{id,label,kind:auto|manual,required,ok,detail,link?}]}`: auto checks read the saved plan and YouTube oEmbed (4 s, fail-soft); manual checks come from store `adsPrereqs` | §6.2 |
+| `/api/ads/prereqs` | POST | Tick a manual ads step `{id, done}` (id must be in `ADS_MANUAL`); returns the new status | §6.2 |
 | `/api/strategy` | GET, POST | Pre-production items `{id,title,detail,note,status}` + `brief` | §16 |
 | `/api/okr` | GET, POST | `{ hidden: [lineIds] }` for deleted OKR lines (deletes also log feedback) | §16 |
 | `/api/kokoro/start`, `/api/kokoro/restart` | POST | Local-only: start/restart the container (501 on Fly) | §17 |
@@ -284,6 +286,8 @@ After publishing, a **cold-audience test**: show the video to people outside you
 - **Read the test:** enter spend, paid views, average % viewed (YouTube Studio → Analytics → Traffic source: YouTube advertising), likes, subscribers and clicks; the page shows cost per view, subscriber and like and compares paid retention with organic before a second $5.
 
 **`/ads` (🚀 Publish menu, `public/ads.html`):** the plan form, live estimate (days, view range, cap used), route-specific setup steps, 📋 setup brief as markdown, the spend guard (copy / download), results and the minimum-spend checklist. Saves through `SaveStatus.run` with read-back verify; each save logs `ads plan: cap N · N/day · N days`.
+
+**Ads readiness status (v0.68, `public/assets/ads-status.js`):** one card, mounted on both `/ads` and `/prerequisites` (`AdsStatus.mount(el)`), that says whether the test can launch. 🤖 auto checks: plan saved, cap set with daily ≤ cap, own audience excluded, 3+ keywords and a country, in-feed copy, and **video public and embeddable** (YouTube's public oEmbed; 401/403 means private or embedding off; unreachable = ⚠️ check by hand, not counted). ✋ manual steps (`ADS_MANUAL` in `server.mjs`, ticked on either page, saved in store `adsPrereqs`, logged to activity): Google Ads account, payment method, YouTube channel linked, campaign created with the exact name, own-audience exclusion, budget + end date, spend guard previewed, guard hourly. **✅ ready to launch** only when every required check passes.
 
 **To reuse:** rewrite `defaultAds()` (video link, campaign name, keywords, ad copy) for the new video; keep the cap, the guard and the exclusion.
 

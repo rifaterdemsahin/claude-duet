@@ -32,6 +32,8 @@
       <p><a class="btn primary" href="/kokoro" style="text-decoration:none">🔊 Kokoro guide &amp; alerts →</a> <span class="stat">How to use it, stage-by-stage checks, notifications and a what-to-do-next reminder.</span></p>
     </div>
 
+    <div class="card" id="adsStatus" style="margin-top:12px"></div>
+
     <h2>📋 Setup checklist</h2>
     <div class="card">
       <div class="toolbar">
@@ -177,8 +179,10 @@ curl -s https://{{APP_NAME}}.fly.dev/healthz</code></pre>
   </main>
   <footer>Checks run against this server. Fly.io checks run from the browser.</footer>
 
+  <script src="/assets/ads-status.js?v={{APP_VERSION}}"></script>
   <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
   <script>
+    AdsStatus.mount(document.getElementById('adsStatus'));
     const ITEMS = [
       'Run npm run doctor and fix every FAIL line',
       'Install Node 20 or newer',

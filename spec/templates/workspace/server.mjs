@@ -314,6 +314,44 @@ function adsEstimate(a) {
     costPerLike: per(r.likes),
   };
 }
+// Ads readiness (spec §6.2): what must be true before the $5 test can run. Auto checks read the saved
+// plan and ask YouTube's public oEmbed endpoint whether the video is public (fail-soft, 4 s timeout);
+// manual checks are account steps only the owner can do, ticked on /ads or /prerequisites.
+const ADS_MANUAL = [
+  { id: 'account', label: '🧾 Google Ads account created (Expert mode, not Smart campaign)', link: 'https://ads.google.com' },
+  { id: 'billing', label: '💳 Payment method added in Google Ads billing' },
+  { id: 'link', label: '🔗 YouTube channel linked in Google Ads (Tools → Data manager → YouTube)' },
+  { id: 'campaign', label: '🏷️ Video campaign created with the exact campaign name' },
+  { id: 'exclusion', label: '🚫 Subscribers + channel viewers excluded in the campaign audience' },
+  { id: 'budget', label: '💵 Budget = the cap (campaign total or daily × end date) and an end date set' },
+  { id: 'guard', label: '🛡️ Spend guard pasted, authorized and previewed (Tools → Scripts)' },
+  { id: 'hourly', label: '⏰ Spend guard frequency set to Hourly' },
+];
+async function adsStatus(store) {
+  const a = store.ads || defaultAds();
+  const ticks = store.adsPrereqs || {};
+  const checks = [];
+  const add = (c) => checks.push({ required: true, kind: 'auto', ...c });
+  add({ id: 'plan', label: '💾 Ads plan saved on /ads', ok: Boolean(store.ads && store.ads.updatedAt), detail: store.ads && store.ads.updatedAt ? `saved ${store.ads.updatedAt.slice(0, 16).replace('T', ' ')}` : 'using defaults: open /ads and save' });
+  add({ id: 'cap', label: '🔒 Hard cap set, daily ≤ cap', ok: a.totalCap > 0 && a.dailyBudget <= a.totalCap, detail: `${a.totalCap} ${a.currency} total · ${a.dailyBudget}/day` });
+  add({ id: 'cold', label: '🧊 Own audience excluded in the plan', ok: a.excludeOwnAudience !== false, detail: a.excludeOwnAudience !== false ? 'on' : 'off: the test mixes in people who know you' });
+  add({ id: 'targeting', label: '🎯 3+ keywords and at least one country', ok: (a.keywords || []).length >= 3 && (a.countries || []).length > 0, detail: `${(a.keywords || []).length} keywords · ${(a.countries || []).join(', ') || 'no country'}` });
+  if (a.format === 'infeed') add({ id: 'copy', label: '📰 In-feed headline and two lines', ok: Boolean(a.headline && a.line1 && a.line2), detail: a.headline ? 'set' : 'missing headline' });
+  let video = { ok: false, detail: 'not checked' };
+  try {
+    const r = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(a.video)}`, { signal: AbortSignal.timeout(4000) });
+    if (r.ok) { const j = await r.json(); video = { ok: true, detail: `public: “${String(j.title || '').slice(0, 80)}”` }; }
+    else video = { ok: false, detail: r.status === 401 || r.status === 403 ? `YouTube refused the public lookup (HTTP ${r.status}): the video is private, or embedding is off. YouTube Studio → video → Visibility: Public, and Show more → Allow embedding` : r.status === 404 ? 'not found or private' : `HTTP ${r.status}` };
+  } catch { video = { ok: null, detail: 'YouTube unreachable from this server: check by hand' }; }
+  add({ id: 'video', label: '▶️ Video is public and embeddable on YouTube', ok: video.ok, detail: video.detail, required: video.ok !== null });
+  for (const m of ADS_MANUAL) {
+    const t = ticks[m.id];
+    checks.push({ ...m, kind: 'manual', required: true, ok: Boolean(t && t.done), detail: t && t.done ? `ticked ${String(t.at || '').slice(0, 10)}` : 'not yet' });
+  }
+  const req = checks.filter((c) => c.required);
+  return { ok: req.every((c) => c.ok), done: req.filter((c) => c.ok).length, total: req.length, campaignName: a.campaignName, checks };
+}
+
 // A Google Ads Script (Tools → Bulk actions → Scripts) that pauses the matching video campaigns once
 // lifetime spend reaches the cap or today's spend passes the daily budget. Values are JSON-encoded.
 function buildAdsGuardScript(a) {
@@ -1570,6 +1608,29 @@ const server = createServer(async (req, res) => {
       store.activity = store.activity.slice(-300);
       await writeStore(store);
       return send(res, 200, { ...store.ads, estimate: est, label: 'ads plan' });
+    }
+
+    if (path === '/api/ads/status' && req.method === 'GET') {
+      return send(res, 200, await adsStatus(await readStore()));
+    }
+
+    if (path === '/api/ads/prereqs' && req.method === 'POST') {
+      let body;
+      try {
+        body = JSON.parse(await readBody(req, 4 * 1024));
+      } catch (err) {
+        return send(res, 400, { error: err.message });
+      }
+      const id = String(body && body.id || '');
+      if (!ADS_MANUAL.some((m) => m.id === id)) return send(res, 400, { error: 'unknown ads prerequisite' });
+      const store = await readStore();
+      store.adsPrereqs = store.adsPrereqs || {};
+      const at = new Date().toISOString();
+      store.adsPrereqs[id] = { done: body.done === true, at };
+      store.activity.push({ id: randomUUID(), at, action: 'ads', detail: `ads prerequisite ${id}: ${body.done === true ? 'done' : 'not done'}` });
+      store.activity = store.activity.slice(-300);
+      await writeStore(store);
+      return send(res, 200, await adsStatus(store));
     }
 
     if (path === '/api/ads/guard.js' && req.method === 'GET') {

@@ -2,6 +2,11 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.68.0 · 📣 YouTube ads readiness on /ads and /prerequisites
+
+- **Ads readiness status (`public/assets/ads-status.js`, MASTER_SPEC §6.2):** one card on both `/ads` and `/prerequisites` showing what must be true before the $5 test can run. 🤖 auto checks: plan saved, cap with daily ≤ cap, own audience excluded, 3+ keywords and a country, in-feed copy, video public and embeddable (YouTube oEmbed, fail-soft). ✋ manual steps ticked on either page and saved on the server: Google Ads account, payment method, channel linked, campaign with the exact name, own-audience exclusion, budget + end date, spend guard previewed, guard hourly. Shows **✅ ready to launch** or **⏳ n/total done**.
+- **API:** `GET /api/ads/status`, `POST /api/ads/prereqs {id, done}` (store key `adsPrereqs`, logged to activity).
+
 ## 0.67.0 · 📣 YouTube Ads: a $5 cold-audience test
 
 - **YouTube Ads (`/ads`, 🚀 Publish, MASTER_SPEC §6.2):** plans a test that shows the video to people outside your own audience for the least money: $5 hard cap ($1/day, ~5 days), Google Ads video campaign that excludes your subscribers and past viewers (YouTube Studio Promote as the simpler fallback), in-feed format, max CPV, tight keywords, made-for-kids excluded. Live estimate (days, view range from an assumed CPV), route-specific setup steps, a copyable setup brief, results (spend, paid views, avg % viewed, likes, subscribers, clicks → cost per view/subscriber/like) and a verdict that compares paid retention with organic.

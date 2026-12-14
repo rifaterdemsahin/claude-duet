@@ -38,6 +38,8 @@
       <div class="card"><div class="stat">📊 Cap used</div><div class="big" id="sUsed">–</div><div class="stat" id="sUnit"></div></div>
     </div>
 
+    <div class="card" id="adsStatus" style="margin-top:12px"></div>
+
     <h2>🧭 Plan</h2>
     <div class="card">
       <div class="form">
@@ -127,6 +129,7 @@
   <footer>Reads and writes <code>/api/ads</code> (store key <code>ads</code>); the spend guard is <code>/api/ads/guard.js</code>. Nothing here calls Google or spends money. Spec §6.2.</footer>
 
   <script src="/assets/save-status.js?v={{APP_VERSION}}"></script>
+  <script src="/assets/ads-status.js?v={{APP_VERSION}}"></script>
   <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
   <script>
     const $ = (id) => document.getElementById(id);
@@ -225,7 +228,7 @@
         save: () => fetch('/api/ads', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(doc) }),
         verify: async (s) => { const r = await (await fetch('/api/ads')).json(); return r.updatedAt === s.updatedAt; },
       });
-      if (saved) { doc = saved; fill(); paint(); loadGuard(); pill.saved(`ads plan · cap ${money(doc.totalCap)}`); } else pill.failed();
+      if (saved) { doc = saved; fill(); paint(); loadGuard(); AdsStatus.refresh($('adsStatus')); pill.saved(`ads plan · cap ${money(doc.totalCap)}`); } else pill.failed();
     };
 
     document.querySelectorAll('[data-copy]').forEach((b) => {
@@ -250,6 +253,7 @@
     (async () => {
       doc = await (await fetch('/api/ads')).json();
       fill(); paint(); loadGuard();
+      AdsStatus.mount($('adsStatus'));
     })();
   </script>
 </body>
