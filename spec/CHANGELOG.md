@@ -2,6 +2,11 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.69.2 · 🚀 £3.90 YouTube test is live
+
+- **Launch log (`public/data/ads-launch.json`):** campaign `claude-duet · min-spend` created in the GBP account for exactly £3.90 total, 14–19 Dec 2026 (Enabled · Eligible; Google estimate 220–720 views at £0.01–£0.03). Channel linked from YouTube Studio and approved in Google Ads; screenshot of the created campaign added. Own-audience segments created; their exclusion is still to retry, and the hourly spend guard is an owner step.
+- **Runbook (`spec/ads/RUNBOOK.md`):** link from the channel side when the Ads login doesn't own the channel (never pick a look-alike channel from search), and create YouTube segments before excluding them; brand-new segments can fail to save as exclusions while they populate.
+
 ## 0.69.1 · Ads launch moves to a GBP account
 
 - **Launch log (`public/data/ads-launch.json`):** new launch `claude-duet-2026-12-gbp`. A second Google Ads account was finished in Expert mode (UK · UK time · GBP, which can't be changed later) with a £3.90 cap; the ₺190 TRY draft stays a draft and never spends. Payment method: the owner adds it on Google's payment screen, never Claude.

@@ -25,6 +25,7 @@ How a capped cold-audience YouTube ad goes from the `/ads` plan to a live campai
 
 1. **Pick the account** (`/nav/selectaccount`): the active one, never a cancelled one.
 2. **Link the YouTube channel:** Tools → Data manager → YouTube → Link channel → pick the channel → **Connect directly to this Google Ads account** (not a new Business Manager) → keep *Your YouTube audience segments* on → Link. Tick `link` on `/ads`.
+   - **If the channel isn't listed** (the Ads login doesn't own it), search suggestions can show *unrelated* channels with a similar name: never pick one without matching its subscriber and video count. Link from the channel side instead: YouTube Studio (channel owner) → Settings → Channel → Advanced settings → **Link account** → link name + customer ID → Done → Save, then in Google Ads → Data manager → YouTube → **Received** → View request → Approve.
 3. **New campaign:** objective **YouTube reach, views and engagements** → goal **Video views** → type **Video**.
 4. **Campaign name:** exactly the plan's `campaignName` (`claude-duet · min-spend`). The spend guard finds it by this name.
 5. **Ad formats:** in-feed only (untick skippable in-stream and Shorts).
@@ -37,7 +38,7 @@ How a capped cold-audience YouTube ad goes from the `/ads` plan to a live campai
 12. **Bid:** target CPV = the plan's `maxCpv` in account currency (₺1.20). Ignore the "bid too low" hint: the total cap is what limits spend.
 13. ✋ **Confirm that it's you:** Google re-authenticates before saving (triggered by the final URL). Passkey-only fails while Workspace **Skip passwords** is off; see [`GOOGLE_PASSKEYS.md`](GOOGLE_PASSKEYS.md).
 14. **Create campaign** (spends money; only with the owner's yes for this exact cap and these dates).
-15. **Exclude your own audience** (after creation): Campaign → Audiences → **Exclusions** → Your data → YouTube users: *subscribers of the channel* and *viewers of any video* → Save. Lists from a channel linked today fill over the next days [CONFIRM], so the first day can still reach some existing viewers.
+15. **Exclude your own audience** (after creation): Campaign → Audiences → **Exclusions** → Your data → YouTube users: *subscribers of the channel* and *viewers of any video* → Save. If the account has no YouTube segments yet, create them first: Tools → Shared library → Audience manager → + → YouTube users → channel → *Subscribe to the channel* (and a second one: *View any video*) → 540 days → keep the 30-day pre-fill. Brand-new segments can fail to save as exclusions ("An error occurred, please try again or check your targeting options") while they populate; retry a few hours later. Until then the first hours can reach some existing viewers.
 16. **Spend guard:** Tools → Bulk actions → Scripts → ➕ → paste `GET /api/ads/guard.js` → Authorize (✋) → Preview → Run → Frequency **Hourly**. Tick `guard` and `hourly` on `/ads`.
 17. **Record:** add the step and screenshot to `public/data/ads-launch.json`, tick the matching steps on `/ads`.
 18. **After the end date:** YouTube Studio → Analytics → Traffic source *YouTube advertising* → fill **Results** on `/ads`.

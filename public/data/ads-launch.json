@@ -9,8 +9,8 @@
       "route": "Claude in Chrome (Google Ads UI); no API secrets, nothing in Key Vault",
       "account": "Second Google account's Google Ads account, finished in Expert mode: UK · UK time · GBP",
       "cap": "£3.90 campaign total (≤ $5 at GBP/USD 1.25–1.35)",
-      "dates": "start after payment setup → +5 days",
-      "estimate": "after the campaign is built",
+      "dates": "14 Dec 2026 → 19 Dec 2026 (6 days, ≈ £0.65/day)",
+      "estimate": "Google: 220–720 TrueView views, 3.5k–12k impressions, avg CPV £0.01–£0.03",
       "steps": [
         {
           "n": 1,
@@ -28,44 +28,45 @@
         {
           "n": 3,
           "title": "Payment method (owner)",
-          "status": "waiting",
-          "detail": "Google prefilled the existing payments profile and a card; the owner picks or adds the Mettle card under Payment method → Change, reviews the terms and submits. Google places a temporary £10 authorisation. Claude never enters card details or reads them from Key Vault."
+          "status": "done",
+          "detail": "The owner added the Mettle card, approved it in the Mettle app and Google took the £10 authorisation. Claude never entered card details or read them from Key Vault."
         },
         {
           "n": 4,
           "title": "Link the YouTube channel",
-          "status": "todo",
-          "detail": "Data manager → YouTube → Link channel → Connect directly to this Google Ads account."
+          "status": "done",
+          "detail": "Searching by handle in Google Ads suggested a different, unrelated channel, so it was linked from the channel side instead: YouTube Studio → Settings → Channel → Advanced settings → Link account (customer ID, view counts + remarketing + engagement) → Save, then Google Ads → Data manager → YouTube → Received → Approve. Always check the subscriber/video count before picking a channel."
         },
         {
           "n": 5,
           "title": "Build the campaign",
-          "status": "todo",
-          "detail": "Same settings as the TRY draft: Video views, in-feed only, YouTube only, UK/US/IE/CA/AU, English, 25–54, 6 keywords, AI label, final URL = channel, campaign total £3.90, 5 days, target CPV £0.03."
+          "status": "done",
+          "detail": "Video views · Video · in-feed only · YouTube only (Video partners off) · UK/US/IE/CA/AU · English · 25–54 · 6 keywords · AI label · final URL = channel · business name \"Rifat Erdem Sahin\" (the full channel name is over 25 characters) · campaign total £3.90 · 14–19 Dec · target CPV £0.03 (Google suggested £0.04; kept the plan) · vertical versions off."
         },
         {
           "n": 6,
           "title": "Confirm that it's you (owner)",
-          "status": "todo",
-          "detail": "Expected again because of the final URL; see spec/ads/GOOGLE_PASSKEYS.md."
+          "status": "done",
+          "detail": "Not asked this time on the GBP account; no passkey re-auth was needed."
         },
         {
           "n": 7,
           "title": "Create campaign",
-          "status": "todo",
-          "detail": "Approved by the owner for £3.90 total."
+          "status": "done",
+          "detail": "Created for exactly £3.90 total. Status: Enabled · Eligible.",
+          "shot": "/ads/shots/claude-duet-2026-12-gbp/07-campaign-created.png"
         },
         {
           "n": 8,
           "title": "Exclude your own audience",
-          "status": "todo",
-          "detail": "Campaign → Audiences → Exclusions → channel subscribers + viewers."
+          "status": "waiting",
+          "detail": "Created the YouTube segments \"Own audience - subscribers\" and \"Own audience - viewers\" (540 days, prefilled from the past 30 days). Adding them as exclusions returned \"An error occurred\" at campaign and ad-group level, most likely because the segments are still populating. Retry later: Campaign → Audiences → Exclusions → Browse → How they've interacted with your business → tick both → Save."
         },
         {
           "n": 9,
           "title": "Spend guard (hourly)",
           "status": "todo",
-          "detail": "Pauses at £3.90 lifetime or £1.00 in a day.",
+          "detail": "Owner step: Tools → Bulk actions → Scripts → + → paste the guard → Authorise (owner) → Run once → Frequency: Hourly. Pauses at £3.90 lifetime or £1.00 in a day. Google's campaign total already caps spend; the guard is a second lock.",
           "code": "curl -s https://claude-duet.fly.dev/api/ads/guard.js"
         },
         {
@@ -74,7 +75,8 @@
           "status": "todo",
           "detail": "YouTube Studio → Analytics → Traffic source: YouTube advertising → Results on /ads."
         }
-      ]
+      ],
+      "status": "live"
     },
     {
       "id": "claude-duet-2026-12",
