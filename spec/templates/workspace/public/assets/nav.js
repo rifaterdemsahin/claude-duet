@@ -53,6 +53,7 @@
       items: [
         { href: '/videos', label: '📺 YouTube Publish', key: 'videos' },
         { href: '/short', label: '📱 Short', key: 'short' },
+        { href: '/ads', label: '📣 YouTube Ads', key: 'ads' },
       ],
     },
     {

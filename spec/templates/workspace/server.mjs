@@ -44,7 +44,7 @@ const MIME = {
   '.ico': 'image/x-icon',
 };
 
-const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban', 'canva', 'feedback', 'animatic-render', 'render', 'why', 'short']);
+const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban', 'canva', 'feedback', 'animatic-render', 'render', 'why', 'short', 'ads']);
 
 
 // ---------- Auto-favorite: a render starting pins /render in ⭐ Favorites (spec §6) ----------
@@ -230,6 +230,141 @@ function whyTotal(criteria, key) {
   return Math.round(scored.reduce((a, c) => a + (c[key] / 5) * c.weight, 0) / w * 100);
 }
 
+
+// ---------- YouTube ads at minimum spend (/ads, spec §6.2) ----------
+// The workspace never spends money: it plans a capped campaign, estimates reach, and generates a
+// Google Ads Script ("spend guard") that the owner pastes into Google Ads to pause the campaign the
+// moment its spend reaches the cap. Story-specific seed: rewrite copy, keywords and links per video.
+function defaultAds() {
+  return {
+    route: 'ads', // 'ads' = Google Ads video campaign + spend guard (can exclude your own audience); 'promote' = YouTube Studio → Promote
+    video: 'https://youtu.be/ZFz_SbOAjIw',
+    campaignName: '{{APP_NAME}} · min-spend',
+    currency: 'USD',
+    totalCap: 5,
+    dailyBudget: 1,
+    format: 'infeed',
+    goal: 'test', // cold-audience test: do strangers (not subscribers, not past viewers) watch and react?
+    excludeOwnAudience: true,
+    cpvLow: 0.01,
+    cpvHigh: 0.05,
+    maxCpv: 0.03,
+    countries: ['GB', 'US', 'IE', 'CA', 'AU'],
+    languages: ['en'],
+    ages: '25-54',
+    keywords: ['{{VIDEO_TITLE}}', 'Claude AI', 'Anthropic Claude', 'AI agent', 'Claude Code', 'AI assistant for work'],
+    excludeKids: true,
+    headline: '{{VIDEO_TITLE}}: the Claude that messages you first',
+    line1: 'What it does, what it costs,',
+    line2: 'and when it is worth it.',
+    alertEmail: '',
+    results: { spend: null, views: null, subscribers: null, clicks: null, avgViewPct: null, likes: null },
+    updatedAt: null,
+  };
+}
+function sanitizeAds(body) {
+  const base = defaultAds();
+  const b = body && typeof body === 'object' ? body : {};
+  const num = (v, lo, hi, d, step = 0.01) => { const n = Number(v); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, Math.round(n / step) * step)) : d; };
+  const opt = (v, lo, hi) => (v === null || v === '' || v === undefined || !Number.isFinite(Number(v)) ? null : num(v, lo, hi, null));
+  const str = (v, max, d = '') => String(v ?? d).replace(/[\u0000-\u001f]/g, ' ').slice(0, max);
+  const list = (v, max, len, re) => (Array.isArray(v) ? v : String(v || '').split(','))
+    .map((x) => String(x).trim()).filter((x) => x && (!re || re.test(x))).slice(0, max).map((x) => x.slice(0, len));
+  const totalCap = num(b.totalCap, 1, 2000, base.totalCap);
+  const cpvLow = num(b.cpvLow, 0.001, 1, base.cpvLow, 0.001);
+  const r = b.results || {};
+  return {
+    route: b.route === 'promote' ? 'promote' : 'ads',
+    video: /^https:\/\/[\w.-]+\/\S*$/.test(String(b.video)) ? String(b.video).slice(0, 200) : base.video,
+    campaignName: str(b.campaignName, 80, base.campaignName).replace(/['"\\]/g, '').trim() || base.campaignName,
+    currency: /^[A-Z]{3}$/.test(String(b.currency)) ? b.currency : base.currency,
+    totalCap,
+    dailyBudget: Math.min(totalCap, num(b.dailyBudget, 0.5, 500, base.dailyBudget)),
+    format: ['infeed', 'instream', 'shorts'].includes(b.format) ? b.format : base.format,
+    goal: ['test', 'views', 'subscribers'].includes(b.goal) ? b.goal : base.goal,
+    excludeOwnAudience: b.excludeOwnAudience !== false,
+    cpvLow,
+    cpvHigh: Math.max(cpvLow, num(b.cpvHigh, 0.001, 1, base.cpvHigh, 0.001)),
+    maxCpv: num(b.maxCpv, 0.005, 1, base.maxCpv, 0.001),
+    countries: list(b.countries, 30, 2, /^[A-Za-z]{2}$/).map((c) => c.toUpperCase()),
+    languages: list(b.languages, 10, 5, /^[a-zA-Z-]{2,5}$/),
+    ages: str(b.ages, 20, base.ages),
+    keywords: list(b.keywords, 30, 60),
+    excludeKids: b.excludeKids !== false,
+    headline: str(b.headline, 100),
+    line1: str(b.line1, 35),
+    line2: str(b.line2, 35),
+    alertEmail: /^[^\s@'"\\]+@[^\s@'"\\]+\.[^\s@'"\\]+$/.test(String(b.alertEmail || '')) ? String(b.alertEmail).slice(0, 120) : '',
+    results: { spend: opt(r.spend, 0, 100000), views: opt(r.views, 0, 1e9), subscribers: opt(r.subscribers, 0, 1e7), clicks: opt(r.clicks, 0, 1e9), avgViewPct: opt(r.avgViewPct, 0, 100), likes: opt(r.likes, 0, 1e9) },
+    updatedAt: new Date().toISOString(),
+  };
+}
+// Plan maths shared by the API and the page: days the cap lasts, view range, and actual unit costs.
+function adsEstimate(a) {
+  const days = Math.max(1, Math.ceil(a.totalCap / a.dailyBudget));
+  const r = a.results || {};
+  const per = (n) => (r.spend !== null && n ? Math.round((r.spend / n) * 1000) / 1000 : null);
+  return {
+    days,
+    viewsLow: Math.floor(a.totalCap / a.cpvHigh),
+    viewsHigh: Math.floor(a.totalCap / a.cpvLow),
+    capUsedPct: r.spend !== null ? Math.min(100, Math.round((r.spend / a.totalCap) * 100)) : null,
+    costPerView: per(r.views),
+    costPerSubscriber: per(r.subscribers),
+    costPerLike: per(r.likes),
+  };
+}
+// A Google Ads Script (Tools → Bulk actions → Scripts) that pauses the matching video campaigns once
+// lifetime spend reaches the cap or today's spend passes the daily budget. Values are JSON-encoded.
+function buildAdsGuardScript(a) {
+  const J = JSON.stringify;
+  return `/**
+ * YouTube ads spend guard · ${a.campaignName}
+ * Generated by the video workspace (/ads) on ${new Date().toISOString().slice(0, 10)}.
+ *
+ * Install: Google Ads → Tools → Bulk actions → Scripts → + New script → paste → Authorize →
+ * Preview (dry run, changes nothing) → Run → set Frequency: Hourly.
+ * It only ever PAUSES campaigns; it never raises a budget or enables anything.
+ */
+var CONFIG = {
+  campaignNameContains: ${J(a.campaignName)},
+  totalCap: ${J(a.totalCap)},      // ${a.currency}, lifetime spend at which campaigns pause
+  dailyCap: ${J(a.dailyBudget)},   // ${a.currency}, today's spend at which campaigns pause
+  alertEmail: ${J(a.alertEmail)}   // optional: who gets an email when the guard pauses something
+};
+
+function main() {
+  var lifetime = 0, today = 0, matched = [];
+  var iterators = [AdsApp.videoCampaigns().get()];
+  for (var k = 0; k < iterators.length; k++) {
+    var it = iterators[k];
+    while (it.hasNext()) {
+      var c = it.next();
+      if (c.getName().indexOf(CONFIG.campaignNameContains) === -1) continue;
+      matched.push(c);
+      lifetime += c.getStatsFor('ALL_TIME').getCost();
+      today += c.getStatsFor('TODAY').getCost();
+    }
+  }
+  Logger.log('Matched ' + matched.length + ' campaign(s). Lifetime ' + lifetime.toFixed(2) + ' / ' + CONFIG.totalCap + ', today ' + today.toFixed(2) + ' / ' + CONFIG.dailyCap);
+  if (!matched.length) { Logger.log('No video campaign name contains "' + CONFIG.campaignNameContains + '". Nothing to guard.'); return; }
+
+  var reason = lifetime >= CONFIG.totalCap ? 'lifetime cap reached' : (today >= CONFIG.dailyCap ? 'daily cap reached' : '');
+  if (!reason) { Logger.log('Under both caps. Nothing paused.'); return; }
+
+  var paused = [];
+  for (var i = 0; i < matched.length; i++) {
+    if (matched[i].isEnabled()) { matched[i].pause(); paused.push(matched[i].getName()); }
+  }
+  Logger.log('Paused (' + reason + '): ' + (paused.join(', ') || 'already paused'));
+  if (paused.length && CONFIG.alertEmail) {
+    MailApp.sendEmail(CONFIG.alertEmail, 'YouTube ads paused: ' + reason,
+      'Spend guard paused ' + paused.join(', ') + '.\\nLifetime spend: ' + lifetime.toFixed(2) + ' of ' + CONFIG.totalCap +
+      '\\nToday: ' + today.toFixed(2) + ' of ' + CONFIG.dailyCap + '\\nRe-enable by hand only if you mean to spend more.');
+  }
+}
+`;
+}
 
 function defaultKanban() {
   const now = new Date().toISOString();
@@ -1412,6 +1547,34 @@ const server = createServer(async (req, res) => {
       store.activity = store.activity.slice(-300);
       await writeStore(store);
       return send(res, 200, { ...store.why, totals, label: 'why score' });
+    }
+
+    // ---------- YouTube ads at minimum spend (/ads, spec §6.2) ----------
+    if (path === '/api/ads' && req.method === 'GET') {
+      const store = await readStore();
+      const ads = store.ads || defaultAds();
+      return send(res, 200, { ...ads, estimate: adsEstimate(ads) });
+    }
+
+    if (path === '/api/ads' && req.method === 'POST') {
+      let body;
+      try {
+        body = JSON.parse(await readBody(req, 16 * 1024));
+      } catch (err) {
+        return send(res, 400, { error: err.message });
+      }
+      const store = await readStore();
+      store.ads = sanitizeAds(body);
+      const est = adsEstimate(store.ads);
+      store.activity.push({ id: randomUUID(), at: store.ads.updatedAt, action: 'ads', detail: `ads plan: cap ${store.ads.totalCap} ${store.ads.currency} · ${store.ads.dailyBudget}/day · ${est.days} days` });
+      store.activity = store.activity.slice(-300);
+      await writeStore(store);
+      return send(res, 200, { ...store.ads, estimate: est, label: 'ads plan' });
+    }
+
+    if (path === '/api/ads/guard.js' && req.method === 'GET') {
+      const store = await readStore();
+      return send(res, 200, buildAdsGuardScript(store.ads || defaultAds()), 'text/javascript; charset=utf-8');
     }
 
     if (path === '/api/strategy' && req.method === 'GET') {

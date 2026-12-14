@@ -58,6 +58,7 @@
 | Paid-account checks on `/prerequisites` (cloud invoice link) | §8 | `public/prerequisites.html` | v0.61.3 |
 | Final voice swap: any TTS that writes the `<ID>.mp3` + `<ID>.words.json` contract (fal.ai ElevenLabs for the final cut) | §6 | `public/video/assets/audio/` | v0.62 |
 | Vertical Short from the final render (v2 `cards`: only voice-over items, hook first, CTA end card; vertical thumbnail) + `🚀 Publish` menu group (`/videos`, `/short`) | §5, §6.1 | `tools/render/make-short.mjs`, `spec/shorts/<id>.json`, `public/short.html`, `public/video/shorts/` | v0.64 |
+| YouTube ads at minimum spend: $5 cold-audience test plan, estimate, setup steps, own-audience exclusion, hourly spend-guard script (`/ads`, 🚀 Publish) | §6.2 | `public/ads.html`, `/api/ads`, `/api/ads/guard.js`, `defaultAds()` | v0.67 |
 | `❓ Why` page: rationale + weighted planned/actual score; final spec snapshot (`npm run spec:snapshot`) | §18 | `public/why.html`, `/api/why`, `tools/spec/snapshot.mjs`, `spec-releases/`, `public/data/spec-releases.json` | v0.63 |
 
 **Portable index:** [`spec/REUSABLE_PATTERNS.md`](REUSABLE_PATTERNS.md) is the consolidated, scanned catalogue of every reusable part (files, API contract, reuse steps); update it when a pattern is added or changed.
@@ -146,6 +147,8 @@ Every video workspace follows this layout so `spec/` and `tools/` are 100% porta
 | `/api/canva/direction.pdf` | GET | Generated direction brief PDF (notes + per-scene direction) | §16 |
 | `/api/canva/stage-deck` | GET, POST | 16:9 stage-deck PDF (cover, status, script, per-scene slides, review, fixes, direction); POST also places it as the source PDF (≤12 MB cap applies) | §16 |
 | `/api/why` | GET, POST | Why-page rationale `{question, video, rationale, criteria:[{id,emoji,name,weight,planned,actual,note}]}` + computed `totals {planned, actual}` (0–100); scores clamp to 0–5 in 0.5 steps | §18 |
+| `/api/ads` | GET, POST | YouTube ads plan `{route, video, campaignName, currency, totalCap, dailyBudget, format, goal, cpvLow, cpvHigh, maxCpv, countries, languages, ages, keywords, excludeOwnAudience, excludeKids, headline, line1, line2, alertEmail, results}` + computed `estimate {days, viewsLow, viewsHigh, capUsedPct, costPerView, costPerSubscriber, costPerLike}`; all numbers clamped, daily ≤ total | §6.2 |
+| `/api/ads/guard.js` | GET | Google Ads Script generated from the saved plan: pauses matching video campaigns at the lifetime or daily cap (pause only) | §6.2 |
 | `/api/strategy` | GET, POST | Pre-production items `{id,title,detail,note,status}` + `brief` | §16 |
 | `/api/okr` | GET, POST | `{ hidden: [lineIds] }` for deleted OKR lines (deletes also log feedback) | §16 |
 | `/api/kokoro/start`, `/api/kokoro/restart` | POST | Local-only: start/restart the container (501 on Fly) | §17 |
@@ -188,7 +191,7 @@ The top menu (`public/assets/nav.js`) is organized into **5 logical groups**:
 1. **✍️ Plan & Script**: `🏠 About` (`/about`, same page as `/`) · `❓ Why` (`/why`, rationale + go/no-go score, §18) · `🎯 OKRs` (`/okr`, delete any line to feedback) · `✳️ Strategy` (`/strategy`, pre-production go-ahead) · `💡 Script inspiration` (`/inspiration`, side-by-side editor with autosave + sync) · `✍️ Script` (`/script`) · `🎞️ Screenplay` (`/script?view=play`, scene notes + 🔊) · `🎨 Design` (`/design`) · `🎥 Shotlist` (`/shotlist`) · `🆚 Competitor` (`/competitor`) · `🔀 Changes` (`/changes`) · `🗨️ Feedback hub` (`/feedback`) · `🔎 Research` (`/research`) · `🗂️ Kanban` (`/kanban`) · `🧭 Menu manager` (`/menu`) · `📄 Canva` (`/canva`, import/export the Canva PDF + direction)
 2. **🎬 Previs & B-roll**: `🎞️ Storyboard` (`/storyboard`) · `🖼️ Format` (`/format`) · `🎞️ B-roll` (`/broll`) · `🎬 Previs` (`/previs`) · `🧑‍🎤 Avatar` (`/avatar`)
 3. **▶️ Video & Review**: `🖼️ Frames` (`/frames`) · `📝 Review` (`/review`) · `▶️ Player` (`/player`) · `🎭 Critic & EDL` (`/critic`) · `💡 Recommendations` (`/recommendations`) · `🤖 AI Studio` (`/ai-studio-feedback`)
-4. **🚀 Publish**: `📺 YouTube Publish` (`/videos`: title, chaptered description, thumbnail, embed) · `📱 Short` (`/short`: the vertical Short, its copyable title/description and segments, §6.1). Every page that prepares an upload lives here; entering the `publish` workflow stage pins `/videos` to ⭐ Favorites.
+4. **🚀 Publish**: `📺 YouTube Publish` (`/videos`: title, chaptered description, thumbnail, embed) · `📱 Short` (`/short`: the vertical Short, its copyable title/description and segments, §6.1) · `📣 YouTube Ads` (`/ads`: a capped cold-audience ad test and its spend guard, §6.2). Every page that prepares an upload lives here; entering the `publish` workflow stage pins `/videos` to ⭐ Favorites.
 5. **📐 Spec & Ops**: `🩺 Sanity` (`/sanity`) · `💸 Cost` (`/cost`) · `🔄 Workflow` (`/workflow`) · `📐 Master spec` (`/spec`) · `✅ Prerequisites` (`/prerequisites`) · `🔊 Kokoro guide & alerts` (`/kokoro`, sub-page of Prerequisites) · `🧰 Tools` (`/tools`) · `🧩 Skills` (`/skills`) · `🐙 GitHub Repo ↗`
 
 The nav bar also carries, on every page: the **⭐ Favorites** group (starred pages, `frames` by default), the **Script vN / App vX** pills, **📍 Here** (the marked page, `/api/current-page`), **📌 Mark current**, the **🔔 workflow bell** (§12), the **Critic slide strip** (§6), and percentage pills from the critic scores (§16). Every menu item has a **☆/⭐ star toggle**; stars save through `POST /api/menu {favorites}` without following the link. On any page, select text for a 💬 annotation and use the **💬 Feedback** dock to collect all open items as one prompt (`/feedback` manages them). `nav.js` also injects `bell.js`, `critic.js`, `feedback.js` and `kokoro.js`, so every page gets reminders, scoring, feedback and TTS without per-page code. Every page **footer** ends with `App vX · deployed <time> · machine N` (local servers say “local server”), read from `/api/version`; the deploy stamp is persisted in the store so an auto stop/start does not look like a deploy. To add a page: create `public/<name>.html`, then register it in `CLEAN_PAGES`, `nav.js` and `critic.js` (§10).
@@ -265,6 +268,24 @@ Every finished video also ships a **Short** (1080×1920, 30 fps, ≤60 s) cut fr
 **Upload** as a YouTube Short whose description links the full video; re-verify any price in the beats on the day.
 
 **To reuse:** copy the newest plan, rewrite the beats from the new render's captions, run the tool.
+
+
+### 6.2 YouTube ads at minimum spend (reusable pattern, v0.67)
+
+After publishing, a **cold-audience test**: show the video to people outside your own audience (not subscribers, not past viewers) for the least money, and learn whether strangers watch it.
+
+**Rules:**
+- **The workspace never spends.** It plans, estimates and generates code; the owner creates the campaign by hand in Google Ads or YouTube Studio. No Google API, no stored credentials.
+- **Start with a $5 hard cap** (`totalCap`, default 5 USD, 1/day → ~5 days). Spend more only after reading the first test.
+- **Two locks:** the budget in Google Ads (campaign total, or daily × end date) **plus** the spend guard, a Google Ads Script (`GET /api/ads/guard.js`) that runs hourly and **only pauses** every video campaign whose name contains `campaignName` once lifetime spend ≥ cap or today's spend ≥ daily budget (optional alert email, kept local).
+- **Strangers only:** the default route is a Google Ads video campaign that excludes the channel's subscribers and viewers (needs the channel linked). YouTube Studio Promote is the simpler fallback with less targeting control.
+- **Cheapest useful signal:** in-feed format (the viewer chooses to watch), a max CPV bid, 3–6 tight keywords, made-for-kids and embedded placements excluded, a 3–5 day end date.
+- **No invented numbers:** the CPV range is labelled an assumption; platform minimums, UI names and promo credits carry `[CONFIRM]` and are re-checked on the day.
+- **Read the test:** enter spend, paid views, average % viewed (YouTube Studio → Analytics → Traffic source: YouTube advertising), likes, subscribers and clicks; the page shows cost per view, subscriber and like and compares paid retention with organic before a second $5.
+
+**`/ads` (🚀 Publish menu, `public/ads.html`):** the plan form, live estimate (days, view range, cap used), route-specific setup steps, 📋 setup brief as markdown, the spend guard (copy / download), results and the minimum-spend checklist. Saves through `SaveStatus.run` with read-back verify; each save logs `ads plan: cap N · N/day · N days`.
+
+**To reuse:** rewrite `defaultAds()` (video link, campaign name, keywords, ad copy) for the new video; keep the cap, the guard and the exclusion.
 
 ---
 

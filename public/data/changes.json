@@ -1,6 +1,17 @@
 {
-  "updatedAt": "2026-12-13T16:43:38.054Z",
+  "updatedAt": "2026-12-14T09:30:29.901Z",
   "entries": [
+    {
+      "version": "0.67.0",
+      "date": "2026-12-14",
+      "at": "2026-12-14T09:30:29.865Z",
+      "title": "📣 YouTube Ads: a $5 cold-audience test",
+      "items": [
+        "YouTube Ads (/ads, 🚀 Publish, MASTER_SPEC §6.2): plans a test that shows the video to people outside your own audience for the least money: $5 hard cap ($1/day, ~5 days), Google Ads video campaign that excludes your …",
+        "Spend guard (GET /api/ads/guard.js): a Google Ads Script generated from the saved plan; runs hourly and only pauses matching video campaigns once lifetime spend reaches the cap or today's spend reaches the daily budget.",
+        "API: GET/POST /api/ads (store key ads, clamped input, estimate computed server-side)."
+      ]
+    },
     {
       "version": "0.66.0",
       "date": "2026-12-13",

@@ -2,6 +2,12 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.67.0 · 📣 YouTube Ads: a $5 cold-audience test
+
+- **YouTube Ads (`/ads`, 🚀 Publish, MASTER_SPEC §6.2):** plans a test that shows the video to people outside your own audience for the least money: $5 hard cap ($1/day, ~5 days), Google Ads video campaign that excludes your subscribers and past viewers (YouTube Studio Promote as the simpler fallback), in-feed format, max CPV, tight keywords, made-for-kids excluded. Live estimate (days, view range from an assumed CPV), route-specific setup steps, a copyable setup brief, results (spend, paid views, avg % viewed, likes, subscribers, clicks → cost per view/subscriber/like) and a verdict that compares paid retention with organic.
+- **Spend guard (`GET /api/ads/guard.js`):** a Google Ads Script generated from the saved plan; runs hourly and only pauses matching video campaigns once lifetime spend reaches the cap or today's spend reaches the daily budget. The workspace itself never calls Google or spends money.
+- **API:** `GET/POST /api/ads` (store key `ads`, clamped input, `estimate` computed server-side). Workflow `publish` stage gains the `ads-test` task.
+
 ## 0.66.0 · Shorts thumbnail
 
 - **Short v2 cover (`public/video/shorts/claude-duet-short-v2-thumb.png`, 1080×1920):** *"Normal Claude waits. Duet messages YOU first"* with 📲, the 🤖 Claude Duet tag and "⏱️ 40-second breakdown"; no face, text inside the centre 1080×1350 for the 4:5 grid crop.

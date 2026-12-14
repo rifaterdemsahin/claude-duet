@@ -210,6 +210,11 @@
           "page": "/short"
         },
         {
+          "id": "ads-test",
+          "t": "Run a $5 cold-audience YouTube ads test (exclude own audience, install the spend guard) from /ads",
+          "page": "/ads"
+        },
+        {
           "id": "spec-snapshot",
           "t": "Freeze the spec folder for this final video (npm run spec:snapshot -- --label final)",
           "page": "/why",
