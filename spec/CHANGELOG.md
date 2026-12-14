@@ -2,6 +2,13 @@
 
 All notable changes to the Claude Duet video workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.69.0 · 🚀 Ads launch log, runbook and passkey guide
+
+- **🚀 Launch log on `/ads` (`public/data/ads-launch.json`, MASTER_SPEC §6.2):** the first real launch (Claude Duet video `BWLZbg5IXcU`, ₺190 ≈ $5 cap, 14–19 Dec 2026) step by step with ✅/⏳/⬜ status, screenshots (`public/ads/shots/<launch>/`) and copy-ready code (oEmbed check, plan, prereq ticks, spend guard).
+- **Runbook (`spec/ads/RUNBOOK.md`):** the 18 Google Ads UI steps Claude follows in Chrome, why there is no API route (no secrets, so nothing in Key Vault; vault names listed in case one is added later), and what stays with the owner.
+- **Passkey guide (`spec/ads/GOOGLE_PASSKEYS.md`):** why Google Ads' "Confirm that it's you" fails with "Your admin has not enabled passkeys for sign-in" (Workspace *Skip passwords* off) and the two fixes: password via *Try another way*, or the Admin console setting.
+- **Plan in any currency:** `/api/ads` clamps now allow account currencies (cap ≤ 100 000, CPV ≤ 1 000); the default video is `BWLZbg5IXcU`.
+
 ## 0.68.0 · 📣 YouTube ads readiness on /ads and /prerequisites
 
 - **Ads readiness status (`public/assets/ads-status.js`, MASTER_SPEC §6.2):** one card on both `/ads` and `/prerequisites` showing what must be true before the $5 test can run. 🤖 auto checks: plan saved, cap with daily ≤ cap, own audience excluded, 3+ keywords and a country, in-feed copy, video public and embeddable (YouTube oEmbed, fail-soft). ✋ manual steps ticked on either page and saved on the server: Google Ads account, payment method, channel linked, campaign with the exact name, own-audience exclusion, budget + end date, spend guard previewed, guard hourly. Shows **✅ ready to launch** or **⏳ n/total done**.

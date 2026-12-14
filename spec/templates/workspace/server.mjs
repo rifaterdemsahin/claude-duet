@@ -238,7 +238,7 @@ function whyTotal(criteria, key) {
 function defaultAds() {
   return {
     route: 'ads', // 'ads' = Google Ads video campaign + spend guard (can exclude your own audience); 'promote' = YouTube Studio → Promote
-    video: 'https://youtu.be/ZFz_SbOAjIw',
+    video: 'https://www.youtube.com/watch?v=BWLZbg5IXcU',
     campaignName: '{{APP_NAME}} · min-spend',
     currency: 'USD',
     totalCap: 5,
@@ -270,8 +270,8 @@ function sanitizeAds(body) {
   const str = (v, max, d = '') => String(v ?? d).replace(/[\u0000-\u001f]/g, ' ').slice(0, max);
   const list = (v, max, len, re) => (Array.isArray(v) ? v : String(v || '').split(','))
     .map((x) => String(x).trim()).filter((x) => x && (!re || re.test(x))).slice(0, max).map((x) => x.slice(0, len));
-  const totalCap = num(b.totalCap, 1, 2000, base.totalCap);
-  const cpvLow = num(b.cpvLow, 0.001, 1, base.cpvLow, 0.001);
+  const totalCap = num(b.totalCap, 1, 100000, base.totalCap); // account currency (TRY, USD…), so wide
+  const cpvLow = num(b.cpvLow, 0.001, 1000, base.cpvLow, 0.001);
   const r = b.results || {};
   return {
     route: b.route === 'promote' ? 'promote' : 'ads',
@@ -279,13 +279,13 @@ function sanitizeAds(body) {
     campaignName: str(b.campaignName, 80, base.campaignName).replace(/['"\\]/g, '').trim() || base.campaignName,
     currency: /^[A-Z]{3}$/.test(String(b.currency)) ? b.currency : base.currency,
     totalCap,
-    dailyBudget: Math.min(totalCap, num(b.dailyBudget, 0.5, 500, base.dailyBudget)),
+    dailyBudget: Math.min(totalCap, num(b.dailyBudget, 0.5, 100000, base.dailyBudget)),
     format: ['infeed', 'instream', 'shorts'].includes(b.format) ? b.format : base.format,
     goal: ['test', 'views', 'subscribers'].includes(b.goal) ? b.goal : base.goal,
     excludeOwnAudience: b.excludeOwnAudience !== false,
     cpvLow,
-    cpvHigh: Math.max(cpvLow, num(b.cpvHigh, 0.001, 1, base.cpvHigh, 0.001)),
-    maxCpv: num(b.maxCpv, 0.005, 1, base.maxCpv, 0.001),
+    cpvHigh: Math.max(cpvLow, num(b.cpvHigh, 0.001, 1000, base.cpvHigh, 0.001)),
+    maxCpv: num(b.maxCpv, 0.005, 1000, base.maxCpv, 0.001),
     countries: list(b.countries, 30, 2, /^[A-Za-z]{2}$/).map((c) => c.toUpperCase()),
     languages: list(b.languages, 10, 5, /^[a-zA-Z-]{2,5}$/),
     ages: str(b.ages, 20, base.ages),

@@ -16,6 +16,11 @@
     .steps li { margin: 6px 0; line-height: 1.5; }
     pre.code { white-space: pre; overflow: auto; max-height: 420px; margin: 0; font-size: 12px; }
     .warn { color: var(--accent); }
+    .launch-step { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .launch-step:last-child { border-bottom: 0; }
+    .launch-step .n { font-weight: 800; font-size: 18px; }
+    .launch-step pre { margin: 6px 0 0; white-space: pre-wrap; word-break: break-all; font-size: 12px; }
+    .launch-step img { max-width: 360px; width: 100%; border: 1px solid var(--line); border-radius: 8px; margin-top: 6px; cursor: zoom-in; }
   </style>
 </head>
 <body data-page="ads">
@@ -39,6 +44,10 @@
     </div>
 
     <div class="card" id="adsStatus" style="margin-top:12px"></div>
+
+    <h2>🚀 Launch log <span class="stat" id="launchMeta"></span></h2>
+    <div class="card" id="launch"><span class="stat">Loading…</span></div>
+    <p class="stat">📘 Runbook: <a href="/spec/ads/RUNBOOK.md" target="_blank">spec/ads/RUNBOOK.md</a> · 🔐 Passkey sign-in blocked? <a href="/spec/ads/GOOGLE_PASSKEYS.md" target="_blank">spec/ads/GOOGLE_PASSKEYS.md</a></p>
 
     <h2>🧭 Plan</h2>
     <div class="card">
@@ -249,6 +258,29 @@
       try { await navigator.clipboard.writeText(txt); $('copyBrief').textContent = '✅ Copied'; } catch { $('copyBrief').textContent = '⚠️ Blocked'; }
       setTimeout(() => { $('copyBrief').textContent = '📋 Copy setup brief'; }, 1500);
     };
+
+    // 🚀 Launch log: steps, screenshots and copy-ready code from /data/ads-launch.json (spec/ads/RUNBOOK.md).
+    async function loadLaunch() {
+      try {
+        const d = await (await fetch('/data/ads-launch.json', { cache: 'no-store' })).json();
+        const L = (d.launches || [])[0];
+        if (!L) throw new Error('none');
+        const ICON = { done: '✅', waiting: '⏳', todo: '⬜' };
+        const done = L.steps.filter((x) => x.status === 'done').length;
+        $('launchMeta').textContent = `· ${done}/${L.steps.length} steps done`;
+        $('launch').innerHTML = `<p><b>${esc(L.title)}</b> · <a href="${esc(L.video)}" target="_blank" rel="noopener">video ↗</a><br>
+          <span class="stat">🏷️ <code>${esc(L.campaignName)}</code> · 💵 ${esc(L.cap)} · 📅 ${esc(L.dates)} · 👀 ${esc(L.estimate)}<br>🛣️ ${esc(L.route)} · 🧾 ${esc(L.account)}</span></p>` +
+          L.steps.map((x, i) => `<div class="launch-step"><div class="n">${ICON[x.status] || '⬜'}</div><div>
+            <b>${x.n}. ${esc(x.title)}</b> <span class="stat">${esc(x.status)}</span><div class="stat">${esc(x.detail)}</div>
+            ${x.shot ? `<a href="${esc(x.shot)}" target="_blank"><img src="${esc(x.shot)}" alt="${esc(x.title)}" loading="lazy"></a>` : ''}
+            ${x.code ? `<pre class="code card" id="lc${i}">${esc(x.code)}</pre><button class="btn" data-lcopy="lc${i}">📋 Copy</button>` : ''}
+          </div></div>`).join('');
+        $('launch').querySelectorAll('[data-lcopy]').forEach((b) => { b.onclick = async () => {
+          try { await navigator.clipboard.writeText($(b.dataset.lcopy).textContent); b.textContent = '✅ Copied'; } catch { b.textContent = '⚠️ Blocked'; }
+          setTimeout(() => { b.textContent = '📋 Copy'; }, 1500); }; });
+      } catch { $('launch').innerHTML = '<span class="stat">No launch yet: add one to public/data/ads-launch.json (spec/ads/RUNBOOK.md).</span>'; }
+    }
+    loadLaunch();
 
     (async () => {
       doc = await (await fetch('/api/ads')).json();
